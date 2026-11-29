@@ -1,57 +1,56 @@
-# PacketPulse 2.0 — Design System & UX
+# PacketPulse 2.0 — Design System & UX Specification
 
 **Owner:** Product Owner / Design System stewardship  
-**Status:** Living specification; full audit and remediation in progress  
-**Reviewed:** 2026-11-29
+**Status:** Canonical specification; implementation and visual audit pending  
+**Reviewed:** 2026-11-30
 
-## Governing standard
+## Authority and scope
+The [Design System Laws](../governance/Design%20System%20Laws.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit actual Figma and app code before declaring anything implemented or approved.
 
-Read [`../governance/Design System Laws.md`](../governance/Design%20System%20Laws.md) first. The Laws govern the whole product and delivery lifecycle. This file applies them to PacketPulse; it cannot override them.
+## 1. Experience philosophy and UX
+PacketPulse helps people **Connect, Learn & Grow Together** through clarity, trust, dignity, belonging, evidence and useful progress. Design from user context, task, uncertainty, accessibility, device and network—not to impress an observer.
+- Clarity over cleverness; one obvious primary purpose/action per context.
+- Accessible by default; WCAG 2.2 AA is a release gate.
+- Consistent, not uniform; justify contextual exceptions.
+- Progressive disclosure without hiding essential information.
+- Autonomy and dignity: allow skip/back/edit/cancel/dismiss and privacy control; no coercion, shame, false urgency or dark patterns.
+- Evidence over opinion; UX laws and psychology are lenses, not universal guarantees.
+- Performance is UX; test mobile, low-powered devices and constrained networks.
+Design-to-development: Figma and code align in component names, props, variants, states and tokens. Audit real usage before extraction; repeated patterns (3+ occurrences) are a signal, not automatic abstraction. Prefer composition to prop-heavy universal components.
 
-The live audit, evidence and open findings belong only in the [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7). Do not copy its audit table here.
+## 2. Brand and visual identity
+Brand character: confident, technical, distinctive and human. The connected network metaphor should represent real relationships—people, knowledge, evidence and opportunity—not generic circuitry.
+Logo, wordmark, favicon, assets, palette and creative patterns remain **under audit**. Previous approvals and values are historical candidates, not locks. Evaluate provenance/licence, small-size recognition, accessibility, product fit and implementation. Record asset status and preserve superseded originals with a replacement pointer. Creative exploration may use composition, illustration, texture, colour, pattern, depth and interaction only where it clarifies, orients or serves a purposeful emotional tone.
 
-## Current design intent
+## 3. Themes, semantic colour and module identity
+Use one DTCG-compatible token source and architecture **primitive → semantic → component**. Components consume semantic tokens, never raw primitives. Semantic roles cover brand/action, text, surface, border, focus, selected/disabled and feedback (success, warning, danger, info) with foreground/background/border/icon pairings. Status never relies on colour alone.
+Themes map semantic roles to primitives; audit light/dark and contrast/state parity. Community, Learning/Assessments, Recruitment/HRMS, Payments and system alerts/badges may use scoped module aliases, never global surface recolouring or inconsistent meaning. Final hues/module assignments are **not approved until audited and validated**.
 
-Design from the person's lived context, task, uncertainty, psychological friction, trust needs and autonomy—not to impress an observer or follow a visual trend.
+## 4. Foundations
+Tokenize and document typography (scale, weight, line-height, measure, multilingual/Indic/RTL), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
 
-The experience should support clarity, evidence, dignity, belonging and meaningful progress. Reduce cognitive load and competing signals; use progressive disclosure where complexity warrants it; preserve user control to skip, go back, edit, explore, dismiss and manage privacy. Communicate progress only when backed by real evidence. Avoid false urgency, shame, arbitrary scores, coercive funnels and manipulative retention.
+## 5. Components, patterns and templates
+For each component document purpose/anatomy, use/avoid, composition/slots, API/variants, interaction, responsive behavior, states, accessibility, token dependencies, examples, owner/status/version and migration. Build from audited repeated needs; avoid both one-off duplication and forced abstraction. Figma/code parity is required.
+Patterns are reusable task solutions (forms, search/filter, navigation, reading, onboarding, assessment, tables, empty/error recovery); templates compose patterns for page families without forcing every screen into one layout. Screen behavior belongs in [user-flows.md](user-flows.md).
+Definition of done: semantic token use, complete states, WCAG validation, tests, usage docs, API parity, release/version notes and migration path.
 
-These are design principles and hypotheses, not universal claims about every user. Validate consequential design choices through usability evidence.
+## 6. Motion
+Motion communicates cause/effect, feedback or orientation—not decoration. Prefer short, purposeful, interruptible, non-looping transitions. Respect `prefers-reduced-motion`, provide stable alternatives, avoid flashing/parallax/heavy 3D without benefit, never delay actions or imply false real-time data. Pause nonessential offscreen effects; use CSS/SVG for simple motion and measure mobile performance. Timing/easing use tokens.
 
-## Workspace patterns
+## 7. Layout and responsiveness
+**Mobile-first throughout.** Begin at narrow widths, then enhance. Use content-driven breakpoints/container behavior where practical; support touch, long content, low bandwidth, orientation and zoom. Validate 320 CSS-pixel reflow, 200% zoom, no unintended horizontal scroll, readable text and usable controls. Desktop density is task-led. Breakpoints and responsive values are tokens.
 
-- **Editorial workspace:** community, resources, discussions, learning, profile and reading.
-- **Analytical workspace:** operations, recruitment, administration, analytics and monitoring.
+## 8. Content and vocabulary
+Use plain, respectful, action-oriented language and a consistent product glossary. Microcopy explains what happened and the next action; errors are specific, non-blaming and recoverable. Avoid hype, shame and unsupported certainty. Allow localisation/text expansion and Indic/RTL. Product terminology/policy belongs in [product.md](product.md); flow-specific copy is documented in [user-flows.md](user-flows.md).
 
-These are complementary patterns, not rigid product silos. Choose density and hierarchy for the task and audience.
+## 9. Resources and media
+Resource experiences support discovery, trustworthy details, reading/viewing, access, save/share/collections, feedback, moderation and maintenance as applicable. Include source/attribution, level, prerequisites, outcome and access/environment needs where relevant. Embeds/media must be responsive, accessible (captions/transcripts, keyboard), privacy-aware, not autoplay sound, and provide loading/error/unsupported fallbacks. Workflow is in [user-flows.md](user-flows.md).
 
-## Visual foundations: deliberately unresolved pending audit
+## 10. Accessibility and validation
+WCAG 2.2 AA is a minimum release gate. Check contrast, keyboard/focus, names/roles/states, target size, announcements, reduced motion, 320px reflow and 200% zoom. Automated checks plus manual keyboard/assistive-technology review are required. Record evidence, exceptions, owner and remediation; do not claim conformance without tests.
 
-The prior Violet-led / Signal Grove direction and earlier palette, logo, pattern, overlay and background constraints are **historical inputs, not locks**. The owner explicitly reopened visual foundations on 29 November.
+## 11. Design-system governance
+Treat the system as a product: owner, roadmap, backlog, support/contribution, releases and adoption/outcome metrics. DTCG tokens are machine-readable with descriptions; typed/documented APIs and Figma/code names align; lint/tests enforce token use. Use semver, deprecation/migration guidance and decision provenance. Measure token/component coverage, detached instances, raw values, accessibility defects, adoption and time-to-ship—not component count alone. Engineering controls live in [engineering-quality.md](engineering-quality.md); current audit evidence lives in Notion.
 
-Do not promote historical palette values, typography candidates, logo variants, pattern names or creative studies as approved tokens or shipped assets without review. Inspect real Figma and implementation sources; retain, refine, restrict, replace or archive each item based on Laws, actual user need, accessibility, consistency, performance, licensing and provenance.
-
-No current token JSON, Figma sync, component parity, contrast test or shipped palette is asserted by this specification.
-
-## Token and component requirements
-
-- Tokens are the single source of truth for color, spacing, type, radius, elevation, motion and breakpoints.
-- Use primitive → semantic → component tiers. Product components consume semantic tokens.
-- Use DTCG-compatible structured token data and meaningful descriptions; generate implementation outputs rather than maintaining copies.
-- No uncontrolled hard-coded design values in product code.
-- Components and Figma share names, props/variants, states and token meaning.
-- Prefer composition and lean APIs. Extract components from observed recurring need; do not invent libraries in a vacuum or over-generalize.
-- Every component must document use/avoid, examples, anatomy, behavior, states, accessibility, API, owner, status and change history.
-- Version public contracts semantically; announce deprecations and provide migration guidance/codemods where practical.
-
-## UX and accessibility
-
-WCAG 2.2 AA is a release gate, not a future aspiration. Validate keyboard operation, focus visibility/order, accessible names/roles/states, contrast, target size, screen-reader announcements, reduced motion, 320px reflow and 200% zoom. Use icon + text + color for status; never color alone.
-
-Design complete states: loading, empty, no-results, error, partial, offline, permission-denied, success, disabled, pending, retry and destructive confirmation where applicable. Preserve URL/history, parent context, filters, query, selection, scroll and focus in nested flows.
-
-Motion must be purposeful, skippable where appropriate and reduced-motion-safe. Avoid decorative density, effects or gamification without user value.
-
-## Current audit boundary
-
-The Notion audit has revised conflicting authority statements. It has **not** verified the actual app source, Figma assets/variables, component implementation, accessibility test results, adoption metrics or production parity. Those require direct repository/design inspection and validation before claims of completion.
+## 12. Implementation boundary
+This is a target standard, not evidence that tokens, themes, Figma sync, components, tests or production parity exist. Verify against actual app/design repositories and report observed facts separately.

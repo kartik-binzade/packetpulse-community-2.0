@@ -1,0 +1,99 @@
+# PacketPulse 2.0
+
+**Connect, Learn & Grow Together.**
+
+PacketPulse is a technical community and career-growth platform connecting learning, hands-on practice, skill evidence, professional identity, community knowledge and opportunity.
+
+This repository is the **project documentation and provenance repository**. It is not the application source-code repository.
+
+## Start here
+
+Read these in order:
+
+1. **[Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md)** — binding product-wide design-system standard. It governs planning, design, UX, documentation, implementation quality, testing and releases.
+2. **[Documentation map and authority](PacketPulse_Documentation/docs/README.md)** — canonical file ownership, precedence, migration and reconciliation rules.
+3. **[Product Guide](PacketPulse_Documentation/docs/product.md)** — product intent, scope, principles and decisions.
+4. **[Design System & UX](PacketPulse_Documentation/docs/design-system.md)** — how the Laws apply to design foundations, tokens, components and UX.
+5. **[Users, Screens & Page Flows](PacketPulse_Documentation/docs/user-flows.md)** — user groups, journeys, functional behavior and acceptance.
+6. **[Delivery Plan & Handoff](PacketPulse_Documentation/docs/delivery.md)** — audit-first delivery, phase gates and handoff expectations.
+7. **[Engineering Quality](PacketPulse_Documentation/docs/engineering-quality.md)** — cross-cutting engineering and review standards.
+8. **[Notion export policy](PacketPulse_Documentation/notion/README.md)** — export provenance, synchronization and preservation rules.
+
+The [documentation package README](PacketPulse_Documentation/README.md) is the entry point inside the documentation folder. This repository-root README provides the wider project context.
+
+## Source-of-truth and authority
+
+Use the following boundaries; do not treat every file as equally authoritative:
+
+- **Design System Laws:** binding governing standard. Conflicting legacy design or quality guidance must be corrected or explicitly superseded.
+- **Notion Laws Audit Register:** live record of audit findings, evidence, dispositions and remediation status.
+- **Canonical Notion pages:** living working documentation and owner-approved current decisions. The Git versions are reviewable snapshots/consolidated references and may not be verbatim exports.
+- **Canonical files under `PacketPulse_Documentation/docs/`:** versioned specifications. Keep each topic in its designated file and preserve decision history.
+- **Application repository:** source of truth for what is actually implemented. Verify code, routes, models, dependencies, tests and runtime behavior there.
+- **Historical exports, prototypes, discussions and research:** provenance or inspiration only; they are not automatically current requirements.
+
+When sources conflict, follow the Laws for governed design-system/quality matters, consult the live audit register for current findings, and resolve product decisions through the owner-approved canonical Notion record. Reconcile and version the resolution in Git. Never infer implementation or compliance from documentation alone.
+
+## Canonical documentation map
+
+| Topic | Versioned Git file |
+|---|---|
+| Product intent and decisions | `PacketPulse_Documentation/docs/product.md` |
+| Design-system application and UX | `PacketPulse_Documentation/docs/design-system.md` |
+| Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws.md` |
+| Roles, journeys, screens and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
+| Delivery phases and handoff | `PacketPulse_Documentation/docs/delivery.md` |
+| Engineering quality and review | `PacketPulse_Documentation/docs/engineering-quality.md` |
+| File ownership, authority and migration | `PacketPulse_Documentation/docs/README.md` |
+| Notion exports and preservation policy | `PacketPulse_Documentation/notion/README.md` |
+
+The Notion Documentation Home maintains links to the corresponding living pages and this file map. Use the [Notion Documentation Home](https://app.notion.com/p/34f520a4e11383088bfa01aac2ceca12) for navigation and the [Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) for live audit status.
+
+## Working method
+
+Before implementation or a substantial change:
+
+1. Read the Laws and relevant canonical product/documentation files.
+2. Inspect the **actual application repository** and current implementation before assuming stack, file structure, routes, models, dependencies or behavior.
+3. Identify conflicts, gaps, affected user journeys, risks and evidence requirements.
+4. Make the smallest coherent change within the applicable decision authority.
+5. Update the relevant canonical documentation and record important decisions.
+6. Validate with actual tests/reviews; report what was and was not verified.
+
+The product's trust boundary matters: self-declared skills, assessment evidence, verified skills, certificates, employment evidence and community reputation are distinct. Do not claim verification, accessibility, production readiness, test success or deployment without traceable evidence. Favor truthful progress, privacy, user autonomy and respectful, non-coercive UX.
+
+## Repository contents and limitations
+
+The current repository is organized around:
+
+- `PacketPulse_Documentation/docs/` — consolidated canonical specifications.
+- `PacketPulse_Documentation/governance/` — governing Laws.
+- `PacketPulse_Documentation/notion/` — selected Notion-origin exports and their policy.
+- `PacketPulse_Documentation/REPOSITORY_MANIFEST.tsv` — inventory of packaged files.
+- `PacketPulse_Documentation/*SHA256*` — integrity/checksum records for applicable source and package files.
+
+This repository does **not** contain the current application source or establish its technical stack. Do not use it as an implementation handoff without inspecting the separate app repository.
+
+## Synchronization and history
+
+Git and Notion do not synchronize automatically:
+
+- A Notion edit must be reconciled into the relevant Git file and committed when it changes versioned guidance.
+- A Git edit must be reflected in Notion when the living page, audit record or owner decision needs updating.
+- Export files are snapshots. Refresh them intentionally and preserve provenance.
+- Before making a Notion page pointer-only, reconcile all unique decisions, tables, evidence and traceability. Do not delete original source material until loss and reference checks are complete.
+- Preserve historical artifacts and checksums; clearly label superseded material rather than presenting it as current.
+
+The owner manually manages Git commits and pushes. Connector-based review or edits must not be described as a push unless a commit/push result confirms it.
+
+## Current snapshot note
+
+As of **30 November 2026**, this README was prepared to provide project-wide orientation. The documentation snapshot and prior repository audit are dated records; verify the live branch and files before relying on their state. The 29 November Notion Laws audit and canonical pages are the current working context, while application implementation remains unverified by this documentation repository.
+
+## Product principle
+
+PacketPulse is not merely a job board. Its intended growth loop is:
+
+**Learn → Practice → Prove → Verify → Connect → Get hired → Grow**
+
+Build a coherent, accessible, trustworthy platform—not disconnected screens or unsubstantiated claims.

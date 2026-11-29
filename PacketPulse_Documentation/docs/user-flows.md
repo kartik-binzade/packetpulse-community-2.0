@@ -1,73 +1,46 @@
 # PacketPulse 2.0 — Users, Screens & Page Flows
 
-**Owner:** Product Owner  
-**Status:** Canonical functional/UX specification; implementation evidence pending  
-**Reviewed:** 2026-11-29
+**Owner:** Product Owner / Product Design  
+**Status:** Canonical workflow specification; implementation evidence pending  
+**Reviewed:** 2026-11-30
 
-## Scope and ownership
+## Authority and scope
+This file owns user contexts, account/product journeys, screens/routes/windows, parent-child navigation, workflow behavior, edge cases and acceptance. Product policy belongs in [product.md](product.md); design-system rules in [design-system.md](design-system.md); delivery gates in [delivery.md](delivery.md); engineering controls in [engineering-quality.md](engineering-quality.md). The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns current findings/evidence. A documented flow is not proof of implementation.
 
-This document owns user roles, journey behavior, screen requirements, state coverage, permissions at the experience level and acceptance criteria. Product policy belongs in [`product.md`](product.md); visual/token/component rules belong in [`design-system.md`](design-system.md); delivery sequencing belongs in [`delivery.md`](delivery.md).
+## 1. User contexts and core journey
+Design for learners/freshers, experienced engineers, contributors/mentors, content owners, recruiters/employers, moderators and administrators according to task and permissions—not assumed dashboard or gamification needs.
+Core loop: **Learn → Practice → Prove → Verify → Connect → Get hired → Grow**. Keep status truthful and user control intact.
 
-A documented screen or journey is a requirement—not proof that it exists in the application.
+## 2. Account journey
+**Signup/verification:** specify eligibility, supported identity method, expiry/attempt/rate limits, duplicate and enumeration-safe behavior, resend/change identity, invalidation, all feedback states and recovery. DOB/private identifiers remain private and not recruiter-visible. Provider settings and legal/production gates require owner approval and implementation verification.
+**Onboarding:** progressive, skippable role/interests/goals where approved; back preserves input; preferences are not permissions or verified skills; persist only on confirmed success; support re-entry/edit; skip should not unnecessarily block community.
+**Profile/account:** explain optional/required fields and actual audience; no fabricated completeness/recruiter readiness. Provide privacy, visibility, security, recovery and access controls. Keep self-declared skills, assessment evidence, verified skills, certificates, employment evidence and community contribution distinct.
 
-## User contexts
+## 3. Screens, routes and nested windows
+For each canonical screen/route/drawer/sheet/dialog/popup/inline expansion/mobile child flow record ID, parent-child relation, role, purpose, entry/exit, data/permission, primary action, states and component references.
+- Route-backed page: substantial task or destination.
+- Drawer/sheet: focused contextual work preserving parent.
+- Dialog: bounded decision or necessary interruption; manage focus and close/Escape.
+- Inline expansion: simple local detail.
+- Mobile full-screen child: when space/task complexity warrants.
+Avoid modal stacks and context loss. Preserve URL/history, parent state, filters/query, selection, scroll and focus.
 
-Design for the actual context of each user, including:
+## 4. Workflow contract
+Every meaningful workflow specifies: user/task/outcome; entry/prerequisites/permissions/data; action→system response; validation and accessible feedback; data lifecycle/visibility/notification; back/skip/edit/cancel/interruption/recovery; navigation/state preservation; abuse/destructive safeguards; responsive/accessibility criteria; canonical components/tokens and justified exceptions; implementation links; acceptance evidence, metric and unresolved owner decisions.
 
-- A fresher building confidence and learning how to participate.
-- A learner trying to understand capability and progress.
-- A professional exploring technical opportunities.
-- A recruiter evaluating evidence and candidate relevance.
-- A community member asking, answering, mentoring or seeking belonging.
-- A moderator or operator maintaining quality, safety and trust.
+## 5. Screen-wide edge-state contract
+Assess each screen for: initial/loading/skeleton/progress; slow/timeout; empty/first-use/no-results; validation/server/partial error and retry; offline/poor connection/reconnect; permission denied/session expiry; unavailable/deleted resource; success/pending/processing/disabled/rate-limited; conflict/stale data; unsaved changes/interruption/recovery; destructive confirmation/undo where feasible; unsupported media/browser and fallback.
+Implement applicable states and record why others do not apply. Never claim saved/verified/synced/complete/live before system evidence. Preserve user work safely and explain next steps.
 
-Do not assume every role needs a dashboard, gamification, dense analytics or the same navigation.
+## 6. Resource, media and community flows
+Resource library/detail/reader, upload/processing, embed preview, recording/media viewer, save/share/collection, attribution, moderation, feedback and maintenance are functional workflows, not static layouts. Define source/access/audience/level/prerequisites/outcome/support/maintenance as applicable. Validate embed provider, responsive playback, captions/transcripts, keyboard, privacy and failure fallback. Community questions/answers/articles/groups/events/mentoring support discovery, contribution, moderation and knowledge reuse; reputation should reward usefulness, not raw activity. Link visual/component rules to [design-system.md](design-system.md).
 
-## Core journey model
+## 7. Opportunity and recruiter journeys
+Vacancies state source/employer and application route; include role, skills, experience, location, work mode, employment type and deadline when known; flag unknown/stale data. Keep human review and evidence clear; never promise placement or imply candidate certainty.
+Recruiter access to CV, contact, certificates, employer data or personal information requires product-supported authorization and consent. Badges require appropriate evidence and policy.
 
-The product supports the loop:
+## 8. Mobile-first and accessibility acceptance
+Start every flow mobile-first, then scale. Validate touch, keyboard/focus, screen-reader announcements, reduced motion, WCAG 2.2 AA, 320px reflow, 200% zoom, localization and low-bandwidth recovery. System criteria live in [design-system.md](design-system.md); each flow records its own evidence and exceptions.
 
-**Learn → Practice → Prove → Verify → Connect → Get hired → Grow**
-
-Each journey should make its current task and next useful action clear without forcing a funnel. Users should retain appropriate control to skip, return, edit, cancel, dismiss, explore and manage visibility.
-
-## Flow specification checklist
-
-For every route, screen or meaningful interaction, document:
-
-1. User/role, context, job-to-be-done and expected outcome.
-2. Entry conditions, prerequisites, permissions and data dependencies.
-3. Primary action and system response.
-4. Validation, feedback and accessible announcements.
-5. Loading, empty, no-results, error, partial, offline, denied, success, disabled, pending and retry states as applicable.
-6. Back, skip, edit, cancel, interruption and recovery behavior.
-7. Data lifecycle, visibility, retention and notification behavior.
-8. Navigation, URL/browser history and parent-child context.
-9. Abuse cases, edge cases and destructive-action safeguards.
-10. Responsive behavior, keyboard/focus, screen-reader, reduced-motion and zoom/reflow acceptance.
-11. Relevant canonical components/tokens and justified exceptions.
-12. Acceptance evidence, success metric and unresolved owner decisions.
-
-## Nested navigation
-
-For route-backed pages, drawers, sheets, inline expansions and mobile child flows, preserve context when the user returns: URL/history, parent view, filters, query, selection, scroll and focus. Use a route for substantial tasks; use a contextual drawer/sheet for focused work; use inline expansion for simple details. Avoid modal stacks and context loss.
-
-## Profile and evidence behavior
-
-Profiles may contain self-declared skills and supporting evidence, but UI must keep self-declared skills, assessment evidence, verified skills, certifications, employment evidence and contribution/reputation separate.
-
-A verified badge requires an actual qualifying assessment record and policy. Profile readiness must not invent completeness or recruiter-ready claims. CVs, contact details, certificates, employer information and private DOB must be shown only under product-supported permissions and user consent.
-
-## Resource and community behavior
-
-Resource library/detail/reader/share/save/collection/moderation; technical discussions; articles; groups; events; mentoring and learning-linked contributions should be treated as complete workflows, not static screens.
-
-Technical resources disclose audience/level, prerequisites, expected outcome, source or environment, access/schedule/support where relevant, and maintenance status. Community contributions should be rewarded for usefulness, not raw activity volume.
-
-## Recruitment and opportunity behavior
-
-Vacancy details should make source, employer, application route and known role requirements clear. Include location, work mode, type, experience, deadline and skill requirements when available. Clearly mark unknown or stale information; never promise a placement or imply candidate certainty.
-
-## Acceptance boundary
-
-A happy-path diagram or polished screenshot is insufficient. Acceptance requires documented branches, meaningful system states, privacy-safe behavior, truthful status, recovery, accessibility, responsive validation and evidence from the actual application. Product-policy changes affecting scope, privacy, permissions or consequential expectations require owner approval.
+## 9. Acceptance boundary
+Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/states, truthful status, privacy-safe permissions, recovery, nested-context behavior, responsive/a11y validation and actual app evidence. Changes to product policy, privacy, permissions, security or consequential expectations require owner approval.

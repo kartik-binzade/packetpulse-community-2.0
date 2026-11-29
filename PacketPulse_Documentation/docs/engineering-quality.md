@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Engineering stewardship  
 **Status:** Cross-cutting quality standard  
-**Reviewed:** 2026-11-29
+**Reviewed:** 2026-11-30
 
 ## Purpose and authority
 
@@ -48,6 +48,29 @@ Review:
 - Observability and safe error handling.
 - Dependency and licensing impact.
 - Documentation, migration and release impact.
+
+## Frontend styling and component-library decision
+
+**Decision:** Use Tailwind CSS with Flowbite as a candidate component source, subject to application-repository audit and integration approval. Flowbite is not PacketPulse's design authority; audit adopted components for accessibility, behavior, API, license and version, then adapt them to PacketPulse semantic tokens and documented APIs. Do not import its visual theme wholesale.
+
+### Production and CDN boundary
+
+Use Tailwind CSS utilities with a production CSS compilation/purge step (Tailwind CLI or the application's existing build pipeline). CDN usage is for prototypes or constrained demos only. Tailwind's Play CDN is development-only; Flowbite recommends compiled/purged Tailwind for production.
+
+Flowbite CDN can serve a simple no-build HTML prototype, but CDN-only does not provide the complete governed pipeline: DTCG token generation, unused CSS removal, robust theme/plugin integration, typed component APIs, Figma/code parity or automated lint/test/release gates. Therefore **CDN-only/no-build is not the production standard**. If the app cannot compile CSS, document CDN usage as temporary/constrained and define remediation before scaling.
+
+### Custom styles and tokens
+
+Maintain a small, versioned PacketPulse stylesheet for semantic-token mappings and justified overrides. Generate CSS variables from the canonical DTCG token source; do not scatter raw hex values or one-off overrides. Never edit vendor files directly. Document overrides and review them on dependency upgrades.
+
+### Integration gate
+
+Inspect the actual application repository (framework, Tailwind version, build, deployment and current component library) before installing, replacing or duplicating packages. Verify Flowbite version/license, JavaScript requirements, CSP/CDN availability, accessibility, responsive behavior, bundle/CSS size and performance. This decision does not claim the stack is already installed.
+
+References:
+- Tailwind Play CDN: https://tailwindcss.com/docs/installation/play-cdn
+- Flowbite CDN quickstart: https://flowbite.com/docs/getting-started/quickstart/
+- Flowbite optimization: https://flowbite.com/docs/customize/optimization/
 
 ## Evidence discipline
 

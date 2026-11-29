@@ -2,7 +2,11 @@
 
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Canonical specification; implementation and visual audit pending  
-**Reviewed:** 2026-11-30
+> **Status:** Canonical documentation
+> **Last reviewed:** 2026-11-30
+> **Source:** Reconciled from Notion documentation and project decisions
+> **Authority:** Design System Laws are binding where applicable
+
 
 ## Authority and scope
 The [Design System Laws](../governance/Design%20System%20Laws.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit actual Figma and app code before declaring anything implemented or approved.
@@ -54,3 +58,10 @@ Treat the system as a product: owner, roadmap, backlog, support/contribution, re
 
 ## 12. Implementation boundary
 This is a target standard, not evidence that tokens, themes, Figma sync, components, tests or production parity exist. Verify against actual app/design repositories and report observed facts separately.
+
+
+## Related documents
+
+- [Product Guide](product.md)
+- [Users, Screens & Page Flows](user-flows.md)
+- [Engineering Quality Guide](engineering-quality.md)

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 0 136 112" role="img" aria-label="PacketPulse"><title>PacketPulse</title><defs>
+<linearGradient id="w" x1="28" y1="56" x2="96" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B4A5A"/><stop offset=".55" stop-color="#0E9A63"/><stop offset="1" stop-color="#0D7E64"/></linearGradient>
+<linearGradient id="t" x1="94" y1="10" x2="116" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#133F5C"/><stop offset="1" stop-color="#11585F"/></linearGradient>
+<linearGradient id="r" x1="126" y1="52" x2="152" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7461D0"/><stop offset="1" stop-color="#3D2F95"/></linearGradient>
+<linearGradient id="s" x1="128" y1="68" x2="104" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6B56C6"/><stop offset="1" stop-color="#7C68D4"/></linearGradient>
+<linearGradient id="b" x1="86" y1="90" x2="108" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6DB06B"/><stop offset=".55" stop-color="#5E8F86"/><stop offset="1" stop-color="#5A4AAE"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5">
+<path d="M78 63L89 82" stroke="#8ACF78"/>
+<path d="M112 31L127 54" stroke="#82C978"/>
+<path d="M36 55C42 55 45 40 52 40C59 40 63 60 72 60C76 60 77 58 79 55L95 29" stroke="url(#w)"/>
+<path d="M98 29.5A10.3 10.3 0 1 1 110 30.3" stroke="url(#t)"/>
+<circle cx="138" cy="63" r="9.6" stroke="url(#r)"/>
+<path d="M129 67C121 66 117 70 113 76C111 79 109 81 106 82" stroke="url(#s)"/>
+<circle cx="97" cy="90" r="8.6" stroke="url(#b)"/>
+</g>
+<circle cx="36" cy="55" r="6.2" fill="#0B4A5A"/></svg>

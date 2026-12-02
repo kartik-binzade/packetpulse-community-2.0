@@ -64,6 +64,7 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 
 ### 2. Account and role approval
 
+- **RMP-02 — Resolved:** One account may hold multiple roles simultaneously under separate, scoped and auditable Community Admin-approved role grants, following the request, review, approval and revocation procedure below.
 - Member applications are approved by Community Admin, who may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include Member-approval authority; delegated Admins cannot sub-delegate it.
 - HR / Recruiter and Admin applications require Community Admin approval.
 - HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
@@ -78,6 +79,8 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 - The account state and module permissions must be separate: an approved account does not imply access to every module.
 
 ### 3. Content ownership and mandatory approval workflow
+
+**RMP-08 — Resolved:** Every content publication, removal and modification requires prior, recorded Community Admin approval.
 
 1. Admins are content owners only within explicitly assigned content scopes. Community Admin is the global content owner and mandatory approval authority. There is no separate Instructor / Content Owner role; Mentor / Instructor is one combined mentoring-and-instruction role, not a content-owner role.
 2. A permitted contributor or content owner may create a new draft. The new item remains unpublished until Community Admin approves publication.

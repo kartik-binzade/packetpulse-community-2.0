@@ -119,3 +119,7 @@ Community Admin can delegate access to selected Admins by module and record scop
 Every approval, recruiter, operational and administrative workflow must define entry conditions, role/module permissions, data visibility, validation, loading/empty/success/error states, notification, cancellation/recovery, audit history and responsive/accessibility behaviour. Never show an account as approved, a skill as verified, a JD as fulfilled, a message as delivered or an export as complete until the relevant system action confirms it.
 
 **Follow-on specification:** Build the Role × Module × Permission matrix and map each workflow to screen/route IDs, data fields, state transitions, audit events and acceptance tests.
+
+## Role × Module × Permission matrix
+
+The canonical role, module, action and data-scope specification is maintained in [`governance/role-module-permission-matrix.md`](../governance/role-module-permission-matrix.md). This matrix defines default entitlements, account-state access gates, field-level data boundaries, delegated Admin scope, Community Admin authority and open owner decisions. Use it together with this workflow specification; do not duplicate the matrix here. It is a requirements document, not implementation evidence.

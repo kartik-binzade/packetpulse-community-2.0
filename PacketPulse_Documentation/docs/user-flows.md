@@ -161,12 +161,21 @@ Normal Admins cannot grant or revoke permissions, change any Admin grant or sub-
 - Delegation uses five selectable permission groups: user and account management; content management; community moderation; recruitment operations; and Community Operations Centre operations. These are categories, not blanket grants. For each grant, Community Admin specifies the exact modules, actions, data/record scope and limits; groups may be partially granted. Once granted, Admins can execute included operations without case-by-case Community Admin signoff. Admins do not gain global SuperAdmin or permission-delegation authority. HR role/candidate personal-data access is not implied by recruitment operations; finance, internal notes and sensitive personal/contact records require separate explicit inclusion in a Community Operations Centre grant.
 - Admins can view user-activity analytics within their authorised scope, including lists of most active users.
 - Activity measures should show meaningful usage and contributions, not just raw clicks or post counts.
-- Authorised administrators can export an individual record or a filtered batch, including available detail fields within their permission scope.
-- Exports must identify the requester, time, filters/records and data categories exported. Sensitive export access must be permission-controlled and auditable.
+- Community Admin can export any platform record and all available detail fields across modules and data categories without internal role/module/record-scope restrictions. This is an export authority, not permission to publish or disclose the data externally; applicable law and secure handling still apply. Authentication secrets remain non-exportable.
+- HR may export candidate data only after Community Admin explicitly approves and enables the candidate-export feature for the relevant HR account/organisation. Export candidates must have Approved Member accounts, meet the eligibility criteria for the relevant vacancy, satisfy required skill criteria through recorded assessment/verified-skill evidence rather than self-declared claims alone, and have enabled **Open to recruiters**. HR must hold the relevant approved recruitment/candidate-search permission and remain within its approved organisation and permitted purpose. Feature approval does not imply a separate per-export approval.
+- Normal Admin exports remain limited to explicitly delegated record/field scope. Members may export their own profile and personal records through an appropriate self-service route.
+- Every export records the requester, time, filters/records, data categories and outcome; downloads must be securely controlled and expire.
+
+### Member account deletion request
+1. A Member who wants to delete their account must notify Community Admin and request account deletion.
+2. The request is recorded and remains pending; the account must not be deleted automatically when the Member sends the request.
+3. Community Admin reviews the request and explicitly approves or declines it.
+4. Account deletion is carried out only after Community Admin approval. Record the request, decision, approving authority, execution time and outcome in the audit history.
+5. The exact retention period and treatment of audit, security, backup or other records after deletion remain open; do not assume that all related records are immediately erased.
 
 ### 9. Cross-workflow acceptance requirements
 
-Every approval, recruiter, operational and administrative workflow must define entry conditions, role/module permissions, data visibility, validation, loading/empty/success/error states, notification, cancellation/recovery, audit history and responsive/accessibility behaviour. Never show an account as approved, a skill as verified, a JD as fulfilled, a message as delivered or an export as complete until the relevant system action confirms it.
+Every approval, recruiter, operational and administrative workflow must define entry conditions, role/module permissions, data visibility, validation, loading/empty/success/error states, notification, cancellation/recovery, audit history and responsive/accessibility behaviour. Community Admin export must cover all platform data within the documented export authority; HR candidate export must enforce the Community Admin feature grant and candidate eligibility/approval/skill-evidence/visibility conditions; every export must be logged. Account deletion must remain blocked until Community Admin approval. Never show an account as approved, a deletion as completed, a skill as verified, a JD as fulfilled, a message as delivered or an export as complete until the relevant system action confirms it.
 
 **Follow-on specification:** Map every workflow to screen/route IDs, data fields, state transitions, approval events, audit events and acceptance tests. The Role × Module × Permission matrix defines the canonical access scope and owner decisions.
 

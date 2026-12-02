@@ -238,7 +238,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - HR recruitment is IT-domain only; software/application-development vacancies are excluded.
 - HR can manage JDs, review structured JD formatting, set deadlines and fulfilment status, and reopen/revise a later requirement while preserving history.
 - HR candidate discovery supports role, technology/vendor, experience, location and relevant assessment-result filtering.
-- Community Admin identity is visible to everyone, with in-platform messaging and official email `packetpulse@outlook.com`.
+- Community Admin identity is visible to everyone. Only signed-in users with a verified PacketPulse account may send in-platform messages, subject to anti-abuse controls. Unauthenticated public visitors cannot message through PacketPulse; they may use the published official email `packetpulse@outlook.com`.
 - Community Admin has global platform and Community Operations Centre authority.
 - Admins may receive scoped access to selected operational modules.
 - Community Admin can perform individual and batch exports and review platform activity; administrative actions and sensitive exports require traceable history.
@@ -257,7 +257,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 |---|---|---|
 
 | RMP-03 | What detailed onboarding steps, review checkpoints and renewal/revocation conditions should apply to Volunteer / Moderator, including the criteria for adding moderation actions? | Approved Member only; candidate request or nomination; constructive participation, good conduct, reliability and willingness to help; no fixed minimum membership period; Community Admin makes the final decision, grants limited volunteer duties initially, and may add scoped moderation actions after onboarding/review |
-| RMP-04 | Can an unauthenticated visitor send an in-platform message to Community Admin? | Public contact entry point with abuse controls; confirm sender-authentication policy |
+
 | RMP-05 | Which exact profile fields can HR see, and which require separate Member consent? | No private contact/home-location/alternate-number disclosure by default |
 | RMP-06 | Which Admin grants are delegable, and can an Admin sub-delegate? | Community Admin delegates; Admin cannot sub-delegate by default |
 | RMP-07 | What is the approved IT vacancy taxonomy, including DevOps, cloud, automation and adjacent roles? | Clearly in-scope IT infrastructure/operations roles only |

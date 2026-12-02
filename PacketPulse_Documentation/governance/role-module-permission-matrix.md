@@ -59,8 +59,8 @@ Fresher and Experienced are Member tracks/profile contexts, not separate RBAC ro
 
 | Account state | Permitted access | Not permitted |
 |---|---|---|
-| Public visitor | Public blogs, public technical notes, public resources, public published JD pages and Community Admin public identity/contact | Protected Member, recruiter, moderation, administration and internal operations modules |
-| Member — Pending | Own registration/application/status; public blogs, notes and resources; public JD pages; Community Admin contact | Protected community participation, practice, assessments, verified-skill features, candidate tools and internal modules |
+| Public visitor | Public blogs, public technical notes, public resources and Community Admin public identity/contact | Protected Member, recruiter, moderation, administration and internal operations modules |
+| Member — Pending | Own registration/application/status; public blogs, notes and resources; Community Admin contact | Protected community participation, practice, assessments, verified-skill features, candidate tools and internal modules |
 | Member — Approved | Member modules enabled for the account, subject to role and module permissions | HR, Mentor, Instructor, Moderator, Admin or SuperAdmin privileges unless separately assigned |
 | HR — Pending | Application and status; public content | Recruitment dashboard, JD management, candidate search, resume access and recruiter exports |
 | HR — Approved | Explicitly assigned HR/recruitment modules and organisation-scoped records | Other organisations' private records, internal operations and global platform administration |
@@ -71,7 +71,7 @@ Fresher and Experienced are Member tracks/profile contexts, not separate RBAC ro
 
 **Public-content rule:** Pending Members may read only items explicitly published as Public. Public access to a resource does not make its authoring workspace, learning pathway, assessment, comments, community interaction or associated private records public.
 
-Public published JD pages can be opened through canonical PacketPulse links. Applying, using Member career tools or accessing protected recruitment features requires the appropriate approved account.
+External JD shares must resolve to the canonical PacketPulse JD URL. Whether the JD page itself is readable without sign-in or by a pending Member remains open decision RMP-13; application and candidate actions require the appropriate approved account.
 
 ## 4. Role × module access matrix
 
@@ -80,7 +80,7 @@ Public published JD pages can be opened through canonical PacketPulse links. App
 | Role / context | Public content & contact | Member account & profile | Learning, practice & assessments | Community & mentoring | Content authoring | Recruitment / JDs | Moderation | Platform governance | Community Operations Centre | Analytics & exports |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Public visitor | P; contact Admin | — | P content only | — | — | P published JDs | — | — | — | — |
-| Member — Pending | P; contact Admin | V/C/U — O application only | P content only | — | — | P published JDs only | — | — | — | Own status only |
+| Member — Pending | P; contact Admin | V/C/U — O application only | P content only | — | — | — (JD page visibility pending RMP-13) | — | — | — | Own status only |
 | Member — Approved | P | V/C/U — O | V/use; attempt own assessments; view own evidence | V/C/U — own contributions and permitted spaces | — unless separately assigned Instructor | View/apply to published JDs; recruiter visibility is opt-in | — | — | — | Own progress and own-data export |
 | HR — Approved | P | Own HR/organisation records; candidate V only if eligible and consented | P content unless separately Member | — unless separately Member | — | V/C/U — S to own organisation's JDs; candidate discovery within grant | — | — | — | Own recruitment reporting and scoped export |
 | Mentor — Assigned | P | Assigned mentee fields only where needed and permitted | Own Member access only if separately assigned; mentoring context | V/C/U — S mentoring and assigned spaces | — unless separately Instructor | — unless separately HR | — unless separately Moderator | — | Assigned session/task records if granted | Assigned mentoring measures if granted |
@@ -97,7 +97,7 @@ This matrix defines each role independently. **Multiple roles on one account are
 
 ### 5.1 Public site and published content
 - Public visitors and pending Members may view only items explicitly published as Public.
-- Public access includes public blogs, public technical notes, public resources and public published JD pages.
+- Public access includes public blogs, public technical notes, public resources.
 - Draft, scheduled, internal, restricted or unpublished content is not public.
 - Only an authorised publisher may change visibility or publish an item. Community Admin has global publication/configuration authority.
 
@@ -113,7 +113,7 @@ This matrix defines each role independently. **Multiple roles on one account are
 
 ### 5.3 Learning, practice, assessment and skill evidence
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
-- Pending Members may read public learning content only; protected practice and assessment modules remain unavailable.
+- Pending Members may read only public blogs, public technical notes and public resources. Courses, learning paths and interactive learning content are not included in the confirmed pending-access allowance unless explicitly approved as public.
 - A Member may skip concept-learning content where the learning path permits, but cannot bypass required assessment criteria for a verified skill or badge.
 - Instructors may create and maintain assigned learning content. Assessment authoring, grading, overrides and result publication require explicit permissions; they are not implied by the Instructor title.
 - HR may use eligible assessment evidence for candidate filtering but cannot edit assessment attempts, grades, evidence or verified-skill status.
@@ -211,7 +211,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 ### Owner-confirmed requirements
 - Member approval is mandatory before full protected-module access.
-- Pending Members may read public blogs, public notes and public resources only; public published JD pages may be opened as public links.
+- Pending Members may read public blogs, public notes and public resources only; JD sharing must use canonical PacketPulse links; page visibility is pending RMP-13.
 - HR and Admin users require Community Admin approval before their respective access is granted.
 - HR recruitment is IT-domain only; software/application-development vacancies are excluded.
 - HR can manage JDs, review structured JD formatting, set deadlines and fulfilment status, and reopen/revise a later requirement while preserving history.
@@ -245,7 +245,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 | RMP-09 | Which Member fields and identity/resume checks are mandatory before approval? | Required profile complete; claimed skills remain unverified until evidence |
 | RMP-10 | What exactly is included in "every detail" export and what are retention/deletion rules? | Export permitted operational fields; never credentials/secrets; enforce privacy/retention |
 | RMP-11 | Which activity events define "most active" and over what periods? | Multiple meaningful measures; avoid a single raw-click ranking |
-| RMP-12 | Which finance workflows are in scope: tracking, approvals, budgets, reimbursements, invoices or payments? | Internal finance records until process/authority is specified |
+| RMP-12 | Which finance workflows are in scope: tracking, approvals, budgets, reimbursements, invoices or payments? | Internal finance records until process/authority is specified |\n| RMP-13 | Are published JD detail pages readable to unauthenticated visitors and pending Members, or should the shared PacketPulse link require sign-in/approved Member access? | Keep the canonical PacketPulse URL; do not grant pending Members JD access by assumption; decide public preview vs approved-member gate |
 
 ## 7. Validation required before implementation
 

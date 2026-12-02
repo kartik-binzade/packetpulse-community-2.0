@@ -57,13 +57,14 @@ Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/s
 3. User submits the profile for Community Admin review.
 4. Account enters **Pending Approval**. The interface explains what remains restricted and how the user will be notified.
 5. While pending, the user can read only content explicitly marked public: public blogs, public technical notes and public resources. Protected Member modules—including community participation, practice, assessments and recruitment features—remain inaccessible.
-6. Community Admin reviews the application and chooses an appropriate outcome: approve, reject, request more information or apply a separate restriction/suspension decision.
+6. Community Admin reviews the application and chooses an appropriate outcome: approve, reject, request more information or apply a separate restriction/suspension decision. Community Admin may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
 7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor, Instructor, Admin or SuperAdmin permissions automatically.
 
 Required application fields cannot be bypassed to gain protected access. Optional personalisation may remain editable or skippable, but skipping it does not bypass the approval gate. The pending-public-content rule supersedes any prior assumption that a Member may participate in community features before approval.
 
 ### 2. Account and role approval
 
+- Member applications are approved by Community Admin, who may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include Member-approval authority; delegated Admins cannot sub-delegate it.
 - HR / Recruiter and Admin applications require Community Admin approval.
 - HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
 - Admin review records the operational role and delegated modules/data scope.

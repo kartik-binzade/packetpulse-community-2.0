@@ -54,7 +54,7 @@ Community value includes technical Q&A, incident/problem discussions, expert con
 
 Technical content should identify its audience and outcome, use reliable documentation or reproducible labs, review commands/terminology/security, carry appropriate level and topic tags, and be maintained or archived as technology changes.
 
-### Content ownership and mandatory approval
+### Content ownership and delegated content management
 
 **RMP-08 — Resolved (revised):** Admins may own and manage content only within the content scope and actions explicitly delegated by Community Admin. Community Admin is the global content owner and may create, edit, publish, unpublish, archive, withdraw or remove platform content directly, without approval from anyone. Community Admin may initially delegate selected content-management actions to up to two normal Admins. Each grant defines the content/module/record scope and permitted actions. Once granted, the Admin may perform those operations without case-by-case Community Admin approval. The grant is revocable and auditable; the Admin remains a normal Admin and gains no global authority.
 

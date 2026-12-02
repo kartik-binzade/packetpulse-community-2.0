@@ -98,11 +98,11 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 3. PacketPulse extracts and auto-formats the text into structured JD fields. Unknown or missing details remain blank/flagged; the system must not invent requirements.
 4. HR reviews, edits and confirms the structured content.
 5. The system validates that the vacancy is within the approved IT recruitment scope. Software/application-development vacancies are not publishable.
-6. HR sets an optional or required deadline as applicable and publishes the JD.
-7. The JD is shared externally through WhatsApp or other social channels using its canonical PacketPulse URL.
-8. HR can edit the active vacancy and update status, deadline and fulfilment outcome.
-9. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy accordingly.
-10. If the requirement returns, HR may reopen/republish a revised version linked to the prior JD. Preserve the earlier version and its status/history.
+6. HR submits the structured JD for Community Admin approval. The JD remains unpublished until approval is recorded.
+7. After approval, the JD may be published and shared externally through WhatsApp or other social channels using its canonical PacketPulse URL.
+8. HR may request a change to published JD content or removal. Community Admin approval is required before the content change or removal takes effect. HR retains its separately granted operational workflow for setting deadlines and updating fulfilment, pause, closure, cancellation and expiry states.
+9. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy's operational status and preserves the status history.
+10. If the requirement returns, HR may request reopening/republishing with revised requirements. Community Admin must approve revised JD content and publication; preserve the previous JD version and history.
 
 ### 5. Candidate discovery and profile access
 

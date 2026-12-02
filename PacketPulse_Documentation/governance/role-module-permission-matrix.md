@@ -154,21 +154,24 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - HR discovers candidates only through permitted filters and Member visibility/consent. Assessment filtering must distinguish self-declared claims from recorded results and verified skills.
 - HR cannot approve Members, alter Member profiles, award badges or change assessment results.
 
-### 5.7 Candidate and personal-data visibility
+### 5.7 Recruiter-ready profile and candidate-data visibility
 
-The following is the initial field-access boundary. Final disclosure must be specified in the candidate-visibility and consent design.
+To reduce repetitive screening questions, each Member may maintain one structured **Recruiter-Ready Profile** and update it over time. The Member controls discoverability through one explicit **Open to recruiters** setting. When enabled, approved HR / Recruiter users with the relevant candidate-search permission may view the standard hiring fields below. The information is not public and is not visible to other Members merely because recruiter visibility is enabled.
 
-| Data category | Member | HR / Recruiter | Mentor / Instructor | Volunteer / Moderator | Admin | Community Admin |
-|---|---|---|---|---|---|---|
-| Own contact details | V/U — O | Own HR details; candidate contact only with explicit permission | No by default | No by default | Only if delegated | G |
-| Resume / CV | V/U — O | Eligible visible candidates only; permitted purpose | No by default | No | Only if delegated | G |
-| Current / preferred location | V/U — O | Only opted-in recruiter-visible fields | Minimum assigned context if needed for assigned instruction/mentoring | No by default | Only if delegated | G |
-| Home location / alternate contact | V/U — O | No by default | No | No | Explicit operational grant only | G |
-| Claimed skills | V/U — O | V for eligible candidates, labelled self-declared | Relevant assigned context | No by default | Scoped | G |
-| Assessment attempts / outcomes | Own records | Relevant evidence for eligible candidates; read-only | Only if assigned and needed for instruction/mentoring | No | Scoped | G |
-| Verified skills / badges | Own and permitted public status | V for eligible candidate evidence | Relevant assigned context | No | Scoped | G |
-| Employment evidence / certificates | V/U — O | Only with explicit visibility and purpose | No by default | No | Scoped | G |
-| Community contributions | Own; public items per visibility | Public/eligible contributions only | Assigned teaching/mentoring context | Assigned moderation context | Scoped | G |
+| Recruiter profile field group | Fields | HR / Recruiter access |
+|---|---|---|
+| Professional identity | Name, LinkedIn profile, resume/CV, current or most recent designation and employer | Visible for recruiter-visible Members |
+| Experience and employment | Total and relevant experience, employment history and role responsibilities | Visible for recruiter-visible Members |
+| Skills and qualifications | Technical skills, technologies/platforms, education and certifications; assessment outcomes and verified skills remain separately labelled | Visible for recruiter-visible Members within recruitment purpose |
+| Compensation | Current or last CTC, fixed/variable split where provided, and expected CTC or range | Visible for recruiter-visible Members; candidate-supplied and may be left blank |
+| Availability | Notice period, whether notice is being served, last working day and earliest joining/availability date | Visible for recruiter-visible Members; candidate-supplied |
+| Location and work preferences | Current city/region, preferred locations, relocation preference, remote/hybrid/onsite preference, preferred role and employment type | Visible for recruiter-visible Members; do not expose a precise residential address |
+| Contact | Candidate email and primary mobile/WhatsApp number | Visible for recruiter-visible Members; not public |
+
+- One profile-level opt-in controls visibility of the standard recruiter profile; field-by-field consent prompts are not required for each normal hiring field. Members may leave a field blank, update the profile or turn recruiter visibility off.
+- HR users may access these details only after HR approval, within their assigned organisation, recruitment permissions and permitted purpose. Candidate discovery and sensitive profile access must be traceable.
+- Candidate-provided information must be labelled as self-declared unless independently supported. Assessment outcomes, verified skills, certifications and employment evidence must retain their separate evidence/status labels.
+- Exact home/residential address, date of birth, government identity numbers/documents and alternate personal contacts are excluded from the standard recruiter profile and are not disclosed to HR by default.
 
 **G (global) does not mean unrestricted publication.** Community Admin may administer platform records and exports, but personal-data handling, retention, deletion and disclosure must still follow applicable law and recorded product policy. Authentication secrets and credentials are never ordinary export fields.
 
@@ -239,6 +242,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - HR can manage JDs, review structured JD formatting, set deadlines and fulfilment status, and reopen/revise a later requirement while preserving history.
 - HR candidate discovery supports role, technology/vendor, experience, location and relevant assessment-result filtering.
 - **RMP-04 — Resolved:** Community Admin identity is visible to everyone. Only signed-in users with a verified PacketPulse account may send in-platform messages, subject to anti-abuse controls. Unauthenticated public visitors cannot message through PacketPulse; they may use the published official email `packetpulse@outlook.com`.
+- **RMP-05 — Resolved:** Members maintain a single Recruiter-Ready Profile and control discoverability through one **Open to recruiters** setting. When enabled, approved HR / Recruiter users with relevant candidate-search permission can view standard hiring details, including resume/LinkedIn, professional history, skills/qualifications, current or last CTC and expected CTC, notice/availability, current and preferred city/region, work preferences, and candidate email/mobile/WhatsApp. Fields may be left blank or updated. The profile is not public; precise home address, date of birth, government IDs/documents and alternate personal contacts remain excluded by default. Self-declared details are distinguished from independently verified evidence.
 - Community Admin has global platform and Community Operations Centre authority.
 - Admins may receive scoped access to selected operational modules.
 - Community Admin can perform individual and batch exports and review platform activity; administrative actions and sensitive exports require traceable history.
@@ -258,7 +262,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | RMP-03 | What detailed onboarding steps, review checkpoints and renewal/revocation conditions should apply to Volunteer / Moderator, including the criteria for adding moderation actions? | Approved Member only; candidate request or nomination; constructive participation, good conduct, reliability and willingness to help; no fixed minimum membership period; Community Admin makes the final decision, grants limited volunteer duties initially, and may add scoped moderation actions after onboarding/review |
 
-| RMP-05 | Which exact profile fields can HR see, and which require separate Member consent? | No private contact/home-location/alternate-number disclosure by default |
+
 | RMP-06 | Which Admin grants are delegable, and can an Admin sub-delegate? | Community Admin delegates; Admin cannot sub-delegate by default |
 | RMP-07 | What is the approved IT vacancy taxonomy, including DevOps, cloud, automation and adjacent roles? | Clearly in-scope IT infrastructure/operations roles only |
 | RMP-09 | Which exact identity, email, contact-number, LinkedIn and resume checks are required, and which role-specific fields are mandatory? | Collect the owner-confirmed initial fields; define validation and evidence checks without treating unverified claims as verified |

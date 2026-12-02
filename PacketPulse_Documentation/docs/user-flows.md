@@ -136,7 +136,7 @@ For Volunteer / Moderator, initial volunteer approval does not automatically gra
 ### 6. Community Admin contact
 
 - A public-facing location on PacketPulse identifies the Community Admin role/identity so users can see who holds that responsibility.
-- Only users signed in with a verified PacketPulse account can send an in-platform message to Community Admin. Unauthenticated public visitors cannot submit in-platform messages and must be directed to the published official email address. In-platform messaging must include anti-abuse controls; submission, delivery and failure states must be clear.
+- **RMP-04 — Resolved:** Only users signed in with a verified PacketPulse account can send an in-platform message to Community Admin. Unauthenticated public visitors cannot submit in-platform messages and must be directed to the published official email address. In-platform messaging must include anti-abuse controls; submission, delivery and failure states must be clear.
 - Display the official public contact email for visitors and account holders: **packetpulse@outlook.com**.
 - Public identification must not reveal private personal contact details. Messaging needs spam/abuse safeguards and a reviewable operational inbox.
 

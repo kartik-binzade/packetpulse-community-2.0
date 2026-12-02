@@ -214,7 +214,7 @@ Community Admin / SuperAdmin is the highest platform authority and must be able 
 - Platform analytics and activity reporting.
 - Feature/module availability and configuration.
 - Administrative access delegation.
-- Individual-record and batch data exports, including the available detail fields within the exporter's authorised scope.
+- Individual-record and batch data exports. Community Admin may export all available platform records and detail fields across modules and data categories without internal role/module/record-scope restrictions. HR candidate export is a separately approved feature limited to eligible, Approved Members who meet relevant skill-evidence criteria and have enabled Open to recruiters.
 
 **RMP-06 — Resolved:** Community Admin alone creates, issues, changes, scopes, renews and revokes Admin permission grants. At most two normal Admins may hold selected delegated management permissions at a time. Normal Admins cannot grant or revoke permissions, change their own grants or another Admin's grants, or sub-delegate.
 
@@ -249,8 +249,9 @@ Community Admin controls access to this workspace and may delegate selected Comm
 
 - Apply least-privilege access by role, module and sensitive data scope.
 - Record who approved or changed an account, role, permission, module, JD, content item or operational record.
-- Maintain auditable history for sensitive changes, deletion/deactivation and data exports.
-- Provide individual and batch exports only within the requester's authorised scope; protect personal, recruitment and finance data.
+- Maintain auditable history for sensitive changes, deletion/deactivation, account-deletion requests/approvals and data exports.
+- A Member must notify Community Admin to request account deletion; explicit Community Admin approval is required before deletion. The retention schedule and post-deletion treatment of audit, security and backup records remain open.
+- Community Admin may export all available platform records and detail fields without internal role/module/record-scope restrictions; keep exports auditable and securely handled. HR candidate export requires explicit Community Admin approval to enable the feature for the relevant HR account/organisation and is limited to eligible, Approved Members with relevant assessment/verified-skill evidence who enabled Open to recruiters. Admin exports remain limited to delegated scope.
 - Keep Member self-declaration, assessment evidence, verified skill, certification, employment evidence and community contribution distinct.
 - Do not claim implementation, verification, publication, fulfilment or export success without system evidence.
 

@@ -105,7 +105,7 @@ This matrix defines each role independently. **Multiple roles on one account are
 - Members may view and update their own permitted profile/application data.
 - Pending Members may submit required information and view application status; this does not grant protected-module access.
 - Community Admin has global account-administration authority.
-- **Open decision:** Member approval may be Community Admin-only or delegated to an Admin with a specific `member.approve` permission. No Admin may approve by default.
+- **Confirmed approval authority:** Community Admin owns Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped to the Member-approval work assigned, revocable by Community Admin and recorded in the audit history. Only an Admin with this active grant may approve Members; general Admin status is insufficient. Delegated Admins cannot further delegate this permission.
 - HR sees candidate information only as allowed by recruiter visibility, consent and the specific HR grant.
 - Mentors, Instructors and Moderators receive only the profile fields needed for assigned work.
 - HR and Admin role applications require Community Admin approval. HR approval includes relevant organisation details/verification and explicit recruitment module grants.
@@ -210,6 +210,8 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ## 6. Decision and status register
 
 ### Owner-confirmed requirements
+
+- **RMP-01 — Resolved:** Community Admin is the authority for Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped, revocable by Community Admin and auditable. General Admin status does not include approval rights, and delegated Admins cannot sub-delegate this permission.
 - Member approval is mandatory before full protected-module access.
 - Pending Members may read public blogs, public notes and public resources only; JD sharing must use canonical PacketPulse links; page visibility is pending RMP-13.
 - HR and Admin users require Community Admin approval before their respective access is granted.
@@ -234,7 +236,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
-| RMP-01 | Who approves Members: Community Admin only, or an Admin with delegated Member-approval permission? | Community Admin; no Admin approval unless explicitly delegated |
+
 | RMP-02 | Can one account hold multiple roles at once? | Explicit grants only; do not assume automatic privilege union |
 | RMP-03 | What approval/eligibility process applies to Mentor, Instructor and Volunteer/Moderator? | Community Admin assigns role and scope explicitly |
 | RMP-04 | Can an unauthenticated visitor send an in-platform message to Community Admin? | Public contact entry point with abuse controls; confirm sender-authentication policy |

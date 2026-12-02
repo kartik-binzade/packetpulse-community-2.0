@@ -53,12 +53,12 @@ Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/s
 ### 1. Member registration, profile submission and approval
 
 1. Visitor registers and verifies the email address.
-2. User enters the Community Member journey and completes the required profile/application information: name, email, contact number and optional alternate number, resume, current/home/preferred locations, LinkedIn URL and claimed technical skills, plus other required professional details.
+2. Public registration creates a Member account only. The initial required fields are first name, last name, email, contact number (WhatsApp preferred), LinkedIn profile details and any additional role-specific required information. Resume/CV, location and other professional details may be collected during later profile completion or when required for a separately requested role.
 3. User submits the profile for Community Admin review.
 4. Account enters **Pending Approval**. The interface explains what remains restricted and how the user will be notified.
 5. While pending, the user can read only content explicitly marked public: public blogs, public technical notes and public resources. Protected Member modules—including community participation, practice, assessments and recruitment features—remain inaccessible.
 6. Community Admin reviews the application and chooses an appropriate outcome: approve, reject, request more information or apply a separate restriction/suspension decision. Community Admin may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
-7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor / Instructor, Admin or SuperAdmin permissions automatically.
+7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor / Instructor, Admin or SuperAdmin permissions automatically. Public registration never grants HR or Mentor / Instructor as an initial role.
 
 Required application fields cannot be bypassed to gain protected access. Optional personalisation may remain editable or skippable, but skipping it does not bypass the approval gate. The pending-public-content rule supersedes any prior assumption that a Member may participate in community features before approval.
 
@@ -67,9 +67,10 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 - **RMP-02 — Resolved:** One account may hold multiple roles simultaneously under separate, scoped and auditable Community Admin-approved role grants, following the request, review, approval and revocation procedure below.
 - Member applications are approved by Community Admin, who may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include Member-approval authority; delegated Admins cannot sub-delegate it.
 - HR / Recruiter and Admin applications require Community Admin approval.
+- HR applicants use a separate isolated URL that is not linked or directly exposed on the public website. The application is visible to Community Admin, who can review it, forward it for internal review where needed, and approve or reject the HR profile and scoped HR role grant. HR recruitment modules remain unavailable until approval.
 - HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
 - Admin review records the operational role and delegated modules/data scope.
-- Volunteer/Moderator and Mentor / Instructor permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone.
+- Mentor / Instructor and Volunteer / Moderator permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone. Mentor / Instructor is not an initial registration option. A Member with more than two years of experience may request it, or Community Admin may assign it proactively. Community Admin approves the role and explicit learner/session scope.
 - One account may hold multiple approved roles simultaneously while retaining one account and one Member identity; duplicate accounts are not required.
 - The user requests an additional role from the authenticated account. The request identifies the role, purpose and required role-specific eligibility/organisation details, and enters Pending status.
 - Community Admin reviews and approves or rejects each additional role request. A role becomes active only after approval; pending/rejected requests do not change existing permissions. The approved grant records its module/action permissions, record/data scope, approver, decision time and any review/expiry condition.
@@ -87,9 +88,17 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 3. Before any existing content is modified, the owner/contributor submits a change request identifying the item, proposed version/diff, exact fields, rationale and scope. No change is applied while the request is pending.
 4. Before content is removed, unpublishing, archiving, deleting or withdrawing the item, the owner submits a removal request with a reason. No removal is applied until approval.
 5. The gate applies to all content items across modules, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts, answers, comments, events and job-description content. Modification includes changes to content itself or its descriptive/presentation fields, including text, media, attachments, title, descriptive metadata, tags, links, audience or visibility. Publishing, unpublishing, archiving, deleting and withdrawing are approval-gated content actions. Separate vacancy workflow metadata—such as a JD deadline or its fulfilled, paused, closed, cancelled or expired state—is not a content modification when it does not change JD text/content or publish/unpublish/remove the JD; HR may manage those lifecycle fields within its approved recruitment scope.
-6. Community Admin reviews the request and explicitly approves or rejects it. Only an approval recorded as `content.approve` authorises execution; content ownership, Admin status or a publisher label does not bypass the gate.
+6. Community Admin reviews the request and explicitly approves or rejects it, or exercises the approval authority through a specifically delegated Admin. The Community Admin may delegate `content.approve` to up to two normal Admins for explicit content/module/record scopes; delegations are revocable and auditable and do not turn those users into Community Admins. Only a distinct approver may approve: no requester may approve their own request. If no independent authorised approver is available, the request stays pending. Only an approval recorded as `content.approve` authorises execution; content ownership, ordinary Admin status or a publisher label does not bypass the gate.
 7. Preserve version history and record requester, affected item/version, proposed change, rationale, Community Admin approver, decision, timestamp and execution outcome. Notify the requester and keep the previous content intact after rejection.
-8. Whether a Community Admin may approve their own proposed action or a second Community Admin is required remains open under RMP-14; self-approval must not be assumed.
+8. A requester may not approve their own request. The Community Admin may delegate `content.approve` to up to two scoped normal Admins; if the Community Admin is the requester, a different delegated Admin must approve. Without a distinct authorised approver, the request remains pending and no content action is executed. **RMP-14 — Resolved.**
+
+### HR profile registration and approval
+
+1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
+2. The applicant supplies the common identity/contact/LinkedIn fields and the relevant HR/organisation-specific information. Any additional HR-specific fields are determined by the application requirements.
+3. The submission enters a pending HR-review state and is visible to Community Admin. It does not grant access to recruitment modules.
+4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
+5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.
 
 ### 4. HR vacancy workflow
 

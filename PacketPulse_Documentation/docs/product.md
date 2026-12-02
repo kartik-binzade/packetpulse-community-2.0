@@ -162,7 +162,23 @@ Software and application-development vacancies are outside the intended recruitm
 
 ### 7. Recruiter candidate discovery
 
-Authorised HR users must be able to discover eligible Members through profile and resume search/filtering, including combinations of:
+**RMP-05 — Resolved: Recruiter-Ready Profile**
+
+To reduce repeated screening questions, each Member can maintain one structured Recruiter-Ready Profile and enter common hiring details once. The Member controls discoverability through a single **Open to recruiters** setting. When enabled, approved HR / Recruiter users with the relevant candidate-search permission can view the standard hiring information below. This is not a public profile and is not visible to other Members through recruiter visibility.
+
+The profile supports:
+
+- **Professional identity:** name, LinkedIn profile, resume/CV, current or most recent designation and employer.
+- **Experience and employment:** total and relevant experience, employment history and role responsibilities.
+- **Skills and qualifications:** technical skills, technologies/platforms, education and certifications, with assessment outcomes and verified skills clearly distinguished from self-declared claims.
+- **Compensation:** current or last CTC, fixed/variable split where provided, and expected CTC or range.
+- **Availability:** notice period, whether notice is being served, last working day and earliest joining/availability date.
+- **Location and work preferences:** current city/region, preferred locations, relocation preference, remote/hybrid/onsite preference, preferred role and employment type.
+- **Contact:** candidate email and primary mobile/WhatsApp number.
+
+One profile-level opt-in controls visibility of these standard hiring fields; candidates do not need a separate consent prompt for every routine field. Members may leave fields blank, update their details or turn recruiter visibility off. Exact residential address, date of birth, government identity numbers/documents and alternate personal contacts are excluded from the standard recruiter profile and are not disclosed by default.
+
+Authorised HR users must be able to discover eligible recruiter-visible Members through profile and resume search/filtering, including combinations of:
 
 - Role/designation and relevant job category.
 - Technical skills, technology and vendor/platform.
@@ -171,7 +187,7 @@ Authorised HR users must be able to discover eligible Members through profile an
 - Certification and other relevant professional criteria.
 - Assessment status/results for required skills.
 
-Recruiters must be able to identify Members who have passed the assessments relevant to the required skills of a vacancy, rather than relying only on self-declared CV/profile keywords. Access to recruiter-visible profiles, resumes and contact information remains subject to Member visibility choices, consent and the specific permission granted to the HR user.
+Recruiters must be able to identify Members who have passed the assessments relevant to the required skills of a vacancy, rather than relying only on self-declared CV/profile keywords. HR access remains limited to approved recruitment permissions, assigned organisation/data scope and permitted purpose. Candidate views and sensitive profile access must be traceable.
 
 ### 8. Community Admin authority and platform governance
 

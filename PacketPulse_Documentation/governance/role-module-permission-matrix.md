@@ -104,7 +104,7 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - Public visitors and pending Members may view only items explicitly published as Public.
 - Public access includes public blogs, public technical notes, public resources.
 - Draft, scheduled, internal, restricted or unpublished content is not public.
-- Only an authorised publisher may change visibility or publish an item. Community Admin has global publication/configuration authority.
+- Content owners may submit visibility/publication/removal requests within their scope; execution is blocked until Community Admin approves the exact content action. Community Admin is the approval authority, subject to the unresolved self-approval rule in RMP-14.
 
 ### 5.2 Member profile and approval
 - Members may view and update their own permitted profile/application data.
@@ -112,7 +112,7 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - Community Admin has global account-administration authority.
 - **Confirmed approval authority:** Community Admin owns Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped to the Member-approval work assigned, revocable by Community Admin and recorded in the audit history. Only an Admin with this active grant may approve Members; general Admin status is insufficient. Delegated Admins cannot further delegate this permission.
 - HR sees candidate information only as allowed by recruiter visibility, consent and the specific HR grant.
-- Mentor / Instructors and Moderators receive only the profile fields needed for assigned work.
+- Mentor / Instructor role holders and Moderators receive only the profile fields needed for assigned work.
 - HR, Admin, Mentor / Instructor and Volunteer/Moderator role grants require explicit Community Admin approval and defined scope. HR approval includes relevant organisation details/verification and explicit recruitment module grants.
 - Mentor and Instructor are one combined role; its detailed eligibility and onboarding evidence remain to be specified under RMP-03.
 
@@ -120,14 +120,14 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
 - Pending Members may read only public blogs, public technical notes and public resources. Courses, learning paths and interactive learning content are not included in the confirmed pending-access allowance unless explicitly approved as public.
 - A Member may skip concept-learning content where the learning path permits, but cannot bypass required assessment criteria for a verified skill or badge.
-- Mentor / Instructors may deliver assigned teaching, mentoring and technical-guidance sessions. They are not content owners and do not receive content publication, removal or modification authority through this role. Assessment authoring, grading, overrides and result publication require separate explicit permission; none is implied by the Mentor / Instructor title.
+- Holders of the Mentor / Instructor role may deliver assigned teaching, mentoring and technical-guidance sessions. They are not content owners and do not receive content publication, removal or modification authority through this role. Assessment authoring, grading, overrides and result publication require separate explicit permission; none is implied by the Mentor / Instructor title.
 - HR may use eligible assessment evidence for candidate filtering but cannot edit assessment attempts, grades, evidence or verified-skill status.
 - A verified skill/badge requires a real evidence record and defined criteria.
 
 ### 5.4 Community participation and mentoring
 - Approved Members may create and manage their own permitted contributions and participate in enabled community spaces.
 - Volunteers/Moderators may review reports and perform only assigned moderation actions in assigned spaces.
-- Mentor / Instructors may access assigned mentoring and teaching records and only the minimum learner/mentee details needed for the assignment.
+- Holders of the Mentor / Instructor role may access assigned mentoring and teaching records and only the minimum learner/mentee details needed for the assignment.
 - Mentor / Instructor access does not imply broad access to a Member's resume, private contacts, home location or recruitment data.
 - Moderation decisions and content changes must be traceable. Permanent deletion or account suspension is privileged, not a default Volunteer permission.
 
@@ -142,8 +142,9 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - Whether a Community Admin may approve their own proposed content action, or a second Community Admin is required, remains open under RMP-14; do not infer self-approval from global authority.
 
 ### 5.6 HR recruitment and job descriptions
-- HR users may manage JDs belonging to their approved organisation and assigned recruitment scope.
-- Raw JD text may be automatically structured, but HR must review and confirm the result before publication. Missing values remain blank or flagged; the system must not invent them.
+- HR users may prepare and manage JDs belonging to their approved organisation and assigned recruitment scope.
+- Raw JD text may be automatically structured, but HR must review and confirm the result before submitting the JD content for Community Admin approval. Missing values remain blank or flagged; the system must not invent them.
+- JD publication, content modification and removal are blocked until Community Admin approval; HR retains its separately specified operational status/deadline/fulfilment workflow.
 - Only approved IT-domain vacancies may be published. Software/application-development vacancies are outside the intended scope.
 - Published JDs may be shared externally, but links must resolve to the canonical PacketPulse JD page.
 - HR can revise deadlines/status and mark a requirement fulfilled, closed, cancelled, paused or expired.
@@ -156,9 +157,9 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 The following is the initial field-access boundary. Final disclosure must be specified in the candidate-visibility and consent design.
 
 | Data category | Member | HR / Recruiter | Mentor / Instructor | Volunteer / Moderator | Admin | Community Admin |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | Own contact details | V/U — O | Own HR details; candidate contact only with explicit permission | No by default | No by default | Only if delegated | G |
-| Resume / CV | V/U — O | Eligible visible candidates only; permitted purpose | No by default | No by default | No | Only if delegated | G |
+| Resume / CV | V/U — O | Eligible visible candidates only; permitted purpose | No by default | No | Only if delegated | G |
 | Current / preferred location | V/U — O | Only opted-in recruiter-visible fields | Minimum assigned context if needed for assigned instruction/mentoring | No by default | Only if delegated | G |
 | Home location / alternate contact | V/U — O | No by default | No | No | Explicit operational grant only | G |
 | Claimed skills | V/U — O | V for eligible candidates, labelled self-declared | Relevant assigned context | No by default | Scoped | G |
@@ -179,7 +180,7 @@ The following is the initial field-access boundary. Final disclosure must be spe
 ### 5.9 Platform governance and module configuration
 - Community Admin can manage users, roles, approvals, permissions, module availability, content, analytics and Admin delegation across the platform.
 - Admins have no global permission authority. They may perform only specific delegated role/module/record actions.
-- HR, Mentor / Instructors and Volunteers cannot grant themselves or others elevated permissions.
+- HR, Mentor / Instructor role holders and Volunteers cannot grant themselves or others elevated permissions.
 - Module availability and per-user access are separate controls: a module may be enabled platform-wide while still restricted to approved roles.
 
 ### 5.10 Community Operations Centre
@@ -199,7 +200,7 @@ Admins may receive delegated access to selected modules, actions and records. Fi
 - Community Admin: platform-wide analytics.
 - Admin: analytics within delegated scope.
 - HR: its organisation's recruitment/JD/candidate workflow analytics.
-- Mentor / Instructor: assigned teaching/mentoring measures only when granted.
+- Mentor / Instructor role holders: assigned teaching/mentoring measures only when granted.
 - Moderator: assigned operational measures only when granted.
 - Member: own progress and evidence.
 - "Most active users" must be measured over a defined period and distinguish meaningful learning, assessment completion and helpful contribution from raw clicks or posting volume.
@@ -223,7 +224,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - **RMP-01 — Resolved:** Community Admin is the authority for Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped, revocable by Community Admin and auditable. General Admin status does not include approval rights, and delegated Admins cannot sub-delegate this permission.
 - **RMP-02 — Resolved:** One account may hold multiple roles simultaneously. Each additional role requires a user request or explicit assignment, Community Admin review and approval, and a separate, scoped, auditable role grant. Existing permissions remain unchanged until approval; active role grants do not create automatic global access.
 - Mentor and Instructor are one combined role: **Mentor / Instructor**. No separate Instructor or Instructor / Content Owner role exists.
-- **Content ownership and approval — Confirmed:** Admins own assigned content within explicit scope; Community Admin is the global content owner and sole approval authority. Every content publication, removal or modification requires prior, recorded Community Admin approval.
+- **Content ownership and approval — Confirmed:** Admins own assigned content within explicit scope; Community Admin is the global content owner and sole approval authority. Every content publication, removal or modification requires prior, recorded Community Admin approval. The self-approval rule remains open under RMP-14.
 - Member approval is mandatory before full protected-module access.
 - Pending Members may read public blogs, public notes and public resources only; JD sharing must use canonical PacketPulse links; page visibility is pending RMP-13.
 - HR and Admin users require Community Admin approval before their respective access is granted.
@@ -243,7 +244,6 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - Keep Volunteer moderation scoped and reversible where possible.
 - Log sensitive exports; never export authentication secrets.
 - Admin permissions are explicitly delegated and do not inherit SuperAdmin authority.
-- Community Admin approval is mandatory for every content publication, removal and modification; the self-approval rule remains open under RMP-14.
 
 ### Open owner decisions
 

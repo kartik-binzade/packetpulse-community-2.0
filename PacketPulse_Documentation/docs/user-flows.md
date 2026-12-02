@@ -79,18 +79,27 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 - Mentor and Instructor are one combined role, **Mentor / Instructor**; there is no separate Instructor / Content Owner role.
 - The account state and module permissions must be separate: an approved account does not imply access to every module.
 
-### 3. Content ownership and mandatory approval workflow
+### 3. Content ownership and delegated content management
 
-**RMP-08 — Resolved:** Every content publication, removal and modification requires prior, recorded Community Admin approval.
+**RMP-08 — Resolved (revised):** Community Admin is the global content owner and may perform any platform content-management action directly, without approval from anyone. Admins may own and manage content within the scopes and actions initially delegated by Community Admin.
 
-1. Admins are content owners only within explicitly assigned content scopes. Community Admin is the global content owner and mandatory approval authority. There is no separate Instructor / Content Owner role; Mentor / Instructor is one combined mentoring-and-instruction role, not a content-owner role.
-2. A permitted contributor or content owner may create a new draft. The new item remains unpublished until Community Admin approves publication.
-3. Before any existing content is modified, the owner/contributor submits a change request identifying the item, proposed version/diff, exact fields, rationale and scope. No change is applied while the request is pending.
-4. Before content is removed, unpublishing, archiving, deleting or withdrawing the item, the owner submits a removal request with a reason. No removal is applied until approval.
-5. The gate applies to all content items across modules, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts, answers, comments, events and job-description content. Modification includes changes to content itself or its descriptive/presentation fields, including text, media, attachments, title, descriptive metadata, tags, links, audience or visibility. Publishing, unpublishing, archiving, deleting and withdrawing are approval-gated content actions. Separate vacancy workflow metadata—such as a JD deadline or its fulfilled, paused, closed, cancelled or expired state—is not a content modification when it does not change JD text/content or publish/unpublish/remove the JD; HR may manage those lifecycle fields within its approved recruitment scope.
-6. Community Admin reviews the request and explicitly approves or rejects it, or exercises the approval authority through a specifically delegated Admin. The Community Admin may delegate `content.approve` to up to two normal Admins for explicit content/module/record scopes; delegations are revocable and auditable and do not turn those users into Community Admins. Only a distinct approver may approve: no requester may approve their own request. If no independent authorised approver is available, the request stays pending. Only an approval recorded as `content.approve` authorises execution; content ownership, ordinary Admin status or a publisher label does not bypass the gate.
-7. Preserve version history and record requester, affected item/version, proposed change, rationale, Community Admin approver, decision, timestamp and execution outcome. Notify the requester and keep the previous content intact after rejection.
-8. A requester may not approve their own request. The Community Admin may delegate `content.approve` to up to two scoped normal Admins; if the Community Admin is the requester, a different delegated Admin must approve. Without a distinct authorised approver, the request remains pending and no content action is executed. **RMP-14 — Resolved.**
+1. There is no separate Instructor / Content Owner role; Mentor / Instructor is one combined mentoring-and-instruction role, not a content-owner role. Admins are content owners only within their explicitly delegated content scope.
+2. Community Admin may initially delegate selected content-management actions to up to two normal Admins. Each grant specifies the content types/modules, spaces or records and permitted actions, such as create, edit, publish, unpublish, archive or remove. The grant is explicit, revocable by Community Admin and auditable.
+3. Once an Admin has a grant for a particular action and scope, the Admin may perform that operation without case-by-case Community Admin approval. This is pre-delegated authority, not a per-item approval workflow. The Admin remains a normal Admin and gains no global or Community Admin authority.
+4. Admins may only perform actions and manage records included in their active grant. Actions outside the grant are referred to Community Admin or require a separate grant. Admins cannot change their own grant or sub-delegate unless Community Admin explicitly grants those separate capabilities.
+5. Community Admin may directly create, edit, publish, unpublish, archive, withdraw or remove any content without an approval dependency.
+6. Members, HR users, Mentors / Instructors, Volunteers / Moderators and other contributors may submit content or change requests where their role permits; contribution permission does not itself grant content-management or publication authority. If the contributor has no applicable grant, Community Admin or an authorised Admin performs the management action.
+7. Modification includes changes to body text, media, attachments, title, descriptive metadata, tags, links, audience and visibility. Publishing, unpublishing, archiving, deleting and withdrawing are distinct actions and must be included in a grant where an Admin is expected to perform them.
+8. Record actor, action, affected item/version, scope, timestamp and execution result. Preserve version history where applicable. Audit history provides traceability; it is not an approval gate.
+9. **RMP-14 — Resolved (revised):** Community Admin never needs anyone's approval. Community Admin may initially delegate selected user-management, content-management and operational actions to up to two normal Admins; once granted, they perform included operations without case-by-case Community Admin approval.
+
+### HR profile registration and approval
+
+1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
+2. The applicant supplies the common identity/contact/LinkedIn fields and the relevant HR/organisation-specific information. Any additional HR-specific fields are determined by the application requirements.
+3. The submission enters a pending HR-review state and is visible to Community Admin. It does not grant access to recruitment modules.
+4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
+5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.
 
 ### HR profile registration and approval
 
@@ -107,11 +116,11 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 3. PacketPulse extracts and auto-formats the text into structured JD fields. Unknown or missing details remain blank/flagged; the system must not invent requirements.
 4. HR reviews, edits and confirms the structured content.
 5. The system validates that the vacancy is within the approved IT recruitment scope. Software/application-development vacancies are not publishable.
-6. HR submits the structured JD for Community Admin approval. The JD remains unpublished until approval is recorded.
-7. After approval, the JD may be published and shared externally through WhatsApp or other social channels using its canonical PacketPulse URL.
-8. HR may request a change to published JD content or removal. Community Admin approval is required before the content change or removal takes effect. HR separately manages deadline and operational vacancy lifecycle metadata (fulfilment, pause, closure, cancellation and expiry) within its approved scope; these metadata updates do not change JD content or publish/unpublish/remove the JD.
-9. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy's operational status and preserves the status history without bypassing Community Admin approval for any JD content or publication/removal action.
-10. If the requirement returns, HR may request reopening/republishing with revised requirements. Community Admin must approve revised JD content and publication; preserve the previous JD version and history.
+6. HR submits the structured JD for Community Admin action. The JD remains unpublished until Community Admin or an Admin with an explicit content-management grant for that JD scope performs publication.
+7. Community Admin may perform JD content actions directly or pre-delegate relevant actions to an Admin. Once the grant exists, the Admin may publish, modify or remove JD content within scope without case-by-case Community Admin approval. HR itself does not receive these Admin permissions from its HR role.
+8. After publication, the JD may be shared externally through WhatsApp or other social channels using its canonical PacketPulse URL.
+9. HR may request a change to published JD content or removal. Community Admin or a suitably delegated Admin performs the content action. HR separately manages deadline and operational vacancy lifecycle metadata (fulfilment, pause, closure, cancellation and expiry) within its approved scope; these metadata updates do not change JD content or publish/unpublish/remove the JD.
+10. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy's operational status and preserves status history. If the requirement returns, HR may request reopening/republishing with revised requirements; Community Admin or a suitably delegated Admin performs content changes and publication, preserving the previous JD version and history.
 
 ### 5. Candidate discovery and profile access
 
@@ -137,7 +146,8 @@ Community Admin can delegate access to selected Admins by module and record scop
 
 ### 8. SuperAdmin control, analytics and exports
 
-- Community Admin can manage users, roles, module/feature availability, content, analytics and Community Operations Centre access across the platform.
+- Community Admin can directly manage users, roles, module/feature availability, content, analytics and Community Operations Centre access across the platform without approval from anyone.
+- Community Admin may initially delegate selected user-management, content-management and operational actions to up to two normal Admins. The grant specifies module/action/data scope, is revocable and auditable, and is the authorisation for that Admin to execute those tasks without per-action Community Admin signoff. The Admin does not gain Community Admin authority and cannot re-delegate unless separately authorised.
 - Admins can view user-activity analytics within their authorised scope, including lists of most active users.
 - Activity measures should show meaningful usage and contributions, not just raw clicks or post counts.
 - Authorised administrators can export an individual record or a filtered batch, including available detail fields within their permission scope.

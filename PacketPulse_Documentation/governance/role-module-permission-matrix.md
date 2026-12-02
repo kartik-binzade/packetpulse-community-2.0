@@ -12,7 +12,7 @@
 PacketPulse must distinguish four concepts:
 
 1. **Account state:** Pending, Approved, Rejected, Suspended or Deactivated.
-2. **Role:** The user's assigned responsibility (Member, HR, Mentor, Instructor, Volunteer/Moderator, Admin or Community Admin).
+2. **Role:** The user's assigned responsibility (Member, HR, Mentor / Instructor, Volunteer/Moderator, Admin or Community Admin).
 3. **Module entitlement:** Which product areas the role may access.
 4. **Action and data scope:** What the user may do and which records/fields they may access.
 
@@ -47,13 +47,12 @@ Example: `V/C/U — S` means view, create and update only within assigned scope.
 | Member — Pending | Complete application, monitor status and access public content only | Email verified; approval pending |
 | Member — Approved | Learn, practise, demonstrate skills, contribute and explore career opportunities | Member approval completed |
 | HR / Recruiter | Manage IT-domain vacancies and discover eligible candidates | Community Admin approval of HR user and relevant organisation; explicit recruitment grant |
-| Mentor | Provide assigned mentoring and technical guidance | Explicit Mentor role and scope assignment |
-| Instructor / Content Owner | Create and maintain assigned courses, notes, labs and learning content | Explicit role and content-scope assignment |
+| Mentor / Instructor | Provide assigned mentoring, technical guidance and instruction | One combined role; Community Admin approval and explicit learner/session scope assignment |
 | Volunteer / Moderator | Support assigned community operations and moderation | Explicit role and assigned spaces/tasks |
-| Admin | Perform delegated operational or platform work | Community Admin approval plus explicit module, action and data-scope grants |
-| Community Admin / SuperAdmin | Govern and operate the entire platform | Highest platform authority |
+| Admin | Perform delegated operational/platform work and own assigned content within the approved content scope | Community Admin approval plus explicit module, action and data-scope grants; content actions remain subject to Community Admin approval |
+| Community Admin / SuperAdmin | Govern and operate the entire platform; platform-wide content owner and content approval authority | Highest platform authority |
 
-Fresher and Experienced are Member tracks/profile contexts, not separate RBAC roles. A user must not receive elevated permissions simply by selecting a Member track or entering a job title.
+Fresher and Experienced are Member tracks/profile contexts, not separate RBAC roles. A user must not receive elevated permissions simply by selecting a Member track or entering a job title. Mentor and Instructor are one combined role, **Mentor / Instructor**; there is no separate Instructor role or Instructor / Content Owner role. Content ownership is held by Admins within their assigned scope and by Community Admin globally.
 
 ## 3. Account-state access gates
 
@@ -61,7 +60,7 @@ Fresher and Experienced are Member tracks/profile contexts, not separate RBAC ro
 |---|---|---|
 | Public visitor | Public blogs, public technical notes, public resources and Community Admin public identity/contact | Protected Member, recruiter, moderation, administration and internal operations modules |
 | Member — Pending | Own registration/application/status; public blogs, notes and resources; Community Admin contact | Protected community participation, practice, assessments, verified-skill features, candidate tools and internal modules |
-| Member — Approved | Member modules enabled for the account, subject to role and module permissions | HR, Mentor, Instructor, Moderator, Admin or SuperAdmin privileges unless separately assigned |
+| Member — Approved | Member modules enabled for the account, subject to role and module permissions | HR, Mentor / Instructor, Moderator, Admin or SuperAdmin privileges unless separately assigned |
 | HR — Pending | Application and status; public content | Recruitment dashboard, JD management, candidate search, resume access and recruiter exports |
 | HR — Approved | Explicitly assigned HR/recruitment modules and organisation-scoped records | Other organisations' private records, internal operations and global platform administration |
 | Admin — Pending | Application and status; public content | Admin dashboards, user administration and Community Operations Centre |
@@ -81,17 +80,23 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 |---|---|---|---|---|---|---|---|---|---|---|
 | Public visitor | P; contact Admin | — | P content only | — | — | P published JDs | — | — | — | — |
 | Member — Pending | P; contact Admin | V/C/U — O application only | P content only | — | — | — (JD page visibility pending RMP-13) | — | — | — | Own status only |
-| Member — Approved | P | V/C/U — O | V/use; attempt own assessments; view own evidence | V/C/U — own contributions and permitted spaces | — unless separately assigned Instructor | View/apply to published JDs; recruiter visibility is opt-in | — | — | — | Own progress and own-data export |
-| HR — Approved | P | Own HR/organisation records; candidate V only if eligible and consented | P content unless separately Member | — unless separately Member | — | V/C/U — S to own organisation's JDs; candidate discovery within grant | — | — | — | Own recruitment reporting and scoped export |
-| Mentor — Assigned | P | Assigned mentee fields only where needed and permitted | Own Member access only if separately assigned; mentoring context | V/C/U — S mentoring and assigned spaces | — unless separately Instructor | — unless separately HR | — unless separately Moderator | — | Assigned session/task records if granted | Assigned mentoring measures if granted |
-| Instructor — Assigned | P | Own account; learner data only as needed and permitted | Manage assigned learning content; learner results only within explicit teaching scope | Contribute as Member only if separately approved | V/C/U — S; Pub only with explicit grant | — | — unless separately Moderator | — | Assigned content/scheduling records if granted | Assigned content/learning measures if granted |
+| Member — Approved | P | V/C/U — O | V/use; attempt own assessments; view own evidence | V/C/U — own contributions and permitted spaces | — unless separately assigned Admin content ownership | View/apply to published JDs; recruiter visibility is opt-in | — | — | — | Own progress and own-data export |
+| HR — Approved | P | Own HR/organisation records; candidate V only if eligible and consented | P content unless separately Member | — unless separately Member | Draft/manage own organisation's JD data within HR grant; all JD publication, removal and modification requires Community Admin approval | V/C/U — S to own organisation's JDs; candidate discovery within grant | — | — | — | Own recruitment reporting and scoped export |
+| Mentor / Instructor — Assigned | P | Assigned mentee/learner fields only where needed and permitted | Own Member access only if separately assigned; assigned teaching and mentoring context | V/C/U — S mentoring/instruction sessions and assigned spaces | No content ownership; may submit content proposals/drafts for review | — unless separately HR | — unless separately Moderator | — | Assigned session/task records if granted | Assigned mentoring/instruction measures if granted |
 | Volunteer / Moderator — Assigned | P | Limited identity data needed for assigned moderation | Own Member access only if separately assigned | V/moderation actions — S; contribution if also approved Member | — unless separately assigned | — | V and approved moderation actions — S | — | Assigned volunteer tasks/resources if granted | Assigned moderation measures if granted |
-| Admin — Delegated | P | V/U/A only where explicitly delegated and S | Only delegated modules/actions and S | Only delegated modules/actions and S | Only delegated modules/actions and S | Only delegated recruitment operations and S | Only delegated moderation actions and S | No global authority; narrow explicit grants only | V/C/U/A/Pub/X only for delegated modules/actions and S | Scoped V/X where delegated |
-| Community Admin / SuperAdmin | P | G | G | G | G | G | G | G | G | G |
+| Admin — Delegated | P | V/U/A only where explicitly delegated and S | Only delegated modules/actions and S | Only delegated modules/actions and S | Content owner for assigned items; may create drafts and submit changes; Community Admin approval is required before every modification, publication or removal | Only delegated recruitment operations and S | Only delegated moderation actions and S | No global authority; narrow explicit grants only | V/C/U/A/Pub/X only for delegated modules/actions and S | Scoped V/X where delegated |
+| Community Admin / SuperAdmin | P | G | G | G | Global content owner; approve all publication, modification and removal requests before execution | G | G | G | G | G |
 
-### Role composition
+### Role composition and multi-role account procedure
 
-This matrix defines each role independently. **Multiple roles on one account are a proposed architecture choice, not yet an owner-confirmed rule.** Until confirmed, do not assume roles automatically merge privileges. If multiple roles are enabled, the recommended rule is to calculate access from explicitly active roles and delegated grants, preserve narrow data scopes and let explicit denials take precedence.
+**Owner-confirmed: one account may hold multiple roles simultaneously.** Each person keeps one account and one Member identity; additional responsibilities are represented by separately approved role grants, not duplicate accounts.
+
+1. The authenticated user requests an additional role through the account's role-access workflow, selecting the role and stating its purpose. The request collects only the role-specific eligibility, organisation, qualification and scope information needed for review.
+2. The request is recorded as Pending and routed to Community Admin. Existing active roles and permissions remain unchanged while the request is pending or if it is rejected.
+3. Community Admin reviews eligibility and approves or rejects the requested role. Approval creates a separate active grant with role, module/action permissions, record/data scope, approver, decision time and any review/expiry condition. The combined Mentor / Instructor role is requested and granted as one role.
+4. The user is notified of the decision. The user may request removal of an additional role; Community Admin may revoke a grant. Grant, approval, rejection, scope change and revocation events remain in the audit history.
+5. Effective permissions are calculated from active, explicitly approved role grants and any separately delegated grants. Permissions do not become global merely because roles are combined; record scopes stay bounded, and explicit denials and privacy/consent rules take precedence.
+6. Role selection, profile claims, job title, course completion or an existing role never self-grant another role. The Member-approval delegation (`member.approve`) does not by itself delegate authority to assign additional roles.
 
 ## 5. Module action and data-scope rules
 
@@ -107,30 +112,34 @@ This matrix defines each role independently. **Multiple roles on one account are
 - Community Admin has global account-administration authority.
 - **Confirmed approval authority:** Community Admin owns Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped to the Member-approval work assigned, revocable by Community Admin and recorded in the audit history. Only an Admin with this active grant may approve Members; general Admin status is insufficient. Delegated Admins cannot further delegate this permission.
 - HR sees candidate information only as allowed by recruiter visibility, consent and the specific HR grant.
-- Mentors, Instructors and Moderators receive only the profile fields needed for assigned work.
-- HR and Admin role applications require Community Admin approval. HR approval includes relevant organisation details/verification and explicit recruitment module grants.
-- Mentor, Instructor and Volunteer/Moderator access must be explicitly assigned; their precise onboarding/approval workflow remains open.
+- Mentor / Instructors and Moderators receive only the profile fields needed for assigned work.
+- HR, Admin, Mentor / Instructor and Volunteer/Moderator role grants require explicit Community Admin approval and defined scope. HR approval includes relevant organisation details/verification and explicit recruitment module grants.
+- Mentor and Instructor are one combined role; its detailed eligibility and onboarding evidence remain to be specified under RMP-03.
 
 ### 5.3 Learning, practice, assessment and skill evidence
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
 - Pending Members may read only public blogs, public technical notes and public resources. Courses, learning paths and interactive learning content are not included in the confirmed pending-access allowance unless explicitly approved as public.
 - A Member may skip concept-learning content where the learning path permits, but cannot bypass required assessment criteria for a verified skill or badge.
-- Instructors may create and maintain assigned learning content. Assessment authoring, grading, overrides and result publication require explicit permissions; they are not implied by the Instructor title.
+- Mentor / Instructors may deliver assigned teaching, mentoring and technical-guidance sessions. They are not content owners and do not receive content publication, removal or modification authority through this role. Assessment authoring, grading, overrides and result publication require separate explicit permission; none is implied by the Mentor / Instructor title.
 - HR may use eligible assessment evidence for candidate filtering but cannot edit assessment attempts, grades, evidence or verified-skill status.
 - A verified skill/badge requires a real evidence record and defined criteria.
 
 ### 5.4 Community participation and mentoring
 - Approved Members may create and manage their own permitted contributions and participate in enabled community spaces.
 - Volunteers/Moderators may review reports and perform only assigned moderation actions in assigned spaces.
-- Mentors may access assigned mentoring records and the minimum mentee details needed for the assignment.
-- Mentor access does not imply broad access to a Member's resume, private contacts, home location or recruitment data.
+- Mentor / Instructors may access assigned mentoring and teaching records and only the minimum learner/mentee details needed for the assignment.
+- Mentor / Instructor access does not imply broad access to a Member's resume, private contacts, home location or recruitment data.
 - Moderation decisions and content changes must be traceable. Permanent deletion or account suspension is privileged, not a default Volunteer permission.
 
-### 5.5 Content management and publishing
-- Instructors/Content Owners may create and edit assigned drafts and submit content for review.
-- Publishing is separate from authoring. A user may publish only when explicitly granted `Pub` for the relevant content type and scope.
-- Admins may review/publish only where the corresponding action is delegated. Community Admin has global content authority.
-- Apply independent review to restricted or high-impact content where the content policy requires it.
+### 5.5 Content ownership and mandatory Community Admin approval
+- **Content owners are Admins (within their explicitly assigned content scope) and Community Admin (globally).** There is no separate Instructor / Content Owner role. Mentor / Instructor, Member, HR, Volunteer / Moderator and other users may submit content or change requests only where their module permits; this does not make them content owners.
+- Admin content owners may create drafts and submit proposed changes for their assigned items. Community Admin is the mandatory approval authority for every content publication, removal and modification, regardless of the content owner, author or originating module.
+- The approval gate applies to all content items, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts/answers/comments, events and job-description content. It applies before first publication and before every subsequent modification or removal.
+- **Modification** includes changes to body text, media, attachments, title, metadata, tags, links, audience, visibility, status or other published content fields. **Removal** includes unpublishing, archiving, deleting or withdrawing an item.
+- Contributors and owners submit a request identifying the item, requested action/change, rationale and proposed version/diff. The item remains in its current published state while a request is pending. A new item remains unpublished until approved. Rejected requests do not change the item.
+- The system executes the requested action only after a distinct, recorded Community Admin approval (`content.approve`). A normal Admin grant, content ownership, author status or general publish permission is not a substitute for this approval.
+- Record requester, item/version, proposed change, rationale, Community Admin approver, decision, timestamp and execution result. Preserve version history and make rejection/revision status visible to the requester.
+- Whether a Community Admin may approve their own proposed content action, or a second Community Admin is required, remains open under RMP-14; do not infer self-approval from global authority.
 
 ### 5.6 HR recruitment and job descriptions
 - HR users may manage JDs belonging to their approved organisation and assigned recruitment scope.
@@ -146,17 +155,17 @@ This matrix defines each role independently. **Multiple roles on one account are
 
 The following is the initial field-access boundary. Final disclosure must be specified in the candidate-visibility and consent design.
 
-| Data category | Member | HR / Recruiter | Mentor | Instructor | Volunteer / Moderator | Admin | Community Admin |
+| Data category | Member | HR / Recruiter | Mentor / Instructor | Volunteer / Moderator | Admin | Community Admin |
 |---|---|---|---|---|---|---|---|
-| Own contact details | V/U — O | Own HR details; candidate contact only with explicit permission | No by default | No by default | No by default | Only if delegated | G |
+| Own contact details | V/U — O | Own HR details; candidate contact only with explicit permission | No by default | No by default | Only if delegated | G |
 | Resume / CV | V/U — O | Eligible visible candidates only; permitted purpose | No by default | No by default | No | Only if delegated | G |
-| Current / preferred location | V/U — O | Only opted-in recruiter-visible fields | Minimum assigned context if needed | No by default | No by default | Only if delegated | G |
-| Home location / alternate contact | V/U — O | No by default | No | No | No | Explicit operational grant only | G |
-| Claimed skills | V/U — O | V for eligible candidates, labelled self-declared | Relevant assigned context | Relevant assigned context | No by default | Scoped | G |
-| Assessment attempts / outcomes | Own records | Relevant evidence for eligible candidates; read-only | Only if assigned and needed | Assigned learners/results if permitted | No | Scoped | G |
-| Verified skills / badges | Own and permitted public status | V for eligible candidate evidence | Relevant assigned context | Assigned assessment scope | No | Scoped | G |
-| Employment evidence / certificates | V/U — O | Only with explicit visibility and purpose | No by default | No by default | No | Scoped | G |
-| Community contributions | Own; public items per visibility | Public/eligible contributions only | Assigned context | Public/assigned content context | Assigned moderation context | Scoped | G |
+| Current / preferred location | V/U — O | Only opted-in recruiter-visible fields | Minimum assigned context if needed for assigned instruction/mentoring | No by default | Only if delegated | G |
+| Home location / alternate contact | V/U — O | No by default | No | No | Explicit operational grant only | G |
+| Claimed skills | V/U — O | V for eligible candidates, labelled self-declared | Relevant assigned context | No by default | Scoped | G |
+| Assessment attempts / outcomes | Own records | Relevant evidence for eligible candidates; read-only | Only if assigned and needed for instruction/mentoring | No | Scoped | G |
+| Verified skills / badges | Own and permitted public status | V for eligible candidate evidence | Relevant assigned context | No | Scoped | G |
+| Employment evidence / certificates | V/U — O | Only with explicit visibility and purpose | No by default | No | Scoped | G |
+| Community contributions | Own; public items per visibility | Public/eligible contributions only | Assigned teaching/mentoring context | Assigned moderation context | Scoped | G |
 
 **G (global) does not mean unrestricted publication.** Community Admin may administer platform records and exports, but personal-data handling, retention, deletion and disclosure must still follow applicable law and recorded product policy. Authentication secrets and credentials are never ordinary export fields.
 
@@ -170,7 +179,7 @@ The following is the initial field-access boundary. Final disclosure must be spe
 ### 5.9 Platform governance and module configuration
 - Community Admin can manage users, roles, approvals, permissions, module availability, content, analytics and Admin delegation across the platform.
 - Admins have no global permission authority. They may perform only specific delegated role/module/record actions.
-- HR, Mentors, Instructors and Volunteers cannot grant themselves or others elevated permissions.
+- HR, Mentor / Instructors and Volunteers cannot grant themselves or others elevated permissions.
 - Module availability and per-user access are separate controls: a module may be enabled platform-wide while still restricted to approved roles.
 
 ### 5.10 Community Operations Centre
@@ -190,8 +199,8 @@ Admins may receive delegated access to selected modules, actions and records. Fi
 - Community Admin: platform-wide analytics.
 - Admin: analytics within delegated scope.
 - HR: its organisation's recruitment/JD/candidate workflow analytics.
-- Instructor: assigned content/learning measures only when granted.
-- Mentor/Moderator: assigned operational measures only when granted.
+- Mentor / Instructor: assigned teaching/mentoring measures only when granted.
+- Moderator: assigned operational measures only when granted.
 - Member: own progress and evidence.
 - "Most active users" must be measured over a defined period and distinguish meaningful learning, assessment completion and helpful contribution from raw clicks or posting volume.
 
@@ -212,6 +221,9 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ### Owner-confirmed requirements
 
 - **RMP-01 — Resolved:** Community Admin is the authority for Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped, revocable by Community Admin and auditable. General Admin status does not include approval rights, and delegated Admins cannot sub-delegate this permission.
+- **RMP-02 — Resolved:** One account may hold multiple roles simultaneously. Each additional role requires a user request or explicit assignment, Community Admin review and approval, and a separate, scoped, auditable role grant. Existing permissions remain unchanged until approval; active role grants do not create automatic global access.
+- Mentor and Instructor are one combined role: **Mentor / Instructor**. No separate Instructor or Instructor / Content Owner role exists.
+- **Content ownership and approval — Confirmed:** Admins own assigned content within explicit scope; Community Admin is the global content owner and sole approval authority. Every content publication, removal or modification requires prior, recorded Community Admin approval.
 - Member approval is mandatory before full protected-module access.
 - Pending Members may read public blogs, public notes and public resources only; JD sharing must use canonical PacketPulse links; page visibility is pending RMP-13.
 - HR and Admin users require Community Admin approval before their respective access is granted.
@@ -226,28 +238,29 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ### Proposed defaults in this first matrix
 - Provide a public Community Admin contact entry point for visitors, with spam controls and a reviewable inbox.
 - Use deny-by-default permissions and assigned record/data scopes.
-- Separate content authoring from publishing.
+- Content ownership is limited to Admins within assigned scope and Community Admin globally; all publication, removal and modification requires prior Community Admin approval.
 - Do not disclose private contact details, home location or alternate contact to HR by default.
 - Keep Volunteer moderation scoped and reversible where possible.
 - Log sensitive exports; never export authentication secrets.
 - Admin permissions are explicitly delegated and do not inherit SuperAdmin authority.
+- Community Admin approval is mandatory for every content publication, removal and modification; the self-approval rule remains open under RMP-14.
 
 ### Open owner decisions
 
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
 
-| RMP-02 | Can one account hold multiple roles at once? | Explicit grants only; do not assume automatic privilege union |
-| RMP-03 | What approval/eligibility process applies to Mentor, Instructor and Volunteer/Moderator? | Community Admin assigns role and scope explicitly |
+| RMP-03 | What eligibility evidence and detailed onboarding procedure apply to Mentor / Instructor and Volunteer / Moderator? | Community Admin approval and explicit scope grants; specify role-specific evidence and renewal/revocation steps |
 | RMP-04 | Can an unauthenticated visitor send an in-platform message to Community Admin? | Public contact entry point with abuse controls; confirm sender-authentication policy |
 | RMP-05 | Which exact profile fields can HR see, and which require separate Member consent? | No private contact/home-location/alternate-number disclosure by default |
 | RMP-06 | Which Admin grants are delegable, and can an Admin sub-delegate? | Community Admin delegates; Admin cannot sub-delegate by default |
 | RMP-07 | What is the approved IT vacancy taxonomy, including DevOps, cloud, automation and adjacent roles? | Clearly in-scope IT infrastructure/operations roles only |
-| RMP-08 | Which content types require review before publication, and who can publish? | Author submits; publishing requires explicit grant |
 | RMP-09 | Which Member fields and identity/resume checks are mandatory before approval? | Required profile complete; claimed skills remain unverified until evidence |
 | RMP-10 | What exactly is included in "every detail" export and what are retention/deletion rules? | Export permitted operational fields; never credentials/secrets; enforce privacy/retention |
 | RMP-11 | Which activity events define "most active" and over what periods? | Multiple meaningful measures; avoid a single raw-click ranking |
-| RMP-12 | Which finance workflows are in scope: tracking, approvals, budgets, reimbursements, invoices or payments? | Internal finance records until process/authority is specified |\n| RMP-13 | Are published JD detail pages readable to unauthenticated visitors and pending Members, or should the shared PacketPulse link require sign-in/approved Member access? | Keep the canonical PacketPulse URL; do not grant pending Members JD access by assumption; decide public preview vs approved-member gate |
+| RMP-12 | Which finance workflows are in scope: tracking, approvals, budgets, reimbursements, invoices or payments? | Internal finance records until process/authority is specified |
+| RMP-13 | Are published JD detail pages readable to unauthenticated visitors and pending Members, or should the shared PacketPulse link require sign-in/approved Member access? | Keep the canonical PacketPulse URL; do not grant pending Members JD access by assumption; decide public preview vs approved-member gate |
+| RMP-14 | May a Community Admin approve their own proposed content publication, removal or modification, or is a second Community Admin required? | Require a different Community Admin approver when one is available; do not silently treat requester status as approval |
 
 ## 7. Validation required before implementation
 
@@ -256,9 +269,10 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 3. Audit authorization middleware, database policies, storage/download access and background jobs in the application repository.
 4. Test direct API and object-ID access, not only hidden UI controls.
 5. Test pending, approved, rejected, suspended and deactivated states.
-6. Test cross-organisation HR access, candidate consent revocation, Mentor/Instructor scope and delegated Admin boundaries.
-7. Test individual/batch export permissions, audit history and secret-field exclusion.
-8. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
+6. Test cross-organisation HR access, candidate consent revocation, combined Mentor / Instructor scope, multi-role grant isolation and delegated Admin boundaries.
+7. Test that every content publication, removal and modification is blocked until a Community Admin approval is recorded, including Member contributions and JDs; test approval/rejection, version history and the RMP-14 self-approval rule.
+8. Test individual/batch export permissions, audit history and secret-field exclusion.
+9. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
 
 ## 8. Source references
 

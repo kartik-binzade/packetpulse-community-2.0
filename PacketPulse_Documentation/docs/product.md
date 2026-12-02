@@ -54,6 +54,16 @@ Community value includes technical Q&A, incident/problem discussions, expert con
 
 Technical content should identify its audience and outcome, use reliable documentation or reproducible labs, review commands/terminology/security, carry appropriate level and topic tags, and be maintained or archived as technology changes.
 
+### Content ownership and mandatory approval
+
+Content ownership is held by Admins for items within their explicitly assigned scope and by Community Admin globally. Mentor / Instructor is a combined teaching and mentoring role, not a content-owner role. Members, HR users, Mentors / Instructors, Volunteers / Moderators and other permitted contributors may submit content or propose changes where their module allows, but they do not become content owners by doing so.
+
+Community Admin approval is mandatory before any content item is published, removed or modified. This applies to all content types and modules, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts, answers, comments, events and job-description content. Modification includes changes to text, media, attachments, title, metadata, tags, links, audience, visibility, status and other content fields. Removal includes unpublishing, archiving, deleting or withdrawing an item.
+
+A content owner or permitted contributor may create a new draft or submit a change/removal request with the item, requested action, proposed version/change, rationale and relevant scope. A new item remains unpublished until Community Admin approval; an existing item remains unchanged while its request is pending. The system executes a publication, modification or removal only after an explicit, recorded Community Admin approval. General Admin status, content ownership or an author/publisher label does not bypass this gate. Preserve requester, item/version, proposed change, rationale, Community Admin decision, approver, timestamp and execution outcome in the audit history.
+
+The rule governing approval of a Community Admin's own proposed content change (self-approval versus a second Community Admin) remains an open governance detail and must not be inferred from global authority.
+
 Example subject taxonomy: networking fundamentals; WAN/routing/VPN/SD-WAN; security/firewall/policy/NAT; platforms such as Cisco, PAN-OS, FortiGate and Linux; operations such as troubleshooting, packet capture, monitoring, documentation and change management. These are examples of scope, not a frozen taxonomy.
 
 ## Opportunity and recruitment content
@@ -87,15 +97,14 @@ PacketPulse supports these user roles and responsibilities:
 
 - **Community Member:** uses learning, practice, assessments, professional profile, community and career features according to approval and permissions.
 - **HR / Recruiter:** manages IT-domain job descriptions and uses authorised candidate discovery and recruitment workflows.
-- **Mentor:** supports members through mentoring and technical guidance.
-- **Instructor / Content Owner:** creates, reviews and maintains learning content, courses, notes and labs within assigned permissions.
+- **Mentor / Instructor:** one combined role that supports assigned Members through mentoring, technical guidance and instruction. It does not confer content ownership.
 - **Volunteer / Moderator:** supports assigned community operations, moderation and activities.
-- **Admin:** performs delegated platform or operational responsibilities within assigned module and data scope.
-- **Community Admin / SuperAdmin:** holds the highest platform-governance authority.
+- **Admin:** performs delegated platform or operational responsibilities within assigned module and data scope; may own content only within an explicitly assigned content scope.
+- **Community Admin / SuperAdmin:** holds the highest platform-governance authority, is the global content owner and approves all content publication, removal and modification.
 
-One account may hold multiple roles. Fresher and Experienced remain Member tracks/profile contexts, not independent RBAC roles. Additional roles must be explicitly assigned; a Member does not automatically receive Mentor, Instructor, HR or Admin privileges.
+One account may hold multiple roles simultaneously while retaining one account and one Member identity; duplicate accounts are not required for additional responsibilities. Each additional role must be requested or explicitly assigned and approved by Community Admin through a separate grant. The process records the requested role, role-specific eligibility/organisation details, purpose, module/action permissions, record/data scope, approver, decision time and any review/expiry condition. A pending or rejected request does not change existing active permissions. After approval, only the approved grant becomes active; permissions are calculated from the set of active explicit grants, without automatically widening data scope, and privacy rules or explicit denials take precedence. Role addition, scope change, rejection and revocation are audit logged. Fresher and Experienced remain Member tracks/profile contexts, not independent RBAC roles.
 
-HR and Admin access requires Community Admin approval, including assignment of the role and permitted module scope. Volunteer/Moderator access is also assigned and bounded by explicit permissions. Mentor and Instructor/Content Owner permissions must be granted explicitly; their detailed eligibility and approval workflow will be specified in the role-permission model.
+HR, Admin, Mentor / Instructor and Volunteer / Moderator role grants require explicit Community Admin approval and scope assignment. HR approval includes the relevant individual and organisation details. Mentor and Instructor are one combined role; there is no separate Instructor or Instructor / Content Owner role. The specific eligibility evidence and onboarding details for Mentor / Instructor and Volunteer / Moderator remain subject to the role-permission model.
 
 ### 2. Approval and module-access policy
 
@@ -142,7 +151,7 @@ Software and application-development vacancies are outside the intended recruitm
 - HR may enter a raw/pasted job description. PacketPulse should automatically structure and format it into standard JD fields.
 - Automated extraction must not invent missing details. HR must review, correct and confirm the structured JD before publication.
 - Structured fields should support role/designation, responsibilities, required/preferred skills, technology/vendor, experience range, location, work mode, employment type and requirement deadline where applicable.
-- HR may publish and share the PacketPulse JD through WhatsApp and other social platforms. Shared links must resolve to the canonical JD page on PacketPulse; the external post is a discovery route, not a separate application/data source.
+- HR may prepare and manage its organisation's JD records, but Community Admin approval is required before a JD is published, removed or its content is modified. Shared links must resolve to the canonical JD page on PacketPulse; the external post is a discovery route, not a separate application/data source.
 - HR must be able to update the vacancy status, indicate whether the requirement has been fulfilled, and set or revise its deadline.
 - A vacancy may be paused, fulfilled, closed, cancelled or allowed to expire.
 - When a similar opening returns, HR may reopen or republish it with modified requirements. Preserve the previous JD version and its history; do not silently overwrite the historical requirement.

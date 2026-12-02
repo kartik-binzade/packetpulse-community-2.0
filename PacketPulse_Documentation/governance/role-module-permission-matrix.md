@@ -143,7 +143,7 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 
 ### 5.6 HR recruitment and job descriptions
 - HR users may prepare and manage JDs belonging to their approved organisation and assigned recruitment scope.
-- Raw JD text may be automatically structured, but HR must review and confirm the result before submitting the JD content for Community Admin approval. Missing values remain blank or flagged; the system must not invent them.
+- Raw JD text may be automatically structured, but HR must review and confirm the result before submitting JD content for Community Admin action or to an Admin with an explicit JD content-management grant. Missing values remain blank or flagged; the system must not invent them.
 - HR users may prepare and submit JD content for Community Admin action. HR role alone does not include delegated Admin content-management authority, so HR cannot directly publish, modify or remove JD content unless the account separately receives an explicit Admin grant for that JD scope. Community Admin may perform the action directly or assign it to an Admin whose grant covers the relevant JD content; that Admin then acts without case-by-case Community Admin approval.
 - Only approved IT-domain vacancies may be published. Software/application-development vacancies are outside the intended scope.
 - Published JDs may be shared externally, but links must resolve to the canonical PacketPulse JD page.

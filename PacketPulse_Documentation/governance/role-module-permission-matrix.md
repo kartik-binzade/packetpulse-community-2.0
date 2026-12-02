@@ -250,7 +250,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ### Proposed defaults in this first matrix
 - Publish the official Community Admin email as the public visitor contact route; keep in-platform messaging limited to signed-in users with verified accounts and anti-abuse controls.
 - Use deny-by-default permissions and assigned record/data scopes.
-- Do not disclose private contact details, home location or alternate contact to HR by default.
+- Candidate email and primary mobile/WhatsApp are visible to approved HR only when the Member enables **Open to recruiters**. Exact home/residential address, alternate personal contacts, date of birth and government identity numbers/documents remain excluded from the standard recruiter profile.
 - Keep Volunteer / Moderator permissions scoped and reversible where possible; begin with limited volunteer duties and add moderation actions only after onboarding/review and a specific Community Admin grant.
 - Log sensitive exports; never export authentication secrets.
 - Admin permissions are explicitly delegated and do not inherit SuperAdmin authority.

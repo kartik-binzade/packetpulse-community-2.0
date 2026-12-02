@@ -99,7 +99,7 @@ HR and Admin access requires Community Admin approval, including assignment of t
 
 ### 2. Approval and module-access policy
 
-- A newly registered Member must complete the required Member profile and submit it for Community Admin approval before receiving full protected-module access.
+- A newly registered Member must complete the required Member profile and submit it for Community Admin approval before receiving full protected-module access. Community Admin may delegate the specific Member-approval action to a trusted Admin through an explicit, scoped, revocable and auditable `member.approve` grant; general Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
 - While approval is pending, the Member may access only content explicitly published as public: public blogs, public technical notes and public resources.
 - Pending Members cannot use protected Member modules, including community participation, practice, assessments, recruitment-facing features or other restricted modules.
 - Public-content access does not constitute account approval or grant any protected permission.

@@ -238,13 +238,13 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - HR recruitment is IT-domain only; software/application-development vacancies are excluded.
 - HR can manage JDs, review structured JD formatting, set deadlines and fulfilment status, and reopen/revise a later requirement while preserving history.
 - HR candidate discovery supports role, technology/vendor, experience, location and relevant assessment-result filtering.
-- Community Admin identity is visible to everyone. Only signed-in users with a verified PacketPulse account may send in-platform messages, subject to anti-abuse controls. Unauthenticated public visitors cannot message through PacketPulse; they may use the published official email `packetpulse@outlook.com`.
+- **RMP-04 — Resolved:** Community Admin identity is visible to everyone. Only signed-in users with a verified PacketPulse account may send in-platform messages, subject to anti-abuse controls. Unauthenticated public visitors cannot message through PacketPulse; they may use the published official email `packetpulse@outlook.com`.
 - Community Admin has global platform and Community Operations Centre authority.
 - Admins may receive scoped access to selected operational modules.
 - Community Admin can perform individual and batch exports and review platform activity; administrative actions and sensitive exports require traceable history.
 
 ### Proposed defaults in this first matrix
-- Provide a public Community Admin contact entry point for visitors, with spam controls and a reviewable inbox.
+- Publish the official Community Admin email as the public visitor contact route; keep in-platform messaging limited to signed-in users with verified accounts and anti-abuse controls.
 - Use deny-by-default permissions and assigned record/data scopes.
 - Do not disclose private contact details, home location or alternate contact to HR by default.
 - Keep Volunteer / Moderator permissions scoped and reversible where possible; begin with limited volunteer duties and add moderation actions only after onboarding/review and a specific Community Admin grant.

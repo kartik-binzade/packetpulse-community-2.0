@@ -58,7 +58,7 @@ Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/s
 4. Account enters **Pending Approval**. The interface explains what remains restricted and how the user will be notified.
 5. While pending, the user can read only content explicitly marked public: public blogs, public technical notes and public resources. Protected Member modules—including community participation, practice, assessments and recruitment features—remain inaccessible.
 6. Community Admin reviews the application and chooses an appropriate outcome: approve, reject, request more information or apply a separate restriction/suspension decision. Community Admin may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
-7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor, Instructor, Admin or SuperAdmin permissions automatically.
+7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor / Instructor, Admin or SuperAdmin permissions automatically.
 
 Required application fields cannot be bypassed to gain protected access. Optional personalisation may remain editable or skippable, but skipping it does not bypass the approval gate. The pending-public-content rule supersedes any prior assumption that a Member may participate in community features before approval.
 
@@ -68,11 +68,27 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 - HR / Recruiter and Admin applications require Community Admin approval.
 - HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
 - Admin review records the operational role and delegated modules/data scope.
-- Volunteer/Moderator and Mentor/Instructor permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone.
-- One account may hold multiple approved roles. Role addition or revocation must preserve a traceable permission history.
+- Volunteer/Moderator and Mentor / Instructor permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone.
+- One account may hold multiple approved roles simultaneously while retaining one account and one Member identity; duplicate accounts are not required.
+- The user requests an additional role from the authenticated account. The request identifies the role, purpose and required role-specific eligibility/organisation details, and enters Pending status.
+- Community Admin reviews and approves or rejects each additional role request. A role becomes active only after approval; pending/rejected requests do not change existing permissions. The approved grant records its module/action permissions, record/data scope, approver, decision time and any review/expiry condition.
+- Effective access is derived from active, explicitly approved role grants and separately delegated permissions. Combining roles does not widen individual record scopes or override explicit denials, privacy rules or consent requirements.
+- Users may request removal of an additional role; Community Admin may revoke a grant. Requests, decisions, scope changes and revocations are audit logged. Member-approval delegation does not by itself delegate authority to assign roles.
+- Mentor and Instructor are one combined role, **Mentor / Instructor**; there is no separate Instructor / Content Owner role.
 - The account state and module permissions must be separate: an approved account does not imply access to every module.
 
-### 3. HR vacancy workflow
+### 3. Content ownership and mandatory approval workflow
+
+1. Admins are content owners only within explicitly assigned content scopes. Community Admin is the global content owner and mandatory approval authority. There is no separate Instructor / Content Owner role; Mentor / Instructor is one combined mentoring-and-instruction role, not a content-owner role.
+2. A permitted contributor or content owner may create a new draft. The new item remains unpublished until Community Admin approves publication.
+3. Before any existing content is modified, the owner/contributor submits a change request identifying the item, proposed version/diff, exact fields, rationale and scope. No change is applied while the request is pending.
+4. Before content is removed, unpublishing, archiving, deleting or withdrawing the item, the owner submits a removal request with a reason. No removal is applied until approval.
+5. The gate applies to all content items across modules, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts, answers, comments, events and job-description content. Modification includes text, media, attachments, title, metadata, tags, links, audience, visibility, status and other content fields.
+6. Community Admin reviews the request and explicitly approves or rejects it. Only an approval recorded as `content.approve` authorises execution; content ownership, Admin status or a publisher label does not bypass the gate.
+7. Preserve version history and record requester, affected item/version, proposed change, rationale, Community Admin approver, decision, timestamp and execution outcome. Notify the requester and keep the previous content intact after rejection.
+8. Whether a Community Admin may approve their own proposed action or a second Community Admin is required remains open under RMP-14; self-approval must not be assumed.
+
+### 4. HR vacancy workflow
 
 1. Approved HR user opens recruitment/JD management.
 2. HR pastes or enters raw JD text.
@@ -85,7 +101,7 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 9. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy accordingly.
 10. If the requirement returns, HR may reopen/republish a revised version linked to the prior JD. Preserve the earlier version and its status/history.
 
-### 4. Candidate discovery and profile access
+### 5. Candidate discovery and profile access
 
 - HR searches only after the HR account and relevant candidate-search permission are approved.
 - Filters include role, technology, vendor/platform, experience range, current/preferred location, certifications and assessment outcomes.
@@ -94,20 +110,20 @@ Required application fields cannot be bypassed to gain protected access. Optiona
 - Profile and resume access is restricted to eligible Members whose recruiter visibility/consent and access settings permit the specific disclosure. Contact information is not automatically exposed.
 - Candidate views and sensitive profile access should be traceable.
 
-### 5. Community Admin contact
+### 6. Community Admin contact
 
 - A public-facing location on PacketPulse identifies the Community Admin role/identity so users can see who holds that responsibility.
 - Users can send an in-platform message for requests or feedback. The sender must be authenticated; message submission, delivery and failure states must be clear.
 - Also display the official contact email: **packetpulse@outlook.com**.
 - Public identification must not reveal private personal contact details. Messaging needs spam/abuse safeguards and a reviewable operational inbox.
 
-### 6. Community Operations Centre
+### 7. Community Operations Centre
 
 Community Admin has access to a dedicated operational workspace for internal team and community work. Its workflows cover internal contacts/team records, resources, content planning and scheduling, sessions/events, finance, internal notes/meeting records, blogs and other content operations, and internal tasks/coordination.
 
 Community Admin can delegate access to selected Admins by module and record scope. Delegated Admins must not gain global SuperAdmin access. Internal operational information is private by default; finance and personal/contact records require particularly restrictive access.
 
-### 7. SuperAdmin control, analytics and exports
+### 8. SuperAdmin control, analytics and exports
 
 - Community Admin can manage users, roles, module/feature availability, content, analytics and Community Operations Centre access across the platform.
 - Admins can view user-activity analytics within their authorised scope, including lists of most active users.
@@ -115,11 +131,11 @@ Community Admin can delegate access to selected Admins by module and record scop
 - Authorised administrators can export an individual record or a filtered batch, including available detail fields within their permission scope.
 - Exports must identify the requester, time, filters/records and data categories exported. Sensitive export access must be permission-controlled and auditable.
 
-### 8. Cross-workflow acceptance requirements
+### 9. Cross-workflow acceptance requirements
 
 Every approval, recruiter, operational and administrative workflow must define entry conditions, role/module permissions, data visibility, validation, loading/empty/success/error states, notification, cancellation/recovery, audit history and responsive/accessibility behaviour. Never show an account as approved, a skill as verified, a JD as fulfilled, a message as delivered or an export as complete until the relevant system action confirms it.
 
-**Follow-on specification:** Build the Role × Module × Permission matrix and map each workflow to screen/route IDs, data fields, state transitions, audit events and acceptance tests.
+**Follow-on specification:** Map every workflow to screen/route IDs, data fields, state transitions, approval events, audit events and acceptance tests. The Role × Module × Permission matrix defines the canonical access scope and owner decisions.
 
 ## Role × Module × Permission matrix
 

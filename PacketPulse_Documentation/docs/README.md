@@ -18,7 +18,7 @@
 |---|---|---|
 | Product purpose, scope, policy and product decisions | [`product.md`](product.md) | Design guide, handoff, Notion body |
 | Design-system rules and applied design direction | [`design-system.md`](design-system.md) + Laws | Product requirements, flow specs |
-| User roles, journey behavior and screen acceptance | [`user-flows.md`](user-flows.md) | Product overview, design guide |
+| User journeys, screens and workflow acceptance | [`user-flows.md`](user-flows.md) | Product overview, design guide |\n| Role × module × action permissions and data scope | [`../governance/role-module-permission-matrix.md`](../governance/role-module-permission-matrix.md) | Product overview, duplicated role tables |
 | Delivery sequence, phase gates and handoff | [`delivery.md`](delivery.md) | Engineering standard, audit register |
 | Cross-cutting code quality and review | [`engineering-quality.md`](engineering-quality.md) | Product/UX specifications |
 | Current Laws findings and evidence status | Notion [Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) | Local copied audit tables |

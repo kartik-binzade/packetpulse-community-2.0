@@ -149,15 +149,27 @@ A beginner must learn the relevant concepts before entering the associated pract
 
 ### 5. IT-only recruitment scope
 
-HR / Recruiter users may create and publish job descriptions only for the IT domain aligned with PacketPulse audiences, including areas such as networking, network operations/support, security, firewall, desktop/IT support, systems, infrastructure and related technical operations.
+**RMP-07 — Resolved: Flexible IT role-family taxonomy**
 
-Software and application-development vacancies are outside the intended recruitment scope and must not be accepted for publication. The supported IT role taxonomy and edge cases will be maintained as product scope evolves.
+HR / Recruiter users may create and publish job descriptions only for IT technical and operations roles aligned with PacketPulse audiences. The recruitment taxonomy uses broad, extendable job families rather than a closed list of exact designations:
+
+- **Network Engineering, Network Operations and Support:** NOC, routing/switching, WAN, SD-WAN and network support.
+- **Network Security and Security Operations:** firewall, VPN, access control and security operations.
+- **Systems and Infrastructure:** Windows/Linux administration, servers, virtualization, storage and data-centre operations.
+- **Cloud and Platform Infrastructure:** cloud operations and cloud networking.
+- **DevOps, Site Reliability and IT Automation:** infrastructure automation, configuration management, monitoring and platform operations.
+- **IT Support and Service Management:** help desk, desktop, endpoint, field support and IT service operations.
+- **Other Related IT Technical Operations:** a flexible category for relevant technical/operations roles not yet represented by a named family.
+
+The structured family supports discovery and filtering, but the exact role/designation remains flexible and may be entered as a custom title. Optional specialization and seniority/level fields allow distinctions such as **Network Engineer L1**, **Network Engineer L2**, **Senior Network Engineer** or **Firewall Engineer L3**. An otherwise in-scope IT vacancy must not be rejected only because its exact designation is absent from a predefined list. The taxonomy can expand as relevant IT operations roles emerge.
+
+Pure software/application-development vacancies remain outside the intended recruitment scope. DevOps, SRE, infrastructure engineering and automation roles remain eligible when their primary duties concern infrastructure, platforms, reliability or IT operations rather than application/software feature development.
 
 ### 6. Job-description creation and lifecycle
 
 - HR may enter a raw/pasted job description. PacketPulse should automatically structure and format it into standard JD fields.
 - Automated extraction must not invent missing details. HR must review, correct and confirm the structured JD before publication.
-- Structured fields should support role/designation, responsibilities, required/preferred skills, technology/vendor, experience range, location, work mode, employment type and requirement deadline where applicable.
+- Structured JD fields should capture a primary IT job family for consistent discovery/filtering, the exact role/designation title (free text), and optional specialization and seniority/level (for example L1/L2, Senior or Lead), alongside responsibilities, required/preferred skills, technology/vendor, experience range, location, work mode, employment type and requirement deadline where applicable.
 - HR may prepare and manage its organisation's JD records within the HR grant. HR submits JD content publication, modification and removal to Community Admin unless the same account separately holds an explicit Admin content-management grant for that JD scope. Community Admin may act directly or delegate the relevant JD content actions to an Admin; once delegated, the Admin performs those operations without case-by-case Community Admin approval. Shared links must resolve to the canonical JD page on PacketPulse; the external post is a discovery route, not a separate application/data source.
 - HR may update separate operational vacancy metadata: status, fulfilment state and deadline. HR may pause, fulfil, close, cancel or allow a vacancy to expire within its approved recruitment scope. These operational lifecycle updates do not change JD content or publish/unpublish/remove the JD.
 - When a similar opening returns, HR may reopen or republish it with modified requirements. Preserve the previous JD version and its history; do not silently overwrite the historical requirement.

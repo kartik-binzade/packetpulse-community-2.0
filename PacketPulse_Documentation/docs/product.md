@@ -56,15 +56,15 @@ Technical content should identify its audience and outcome, use reliable documen
 
 ### Content ownership and mandatory approval
 
-**RMP-08 — Resolved:** Every content publication, removal and modification requires prior, recorded Community Admin approval. The self-approval rule remains open under RMP-14.
+**RMP-08 — Resolved:** Every content publication, removal and modification requires prior, recorded approval under Community Admin authority. The self-approval rule is resolved under RMP-14: the requester cannot approve their own content request. With one Community Admin at launch, the Community Admin may delegate the specific, scoped `content.approve` permission to up to two normal Admins.
 
 Content ownership is held by Admins for items within their explicitly assigned scope and by Community Admin globally. Mentor / Instructor is a combined teaching and mentoring role, not a content-owner role. Members, HR users, Mentors / Instructors, Volunteers / Moderators and other permitted contributors may submit content or propose changes where their module allows, but they do not become content owners by doing so.
 
 Community Admin approval is mandatory before any content item is published, removed or modified. This applies to all content types and modules, including blogs, articles, technical notes, resources, courses, learning materials, labs, community posts, answers, comments, events and job-description content. Modification includes changes to content itself or its descriptive/presentation fields, including text, media, attachments, title, descriptive metadata, tags, links, audience or visibility. Publishing, unpublishing, archiving, deleting and withdrawing are approval-gated content actions. Separate vacancy workflow metadata—such as a JD deadline or its fulfilled, paused, closed, cancelled or expired state—is not a content modification when it does not change JD text/content or publish/unpublish/remove the JD; HR may manage those lifecycle fields within its approved recruitment scope.
 
-A content owner or permitted contributor may create a new draft or submit a change/removal request with the item, requested action, proposed version/change, rationale and relevant scope. A new item remains unpublished until Community Admin approval; an existing item remains unchanged while its request is pending. The system executes a publication, modification or removal only after an explicit, recorded Community Admin approval. General Admin status, content ownership or an author/publisher label does not bypass this gate. Preserve requester, item/version, proposed change, rationale, Community Admin decision, approver, timestamp and execution outcome in the audit history.
+A content owner or permitted contributor may create a new draft or submit a change/removal request with the item, requested action, proposed version/change, rationale and relevant scope. A new item remains unpublished until approval; an existing item remains unchanged while its request is pending. Community Admin may approve directly or delegate `content.approve` to up to two trusted normal Admins under explicit content/module/record scopes. Each delegation is revocable and auditable; delegated users remain normal Admins and gain no Community Admin authority. The requester cannot approve their own content request. A Community Admin's own request must be approved by a different Admin with an active `content.approve` grant. If no distinct authorised approver is available, the request remains pending and the action is not executed. Preserve requester, item/version, proposed change, rationale, approver identity/role/grant, decision, timestamp and execution outcome in the audit history.
 
-The rule governing approval of a Community Admin's own proposed content change (self-approval versus a second Community Admin) remains an open governance detail and must not be inferred from global authority.
+**RMP-14 — Resolved:** Self-approval is prohibited. The single Community Admin at launch may delegate `content.approve` to up to two normal Admins to provide independent approval coverage.
 
 Example subject taxonomy: networking fundamentals; WAN/routing/VPN/SD-WAN; security/firewall/policy/NAT; platforms such as Cisco, PAN-OS, FortiGate and Linux; operations such as troubleshooting, packet capture, monitoring, documentation and change management. These are examples of scope, not a frozen taxonomy.
 
@@ -99,17 +99,19 @@ PacketPulse supports these user roles and responsibilities:
 
 - **Community Member:** uses learning, practice, assessments, professional profile, community and career features according to approval and permissions.
 - **HR / Recruiter:** manages IT-domain job descriptions and uses authorised candidate discovery and recruitment workflows.
-- **Mentor / Instructor:** one combined role that supports assigned Members through mentoring, technical guidance and instruction. It does not confer content ownership.
+- **Mentor / Instructor:** one combined role that supports assigned Members through mentoring, technical guidance and instruction. It requires more than two years of experience, is not available as an initial registration choice, and may be requested by an eligible Member or assigned proactively by Community Admin. Community Admin approves the role grant and scope. It does not confer content ownership.
 - **Volunteer / Moderator:** supports assigned community operations, moderation and activities.
 - **Admin:** performs delegated platform or operational responsibilities within assigned module and data scope; may own content only within an explicitly assigned content scope.
-- **Community Admin / SuperAdmin:** holds the highest platform-governance authority, is the global content owner and approves all content publication, removal and modification.
+- **Community Admin / SuperAdmin:** holds the highest platform-governance authority, is the global content owner and approval authority for all content publication, removal and modification. Community Admin may delegate the specific, scoped `content.approve` permission to up to two normal Admins; a Community Admin cannot approve their own content request.
 
 **RMP-02 — Resolved:** One account may hold multiple roles simultaneously while retaining one account and one Member identity; duplicate accounts are not required for additional responsibilities. Each additional role must be requested or explicitly assigned and approved by Community Admin through a separate grant. The process records the requested role, role-specific eligibility/organisation details, purpose, module/action permissions, record/data scope, approver, decision time and any review/expiry condition. A pending or rejected request does not change existing active permissions. After approval, only the approved grant becomes active; permissions are calculated from the set of active explicit grants, without automatically widening data scope, and privacy rules or explicit denials take precedence. Role addition, scope change, rejection and revocation are audit logged. Fresher and Experienced remain Member tracks/profile contexts, not independent RBAC roles.
 
-HR, Admin, Mentor / Instructor and Volunteer / Moderator role grants require explicit Community Admin approval and scope assignment. HR approval includes the relevant individual and organisation details. Mentor and Instructor are one combined role; there is no separate Instructor or Instructor / Content Owner role. The specific eligibility evidence and onboarding details for Mentor / Instructor and Volunteer / Moderator remain subject to the role-permission model.
+HR, Admin, Mentor / Instructor and Volunteer / Moderator role grants require explicit Community Admin approval and scope assignment. HR approval includes the relevant individual and organisation details. Mentor and Instructor are one combined role; there is no separate Instructor or Instructor / Content Owner role. Mentor / Instructor is not offered during initial registration: public registration creates a Member account only. A Member with more than two years of experience may request Mentor / Instructor, and Community Admin may also assign the role proactively; the role becomes active only after Community Admin approval and assignment of an explicit learner/session scope. The acceptable evidence for verifying experience and the Volunteer / Moderator eligibility/onboarding procedure remain open under RMP-03.
 
 ### 2. Approval and module-access policy
 
+- Public `/join` registration creates a Member account only; it does not offer HR or Mentor / Instructor as initial roles. Initial Member registration collects first name, last name, email, contact number (WhatsApp preferred), LinkedIn profile details and any additional role-specific required information.
+- HR applicants use a separate isolated URL that is not linked or directly exposed on the public website. The application is visible to Community Admin, who can review it, forward it for internal review where needed, and approve or reject the HR profile and scoped HR role grant. HR access remains pending until approval.
 - A newly registered Member must complete the required Member profile and submit it for Community Admin approval before receiving full protected-module access. Community Admin may delegate the specific Member-approval action to a trusted Admin through an explicit, scoped, revocable and auditable `member.approve` grant; general Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
 - While approval is pending, the Member may access only content explicitly published as public: public blogs, public technical notes and public resources.
 - Pending Members cannot use protected Member modules, including community participation, practice, assessments, recruitment-facing features or other restricted modules.
@@ -124,13 +126,18 @@ This policy supersedes any earlier broad assumption that skippable onboarding sh
 
 The Member profile must support, at minimum:
 
-- Full name and verified email address.
-- Primary contact number and optional alternate contact number.
-- Resume/CV.
+- First name and last name.
+- Email address.
+- Primary contact number, with WhatsApp preferred; an alternate contact number may be supported where needed.
+- LinkedIn profile details/URL.
+- Any additional required information determined by the Member's application purpose or separately requested role.
+- Resume/CV and other professional/profile details may be collected as part of profile completion or role-specific review; they are not automatically all initial-registration fields.
 - Current location, home location and preferred work locations.
 - LinkedIn profile URL.
 - Self-declared/claimed technical skills.
 - Relevant professional details needed for the Member track and career context.
+
+**RMP-09 — Partially resolved:** The initial required fields are first name, last name, email, contact number (WhatsApp preferred), LinkedIn profile details and additional role-specific information where necessary. Exact identity, email, contact-number, LinkedIn and resume verification checks, and the final mandatory field list for each role, remain to be defined.
 
 Claimed skills must remain self-declared until supported by the relevant assessment or other approved evidence. Assessment attempts and results must be recorded. A skill badge or verified-skill status may be awarded only when the defined passing criteria are met and a supporting evidence record exists. Resume contents, contact details, location and other personal information must be disclosed to recruiters only through approved, permissioned and consent-aware workflows.
 

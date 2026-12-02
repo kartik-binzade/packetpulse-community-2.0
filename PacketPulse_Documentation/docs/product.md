@@ -190,7 +190,7 @@ Admins must be able to identify the most active users within their authorised an
 
 ### 9. Community Admin identity and contact
 
-The identity/designation of Community Admins must be visible to everyone on the platform. Only users signed in with a verified PacketPulse account may send a message to Community Admin through PacketPulse itself, subject to anti-abuse controls. Unauthenticated public visitors cannot send in-platform messages; they may use the published official email contact:
+**RMP-04 — Resolved:** The identity/designation of Community Admins must be visible to everyone on the platform. Only users signed in with a verified PacketPulse account may send a message to Community Admin through PacketPulse itself, subject to anti-abuse controls. Unauthenticated public visitors cannot send in-platform messages; they may use the published official email contact:
 
 **packetpulse@outlook.com**
 

@@ -207,4 +207,4 @@ Community Admin controls access to this workspace. Selected Admins may be grante
 - Keep Member self-declaration, assessment evidence, verified skill, certification, employment evidence and community contribution distinct.
 - Do not claim implementation, verification, publication, fulfilment or export success without system evidence.
 
-**Follow-on specification:** Create a complete Role × Module × Permission matrix defining who may view, create, edit, approve, publish, assign, suspend, export and administer each module and data category.
+**Detailed permission specification:** See [Role × Module × Permission Matrix](../governance/role-module-permission-matrix.md). Open decisions in that matrix remain unresolved until explicitly confirmed.

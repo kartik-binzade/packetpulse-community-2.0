@@ -127,11 +127,15 @@ For Volunteer / Moderator, initial volunteer approval does not automatically gra
 ### 5. Candidate discovery and profile access
 
 - HR searches only after the HR account and relevant candidate-search permission are approved.
+- Each Member may maintain one structured Recruiter-Ready Profile and enter standard hiring details once rather than answering the same screening questions repeatedly.
+- The Member controls discoverability through one **Open to recruiters** setting. When enabled, approved HR / Recruiter users with the relevant candidate-search permission can view the standard recruiter profile. The profile is not public and is not visible to other Members through recruiter visibility.
+- Recruiter profile fields include professional identity (name, LinkedIn, resume/CV, current or most recent designation/employer); total and relevant experience and employment history; technical skills, education and certifications; current/last CTC and expected CTC (fixed/variable split where provided); notice period, serving-notice status, last working day and earliest joining date; current city/region, preferred locations, relocation and work-mode preferences; preferred role/employment type; and candidate email/mobile/WhatsApp.
+- Members may leave fields blank, update them or turn recruiter visibility off. Exact residential address, date of birth, government identity numbers/documents and alternate personal contacts are excluded from the standard recruiter profile and not disclosed by default.
 - Filters include role, technology, vendor/platform, experience range, current/preferred location, certifications and assessment outcomes.
 - HR can filter for candidates who passed all specified required-skill assessments, where assessment criteria and evidence support that condition.
 - Search results must distinguish self-declared skills from assessment evidence and verified skills.
-- Profile and resume access is restricted to eligible Members whose recruiter visibility/consent and access settings permit the specific disclosure. Contact information is not automatically exposed.
-- Candidate views and sensitive profile access should be traceable.
+- HR may view the standard recruiter profile only for recruiter-visible Members and only within the HR user's approved organisation, candidate-search permissions and permitted purpose.
+- Candidate views and sensitive profile access must be traceable.
 
 ### 6. Community Admin contact
 

@@ -239,7 +239,6 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ### Proposed defaults in this first matrix
 - Provide a public Community Admin contact entry point for visitors, with spam controls and a reviewable inbox.
 - Use deny-by-default permissions and assigned record/data scopes.
-- Content ownership is limited to Admins within assigned scope and Community Admin globally; all publication, removal and modification requires prior Community Admin approval.
 - Do not disclose private contact details, home location or alternate contact to HR by default.
 - Keep Volunteer moderation scoped and reversible where possible.
 - Log sensitive exports; never export authentication secrets.

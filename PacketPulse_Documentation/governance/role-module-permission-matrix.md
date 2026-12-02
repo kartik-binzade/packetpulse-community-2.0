@@ -47,7 +47,7 @@ Example: `V/C/U — S` means view, create and update only within assigned scope.
 | Member — Pending | Complete application, monitor status and access public content only | Email verified; approval pending |
 | Member — Approved | Learn, practise, demonstrate skills, contribute and explore career opportunities | Member approval completed |
 | HR / Recruiter | Manage IT-domain vacancies and discover eligible candidates | Community Admin approval of HR user and relevant organisation; explicit recruitment grant |
-| Mentor / Instructor | Provide assigned mentoring, technical guidance and instruction | One combined role; requires more than two years' experience; not available at initial registration; an eligible Member may request it or Community Admin may assign it; Community Admin approves the grant and scope |
+| Mentor / Instructor | Provide assigned mentoring, technical guidance and instruction | One combined role; requires more than two years' experience; initial evidence is LinkedIn profile plus professional experience details; not available at initial registration; an eligible Member may request it or Community Admin may assign it; Community Admin makes the final eligibility decision and approves the grant and scope |
 | Volunteer / Moderator | Support assigned community operations and moderation | Explicit role and assigned spaces/tasks |
 | Admin | Perform selected user, content and operational management delegated by Community Admin | Community Admin initially enables each selected module/action/data scope; once granted, Admin performs those operations without case-by-case Community Admin approval; remains a normal Admin, not Community Admin |
 | Community Admin / SuperAdmin | Govern and operate the entire platform; platform-wide owner of users, content, permissions and operations | Highest platform authority; may act directly without anyone's approval and may initially delegate selected management permissions to up to two normal Admins |
@@ -55,6 +55,8 @@ Example: `V/C/U — S` means view, create and update only within assigned scope.
 Fresher and Experienced are Member tracks/profile contexts, not separate RBAC roles. A user must not receive elevated permissions simply by selecting a Member track or entering a job title. Mentor and Instructor are one combined role, **Mentor / Instructor**; there is no separate Instructor role or Instructor / Content Owner role. Content ownership is held by Admins within their assigned scope and by Community Admin globally.
 
 ## 3. Account-state access gates
+
+Member approval is an intentional admission safeguard: it protects community quality by screening spam accounts and applications that do not appear aligned with the engineering-community purpose.
 
 | Account state | Permitted access | Not permitted |
 |---|---|---|
@@ -114,7 +116,7 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Whether the
 - HR sees candidate information only as allowed by recruiter visibility, consent and the specific HR grant.
 - Mentor / Instructor role holders and Moderators receive only the profile fields needed for assigned work.
 - HR, Admin, Mentor / Instructor and Volunteer/Moderator role grants require explicit Community Admin approval and defined scope. HR approval includes relevant organisation details/verification and explicit recruitment module grants.
-- Mentor and Instructor are one combined role. Mentor / Instructor is not an initial registration option: public registration creates a Member account. A Member with more than two years of experience may request the role, and Community Admin may also assign it proactively. Community Admin approves the role grant and explicit learner/session scope. The evidence method for verifying experience, and the eligibility/onboarding rules for Volunteer / Moderator, remain open under RMP-03.
+- Mentor and Instructor are one combined role. Mentor / Instructor is not an initial registration option: public registration creates a Member account. A Member with more than two years of experience may request the role, and Community Admin may also assign it proactively. Community Admin approves the role grant and explicit learner/session scope. LinkedIn profile plus professional experience details are the initial evidence for the more-than-two-years requirement; Community Admin makes the final eligibility decision and approves the role grant and explicit learner/session scope. Volunteer / Moderator eligibility and onboarding remain open under RMP-03.
 
 ### 5.3 Learning, practice, assessment and skill evidence
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
@@ -225,7 +227,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - **RMP-01 — Resolved:** Community Admin is the authority for Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped, revocable by Community Admin and auditable. General Admin status does not include approval rights, and delegated Admins cannot sub-delegate this permission.
 - **RMP-02 — Resolved:** One account may hold multiple roles simultaneously. Each additional role requires a user request or explicit assignment, Community Admin review and approval, and a separate, scoped, auditable role grant. Existing permissions remain unchanged until approval; active role grants do not create automatic global access.
 - Mentor and Instructor are one combined role: **Mentor / Instructor**. No separate Instructor or Instructor / Content Owner role exists.
-- **RMP-03 — Partially resolved:** Mentor / Instructor requires more than two years of experience and is not selectable at initial registration. An eligible Member may request the role, or Community Admin may assign it proactively; Community Admin approves the grant and explicit scope. The verification evidence for experience and Volunteer / Moderator eligibility/onboarding remain open.
+- **RMP-03 — Partially resolved:** Mentor / Instructor requires more than two years of experience and is not selectable at initial registration. An eligible Member may request the role, or Community Admin may assign it proactively; Community Admin approves the grant and explicit scope. LinkedIn profile plus professional experience details are the initial evidence for Mentor / Instructor experience; Community Admin makes the final eligibility decision. Volunteer / Moderator eligibility and onboarding remain open.
 - **RMP-08 — Resolved (revised):** Community Admin directly manages all platform content without approval from anyone. Community Admin may grant normal Admins selected content-management actions for defined scopes; after the grant, those Admins act without per-action Community Admin approval. Content ownership and management permissions remain limited to their granted scope.
 - **RMP-14 — Resolved (revised):** Community Admin is the highest authority and never needs another person's approval. Community Admin may initially delegate selected user-management, content-management and operational actions to up to two normal Admins. The initial delegation is the authorisation; actions within the grant do not need further approval. Admins remain normal Admins and cannot exceed or sub-delegate their grant.
 - Member approval is mandatory before full protected-module access.
@@ -254,7 +256,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
 
-| RMP-03 | What evidence will verify the more-than-two-years' experience requirement for Mentor / Instructor, and what eligibility/onboarding procedure applies to Volunteer / Moderator? | Community Admin approval and explicit scope grants; define acceptable experience evidence and Volunteer / Moderator eligibility, onboarding and renewal/revocation steps |
+| RMP-03 | What eligibility and onboarding procedure should apply to Volunteer / Moderator? | Community Admin approval and explicit scope grants; define Volunteer / Moderator eligibility, onboarding and renewal/revocation steps |
 | RMP-04 | Can an unauthenticated visitor send an in-platform message to Community Admin? | Public contact entry point with abuse controls; confirm sender-authentication policy |
 | RMP-05 | Which exact profile fields can HR see, and which require separate Member consent? | No private contact/home-location/alternate-number disclosure by default |
 | RMP-06 | Which Admin grants are delegable, and can an Admin sub-delegate? | Community Admin delegates; Admin cannot sub-delegate by default |

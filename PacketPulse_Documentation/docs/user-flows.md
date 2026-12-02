@@ -126,7 +126,7 @@ For Volunteer / Moderator, initial volunteer approval does not automatically gra
 
 ### 5. Candidate discovery and profile access
 
-- HR searches only after the HR account and relevant candidate-search permission are approved.
+- **RMP-05 — Resolved:** HR searches only after the HR account and relevant candidate-search permission are approved. A Member's Recruiter-Ready Profile is discoverable only when the Member has enabled **Open to recruiters**.
 - Each Member may maintain one structured Recruiter-Ready Profile and enter standard hiring details once rather than answering the same screening questions repeatedly.
 - The Member controls discoverability through one **Open to recruiters** setting. When enabled, approved HR / Recruiter users with the relevant candidate-search permission can view the standard recruiter profile. The profile is not public and is not visible to other Members through recruiter visibility.
 - Recruiter profile fields include professional identity (name, LinkedIn, resume/CV, current or most recent designation/employer); total and relevant experience and employment history; technical skills, education and certifications; current/last CTC and expected CTC (fixed/variable split where provided); notice period, serving-notice status, last working day and earliest joining date; current city/region, preferred locations, relocation and work-mode preferences; preferred role/employment type; and candidate email/mobile/WhatsApp.

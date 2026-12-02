@@ -75,3 +75,136 @@ Prefer useful return, maintained resources, learning/practice completion, questi
 ## Historical items that must not be treated as current
 
 Prior dated cost, schedule, server/licence, visual identity, palette and prototype statements are historical unless re-verified and explicitly re-adopted. The 28 November v8.0 export is a dated baseline. The 29 November Laws instruction supersedes prior visual lock/finalization language.
+
+
+## Owner-confirmed scope additions — 2 December 2026
+
+**Status:** Owner-confirmed product requirements. Detailed role/module permissions, field-level access, acceptance criteria and implementation design remain to be specified. This section records scope; it is not evidence that the capabilities are implemented.
+
+### 1. Platform roles and role assignment
+
+PacketPulse supports these user roles and responsibilities:
+
+- **Community Member:** uses learning, practice, assessments, professional profile, community and career features according to approval and permissions.
+- **HR / Recruiter:** manages IT-domain job descriptions and uses authorised candidate discovery and recruitment workflows.
+- **Mentor:** supports members through mentoring and technical guidance.
+- **Instructor / Content Owner:** creates, reviews and maintains learning content, courses, notes and labs within assigned permissions.
+- **Volunteer / Moderator:** supports assigned community operations, moderation and activities.
+- **Admin:** performs delegated platform or operational responsibilities within assigned module and data scope.
+- **Community Admin / SuperAdmin:** holds the highest platform-governance authority.
+
+One account may hold multiple roles. Fresher and Experienced remain Member tracks/profile contexts, not independent RBAC roles. Additional roles must be explicitly assigned; a Member does not automatically receive Mentor, Instructor, HR or Admin privileges.
+
+HR and Admin access requires Community Admin approval, including assignment of the role and permitted module scope. Volunteer/Moderator access is also assigned and bounded by explicit permissions. Mentor and Instructor/Content Owner permissions must be granted explicitly; their detailed eligibility and approval workflow will be specified in the role-permission model.
+
+### 2. Approval and module-access policy
+
+- A newly registered Member must complete the required Member profile and submit it for Community Admin approval before receiving full protected-module access.
+- While approval is pending, the Member may access only content explicitly published as public: public blogs, public technical notes and public resources.
+- Pending Members cannot use protected Member modules, including community participation, practice, assessments, recruitment-facing features or other restricted modules.
+- Public-content access does not constitute account approval or grant any protected permission.
+- Once approved, the Member receives the applicable Member modules, subject to role permissions and platform/module availability.
+- HR users and Admin users must be approved by Community Admin before receiving their respective modules. HR approval includes the relevant user/organisation details and an explicit module-access assignment.
+- Rejected, suspended, deactivated and information-required states must be handled distinctly, with appropriate explanation and recovery or review paths.
+
+This policy supersedes any earlier broad assumption that skippable onboarding should itself grant community access while approval is pending. Personalisation steps may remain skippable where appropriate, but required profile information and approval cannot be bypassed to access protected modules.
+
+### 3. Member profile and skill evidence
+
+The Member profile must support, at minimum:
+
+- Full name and verified email address.
+- Primary contact number and optional alternate contact number.
+- Resume/CV.
+- Current location, home location and preferred work locations.
+- LinkedIn profile URL.
+- Self-declared/claimed technical skills.
+- Relevant professional details needed for the Member track and career context.
+
+Claimed skills must remain self-declared until supported by the relevant assessment or other approved evidence. Assessment attempts and results must be recorded. A skill badge or verified-skill status may be awarded only when the defined passing criteria are met and a supporting evidence record exists. Resume contents, contact details, location and other personal information must be disclosed to recruiters only through approved, permissioned and consent-aware workflows.
+
+### 4. Learning, practice and assessment journey
+
+The learning pathway is:
+
+**Learn concepts → Practice → Assessment → Evidence / Badge → Career readiness.**
+
+A beginner must learn the relevant concepts before entering the associated practice path. A Member who already knows the subject may skip the concept-learning material and proceed to practice. Skipping learning content does not bypass required assessment criteria for a badge or verified-skill claim. Passing criteria, assessment integrity, retakes and badge validity must be defined per assessment.
+
+### 5. IT-only recruitment scope
+
+HR / Recruiter users may create and publish job descriptions only for the IT domain aligned with PacketPulse audiences, including areas such as networking, network operations/support, security, firewall, desktop/IT support, systems, infrastructure and related technical operations.
+
+Software and application-development vacancies are outside the intended recruitment scope and must not be accepted for publication. The supported IT role taxonomy and edge cases will be maintained as product scope evolves.
+
+### 6. Job-description creation and lifecycle
+
+- HR may enter a raw/pasted job description. PacketPulse should automatically structure and format it into standard JD fields.
+- Automated extraction must not invent missing details. HR must review, correct and confirm the structured JD before publication.
+- Structured fields should support role/designation, responsibilities, required/preferred skills, technology/vendor, experience range, location, work mode, employment type and requirement deadline where applicable.
+- HR may publish and share the PacketPulse JD through WhatsApp and other social platforms. Shared links must resolve to the canonical JD page on PacketPulse; the external post is a discovery route, not a separate application/data source.
+- HR must be able to update the vacancy status, indicate whether the requirement has been fulfilled, and set or revise its deadline.
+- A vacancy may be paused, fulfilled, closed, cancelled or allowed to expire.
+- When a similar opening returns, HR may reopen or republish it with modified requirements. Preserve the previous JD version and its history; do not silently overwrite the historical requirement.
+
+### 7. Recruiter candidate discovery
+
+Authorised HR users must be able to discover eligible Members through profile and resume search/filtering, including combinations of:
+
+- Role/designation and relevant job category.
+- Technical skills, technology and vendor/platform.
+- Years-of-experience range.
+- Current/preferred location.
+- Certification and other relevant professional criteria.
+- Assessment status/results for required skills.
+
+Recruiters must be able to identify Members who have passed the assessments relevant to the required skills of a vacancy, rather than relying only on self-declared CV/profile keywords. Access to recruiter-visible profiles, resumes and contact information remains subject to Member visibility choices, consent and the specific permission granted to the HR user.
+
+### 8. Community Admin authority and platform governance
+
+Community Admin / SuperAdmin is the highest platform authority and must be able to govern and manage the platform as a whole, including:
+
+- Users, accounts, approvals, roles and module permissions.
+- Content and community operations.
+- Platform analytics and activity reporting.
+- Feature/module availability and configuration.
+- Administrative access delegation.
+- Individual-record and batch data exports, including the available detail fields within the exporter's authorised scope.
+
+Admins may receive delegated access to specific operational or platform modules, but do not automatically inherit global SuperAdmin authority. Sensitive actions and exports must be auditable, permission-controlled and traceable.
+
+Admins must be able to identify the most active users within their authorised analytics scope. Activity reporting should distinguish useful participation and outcomes (such as learning, assessments and helpful contributions) from raw clicks or posting volume.
+
+### 9. Community Admin identity and contact
+
+The identity/designation of Community Admins must be visible to everyone on the platform. Users must be able to send a message to Community Admin through PacketPulse itself. The official email contact must also be shown:
+
+**packetpulse@outlook.com**
+
+In-platform messaging requires an authenticated account and appropriate abuse controls. The public contact identity must not expose private personal contact details.
+
+### 10. Community Operations Centre
+
+Community Admin must have an additional operational workspace for managing the internal work of the community and its team. It includes, at minimum:
+
+- Internal team, volunteers, responsibilities and contact records.
+- Internal resources and operational records.
+- Content planning and scheduling.
+- Sessions, mentoring, training, webinars and events.
+- Finance records and operational finance management.
+- Internal notes, meeting records and documentation.
+- Blogs, notes and other community content operations.
+- Internal tasks, ownership, deadlines and coordination.
+
+Community Admin controls access to this workspace. Selected Admins may be granted delegated access to specific modules or records where required; this is not a default permission for every Admin. Internal contacts, notes, finance and schedules are private by default and must have explicit access boundaries.
+
+### 11. Governance, privacy and auditability
+
+- Apply least-privilege access by role, module and sensitive data scope.
+- Record who approved or changed an account, role, permission, module, JD, content item or operational record.
+- Maintain auditable history for sensitive changes, deletion/deactivation and data exports.
+- Provide individual and batch exports only within the requester's authorised scope; protect personal, recruitment and finance data.
+- Keep Member self-declaration, assessment evidence, verified skill, certification, employment evidence and community contribution distinct.
+- Do not claim implementation, verification, publication, fulfilment or export success without system evidence.
+
+**Follow-on specification:** Create a complete Role × Module × Permission matrix defining who may view, create, edit, approve, publish, assign, suspend, export and administer each module and data category.

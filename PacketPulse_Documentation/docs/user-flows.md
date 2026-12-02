@@ -44,3 +44,78 @@ Start every flow mobile-first, then scale. Validate touch, keyboard/focus, scree
 
 ## 9. Acceptance boundary
 Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/states, truthful status, privacy-safe permissions, recovery, nested-context behavior, responsive/a11y validation and actual app evidence. Changes to product policy, privacy, permissions, security or consequential expectations require owner approval.
+
+
+## Owner-confirmed workflow additions — 2 December 2026
+
+**Status:** Owner-confirmed workflow requirements. Detailed screen IDs, permission matrix, field-level access and acceptance tests remain to be specified. These workflows are product requirements, not implementation evidence.
+
+### 1. Member registration, profile submission and approval
+
+1. Visitor registers and verifies the email address.
+2. User enters the Community Member journey and completes the required profile/application information: name, email, contact number and optional alternate number, resume, current/home/preferred locations, LinkedIn URL and claimed technical skills, plus other required professional details.
+3. User submits the profile for Community Admin review.
+4. Account enters **Pending Approval**. The interface explains what remains restricted and how the user will be notified.
+5. While pending, the user can read only content explicitly marked public: public blogs, public technical notes and public resources. Protected Member modules—including community participation, practice, assessments and recruitment features—remain inaccessible.
+6. Community Admin reviews the application and chooses an appropriate outcome: approve, reject, request more information or apply a separate restriction/suspension decision.
+7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor, Instructor, Admin or SuperAdmin permissions automatically.
+
+Required application fields cannot be bypassed to gain protected access. Optional personalisation may remain editable or skippable, but skipping it does not bypass the approval gate. The pending-public-content rule supersedes any prior assumption that a Member may participate in community features before approval.
+
+### 2. Account and role approval
+
+- HR / Recruiter and Admin applications require Community Admin approval.
+- HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
+- Admin review records the operational role and delegated modules/data scope.
+- Volunteer/Moderator and Mentor/Instructor permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone.
+- One account may hold multiple approved roles. Role addition or revocation must preserve a traceable permission history.
+- The account state and module permissions must be separate: an approved account does not imply access to every module.
+
+### 3. HR vacancy workflow
+
+1. Approved HR user opens recruitment/JD management.
+2. HR pastes or enters raw JD text.
+3. PacketPulse extracts and auto-formats the text into structured JD fields. Unknown or missing details remain blank/flagged; the system must not invent requirements.
+4. HR reviews, edits and confirms the structured content.
+5. The system validates that the vacancy is within the approved IT recruitment scope. Software/application-development vacancies are not publishable.
+6. HR sets an optional or required deadline as applicable and publishes the JD.
+7. The JD is shared externally through WhatsApp or other social channels using its canonical PacketPulse URL.
+8. HR can edit the active vacancy and update status, deadline and fulfilment outcome.
+9. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy accordingly.
+10. If the requirement returns, HR may reopen/republish a revised version linked to the prior JD. Preserve the earlier version and its status/history.
+
+### 4. Candidate discovery and profile access
+
+- HR searches only after the HR account and relevant candidate-search permission are approved.
+- Filters include role, technology, vendor/platform, experience range, current/preferred location, certifications and assessment outcomes.
+- HR can filter for candidates who passed all specified required-skill assessments, where assessment criteria and evidence support that condition.
+- Search results must distinguish self-declared skills from assessment evidence and verified skills.
+- Profile and resume access is restricted to eligible Members whose recruiter visibility/consent and access settings permit the specific disclosure. Contact information is not automatically exposed.
+- Candidate views and sensitive profile access should be traceable.
+
+### 5. Community Admin contact
+
+- A public-facing location on PacketPulse identifies the Community Admin role/identity so users can see who holds that responsibility.
+- Users can send an in-platform message for requests or feedback. The sender must be authenticated; message submission, delivery and failure states must be clear.
+- Also display the official contact email: **packetpulse@outlook.com**.
+- Public identification must not reveal private personal contact details. Messaging needs spam/abuse safeguards and a reviewable operational inbox.
+
+### 6. Community Operations Centre
+
+Community Admin has access to a dedicated operational workspace for internal team and community work. Its workflows cover internal contacts/team records, resources, content planning and scheduling, sessions/events, finance, internal notes/meeting records, blogs and other content operations, and internal tasks/coordination.
+
+Community Admin can delegate access to selected Admins by module and record scope. Delegated Admins must not gain global SuperAdmin access. Internal operational information is private by default; finance and personal/contact records require particularly restrictive access.
+
+### 7. SuperAdmin control, analytics and exports
+
+- Community Admin can manage users, roles, module/feature availability, content, analytics and Community Operations Centre access across the platform.
+- Admins can view user-activity analytics within their authorised scope, including lists of most active users.
+- Activity measures should show meaningful usage and contributions, not just raw clicks or post counts.
+- Authorised administrators can export an individual record or a filtered batch, including available detail fields within their permission scope.
+- Exports must identify the requester, time, filters/records and data categories exported. Sensitive export access must be permission-controlled and auditable.
+
+### 8. Cross-workflow acceptance requirements
+
+Every approval, recruiter, operational and administrative workflow must define entry conditions, role/module permissions, data visibility, validation, loading/empty/success/error states, notification, cancellation/recovery, audit history and responsive/accessibility behaviour. Never show an account as approved, a skill as verified, a JD as fulfilled, a message as delivered or an export as complete until the relevant system action confirms it.
+
+**Follow-on specification:** Build the Role × Module × Permission matrix and map each workflow to screen/route IDs, data fields, state transitions, audit events and acceptance tests.

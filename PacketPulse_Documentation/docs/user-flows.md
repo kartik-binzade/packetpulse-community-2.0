@@ -126,7 +126,7 @@ For Volunteer / Moderator, initial volunteer approval does not automatically gra
 11. HR may request a change to published JD content or removal. Community Admin or a suitably delegated Admin performs the content action. HR separately manages deadline and operational vacancy lifecycle metadata (fulfilment, pause, closure, cancellation and expiry) within its approved scope; these metadata updates do not change JD content or publish/unpublish/remove the JD.
 12. If the requirement is fulfilled, withdrawn, paused or expired, HR updates the vacancy's operational status and preserves status history. If the requirement returns, HR may request reopening/republishing with revised requirements; Community Admin or a suitably delegated Admin performs content changes and publication, preserving the previous JD version and history.
 13. Enforce contact-detail visibility server-side: public and Pending Member requests return only the redacted JD representation; Approved Member requests may receive the JD's HR/recruiter contact fields. Do not rely on CSS or client-side hiding. Keep direct contact details out of public page source, unauthenticated API responses, metadata and caches.
-13. Contact-detail visibility is enforced server-side: public and Pending Member requests return the redacted JD representation; Approved Member requests may receive the JD's HR/recruiter contact fields. Do not rely on CSS or client-side hiding to protect contact details. Keep direct contact details out of public metadata, page source, API responses and unauthenticated caches.
+
 
 ### 5. Candidate discovery and profile access
 

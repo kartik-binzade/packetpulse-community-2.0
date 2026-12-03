@@ -70,7 +70,7 @@ Example subject taxonomy: networking fundamentals; WAN/routing/VPN/SD-WAN; secur
 
 A shared vacancy should verify its source/employer and application route, and state role, skills, experience, location, work mode, employment type and deadline where known. Cite the source, remove unnecessary personal data, close stale listings and never imply placement guarantees.
 
-Do not publish CVs, contact details, screenshots, DOB, employer information or other personal information without appropriate permission and a product-supported reason.
+Do not publish CVs, screenshots, DOB, employer information or other personal information without appropriate permission and a product-supported reason. HR/recruiter email addresses and phone/mobile/WhatsApp details included in a JD are not public: show them only to Approved Members under the resolved RMP-13 access rule.
 
 ## Product governance
 
@@ -173,6 +173,7 @@ Pure software/application-development vacancies remain outside the intended recr
 - Automated extraction must not invent missing details. HR must review, correct and confirm the structured JD before publication.
 - Structured JD fields should capture a primary IT job family for consistent discovery/filtering, the exact role/designation title (free text), and optional specialization and seniority/level (for example L1/L2, Senior or Lead), alongside responsibilities, required/preferred skills, technology/vendor, experience range, location, work mode, employment type and requirement deadline where applicable.
 - HR may prepare and manage its organisation's JD records within the HR grant. HR submits JD content publication, modification and removal to Community Admin unless the same account separately holds an explicit Admin content-management grant for that JD scope. Community Admin may act directly or delegate the relevant JD content actions to an Admin; once delegated, the Admin performs those operations without case-by-case Community Admin approval. Shared links must resolve to the canonical JD page on PacketPulse; the external post is a discovery route, not a separate application/data source.
+- **RMP-13 — Resolved: Published JD visibility and contact privacy.** Published JD pages are publicly readable through the canonical PacketPulse URL. Unauthenticated visitors and Pending Members see a public-safe version with HR/recruiter email addresses and phone/mobile/WhatsApp contact details redacted. Only Approved Members can view those contact details and apply to the vacancy. HR must review and confirm the structured JD before publication; PacketPulse must not publish raw pasted JD text directly. Contact details must be removed from the public representation and protected by server-side access checks, not merely hidden visually. Preserve the approved contact details in the authorised JD record so they are available to Approved Members.
 - HR may update separate operational vacancy metadata: status, fulfilment state and deadline. HR may pause, fulfil, close, cancel or allow a vacancy to expire within its approved recruitment scope. These operational lifecycle updates do not change JD content or publish/unpublish/remove the JD.
 - When a similar opening returns, HR may reopen or republish it with modified requirements. Preserve the previous JD version and its history; do not silently overwrite the historical requirement.
 

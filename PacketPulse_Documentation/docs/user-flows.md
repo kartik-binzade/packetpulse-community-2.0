@@ -152,7 +152,7 @@ Community Admin has access to a dedicated operational workspace for internal tea
 
 Community Admin can delegate access to selected Admins by module, action and record scope. At most two normal Admins may hold selected delegated management permissions at a time. Delegated Admins must not gain global SuperAdmin access. Internal operational information is private by default; finance, internal notes and sensitive personal/contact records require separate explicit inclusion in a grant.
 
-#### Finance dashboard and transaction-record workflows — RMP-12
+#### Finance dashboard and transaction-record workflows — RMP-12 (OPEN — partially resolved; developer review pending)
 
 **Access and delegation**
 1. Community Admin opens the Finance area with full finance-management access.
@@ -175,6 +175,8 @@ Community Admin can delegate access to selected Admins by module, action and rec
 
 **System boundary**
 PacketPulse records and reports transactions and integrates with a payment gateway to verify platform-collected payments automatically; the gateway executes payment processing and settlement. PacketPulse does not hold funds or provide a wallet. External transactions made outside PacketPulse remain manually recorded by Community Admin unless a separate supported integration is approved. Static/direct transfers outside a supported gateway/bank confirmation source must not be marked automatically verified. Invoice/receipt generation for applicable income and email delivery to the payer plus packetpulse@outlook.com are included; all expense invoice documents must also be sent/forwarded to packetpulse@outlook.com. Budgets, reimbursements, refunds/chargebacks, exact invoice/tax fields and accounting/tax reporting remain separate decisions.
+
+**RMP-12 status — OPEN (partially resolved):** The high-level requirements above are recorded, but the payment gateway provider and remaining technical/operational decisions are deferred until reviewed with the developer. No provider, provider-specific integration architecture, cost, direct-transfer reconciliation method, invoice/tax implementation, refund/chargeback workflow, budget or reimbursement workflow is selected or approved. Developer recommendations must return to Community Admin for an explicit owner decision before implementation.
 
 
 ### 8. SuperAdmin control, analytics and exports

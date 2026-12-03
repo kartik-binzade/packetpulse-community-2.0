@@ -152,6 +152,31 @@ Community Admin has access to a dedicated operational workspace for internal tea
 
 Community Admin can delegate access to selected Admins by module, action and record scope. At most two normal Admins may hold selected delegated management permissions at a time. Delegated Admins must not gain global SuperAdmin access. Internal operational information is private by default; finance, internal notes and sensitive personal/contact records require separate explicit inclusion in a grant.
 
+#### Finance dashboard and transaction-record workflows — RMP-12
+
+**Access and delegation**
+1. Community Admin opens the Finance area with full finance-management access.
+2. Finance is private by default. Community Admin may grant a named normal Admin read-only access to the Finance dashboard through the explicit `finance.dashboard.view` permission.
+3. The delegated Admin may view only the dashboard scope stated in the grant. The permission does not allow transaction creation, editing, deletion, verification, reconciliation, refunds, exports or changes to payment instructions.
+4. Community Admin may revoke or change the grant. The grant and finance-dashboard access are audit logged.
+
+**PacketPulse service-fee payment**
+1. The Member selects a paid PacketPulse service or activity and sees the amount, service/purpose and the applicable payment instructions configured by Community Admin.
+2. Payment instructions may provide a UPI ID, UPI QR code or bank-transfer/account details. The Member completes the transfer through their UPI/banking application or bank; the transfer itself occurs outside PacketPulse.
+3. PacketPulse records the payment attempt and the Member's submitted reference (such as UPI transaction reference/UTR or bank reference), with the actual amount, service/purpose, transaction date/time and current status.
+4. The payment must remain pending/unconfirmed until receipt is verified against the actual incoming payment. A submitted reference or screenshot alone is not proof of settlement. The exact verification actor and workflow remain an open owner decision.
+5. Once confirmed, the platform-collected fee is reflected in the Finance ledger at the actual received amount and is linked to the relevant Member and service. The same payment must not be entered again as a separate manual transaction.
+
+**External transaction recording**
+1. Community Admin manually enters income or expense transactions made outside PacketPulse, such as lab-session receipts or related operational costs.
+2. The entry records the actual transaction date/time separately from the date/time it was entered into PacketPulse, plus amount/currency, purpose/service/event, counterparty or related Member where applicable, payment method/reference, status and supporting document where available.
+3. The record identifies itself as a manually recorded external transaction so it can be distinguished from platform-collected user fees.
+4. Creation, edits and status changes retain actor and timestamp history.
+
+**System boundary**
+PacketPulse records and reports transactions; it does not execute UPI/bank transfers, hold funds, provide a wallet, process payments through a gateway or automatically reconcile bank/UPI statements under this initial scope. Do not mark a payment received until confirmed. Budgets, reimbursements, formal invoice generation, refund/chargeback handling and accounting/tax reporting remain separate decisions.
+
+
 ### 8. SuperAdmin control, analytics and exports
 
 - Community Admin can directly manage users, roles, module/feature availability, content, analytics and Community Operations Centre access across the platform without approval from anyone.

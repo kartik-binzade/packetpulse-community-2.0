@@ -215,7 +215,7 @@ Admins may receive Community Operations Centre access only through an explicit g
 - Mentor / Instructor role holders: assigned teaching/mentoring measures only when granted.
 - Moderator: assigned operational measures only when granted.
 - Member: own progress and evidence.
-- "Most active users" must be measured over a defined period and distinguish meaningful learning, assessment completion and helpful contribution from raw clicks or posting volume.
+- **RMP-11 — Partially resolved:** Use one **21-day rolling activity window** to identify recent, meaningful Member participation, reflecting that much of the community consists of working professionals who may have limited time for learning and practice. Community Admin receives a **real-time, platform-wide activity view** that updates as qualifying events are recorded; the technical freshness/latency target remains to be specified during implementation. Measure outcomes and useful participation—learning milestones, practical lab progress/completion, assessment activity and helpful technical contributions—rather than logins, raw clicks, time spent or post volume. Do not create a single composite score or public leaderboard under this decision. Exact qualifying event definitions, evidence/quality rules and any category weighting remain open. Normal Admin analytics, if delegated, stay limited to the explicitly granted scope and do not inherit Community Admin's global view.
 
 ### 5.12 Exports
 - **Community Admin:** may export any platform record and every available detail field across all modules and data categories, including sensitive personal, recruitment, finance and operational records. This authority has no internal role-, module-, organisation-, candidate- or record-scope restriction. It is an export authority, not permission to publish or disclose the exported data externally. Applicable legal obligations and secure handling still apply.
@@ -279,7 +279,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | RMP-09 | Which role-specific fields are mandatory at registration and later profile completion? | Keep the confirmed initial fields and verification gates; resume verification is not required; if parsing is used, the Member reviews extracted fields before submission; Admin reviews all profile details and cross-checks professional details against LinkedIn where visible |
 
-| RMP-11 | Which activity events define "most active" and over what periods? | Multiple meaningful measures; avoid a single raw-click ranking |
+| RMP-11 | Which exact events, evidence/quality rules and category weights should define meaningful activity? | Confirmed: 21-day rolling window; Community Admin gets a real-time platform-wide activity view; focus on learning, practical lab progress, assessments and helpful technical contributions; do not use raw clicks, login/time-spent totals, post volume, a single composite score or a public leaderboard. Exact qualifying events and weighting remain open |
 | RMP-12 | Which finance workflows are in scope: tracking, approvals, budgets, reimbursements, invoices or payments? | Internal finance records until process/authority is specified |
 | RMP-13 | Are published JD detail pages readable to unauthenticated visitors and pending Members, or should the shared PacketPulse link require sign-in/approved Member access? | Keep the canonical PacketPulse URL; do not grant pending Members JD access by assumption; decide public preview vs approved-member gate |
 

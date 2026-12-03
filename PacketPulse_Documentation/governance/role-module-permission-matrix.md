@@ -43,9 +43,9 @@ Example: `V/C/U — S` means view, create and update only within assigned scope.
 
 | Role / context | Primary responsibility | Access condition |
 |---|---|---|
-| Public visitor | Discover public content, public vacancy pages and Community Admin contact | No account required for public content |
-| Member — Pending | Complete application, monitor status and access public content only | Email verified; approval pending |
-| Member — Approved | Learn, practise, demonstrate skills, contribute and explore career opportunities | Member approval completed |
+| Public visitor | Discover public content, published vacancy pages with recruiter contact details redacted, and Community Admin contact | No account required for public content |
+| Member — Pending | Complete application, monitor status, and access public content plus published JDs with recruiter contact details redacted; cannot apply | Email/phone verified; approval pending |
+| Member — Approved | Learn, practise, demonstrate skills, view published JDs including HR/recruiter contact details, apply to vacancies and contribute | Member approval completed |
 | HR / Recruiter | Manage IT-domain vacancies and discover eligible candidates | Community Admin approval of HR user and relevant organisation; explicit recruitment grant |
 | Mentor / Instructor | Provide assigned mentoring, technical guidance and instruction | One combined role; requires more than two years' experience; initial evidence is LinkedIn profile plus professional experience details; not available at initial registration; an eligible Member may request it or Community Admin may assign it; Community Admin makes the final eligibility decision and approves the grant and scope |
 | Volunteer / Moderator | Support assigned community operations and moderation | Only an Approved Member may request or be nominated; candidate demonstrates constructive participation, good conduct, reliability and willingness to help; no fixed minimum membership period; Community Admin makes the final decision and grants defined scope; start with limited volunteer duties, with moderation actions added only after onboarding/review |
@@ -60,9 +60,9 @@ Member approval is an intentional admission safeguard: it protects community qua
 
 | Account state | Permitted access | Not permitted |
 |---|---|---|
-| Public visitor | Public blogs, public technical notes, public resources and Community Admin public identity/contact | Protected Member, recruiter, moderation, administration and internal operations modules |
-| Member — Pending | Own registration/application/status; public blogs, notes and resources; Community Admin contact | Protected community participation, practice, assessments, verified-skill features, candidate tools and internal modules |
-| Member — Approved | Member modules enabled for the account, subject to role and module permissions | HR, Mentor / Instructor, Moderator, Admin or SuperAdmin privileges unless separately assigned |
+| Public visitor | Public blogs, public technical notes, public resources, published JDs with HR/recruiter email and phone redacted, and Community Admin public identity/contact | Protected Member, recruiter, moderation, administration and internal operations modules; no JD contact details or application access |
+| Member — Pending | Own registration/application/status; public blogs, notes, resources and published JDs with HR/recruiter email and phone redacted; Community Admin contact | Protected community participation, practice, assessments, verified-skill features, candidate tools and internal modules; no JD contact details or application access until approved |
+| Member — Approved | Member modules enabled for the account, published JD pages including HR/recruiter contact details, and application access subject to vacancy rules | HR, Mentor / Instructor, Moderator, Admin or SuperAdmin privileges unless separately assigned |
 | HR — Pending | Application and status; public content | Recruitment dashboard, JD management, candidate search, resume access and recruiter exports |
 | HR — Approved | Explicitly assigned HR/recruitment modules and organisation-scoped records | Other organisations' private records, internal operations and global platform administration; HR role alone does not include Admin content-management permissions |
 | Admin — Pending | Application and status; public content | Admin dashboards, user administration and Community Operations Centre |

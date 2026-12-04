@@ -186,7 +186,7 @@ Emergency recovery authority belongs to the three configured founder identities 
 
 When an actual CA access or administrative-continuity issue requires recovery, **at least two of the three founder identities must jointly authorize it**. Because the three identities are controlled by three different people, the two approvals must come from two different people and be independently authenticated.
 
-Each participating founder must authenticate using **MFA or email OTP**. Access to an email inbox by itself must not count as two approvals, and one person or identity cannot be counted twice.
+Each participating founder must independently authenticate using an approved factor: **authenticator-app MFA or email OTP**. Authenticator-app MFA must support **Google Authenticator** and **Microsoft Authenticator**. Email inbox access alone is insufficient, and the same person or identity cannot be counted twice. Authenticator-app MFA is an additional verification option; it does not replace or bypass the requirement for two distinct founder approvals.
 
 Recovery is used only when an issue occurs; no additional routine recovery workflow is required. Recovery must be limited to restoring legitimate CA access or appointing an eligible replacement where necessary. Normal CA eligibility, appointment safeguards and the maximum of five active CAs remain applicable.
 

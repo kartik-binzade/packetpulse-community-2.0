@@ -1,0 +1,235 @@
+# PacketPulse 2.0 — RMP-09 Registration, Profile, Login & Account Recovery Specification
+
+**Document status:** Owner-confirmed baseline requirements; remaining role-specific and implementation parameters are listed in Section 11  
+**Owner decision date:** 4 December 2026  
+**Owner:** Community Admin / Product Owner  
+**Purpose:** Single source of truth for Member registration fields, Member profile completion, login, password recovery and the boundary between ordinary account recovery and privileged Community Admin recovery.
+
+> This document defines product requirements and a stable field-label/identifier contract. It is not evidence that the application has implemented or passed security validation. Do not create parallel copies of this specification in other documents; link to this file instead.
+
+## 1. Core decisions
+
+1. Member onboarding has two stages: **Stage 1 — Initial Account Registration** and **Stage 2 — Professional Profile Completion**.
+2. Public registration creates a Member account only. HR, Mentor / Instructor, Volunteer and Admin are separate role requests/appointments and must not be offered as initial public-registration roles.
+3. The required Member professional categories are exactly **Fresher** and **Experienced Professional**. They are profile categories, not RBAC roles.
+4. LinkedIn Profile URL is mandatory for both Freshers and Experienced Professionals.
+5. Separate email OTP and phone OTP verification are mandatory during initial registration.
+6. Member login uses the registered email address and password.
+7. For every non-Community-Admin account, Forgot Password offers recovery by OTP to either the registered, verified email address or registered, verified phone number.
+8. Community Admin accounts do not use the ordinary self-service password-recovery flow. Their emergency recovery follows the founder-controlled 2-of-3 procedure in the RMP-03 specification.
+9. A Member must submit the required Stage 2 profile and receive approval before protected Member modules are enabled. Successful registration, OTP verification or login does not itself grant protected access.
+
+## 2. Registration and account lifecycle
+
+### Stage 1 — Initial Account Registration
+
+Stage 1 collects identity/contact details, the LinkedIn reference and the password used for email-and-password login. Both OTP checks must succeed.
+
+| UI field label | Stable field identifier | Input type | Required | Rule |
+|---|---|---|---|---|
+| First Name | `first_name` | Text | Yes | Required for every Member |
+| Last Name | `last_name` | Text | Yes | Required for every Member |
+| Email Address | `email` | Email | Yes | Must pass syntax, receiving-domain and disposable-domain checks; verify by email OTP |
+| Primary Contact Number | `primary_phone` | Phone | Yes | WhatsApp preferred; verify by a separate phone OTP |
+| LinkedIn Profile URL | `linkedin_url` | URL | Yes | Required for Freshers and Experienced Professionals |
+| Password | `password` | Password | Yes | User creates the password used for login; never store or log plaintext |
+| Confirm Password | `confirm_password` | Password | Yes | Must match Password; transient confirmation only, not a profile/database field |
+
+**OTP verification controls**
+
+| UI field label | Stable field identifier | Input type | Required | Rule |
+|---|---|---|---|---|
+| Email Verification Code | `email_otp` | One-time code | Yes | Verify control of the submitted email address |
+| Phone Verification Code | `phone_otp` | One-time code | Yes | Independently verify control of the submitted phone number |
+
+OTP inputs are transient verification values, not permanent profile fields. Store verification outcomes/timestamps as system-managed state, not the OTP itself.
+
+**Registration validation**
+
+- Apply the email checks to every registration path, including the separate isolated HR application route: reject malformed addresses, domains not configured to receive email and known disposable/temporary email domains.
+- Maintain an up-to-date disposable-domain blocklist or equivalent provider classification.
+- Legitimate personal and work email addresses are allowed. An employer-issued/corporate email address is not mandatory.
+- Normalize and validate phone numbers consistently; WhatsApp is preferred but the primary contact number remains the field's purpose.
+- Email and phone verification are separate mandatory checks. OTP proves control of a communication channel; it does not prove legal identity or professional history.
+- Do not place an unverified registration into the normal approval queue.
+- OTPs must expire, be single-use and have bounded verification attempts, resend limits and abuse/rate controls. Exact expiry, retry, resend and cooldown thresholds are implementation parameters for the developer to recommend and document; do not silently invent owner policy.
+
+### Stage 2 — Professional Profile Completion
+
+After Stage 1 and successful OTP verification, the Member completes the professional profile. Stage 2 is required for Member approval. The required general fields apply to both Member categories, with the experienced-work-history fields conditional as shown below.
+
+| UI field label | Stable field identifier | Input type | Required | Rule |
+|---|---|---|---|---|
+| Professional Category | `professional_category` | Single-select | Yes | Exact options and stored values below |
+| Total Professional Experience (Years) | `professional_experience_years` | Number | Yes | Fresher enters 0; Experienced Professional supplies their total experience |
+| Education and Qualifications | `education_qualifications` | Repeatable structured entries | Yes | Include qualification and institution; allow in-progress study where applicable |
+| Technical Skills | `technical_skills` | Multi-value tags/text | Yes | Member-declared skills; do not label verified from self-declaration |
+| Areas of Interest | `areas_of_interest` | Multi-value tags/text | Yes | At least one area is required |
+| Current Location | `current_location` | Structured location | Yes | City, state/region and country; do not request a precise home/street address for this baseline |
+| Current / Most Recent Designation | `current_or_most_recent_designation` | Text | Conditional | Required for Experienced Professional |
+| Current / Most Recent Organization | `current_or_most_recent_organization` | Text | Conditional | Required for Experienced Professional; provide the most recent organization if not currently employed |
+| Work Preferences | `work_preferences` | Multi-select / structured preferences | No | Optional |
+| Internships and Projects | `internships_and_projects` | Repeatable structured entries | No | Optional supporting context, including for Freshers |
+| Resume / CV | `resume_file` | File upload | No | Optional; never a registration or approval prerequisite by itself |
+
+**Professional category options**
+
+| UI option | Stable stored value |
+|---|---|
+| Fresher | `fresher` |
+| Experienced Professional | `experienced_professional` |
+
+Rules:
+
+- Do not add Student, Self-employed or Not currently employed as category choices.
+- A person who has gained professional experience remains an **Experienced Professional**, even during a period without a current employer. Use the most recent designation and organization where applicable; do not make employment status a category.
+- Category movement is one-way: a Fresher may become an Experienced Professional after gaining professional experience; an Experienced Professional must not be changed back to Fresher through ordinary profile editing. Any correction of a mistaken category is an Admin-reviewed data correction, not a user self-service downgrade.
+- A Fresher is not required to invent an employer or designation. Their education, institution/qualification, declared skills, areas of interest, location and LinkedIn profile form the profile evidence for review.
+- A Fresher may provide internships and projects in the optional supporting section. Those entries remain Member-provided unless separately reviewed or corroborated.
+- Experienced Professionals provide their total experience and current/most recent designation and organization. If they are between jobs, they remain in the Experienced Professional category and provide their most recent professional details.
+- Technical skills and interests are self-declared. They must remain distinct from assessment results, verified skills, certifications and employment evidence.
+
+### Optional resume upload and parsing
+
+- Resume upload and resume parsing are optional. Resume verification is not required.
+- If parsing is offered, retain extracted values separately until the Member reviews and confirms/corrects them.
+- Do not silently overwrite Member-entered values with parse output.
+- A parsed value is not verified evidence. The Member's confirmation means they accept the profile value, not that PacketPulse independently verified the claim.
+- Do not block submission solely because the Member did not upload a resume.
+
+## 3. Member profile review and approval
+
+1. The Member completes Stage 2 and submits the profile.
+2. The account enters **Pending Approval**. Protected Member modules remain unavailable.
+3. An assigned Admin reviews all submitted profile details for completeness and consistency.
+4. The reviewer checks professional claims against the submitted LinkedIn profile where the corresponding information is visible. Record the LinkedIn URL, reviewer, review timestamp, outcome and relevant notes.
+5. If the LinkedIn profile is inaccessible, private, incomplete or materially inconsistent, request clarification or alternative evidence. Information not visible on LinkedIn remains Member-provided unless separately corroborated; do not describe it as independently verified.
+6. Community Admin, or an Admin with the explicit scoped `member.approve` grant, records the Member approval decision.
+7. Approval enables the Member modules allowed by the Member role, account state and current product permissions. Approval does not automatically assign HR, Mentor / Instructor, Volunteer, Admin or Community Admin permissions.
+
+**Access gate:** Stage 1 completion, OTP verification, profile completion, account login and public-content access are not substitutes for Member approval. Pending Members may access only items explicitly published as public, including public blogs, public technical notes, public resources and published JD pages with recruiter/HR email and phone details redacted. Protected Member modules and vacancy application remain unavailable until approval.
+
+## 4. Login
+
+| UI field label | Stable field identifier | Input type | Required | Rule |
+|---|---|---|---|---|
+| Email Address | `email` | Email | Yes | Registered account email |
+| Password | `password` | Password | Yes | Password associated with that account |
+
+- Login method is **email address + password**.
+- Do not substitute passwordless email OTP as the ordinary login method.
+- Successful authentication establishes a signed-in session only. It does not change Pending Approval to Approved or bypass role/module permissions.
+- Use safe, non-enumerating failure responses; do not disclose whether an email address has an account.
+
+## 5. Password recovery — non-Community-Admin accounts
+
+Every non-Community-Admin account (including ordinary Members and other non-CA roles) uses the standard Forgot Password flow.
+
+| UI field label | Stable field identifier | Input type | Required | Rule |
+|---|---|---|---|---|
+| Recovery Method | `recovery_method` | Single-select | Yes | Email OTP or Phone OTP |
+| Recovery Verification Code | `recovery_otp` | One-time code | Yes | Verify using the selected registered, verified contact |
+| New Password | `new_password` | Password | Yes | Set the replacement password after successful OTP verification |
+| Confirm New Password | `confirm_new_password` | Password | Yes | Must match New Password; transient confirmation only |
+
+**Recovery Method options**
+
+| UI option | Stable stored value | Destination |
+|---|---|---|
+| Email OTP | `email_otp` | The account's registered, verified email address |
+| Phone OTP | `phone_otp` | The account's registered, verified primary phone number |
+
+- The user chooses either registered email or registered phone as the recovery channel.
+- Do not send recovery codes to an arbitrary user-entered destination.
+- The selected contact must already be verified and associated with the account.
+- A new password may be set only after successful recovery OTP verification.
+- Recovery OTPs must expire, be single-use and have bounded attempt/resend limits and abuse/rate controls. Use generic responses that do not reveal whether an account exists.
+- The exact OTP expiry, retry, resend and cooldown thresholds, and the password strength policy, must be documented by the developer and reviewed as implementation/security parameters. Do not weaken the approved email/phone recovery choices.
+
+## 6. Community Admin recovery — privileged exception
+
+Community Admin accounts are excluded from the ordinary self-service email/phone password-recovery flow above.
+
+Use the approved emergency CA recovery procedure in [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md). The relevant requirements are:
+
+- Emergency recovery is activated only for an actual CA access or administrative-continuity issue.
+- At least **two of the three configured founder identities**, controlled by three different people, must jointly authorize recovery. The two authorizations must be from two different people and independently authenticated.
+- Each participating founder authenticates using an approved factor: authenticator-app MFA or email OTP. Email inbox access by itself is not two approvals.
+- Authenticator-app MFA must support **Google Authenticator** and **Microsoft Authenticator**.
+- MFA is an additional identity-verification option; it does not replace or bypass the two-distinct-founder approval requirement.
+- Ordinary Admins, Volunteers and developers cannot independently authorize or bypass CA recovery.
+- Log every recovery attempt, founder authorization, authentication method, action and outcome.
+
+The RMP-03 document is the source of truth for founder identities, CA continuity, appointment limits and the emergency recovery procedure. This RMP-09 document references that rule rather than duplicating the full governance model.
+
+## 7. Stable field-name contract for implementation
+
+The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canonical documentation-level field contract for this workflow.
+
+- Preserve the identifiers exactly in forms, validation schemas, API payloads and persistence mapping unless the Product Owner explicitly approves a change.
+- Do not create parallel aliases for the same field.
+- OTP inputs, password confirmations and recovery selections are transient workflow inputs; do not store them as ordinary Member profile attributes.
+- System-managed verification timestamps, review metadata, approval state and audit events must be stored separately from user-entered profile fields.
+- Treat the field tables as the canonical definition. Product Guide, permission matrix, workflow overview and developer brief must summarize and link here, not copy a second detailed field catalogue.
+
+## 8. Minimum developer acceptance checklist
+
+- [ ] Stage 1 and Stage 2 are separate, resumable workflow stages.
+- [ ] Initial public registration creates a Member account only.
+- [ ] Stage 1 field labels, identifiers, required flags and password confirmation match this document.
+- [ ] LinkedIn Profile URL is required for both Fresher and Experienced Professional.
+- [ ] Email and phone OTP are separately verified before the registration can proceed to profile submission/review.
+- [ ] Email syntax, receiving-domain and disposable-domain checks apply on every registration route, including the isolated HR route.
+- [ ] Stage 2 required/conditional/optional fields match Section 2.
+- [ ] Professional category offers only Fresher and Experienced Professional with the exact stored values.
+- [ ] Experienced Professional category is not downgraded through ordinary profile editing; job gap does not change the category.
+- [ ] Optional resume parsing preserves Member review/correction and does not establish verification.
+- [ ] The Member cannot access protected modules before approval, even after successful login.
+- [ ] Profile review records reviewer, LinkedIn URL, timestamp, outcome and notes; claims not visible on LinkedIn are not marked independently verified.
+- [ ] Login uses registered email plus password.
+- [ ] Forgot Password for non-CA accounts offers Email OTP and Phone OTP to existing verified contacts only.
+- [ ] Recovery OTP expiry, single-use behavior, attempt/resend limits, rate controls and enumeration-safe responses are implemented.
+- [ ] CA accounts are excluded from ordinary self-service recovery; the RMP-03 2-of-3 founder recovery and supported authenticator apps are enforced.
+- [ ] Passwords are stored using the application's approved secure password-hashing mechanism; plaintext passwords and OTP values are not logged or stored as profile fields.
+- [ ] Server-side access checks enforce account approval and role/module permissions; hiding controls in the UI is not sufficient.
+
+## 9. Out of scope / separate specifications
+
+- HR, Mentor / Instructor, Volunteer and Admin application-specific fields are collected in their respective role-request/application workflows, not added wholesale to public Member signup.
+- Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
+- MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
+- Changes to role eligibility, recruiter visibility/consent, account deletion or privileged governance must be made in their respective canonical specifications.
+
+## 10. Security and privacy invariants
+
+- Server-side validation and authorization are required. Front-end-only validation or hidden controls are not security boundaries.
+- Never expose passwords, OTPs, authenticator seeds or recovery secrets in logs, analytics, exports or recruiter-facing profile data.
+- Do not use OTP verification as proof of identity, employment history, education or skill.
+- Do not treat LinkedIn visibility or resume parsing as proof of every profile claim.
+- Do not grant permissions or protected-module access from profile-category selection, a job title, successful login or a parsed resume.
+- Keep the Member's entered profile data, imported values, reviewer observations and independently corroborated evidence distinguishable.
+
+## 11. Remaining decisions and implementation parameters
+
+RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
+
+1. The exact required fields and validation rules on separate HR, Mentor / Instructor, Volunteer and Admin request forms, where their role-specific specifications do not already define them.
+2. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
+3. The detailed boundary cases for classifying experience (for example, how internships, freelance/contract work or part-time professional work affect Fresher versus Experienced Professional) if those cases require a stricter rule. The category choices and one-way transition rule above are confirmed.
+4. Numeric OTP expiry, resend, retry and cooldown thresholds.
+5. The password strength policy and any additional session/device controls.
+6. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
+
+The developer should surface technical choices and security trade-offs for review rather than silently changing the approved field names, stage boundaries, category options, recovery channels or Community Admin recovery safeguards.
+
+## 12. Status and canonical references
+
+**RMP-09 — Partially resolved.** The two-stage Member flow, core field catalogue, Fresher/Experienced Professional categories, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed on 4 December 2026. Remaining work is limited to the items in Section 11 and implementation/security validation.
+
+Related canonical documents:
+
+- [Role × Module × Permission Matrix](role-module-permission-matrix.md) — account state, role and module-access gates.
+- [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — founder identities and privileged CA recovery.
+- [Product Guide](../docs/product.md) — product policy summary.
+- [Users, Screens & Page Flows](../docs/user-flows.md) — screen and interaction flow.
+- [Pending RMP Developer & Internal Team Discussion Brief](pending-rmp-developer-discussion.md) — remaining developer assessment and cross-RMP meeting items.

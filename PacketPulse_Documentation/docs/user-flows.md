@@ -50,17 +50,48 @@ Happy-path diagrams/screenshots are insufficient. Acceptance requires branches/s
 
 **Status:** Owner-confirmed workflow requirements. Detailed screen IDs, permission matrix, field-level access and acceptance tests remain to be specified. These workflows are product requirements, not implementation evidence.
 
-### 1. Member registration, profile submission and approval
+### 1. Member registration, profile submission and approval — RMP-09
 
-1. Visitor completes the initial required fields: first name, last name, email, primary contact number (WhatsApp preferred), LinkedIn profile details and any additional role-specific information required at that entry point.
-2. Before sending an email OTP, the registration service validates the email format and confirms that the domain is configured to receive email. It blocks known disposable/temporary email domains using a maintained blocklist or equivalent provider classification. This guard applies to all registration entry points, including public Member signup and the isolated HR application route. Legitimate personal and work email addresses are accepted; a corporate email address is not mandatory.
-3. The system sends separate OTP challenges to the submitted email address and primary phone number. Both OTPs must be successfully verified during initial registration before the application can be submitted for review. OTP verification proves control of the email inbox and phone number, not legal identity or professional history.
-4. The user reviews the completed profile and submits it for review. The account enters **Pending Approval**; the interface explains what remains restricted and how the user will be notified. Resume/CV upload is optional and may be used for profile parsing. Resume verification is not required. If the Member uses parsing to prefill profile fields, the Member must review and correct the extracted information before submitting; parsed values are not automatically treated as verified. Location and other professional details may also be completed later or when required for a separately requested role.
-5. After submission, an Admin assigned to profile review reviews all submitted profile details for completeness and consistency and manually visits the submitted LinkedIn URL to cross-check professional details—such as designation, employer, work history and experience—where those details are visible. Record the profile URL, reviewer, review timestamp, outcome and relevant notes. If the LinkedIn profile is inaccessible, incomplete or materially inconsistent, request clarification or alternative evidence. Fields not represented on LinkedIn remain Member-provided unless separately corroborated; do not label them independently verified.
-6. Community Admin reviews the application and LinkedIn-review outcome and chooses an appropriate result: approve, reject, request more information or apply a separate restriction/suspension decision. Community Admin may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include this authority, and delegated Admins cannot sub-delegate it.
-7. On approval, the system enables the approved Member modules according to role permissions and current module availability. Approval must not grant HR, Mentor / Instructor, Admin or SuperAdmin permissions automatically. Public registration never grants HR or Mentor / Instructor as an initial role.
+This flow has two required stages. The complete field labels, stable identifiers, input types, required/conditional flags and field rules are defined only in [RMP-09 — Registration, Profile, Login & Account Recovery](../governance/rmp-09-registration-profile-authentication.md).
 
-Required application fields cannot be bypassed to gain protected access. Optional personalisation may remain editable or skippable, but skipping it does not bypass the approval gate. Member approval is an intentional admission safeguard to protect community quality by screening spam accounts and applications that do not appear aligned with the engineering-community purpose. The pending-public-content rule supersedes any prior assumption that a Member may participate in community features before approval.
+**Stage 1 — Initial Account Registration**
+
+1. Public Member registration collects First Name (`first_name`), Last Name (`last_name`), Email Address (`email`), Primary Contact Number (`primary_phone`), LinkedIn Profile URL (`linkedin_url`), Password (`password`) and Confirm Password (`confirm_password`).
+2. LinkedIn Profile URL is mandatory for both Fresher and Experienced Professional. WhatsApp is preferred for the primary contact number; a corporate email is not mandatory.
+3. Validate email syntax, receiving-domain configuration and known disposable/temporary domains before the OTP challenge. Apply the same email controls to every registration route, including the isolated HR application route.
+4. Send separate Email Verification Code (`email_otp`) and Phone Verification Code (`phone_otp`) challenges. Both must succeed before registration can proceed. OTP confirms control of the email/phone channel, not legal identity or professional history. Do not store OTP values as profile fields.
+
+**Stage 2 — Professional Profile Completion**
+
+5. After Stage 1 succeeds, the Member completes the required professional profile. Required fields are Professional Category (`professional_category`: Fresher or Experienced Professional), Total Professional Experience (Years) (`professional_experience_years`), Education and Qualifications (`education_qualifications`), Technical Skills (`technical_skills`), Areas of Interest (`areas_of_interest`) and Current Location (`current_location`).
+6. Experienced Professionals must also provide Current / Most Recent Designation (`current_or_most_recent_designation`) and Current / Most Recent Organization (`current_or_most_recent_organization`). A temporary employment gap does not change the category; the most recent professional details are used. Freshers do not need to invent an employer or designation; internships and projects may be supplied as optional supporting information.
+7. Work Preferences, Internships and Projects and Resume/CV are optional. Resume parsing, if used, is only a profile-entry aid: the Member must review/correct extracted values, and parsing is not verification.
+8. The Member submits the completed profile. The account enters **Pending Approval**; the interface explains remaining restrictions and how the Member will be notified. Required fields cannot be bypassed to obtain protected access.
+
+**Review and approval**
+
+9. An assigned Admin reviews all submitted profile details for completeness and consistency and checks professional claims against LinkedIn where the corresponding information is visible. Record the profile URL, reviewer, timestamp, review outcome and notes. If the LinkedIn profile is inaccessible, private, incomplete or materially inconsistent, request clarification or alternative evidence. Information not visible on LinkedIn remains Member-provided unless separately corroborated.
+10. Community Admin, or an Admin with the explicit scoped `member.approve` grant, records the Member approval decision. General Admin status does not include this authority; a delegated Admin cannot sub-delegate it.
+11. Only after approval does the system enable the Member modules permitted by account state and role. Approval does not automatically grant HR, Mentor / Instructor, Volunteer, Admin or Community Admin permissions. Pending Members may access only explicitly public content; protected Member modules and JD application remain restricted.
+
+### Login and password recovery — RMP-09
+
+**Login**
+
+1. The Member enters Email Address (`email`) and Password (`password`).
+2. Successful authentication creates a signed-in session only. It does not change Pending Approval to Approved or bypass role/module permissions.
+3. Use generic authentication failure feedback so the interface does not reveal whether an email address has an account.
+
+**Forgot Password — non-Community-Admin accounts**
+
+1. A non-Community-Admin user selects **Forgot Password** and chooses Recovery Method (`recovery_method`): Email OTP (`email_otp`) or Phone OTP (`phone_otp`).
+2. Send the code only to the account's registered, already verified email or primary phone. The user enters Recovery Verification Code (`recovery_otp`).
+3. After successful verification, the user sets New Password (`new_password`) and Confirm New Password (`confirm_new_password`).
+4. OTPs expire, are single-use and have bounded attempt/resend limits and rate controls. Use generic responses that do not reveal account existence. Exact thresholds and password-strength policy are developer implementation parameters to document and review.
+
+**Community Admin exception**
+
+Community Admin accounts are excluded from ordinary self-service email/phone recovery. Emergency CA recovery follows the RMP-03 two-of-three founder authorization process, with independent authentication using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator. MFA does not replace the requirement for two different founders to approve. See the dedicated RMP-03 specification.
 
 ### 2. Account and role approval
 
@@ -98,7 +129,7 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 - The configured founder identities are kartikbinzade@gmail.com, packetpulse25@gmail.com and packetpulse@outlook.com. They are controlled by three different people; the allowlist does not automatically create three CA accounts.
 - Additional CA candidates must be Approved Members who already hold Volunteer status and have completed onboarding. CA appointment/removal requires authorization by another CA; the initial single-CA bootstrap exception allows the first CA to authorize the second CA appointment.
 - At least one CA must remain active. A CA resigning notifies the other CAs through WhatsApp or email and arranges handover. A sole CA must appoint an eligible replacement before resignation takes effect.
-- Emergency recovery is used only when an actual access/continuity issue occurs. Two of the three founder identities must authorize independently using MFA or email OTP. Recovery actions are logged; ordinary Admins, Volunteers and developers cannot independently authorize recovery.
+- Emergency recovery is used only when an actual access/continuity issue occurs. Two of the three founder identities must authorize independently using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator. Recovery actions are logged; ordinary Admins, Volunteers and developers cannot independently authorize recovery.
 
 ### 3. Content ownership and delegated content management
 

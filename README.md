@@ -6,6 +6,8 @@ PacketPulse is a technical community and career-growth platform connecting learn
 
 This repository is the **project documentation and provenance repository**. It is not the application source-code repository.
 
+**Claude / AI coding-agent entry point:** read [Product Context & Claude Development Brief](Product_Context_Claude_Development_Brief.md) before implementation. It defines the required reading sequence, repository-audit discipline and links to the canonical requirements. Do not treat this brief as a substitute for the dedicated specifications.
+
 ## Start here
 
 Read these in order:
@@ -39,6 +41,9 @@ When sources conflict, follow the Laws for governed design-system/quality matter
 | Topic | Versioned Git file |
 |---|---|
 | Product intent and decisions | `PacketPulse_Documentation/docs/product.md` |
+| Member registration, profile fields, login and account recovery | `PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md` |
+| Volunteer and Community Admin governance / privileged recovery | `PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md` |
+| Role, module, action permissions and data scope | `PacketPulse_Documentation/governance/role-module-permission-matrix.md` |
 | Design-system application and UX | `PacketPulse_Documentation/docs/design-system.md` |
 | Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws.md` |
 | Roles, journeys, screens and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
@@ -88,7 +93,7 @@ The owner manually manages Git commits and pushes. Connector-based review or edi
 
 ## Current snapshot note
 
-As of **30 November 2026**, this README was prepared to provide project-wide orientation. The documentation snapshot and prior repository audit are dated records; verify the live branch and files before relying on their state. The 29 November Notion Laws audit and canonical pages are the current working context, while application implementation remains unverified by this documentation repository.
+As of **4 December 2026**, this README was updated to include the canonical RMP-09 registration/authentication specification and current Claude development entry point. The documentation snapshot and prior repository audit remain dated records; verify the live branch and files before relying on their state. The Notion Laws audit and canonical pages remain the living working context, while application implementation is still unverified by this documentation repository.
 
 ## Product principle
 

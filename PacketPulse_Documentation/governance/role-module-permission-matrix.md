@@ -1,7 +1,7 @@
 # PacketPulse 2.0 — Role × Module × Permission Matrix
 
 **Owner:** Product Owner  
-**Status:** Initial permission architecture; confirmed requirements, proposed defaults and open decisions are separated below  
+**Status:** Living requirements; owner-approved decisions, open owner decisions and implementation-validation requirements are separated below  
 **Created:** 2 December 2026  
 **Purpose:** Define role entitlements, module boundaries, actions and data scope. Workflow behaviour remains in [`docs/user-flows.md`](../docs/user-flows.md); product policy remains in [`docs/product.md`](../docs/product.md).
 
@@ -12,7 +12,7 @@
 PacketPulse must distinguish four concepts:
 
 1. **Account state:** Pending, Approved, Rejected, Suspended or Deactivated.
-2. **Role:** The user's assigned responsibility (Member, HR, Mentor / Instructor, Volunteer/Moderator, Admin or Community Admin).
+2. **Role:** The user's assigned responsibility (Member, HR, Mentor / Instructor, Volunteer, Admin or Community Admin).
 3. **Module entitlement:** Which product areas the role may access.
 4. **Action and data scope:** What the user may do and which records/fields they may access.
 
@@ -48,7 +48,7 @@ Example: `V/C/U — S` means view, create and update only within assigned scope.
 | Member — Approved | Learn, practise, demonstrate skills, view published JDs including HR/recruiter contact details, apply to vacancies and contribute | Member approval completed |
 | HR / Recruiter | Manage IT-domain vacancies and discover eligible candidates | Community Admin approval of HR user and relevant organisation; explicit recruitment grant |
 | Mentor / Instructor | Provide assigned mentoring, technical guidance and instruction | One combined role; requires more than two years' experience; initial evidence is LinkedIn profile plus professional experience details; not available at initial registration; an eligible Member may request it or Community Admin may assign it; Community Admin makes the final eligibility decision and approves the grant and scope |
-| Volunteer / Moderator | Support assigned community operations and moderation | Only an Approved Member may request or be nominated; candidate demonstrates constructive participation, good conduct, reliability and willingness to help; no fixed minimum membership period; Community Admin makes the final decision and grants defined scope; start with limited volunteer duties, with moderation actions added only after onboarding/review |
+| Volunteer | Support community operations and perform explicitly assigned moderation actions | Only an Approved Member may request or be nominated; Community Admin makes the final appointment decision; onboarding is mandatory before moderation permissions; individual actions and assigned spaces are explicitly granted by Community Admin; no minimum membership period |
 | Admin | Perform selected user, content and operational management delegated by Community Admin | Community Admin initially enables each selected module/action/data scope; once granted, Admin performs those operations without case-by-case Community Admin approval; remains a normal Admin, not Community Admin |
 | Community Admin / SuperAdmin | Govern and operate the entire platform; platform-wide owner of users, content, permissions and operations | Highest platform authority; may act directly without anyone's approval and may initially delegate selected management permissions to up to two normal Admins |
 
@@ -85,7 +85,7 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Published J
 | Member — Approved | P | V/C/U — O | V/use; attempt own assessments; view own evidence | V/C/U — own contributions and permitted spaces | — unless separately assigned Admin content ownership | View published JDs including HR/recruiter contact details; apply | — | — | — | Own progress; no data-export permission; may download own assessment certificates only |
 | HR — Approved | P | Own HR/organisation records; candidate V only if eligible and consented | P content unless separately Member | — unless separately Member | Draft/manage own organisation's JD data within HR grant; submit JD content changes/publication/removal to Community Admin unless the same account separately holds an explicit Admin content-management grant for that JD scope | V/C/U — S to own organisation's JDs; candidate discovery within grant | — | — | — | Own recruitment reporting; candidate export only after Community Admin approves/enables the feature and only for eligible, Approved, relevant-skill-evidence candidates who enabled Open to recruiters |
 | Mentor / Instructor — Assigned | P | Assigned mentee/learner fields only where needed and permitted | Own Member access only if separately assigned; assigned teaching and mentoring context | V/C/U — S mentoring/instruction sessions and assigned spaces | No content ownership; may submit content proposals/drafts for review | — unless separately HR | — unless separately Moderator | — | Assigned session/task records if granted | Assigned mentoring/instruction measures if granted |
-| Volunteer / Moderator — Assigned | P | Limited identity data needed for assigned work | Own Member access only if separately assigned | Assigned volunteer duties initially; moderation actions only after onboarding/review and an explicit scoped Community Admin grant | — unless separately assigned | — | Assigned volunteer/moderation actions only within the active scope | — | Assigned volunteer tasks/resources if granted | Assigned moderation measures if granted |
+| Volunteer — Assigned | P | Minimum identity data needed for assigned work | Own Member access only if separately assigned | Assigned Volunteer duties and only explicitly granted actions in assigned spaces | — unless separately assigned | — | Hide/restore content and lock/unlock discussions only where individually granted and within assigned spaces; no permanent deletion or Member-account sanctions | — | Assigned Volunteer tasks/resources if granted | Assigned-scope moderation measures if granted |
 | Admin — Delegated | P | V/C/U/A only for explicitly delegated user-management actions and S | Only delegated modules/actions and S | Only delegated modules/actions and S | Content owner for assigned items; may create/edit/publish/unpublish/archive/remove only when those actions and content scopes were initially delegated; no case-by-case Community Admin approval within the grant | Only delegated recruitment operations and S | Only delegated moderation actions and S | No global authority; narrow explicit grants only; cannot change own grants, grant/revoke/change Admin permissions or sub-delegate | V/C/U/A/Pub/X only for delegated modules/actions and S | Scoped V/X where delegated |
 | Community Admin / SuperAdmin | P | G | G | G | Global content owner; may create, edit, publish, unpublish, archive and remove directly | G | G | G | G | G |
 
@@ -116,9 +116,9 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Published J
 - Community Admin has global account-administration authority.
 - **User-management delegation:** Community Admin has direct authority over user and account administration and may initially delegate selected user-management actions, including `member.approve`, to up to two normal Admins. Each grant must identify the exact action, user/record scope and applicable module; be explicit, revocable by Community Admin and auditable. Once granted, the Admin performs that user-management operation without case-by-case Community Admin approval. General Admin status alone grants no user-management authority. Only Community Admin may create, change, scope or revoke Admin permission grants. Normal Admins cannot change their own grants, alter another Admin's permissions or sub-delegate.
 - HR sees candidate information only as allowed by recruiter visibility, consent and the specific HR grant.
-- Mentor / Instructor role holders and Moderators receive only the profile fields needed for assigned work.
-- HR, Admin, Mentor / Instructor and Volunteer/Moderator role grants require explicit Community Admin approval and defined scope. HR approval includes relevant organisation details/verification and explicit recruitment module grants. Volunteer / Moderator may be requested or nominated only for an Approved Member; eligibility is based on constructive participation, good conduct, reliability and willingness to help. No fixed minimum membership period applies. Community Admin makes the final decision and grants the initial volunteer scope.
-- Mentor and Instructor are one combined role. Mentor / Instructor is not an initial registration option: public registration creates a Member account. A Member with more than two years of experience may request the role, and Community Admin may also assign it proactively. LinkedIn profile plus professional experience details are the initial evidence; Community Admin makes the final eligibility decision and approves the role grant and explicit learner/session scope. For Volunteer / Moderator, only an Approved Member may request or be nominated; Community Admin checks constructive participation, good conduct, reliability and willingness to help, with no fixed minimum membership period, and grants the initial volunteer scope. The detailed onboarding and moderation-permission review steps remain to be specified.
+- Mentor / Instructor role holders and Volunteers receive only the profile fields needed for assigned work.
+- HR, Admin, Mentor / Instructor and Volunteer role grants require explicit Community Admin approval and defined scope. HR approval includes relevant organisation details/verification and explicit recruitment module grants. Volunteer may be requested or nominated only for an Approved Member; eligibility is based on constructive participation, good conduct, reliability and willingness to help. No fixed minimum membership period applies. Community Admin makes the final decision and grants the initial volunteer scope.
+- Mentor and Instructor are one combined role. Mentor / Instructor is not an initial registration option: public registration creates a Member account. A Member with more than two years of experience may request the role, and Community Admin may also assign it proactively. LinkedIn profile plus professional experience details are the initial evidence; Community Admin makes the final eligibility decision and approves the role grant and explicit learner/session scope. For Volunteer, only an Approved Member may request or be nominated; Community Admin checks constructive participation, good conduct, reliability and willingness to help, with no fixed minimum membership period, and grants the initial volunteer scope. The detailed onboarding and moderation-permission review steps remain to be specified.
 
 ### 5.3 Learning, practice, assessment and skill evidence
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
@@ -129,20 +129,28 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Published J
 - A verified skill/badge requires a real evidence record and defined criteria.
 
 ### 5.4 Community participation and mentoring
+
 - Approved Members may create and manage their own permitted contributions and participate in enabled community spaces.
-- A new Volunteer / Moderator starts with limited volunteer duties in the assigned scope; this does not automatically grant moderation powers. Community Admin may add assigned moderation actions only after suitable onboarding and review, and must define the spaces and actions in the grant. Volunteers/Moderators may then review reports and perform only the moderation actions explicitly granted in assigned spaces.
-- Holders of the Mentor / Instructor role may access assigned mentoring and teaching records and only the minimum learner/mentee details needed for the assignment.
-- Mentor / Instructor access does not imply broad access to a Member's resume, private contacts, home location or recruitment data.
-- Moderation decisions and content changes must be traceable. Permanent deletion or account suspension is privileged, not a default Volunteer permission.
+- **Volunteer is the sole community-support and moderation role name.** There is no separate Moderator role.
+- Only an Approved Member may request or be nominated as a Volunteer. The CA considers constructive participation, good conduct, reliability, willingness to help and ability to follow community guidelines. No minimum membership period applies.
+- Appointment is decided by Community Admin. Before moderation access is activated, the Volunteer must accept the responsibilities/guidelines, acknowledge confidentiality, complete orientation and receive explicit individual action and community-space grants.
+- Volunteer permissions are limited to assigned community spaces and are enforced server-side. Different grants do not create a Volunteer hierarchy.
+- Where explicitly granted, Volunteers may review reports, hide/restore content, lock/unlock discussions, assist Members and escalate incidents. Hiding content requires a reason; hidden content remains recoverable.
+- Volunteers cannot permanently delete content, suspend/deactivate/restrict Member accounts, change roles, grant or revoke permissions, administer accounts globally, change platform configuration or access Finance/restricted HR records without a separate applicable approval.
+- A Volunteer who wishes to challenge, reverse or modify another Volunteer's moderation action must notify Community Admin and obtain approval before the action is changed. The CA reviews the original action and proposed change; the original action, challenge, decision, reason and timestamps are logged.
+- The first Volunteer review is due 15 days after appointment; subsequent reviews are due every 90 days. Additional reviews may be initiated by the CA at any time. Automatic reminders and upcoming/due/overdue review visibility are required.
+- Volunteer appointments have no fixed expiry. A Volunteer resigns by informing the CA through WhatsApp or email; immediate resignation is allowed and no mandatory notice period applies. Associated permissions and assigned-space access must be revoked when the appointment ends.
+- The CA may suspend some or all Volunteer permissions, modify responsibilities, reinstate permissions after review or revoke the appointment. Preserve the audit history. Revoking Volunteer status does not automatically revoke Approved Member status.
+- Detailed approved lifecycle and Community Admin rules are maintained in [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md).
 
 ### 5.5 Content ownership and delegated content management
-- **Content owners are Admins within their explicitly assigned content scope and Community Admin globally.** There is no separate Instructor / Content Owner role. Mentor / Instructor, Member, HR and Volunteer / Moderator do not become content owners merely by contributing.
+- **Content owners are Admins within their explicitly assigned content scope and Community Admin globally.** There is no separate Instructor / Content Owner role. Mentor / Instructor, Member, HR and Volunteer do not become content owners merely by contributing.
 - Community Admin can directly create, edit, publish, unpublish, archive, withdraw or remove any platform content. Community Admin actions do not require approval from another person or role.
 - Community Admin may initially delegate selected content-management actions to up to two normal Admins. A grant must specify the content types/modules, spaces or records, permitted actions (for example create, edit, publish, unpublish, archive or remove), and any limits. The grant is explicit, revocable by Community Admin and recorded in the audit history.
 - Once an Admin has been granted a content-management action for a defined scope, that Admin may perform the action within that scope without requesting case-by-case Community Admin approval. This is pre-delegated authority, not an approval request. The Admin remains a normal Admin and gains no global or Community Admin authority.
 - Admins may manage only the items and actions included in their active grant. Actions outside the grant must be referred to Community Admin or submitted for a separate permission grant. Only Community Admin may create, change, scope or revoke Admin permission grants. Normal Admins cannot change their own grants, alter another Admin's permissions or sub-delegate.
 - Modification includes changes to body text, media, attachments, title, descriptive metadata, tags, links, audience and visibility. Publishing, unpublishing, archiving, deleting and withdrawing are distinct management actions and must be granted explicitly where applicable. HR vacancy lifecycle metadata (deadline, fulfilled, paused, closed, cancelled or expired) remains separate from JD content changes.
-- Members, HR users, Mentors / Instructors, Volunteers / Moderators and other contributors may submit content or change requests where their role permits. Their contribution permission does not grant content-management or publication authority. If they do not hold an applicable grant, Community Admin or an authorised Admin performs the management action.
+- Members, HR users, Mentors / Instructors, Volunteers and other contributors may submit content or change requests where their role permits. Their contribution permission does not grant content-management or publication authority. If they do not hold an applicable grant, Community Admin or an authorised Admin performs the management action.
 - Record the actor, action, affected item/version, scope, timestamp and execution outcome. Preserve version history where content is modified or removed. This audit record provides traceability; it is not an approval gate.
 
 ### 5.6 HR recruitment and job descriptions
@@ -180,11 +188,14 @@ To reduce repetitive screening questions, each Member may maintain one structure
 **G (global) does not mean unrestricted publication.** Community Admin may administer platform records and exports, but personal-data handling, retention, deletion and disclosure must still follow applicable law and recorded product policy. Authentication secrets and credentials are never ordinary export fields.
 
 ### 5.8 Moderation
-- Volunteers/Moderators: view reports, triage and perform approved actions within assigned spaces.
-- Admins: broader moderation only where delegated.
-- Community Admin: global moderation, escalation and policy configuration.
-- Member suspensions, role removals, high-impact takedowns and permanent deletion are reserved to Community Admin or a specifically delegated Admin grant.
-- Preserve moderation reason, actor, timestamp, affected item, decision and appeal/reversal history.
+
+- Volunteers may review reports and perform only the individual moderation actions explicitly granted by Community Admin, and only within assigned community spaces.
+- Where granted, Volunteer actions may include hiding/restoring recoverable content and locking/unlocking discussions. A reason is required when content is hidden.
+- Volunteers cannot permanently delete content or suspend, deactivate or restrict Member accounts; they cannot change Member roles or permissions.
+- There is no hierarchy between Volunteers. A Volunteer challenging or seeking to reverse another Volunteer's moderation action must notify Community Admin and obtain CA approval before the original action is modified or reversed.
+- Community Admin retains final authority over moderation conflicts, serious incidents and global moderation. Threats, harassment, repeated abuse, privacy violations, account compromise and disputes involving a Volunteer must be escalated to a CA.
+- Every moderation action, challenge, approval, restoration/reversal and escalation must be auditable, including actor, target, space, action, reason, timestamp, decision and outcome.
+- Member account sanctions, role removals, high-impact takedowns and permanent deletion remain outside Volunteer permissions and are reserved to Community Admin or a specifically delegated higher-level grant where the applicable policy permits.
 
 ### 5.9 Platform governance and module configuration
 - Community Admin can directly manage users, roles, permissions, module availability, content, analytics and Community Operations Centre functions without approval from anyone.
@@ -194,6 +205,7 @@ To reduce repetitive screening questions, each Member may maintain one structure
 - Role/permission administration, creating or revoking Admin grants, global policy/security configuration and sub-delegation remain Community Admin-only. HR permissions and access to candidate personal data are not implied by a recruitment-operations grant. Finance, internal notes and sensitive personal/contact records in the Community Operations Centre require their own explicit inclusion in a grant.
 - HR, Mentor / Instructor role holders and Volunteers cannot grant themselves or others elevated permissions.
 - Module availability and per-user access are separate controls: a module may be enabled platform-wide while still restricted to approved roles.
+- **RMP-03 Community Admin governance:** PacketPulse permits at most five active CAs and starts with one. The sole initial CA account is `kartikbinzade@gmail.com`. The founder identity allowlist is `kartikbinzade@gmail.com`, `packetpulse25@gmail.com` and `packetpulse@outlook.com`; the three addresses are controlled by three different people and do not automatically create three CA accounts. Additional CA candidates must be Approved Members who already hold Volunteer status and have completed Volunteer onboarding. CA appointment/removal requires authorization by another CA, with the initial single-CA bootstrap exception allowing the first CA to authorize appointment of the second. At least one CA must remain active; a sole CA must arrange an eligible replacement before resignation takes effect. Emergency recovery, only when an actual issue occurs, requires two of the three founder identities to approve independently using MFA or email OTP. Recovery attempts and actions are audited; ordinary Admins, Volunteers and developers cannot independently authorize recovery. Full rules are in [RMP-03 governance](rmp-03-volunteer-community-admin-governance.md).
 
 ### 5.10 Community Operations Centre
 Community Admin has global access to the operational workspace, including:
@@ -255,7 +267,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - **RMP-01 — Resolved:** Community Admin is the authority for Member approval and may delegate the specific `member.approve` action to a trusted Admin. The grant must be explicit, scoped, revocable by Community Admin and auditable. General Admin status does not include approval rights, and delegated Admins cannot sub-delegate this permission.
 - **RMP-02 — Resolved:** One account may hold multiple roles simultaneously. Each additional role requires a user request or explicit assignment, Community Admin review and approval, and a separate, scoped, auditable role grant. Existing permissions remain unchanged until approval; active role grants do not create automatic global access.
 - Mentor and Instructor are one combined role: **Mentor / Instructor**. No separate Instructor or Instructor / Content Owner role exists.
-- **RMP-03 — Partially resolved:** Mentor / Instructor requires more than two years of experience and is not selectable at initial registration. An eligible Member may request the role, or Community Admin may assign it proactively; LinkedIn profile plus professional experience details are the initial evidence, and Community Admin makes the final eligibility decision and approves the grant and explicit scope. Volunteer / Moderator eligibility is resolved: only an Approved Member may request or be nominated; eligibility is based on constructive participation, good conduct, reliability and willingness to help, with no fixed minimum membership period; Community Admin makes the final decision and grants an initial limited volunteer scope. Detailed onboarding steps and the criteria for adding moderation actions after onboarding/review remain open.
+- **RMP-03 — Resolved (owner-approved 4 December 2026):** Mentor / Instructor eligibility remains more than two years' experience, is not selectable at initial registration, may be requested by an eligible Member or assigned proactively by Community Admin, uses LinkedIn profile plus professional experience details as initial evidence, and requires CA approval of the role and explicit scope. Volunteer is the sole community-support/moderation role name; only Approved Members are eligible, requests and CA nominations are allowed, and no minimum membership period applies. The approved Volunteer lifecycle includes onboarding and confidentiality acknowledgement, individually assigned actions and spaces, scoped reversible moderation (hide/restore content and lock/unlock discussions where granted), CA approval before one Volunteer reverses another Volunteer's moderation action, no Volunteer account sanctions or permanent deletion, 15-day initial and 90-day recurring reviews with automatic reminders, no fixed appointment expiry, WhatsApp/email resignation, and CA-controlled suspension/revocation. CA governance is limited to five active CAs, starts with `kartikbinzade@gmail.com` as the sole initial CA, requires an Approved Member who is already an onboarded Volunteer for additional appointments, applies the agreed CA appointment/removal and continuity safeguards, and uses two-of-three independent founder authorization (MFA or email OTP) for emergency recovery. See [the full RMP-03 governance specification](rmp-03-volunteer-community-admin-governance.md).
 - **RMP-08 — Resolved (revised):** Community Admin directly manages all platform content without approval from anyone. Community Admin may grant normal Admins selected content-management actions for defined scopes; after the grant, those Admins act without per-action Community Admin approval. Content ownership and management permissions remain limited to their granted scope.
 - **RMP-14 — Resolved (revised):** Community Admin is the highest authority and never needs another person's approval. Community Admin may initially delegate selected user-management, content-management and operational actions to up to two normal Admins. The initial delegation is the authorisation; actions within the grant do not need further approval. Admins remain normal Admins and cannot exceed or sub-delegate their grant.
 - Member approval is mandatory before full protected-module access.
@@ -277,7 +289,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 - Publish the official Community Admin email as the public visitor contact route; keep in-platform messaging limited to signed-in users with verified accounts and anti-abuse controls.
 - Use deny-by-default permissions and assigned record/data scopes.
 - Candidate email and primary mobile/WhatsApp are visible to approved HR only when the Member enables **Open to recruiters**. Exact home/residential address, alternate personal contacts, date of birth and government identity numbers/documents remain excluded from the standard recruiter profile.
-- Keep Volunteer / Moderator permissions scoped and reversible where possible; begin with limited volunteer duties and add moderation actions only after onboarding/review and a specific Community Admin grant.
+- Volunteer governance is owner-approved under RMP-03: individual action grants, assigned spaces, recoverable moderation, CA approval for cross-Volunteer moderation conflicts, scheduled reviews/reminders, and controlled CA governance/recovery. See the dedicated RMP-03 specification.
 - Log sensitive exports; never export authentication secrets.
 - Admin permissions are explicitly granted and revoked only by Community Admin, remain limited to their module/action/record scope, and never inherit SuperAdmin authority. Normal Admins cannot grant permissions or sub-delegate.
 
@@ -285,12 +297,6 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
-
-| RMP-03 | What detailed onboarding steps, review checkpoints and renewal/revocation conditions should apply to Volunteer / Moderator, including the criteria for adding moderation actions? | Approved Member only; candidate request or nomination; constructive participation, good conduct, reliability and willingness to help; no fixed minimum membership period; Community Admin makes the final decision, grants limited volunteer duties initially, and may add scoped moderation actions after onboarding/review |
-
-
-
-
 | RMP-09 | Which role-specific fields are mandatory at registration and later profile completion? | Keep the confirmed initial fields and verification gates; resume verification is not required; if parsing is used, the Member reviews extracted fields before submission; Admin reviews all profile details and cross-checks professional details against LinkedIn where visible |
 
 | RMP-11 | Which exact events, evidence/quality rules and category weights should define meaningful activity? | Confirmed: 21-day rolling window; Community Admin gets a real-time platform-wide activity view; focus on learning, practical lab progress, assessments and helpful technical contributions; do not use raw clicks, login/time-spent totals, post volume, a single composite score or a public leaderboard. Exact qualifying events and weighting remain open |
@@ -299,7 +305,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 
 
-Volunteer / Moderator onboarding must preserve the distinction between being accepted as a volunteer and receiving moderation authority. Initial approval grants only limited volunteer duties in an explicit scope; moderation actions are separately enabled by Community Admin after suitable onboarding and review.
+Volunteer onboarding must preserve the distinction between being accepted as a volunteer and receiving moderation authority. Initial approval grants only limited volunteer duties in an explicit scope; moderation actions are separately enabled by Community Admin after suitable onboarding and review.
 ## 7. Validation required before implementation
 
 1. Confirm the open owner decisions or record an accepted default.
@@ -309,12 +315,14 @@ Volunteer / Moderator onboarding must preserve the distinction between being acc
 5. Test pending, approved, rejected, suspended and deactivated states.
 6. Test cross-organisation HR access, candidate consent revocation, combined Mentor / Instructor scope, multi-role grant isolation and delegated Admin boundaries.
 7. Test that Community Admin operations execute without an approval dependency; only Community Admin can create/change/revoke Admin grants; at most two normal Admins can hold grants; test each of the five permission groups, exact module/action/record boundaries, denied out-of-scope actions, revocation, no self-escalation, no permission grants by Admins, no sub-delegation, audit history and content versioning.
-8. Test Community Admin unrestricted platform-data export, HR candidate-export approval and eligibility gates, normal Admin delegated export scope, Member denial of all general exports with assessment-certificate-only download, audit history and secret-field exclusion.
-9. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
+8. Test RMP-03: Approved Member-only Volunteer appointment; onboarding gate; assigned-space/action enforcement; Volunteer peer conflicts blocked until CA approval; hide/restore and lock/unlock scope; denial of permanent deletion and Member-account sanctions; 15/90-day review scheduling and reminders; resignation/revocation access removal; maximum-five CA limit; initial single-CA provisioning; additional CA eligibility/approval; two-of-three founder recovery and its audit trail.
+9. Test Community Admin unrestricted platform-data export, HR candidate-export approval and eligibility gates, normal Admin delegated export scope, Member denial of all general exports with assessment-certificate-only download, audit history and secret-field exclusion.
+10. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
 
 ## 8. Source references
 
 - [Product Guide](../docs/product.md) — product scope, owner decisions and policy.
+- [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — owner-approved lifecycle, permissions, CA governance and emergency recovery.
 - [Users, Screens & Page Flows](../docs/user-flows.md) — account journeys, route behaviour, states and workflow acceptance.
 - [Design System Laws](Design%20System%20Laws-(Origin).md) — binding cross-product quality and governance.
 - [NIST SP 800-209, §4.2.1](https://csrc.nist.gov/pubs/sp/800/209/final) — recommends defining backup frequency/type/retention, encryption, isolation/immutability, lifecycle deletion and restore procedures.

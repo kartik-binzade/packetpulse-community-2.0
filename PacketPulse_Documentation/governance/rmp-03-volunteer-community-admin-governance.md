@@ -168,7 +168,7 @@ An additional CA must:
 
 Volunteer status alone never grants CA privileges.
 
-An existing active CA other than the candidate must authorize an appointment. The candidate cannot approve their own appointment. **Initial bootstrap exception:** because the platform starts with one CA, the initial CA may authorize appointment of the second CA. The five-active-CA limit always applies. Appointment decisions and approvals must be audit logged.
+Active CAs have equal authority for normal community administration. An existing active CA other than the candidate must authorize an appointment. The candidate cannot approve their own appointment. **Initial bootstrap exception:** because the platform starts with one CA, the initial CA may authorize appointment of the second CA. The five-active-CA limit always applies. Appointment decisions and approvals must be audit logged.
 
 Active CAs have equal authority for normal community administration. This does not create a Volunteer hierarchy.
 

@@ -1,30 +1,47 @@
 # Notion Documentation
 
-This directory contains exported documentation originating from the PacketPulse Notion workspace.
+This directory contains selected exports of documentation originating from the PacketPulse Notion workspace. These exports are versioned snapshots; they do not automatically update when a live Notion page changes.
 
 ## Purpose
 
-These files preserve detailed Notion documentation in the Git repository for versioned reference, portability, and offline access.
+Preserve Notion-origin documentation for versioned reference, portability and offline access. Keep the provenance and date of each export clear.
 
-## Relationship with Other Documentation
+## Relationship with other documentation
 
-- `governance/` contains binding product-wide laws and governance documents.
+- `governance/` contains binding product-wide Laws and dedicated governance specifications.
 - `docs/` contains consolidated, canonical Git documentation.
-- `notion/` contains detailed exports of the corresponding Notion pages.
+- `notion/` contains dated exports of selected Notion pages.
+- The repository-root `Product_Context_Claude_Development_Brief.md` is the current root-level developer/Claude orientation and links to the canonical specifications.
+- The application repository remains the source of truth for implementation.
 
-Notion exports may include detailed working context, historical decisions, research, audit records, and supporting material that is not fully represented in the consolidated Git documents.
+## Current canonical registration/authentication references
 
-## Source and Update Rules
+The current Member registration, profile, login and password-recovery specification is maintained in one dedicated Notion page and one versioned Git file:
 
-- These files are Notion-origin exports.
-- Update them when the corresponding Notion source changes and a new export is intentionally committed.
-- Do not edit an exported document in Git and assume the change has been synchronized back to Notion.
+- Notion: [RMP-09 — Registration, Profile, Login & Account Recovery](https://app.notion.com/p/42c520a4e11381d6b3b2d11c45ecd381)
+- Git: [rmp-09-registration-profile-authentication.md](../governance/rmp-09-registration-profile-authentication.md)
+
+The Product Guide, Users/Screens/Page Flows, role-permission matrix, root README and Claude developer brief should summarize this policy and link to the dedicated source; they must not maintain competing field tables or rename its field identifiers.
+
+Privileged Community Admin emergency recovery is governed separately by:
+
+- Notion: [RMP-03 — Volunteer & Community Admin Governance](https://app.notion.com/p/42c520a4e113814b8906dcbd1b0d9d64)
+- Git: [rmp-03-volunteer-community-admin-governance.md](../governance/rmp-03-volunteer-community-admin-governance.md)
+
+## Source and update rules
+
+- These files are Notion-origin exports and should retain their source date and provenance.
+- Update an export only when the corresponding Notion source is intentionally exported again and the new snapshot is explicitly committed.
+- Do not edit an exported document in Git and assume the change has synchronized back to Notion.
+- Do not rewrite a dated export to make it appear current. Preserve its historical state; point developers to the active canonical Notion page and current Git specification instead.
 - Preserve original document content and relevant attachments.
 - Do not treat an old export as proof of current implementation or compliance.
-- Where a document conflicts with the Design System Laws, the Laws take precedence.
+- Where a document conflicts with the Design System Laws, the Laws take precedence; current owner-approved product decisions remain in their designated canonical specifications.
 
-## Migration Status
+## Claude handoff and historical exports
 
-The migration and reconciliation of Notion documentation into Git is in progress.
+The dated file `2026-11-30/Delivery Plan & Claude Handoff.md` is retained as a historical Notion export. It is not the only or latest Claude instruction source. For current development entry instructions, use the repository-root `Product_Context_Claude_Development_Brief.md`, then follow its links to the current canonical Git and Notion specifications.
 
-Do not remove or reduce the original Notion pages until their complete contents have been reconciled with the Git documentation.
+## Migration status
+
+The migration and reconciliation of Notion documentation into Git remains in progress. Do not remove or reduce original Notion pages until their complete contents have been reconciled with the Git documentation and no unique decisions, evidence, tables or traceability references would be lost.

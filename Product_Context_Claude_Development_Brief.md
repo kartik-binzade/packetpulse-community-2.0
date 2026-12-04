@@ -4,7 +4,9 @@
 >
 > **Read this file first, then read every applicable Git and Notion document linked or referenced below before making implementation decisions.**
 >
-> **Documentation snapshot / preparation date:** 30 November 2026  
+> **Registration/authentication authority:** For any signup, profile, login, password recovery or privileged-account recovery work, read the dedicated RMP-09 and RMP-03 specifications in full. RMP-09 owns the exact Member field labels and identifiers; do not rename or recreate them in this brief or other summaries.
+>
+> **Documentation snapshot / updated:** 4 December 2026  
 > **Product owner:** PacketPulse project owner  
 > **Product tagline:** *Connect, Learn & Grow Together*
 
@@ -72,12 +74,13 @@ Before coding, Claude must:
 
 1. Read this README completely.
 2. Read the repository's documentation index (`PacketPulse_Documentation/docs/README.md`) and root README.
-3. Read all canonical Git documentation listed below.
-4. Read the corresponding current Notion canonical pages, including their latest owner decisions, amendments, audit findings, and relevant discussions or linked evidence.
-5. Read the original Design System Laws source and the current Laws Adoption & Full Audit register.
-6. Review dated exports, historical packages, source crosswalks, and change logs where needed to understand provenance or resolve a conflict.
-7. Inspect the actual application repository and compare its code, schema, dependencies, routes, assets, tests, and runtime behavior against the documentation.
-8. Record any mismatch, missing decision, or unresolved question before implementing the affected scope.
+3. Read the canonical product, design-system, user-flow, delivery and engineering-quality documents, plus the Role × Module × Permission Matrix.
+4. For account, registration, profile, authentication or recovery work, read [RMP-09 — Registration, Profile, Login & Account Recovery](PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md) and [RMP-03 — Volunteer & Community Admin Governance](PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md) in full. Read RMP-03 whenever changing Community Admin or founder recovery behavior.
+5. Read the corresponding current Notion canonical pages, including the Product Guide, dedicated RMP-03 and RMP-09 pages, latest owner decisions, amendments, audit findings and relevant discussions or linked evidence.
+6. Read the original Design System Laws source and the current Laws Adoption & Full Audit register.
+7. Review dated exports, historical packages, source crosswalks and change logs where needed to understand provenance or resolve a conflict. Treat dated exports as historical, not current instructions.
+8. Inspect the actual application repository and compare its code, schema, dependencies, routes, assets, tests and runtime behavior against the documentation.
+9. Record any mismatch, missing decision or unresolved question before implementing the affected scope.
 
 Do not rely only on a summarized handoff, a previous AI conversation, a README excerpt, or an old ZIP snapshot. Read the source documents themselves.
 
@@ -97,6 +100,8 @@ The current **Design System Laws Adoption & Full Audit** register records interp
 |---|---|
 | **PacketPulse 2.0 — Documentation Home** | Curated index, authority map, navigation, maintenance and migration rules |
 | **PacketPulse 2.0 — Product Guide** | Product identity, vision, value, scope, policies, requirements, and owner-approved product decisions |
+| **PacketPulse 2.0 — RMP-03 Volunteer & Community Admin Governance** | Dedicated Volunteer lifecycle, Community Admin appointment/continuity governance and founder-controlled emergency recovery |
+| **PacketPulse 2.0 — RMP-09 Registration, Profile, Login & Account Recovery** | Dedicated Member registration fields, staged profile completion, login and password-recovery policy |
 | **PacketPulse 2.0 — Design System & UX Guide** | Design-system application, visual/interaction direction, foundations, tokens, components, patterns, UX, and accessibility; subordinate to the Laws |
 | **PacketPulse 2.0 — Users, Screens & Page Flows** | User groups, journeys, routes/screens, permissions, states, nested navigation, workflow contracts, and acceptance behavior |
 | **PacketPulse 2.0 — Delivery Plan & Claude Handoff** | Delivery phases, sequencing, audit-before-build gates, handoff, implementation discipline, and post-build review |
@@ -115,12 +120,28 @@ Expected canonical mapping:
 | Topic | Canonical Git document |
 |---|---|
 | Product intent, scope, and policy | `PacketPulse_Documentation/docs/product.md` |
+| Member registration, profile fields, login and account recovery | `PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md` |
+| Volunteer and Community Admin governance / privileged recovery | `PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md` |
+| Role × module × action permissions and data scope | `PacketPulse_Documentation/governance/role-module-permission-matrix.md` |
 | Design system, visual/UX application, components, and accessibility | `PacketPulse_Documentation/docs/design-system.md` |
 | User roles, journeys, screens, states, and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
 | Delivery sequence, gates, and handoff | `PacketPulse_Documentation/docs/delivery.md` |
 | Engineering quality and implementation standards | `PacketPulse_Documentation/docs/engineering-quality.md` |
 | Binding Design System Laws | `PacketPulse_Documentation/governance/Design System Laws.md` |
 | Notion export provenance and handling | `PacketPulse_Documentation/notion/README.md` and dated export folders, if present |
+
+### Registration, login and account recovery contract (RMP-09)
+
+For Member signup, profile, login and password-recovery work, the dedicated RMP-09 specification is authoritative for the field-level and authentication contract. Claude must:
+
+- Preserve its exact UI field labels, stable field identifiers, input types, required/optional/conditional status and category values. Do not rename, alias, omit or silently add fields.
+- Implement the two required stages: initial account registration, then professional profile completion. The required LinkedIn Profile URL applies to both Fresher and Experienced Professional categories.
+- Keep the Member categories exactly **Fresher** and **Experienced Professional**. Do not add Student, Self-employed or Not currently employed as categories. A job gap does not turn an Experienced Professional into a Fresher.
+- Implement initial separate email OTP and phone OTP verification, email/password login, and non-Community-Admin password recovery through OTP sent to either the registered verified email or registered verified phone.
+- Keep successful authentication separate from Member approval: login must not bypass profile submission, approval or server-side role/module access gates.
+- Keep Community Admin recovery separate from ordinary user recovery. Follow RMP-03's two-distinct-founder approval rule; authenticator-app MFA must support Google Authenticator and Microsoft Authenticator or approved email OTP as the independent identity factor. MFA does not replace the two-founder requirement.
+- Treat the numeric OTP limits, password-strength policy and other items identified as open in RMP-09 as implementation parameters for recommendation/review; do not invent them as owner-approved product policy.
+- Keep the detailed field tables in RMP-09 only. Product, flow, permission, README and handoff files should summarize and link rather than maintain duplicate field lists.
 
 These Git documents are **consolidated reference documents** and may not be verbatim copies of every Notion page. Their content must be reconciled against the complete Notion source before treating a migration as complete.
 

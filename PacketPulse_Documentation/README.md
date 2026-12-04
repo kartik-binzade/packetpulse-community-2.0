@@ -14,6 +14,12 @@ PacketPulse is a technical community and career-growth platform that connects le
 6. [`docs/delivery.md`](docs/delivery.md) — audit-first delivery and phase gates.
 7. [`docs/engineering-quality.md`](docs/engineering-quality.md) — cross-cutting engineering quality.
 
+## Dedicated governance specifications
+
+- [`governance/role-module-permission-matrix.md`](governance/role-module-permission-matrix.md) — role, module, action and data-scope boundaries.
+- [`governance/rmp-03-volunteer-community-admin-governance.md`](governance/rmp-03-volunteer-community-admin-governance.md) — owner-approved Volunteer and Community Admin governance, including privileged emergency recovery.
+- [`governance/rmp-09-registration-profile-authentication.md`](governance/rmp-09-registration-profile-authentication.md) — single source of truth for Member registration fields, profile completion, login and password recovery. Do not duplicate its field tables in overview or handoff documents.
+
 ## Documentation versus application
 
 This repository is the **versioned documentation source** for the listed PacketPulse product specifications. Notion remains the collaboration surface and audit tracker; its corresponding pages should link to these Git files rather than duplicate their full contents.
@@ -22,11 +28,13 @@ The application repository is the source of truth for implementation. This repos
 
 ## Current source status
 
-- Governing Laws and current Notion audit were read on **29 November 2026**.
+- Governing Laws and current Notion audit were read on **29 November 2026**; subsequent owner-approved governance decisions are recorded in their dedicated specifications.
 - The accessible Git snapshot was pushed **27 November 2026** and is a historical documentation archive, not current product truth.
-- The new package is reconciled to current canonical Notion pages and the 29 November Laws instruction.
+- On **4 December 2026**, the canonical RMP-09 registration/profile/authentication specification was added and the Product Guide, user flows, permission matrix and developer discussion brief were reconciled to it.
 - Repository tree inspection found no application source, package manifest, route/model code or runtime instructions in the root snapshot. Do not use this documentation repo to infer app architecture.
 
 ## Change discipline
 
 Update the relevant canonical file in the same change as its decision/specification. Keep one topic in one file. Record status, owner, review date and unresolved evidence. Do not copy whole specifications into Notion, release notes, audit logs or handoff files; link to them.
+
+For Member registration, profile fields, login and account recovery, use `governance/rmp-09-registration-profile-authentication.md` as the only detailed field-level contract. Root-level Claude instructions and other summaries must point to that file instead of recreating its fields or changing their identifiers.

@@ -228,7 +228,7 @@ The developer must implement and test, at minimum:
 - [ ] Additional CA candidate eligibility: Approved Member, onboarded Volunteer and explicit CA authorization.
 - [ ] CA appointment/removal safeguards and the single-CA bootstrap exception.
 - [ ] At least one active CA continuity rule and resignation handover.
-- [ ] Two-of-three independent founder emergency authorization using MFA or email OTP.
+- [ ] Two-of-three independent founder emergency authorization using authenticator-app MFA or email OTP; support Google Authenticator and Microsoft Authenticator and preserve the two-distinct-founder approval rule.
 - [ ] Audit logging and validation of every emergency-recovery approval/action.
 - [ ] Denial tests for out-of-scope spaces, ungranted actions, self-escalation, Volunteer account sanctions, CA-limit races and unauthorized recovery.
 

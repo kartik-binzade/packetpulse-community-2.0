@@ -10,6 +10,14 @@ Before implementation, audit the actual application repository phase by phase. R
 
 Do not preserve old architecture or folder structure merely because it existed. Do not infer implementation from dated Git documentation or prototype records.
 
+### Authentication and account-governance source requirements
+
+Before implementing or changing Member signup, profile completion, login or password recovery, read [RMP-09 — Registration, Profile, Login & Account Recovery](../governance/rmp-09-registration-profile-authentication.md) in full. It is the only detailed source for the exact Member field labels, stable identifiers, input types, required/conditional rules and authentication behavior. Do not recreate or rename those fields in delivery tickets or implementation notes.
+
+Before implementing or changing Community Admin authentication, account recovery, founder authorization or privileged continuity controls, also read [RMP-03 — Volunteer & Community Admin Governance](../governance/rmp-03-volunteer-community-admin-governance.md). Keep its two-distinct-founder recovery safeguard separate from ordinary non-Community-Admin password recovery. Use the [Role × Module × Permission Matrix](../governance/role-module-permission-matrix.md) for account-state and access gates.
+
+These are requirements sources, not implementation evidence. The application repository must be inspected and behavior must be tested before reporting completion.
+
 ## Phase sequence and gates
 
 ### Phase 0 — Source and documentation reconciliation

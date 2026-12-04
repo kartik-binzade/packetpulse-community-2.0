@@ -15,14 +15,14 @@ The current permission matrix records RMP-03 as resolved at the requirements lev
 | RMP | What it is about | What is already settled | What remains open |
 |---|---|---|---|
 | RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026: Volunteer lifecycle and scoped permissions; moderation-conflict approval; review/reminders; CA limit, provisioning, appointment/removal, continuity and emergency recovery | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
-| RMP-09 | Mandatory fields by role and registration stage | Separate email and phone OTP; disposable-email controls; optional resume parsing; Admin review and LinkedIn cross-check where visible | Exact mandatory fields at registration and at later profile-completion stages, including by role |
+| RMP-09 | Registration, profile, login and account recovery | Owner-confirmed two-stage Member flow; core field labels/identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn for both; email/password login; non-CA password recovery by email or phone OTP; CA recovery under RMP-03 | Remaining role-specific/recruiter-ready field groups, borderline experience classification cases and exact security implementation parameters |
 | RMP-11 | Meaningful Member activity and Community Admin activity view | 21-day rolling window; four activity categories; real-time platform-wide view for Community Admin; no raw-click metrics, composite score or public leaderboard | Exact qualifying events, evidence/quality rules, deduplication and whether any category weighting is needed |
 | RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
 
 **Recommended order of discussion**
 
 1. Validate implementation feasibility and acceptance evidence for owner-approved RMP-03; do not reopen its approved policy without returning a proposed change to Community Admin.
-2. Approve a two-stage registration/profile model for RMP-09.
+2. Implement the owner-confirmed RMP-09 baseline from its dedicated specification and return only the remaining role-specific/recruiter-ready and security-parameter questions for owner review.
 3. Agree a small, evidence-based event catalogue for RMP-11, without a score or ranking.
 4. Ask the developer for a payment-provider and architecture comparison for RMP-12; Community Admin then makes the owner decisions.
 
@@ -88,7 +88,7 @@ The developer may recommend a technical solution, but must not independently cho
 - An additional CA must be an Approved Member, already a Volunteer, have completed Volunteer onboarding and be explicitly appointed.
 - CA appointment/removal requires authorization by another CA; the initial single-CA bootstrap exception allows the first CA to authorize appointment of the second CA.
 - At least one active CA must remain. A CA resigning notifies the other CAs through WhatsApp or email and arranges handover. A sole CA must appoint an eligible replacement before resignation takes effect.
-- Emergency recovery is used only when an actual access/continuity issue occurs. At least two of the three founder identities must authorize independently using **MFA or email OTP**. Each approval must come from a different person. All recovery attempts, authorizations and actions are logged.
+- Emergency recovery is used only when an actual access/continuity issue occurs. At least two of the three founder identities must authorize independently using **authenticator-app MFA or email OTP**. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator. Each approval must come from a different person. All recovery attempts, authorizations and actions are logged.
 - Ordinary Admins, Volunteers and developers cannot independently authorize or bypass emergency CA recovery.
 
 ### Developer implementation and acceptance checks
@@ -105,135 +105,40 @@ The developer must map the approved requirements to application routes, APIs, da
 8. Resignation, suspension and revocation remove the appropriate Volunteer access without automatically changing Member approval state.
 9. The five-active-CA maximum is race-safe; initial provisioning creates only one CA account for kartikbinzade@gmail.com.
 10. Additional CA eligibility and appointment/removal safeguards are enforced, including the one-CA bootstrap exception and the at-least-one-CA continuity rule.
-11. Emergency recovery requires two distinct founder identities, each independently authenticated using MFA or email OTP; attempts and actions are logged.
+11. Emergency recovery requires two distinct founder identities, each independently authenticated using authenticator-app MFA (Google Authenticator or Microsoft Authenticator) or email OTP; attempts and actions are logged.
 12. Ordinary Admins, Volunteers and developers cannot initiate an unauthorized CA appointment or bypass the recovery policy.
 
 **Implementation status must remain separate from requirements status:** RMP-03 is resolved as a product decision, but it must not be labelled implemented or validated until the developer supplies test evidence from the actual application.
 
 
-## 4. RMP-09 — Registration fields, verification and profile completion
+## 4. RMP-09 — Registration, profile, login and account recovery
 
-### What this RMP means
+**Status:** Partially resolved — the core Member onboarding and authentication requirements were owner-confirmed on 4 December 2026. Remaining field groups and implementation parameters are listed in the canonical RMP-09 specification.
 
-RMP-09 answers two different questions:
+The complete field-level contract is maintained in [RMP-09 — Registration, Profile, Login & Account Recovery](rmp-09-registration-profile-authentication.md). This dedicated document is the single source of truth for UI labels, stable field identifiers, input types, required/optional/conditional rules, workflow stages and authentication behavior. Do not copy its detailed field catalogue into this discussion brief or other documents.
 
-1. What information must a person provide to create and verify an account?
-2. What additional information is required later for a specific role or feature?
+### Owner-confirmed requirements
 
-These should not automatically become one large registration form. Initial public registration creates a Member account. HR, Mentor / Instructor, Volunteer and Admin responsibilities are separate requests or grants that require Community Admin review.
+- Two-stage Member flow: **Stage 1 — Initial Account Registration** followed by **Stage 2 — Professional Profile Completion**.
+- Stage 1 includes first name, last name, email, primary contact number, LinkedIn Profile URL, password and confirmation. LinkedIn Profile URL is mandatory for both Member categories. Separate email and phone OTP checks are required.
+- Stage 2 requires Professional Category (exactly **Fresher** or **Experienced Professional**), total professional experience, education/qualifications, technical skills, areas of interest and current location. Experienced Professionals additionally provide their current/most recent designation and organization. Work preferences, internships/projects and resume/CV are optional.
+- A person who has gained professional experience remains an Experienced Professional even if they are temporarily between jobs. Do not add Student, Self-employed or Not currently employed as category choices.
+- Optional resume parsing requires Member review/correction. Resume verification is not required. Admin reviews submitted profile details and cross-checks professional claims against LinkedIn where visible; information not visible there remains Member-provided unless independently corroborated.
+- Protected Member access remains unavailable until required Stage 2 information is submitted and the Member is approved.
+- Login uses registered email address and password.
+- Every non-Community-Admin account can recover its password using OTP sent to either its registered, verified email address or registered, verified primary phone number.
+- Community Admin accounts are excluded from ordinary self-service recovery. The separate RMP-03 emergency recovery rule requires two distinct founder identities to authorize independently using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator; it does not replace the two-founder approval rule.
 
-### Confirmed requirements already documented
+### Developer work and remaining items
 
-- Initial registration fields include first name, last name, email, primary contact number (WhatsApp preferred), LinkedIn profile details and role-specific information where necessary.
-- Email and phone each require a separate OTP challenge at initial registration.
-- Every registration route, including the isolated HR application route, must reject malformed email addresses, domains not configured to receive email and known disposable/temporary email domains.
-- Legitimate personal and work email addresses are allowed; an employer-issued address is not mandatory.
-- OTP proves control of the email address or phone number. It does not prove legal identity or professional history.
-- Resume verification is not required.
-- Resume upload/parsing may be optional. If parsing is used, the Member must review and correct the extracted fields before submission.
-- An Admin reviews submitted profile details for completeness and consistency and checks professional claims against LinkedIn where those details are visible.
-- Information not visible on LinkedIn remains Member-provided unless independently corroborated. It must not be labelled independently verified merely because a LinkedIn URL was reviewed.
-- The exact mandatory role-specific fields remain open.
+1. Implement the exact UI labels and stable field identifiers in the canonical RMP-09 field tables. Do not rename fields or create aliases without owner approval.
+2. Keep HR, Mentor / Instructor, Volunteer and Admin application fields in their respective role-request workflows, not in the public Member signup form.
+3. Keep Recruiter-Ready Profile fields and the **Open to recruiters** decision under RMP-05; do not duplicate or expose recruiter-only data in public signup.
+4. Return recommendations for borderline experience classification cases (for example internships, freelance/contract and part-time work) where a stricter policy is needed.
+5. Document OTP expiry, resend, retry and cooldown thresholds, password-strength policy and the flow for users who have lost access to both registered recovery channels.
+6. Demonstrate server-side approval gates, safe authentication/recovery responses, OTP abuse controls, secure password handling, and the separate founder-controlled CA recovery path with test evidence.
 
-### What is still open
-
-1. Which fields are mandatory before the initial Member application can be submitted?
-2. Which fields can be completed after account creation?
-3. Which fields are needed only when a person requests HR, Mentor / Instructor, Volunteer or Admin access?
-4. Which profile fields are mandatory only when a Member enables Open to recruiters?
-5. What should happen when a LinkedIn profile is private, unavailable or incomplete?
-6. Which fields should be Admin-reviewed, and which can remain Member-provided?
-
-### Recommendation — separate registration from profile completion
-
-Use three stages rather than asking every applicant for every possible field.
-
-#### Stage A — minimum initial Member registration
-
-**Recommended required fields**
-
-| Field | Recommendation | Reason |
-|---|---|---|
-| First name | Required | Basic account identity |
-| Last name | Required | Basic account identity |
-| Email address | Required; verify by OTP | Account communication and channel control |
-| Primary phone number | Required; verify by separate OTP | Account contact and channel control |
-| LinkedIn profile details / URL | Required as currently stated; define the exact input format | Professional profile reference for later review |
-
-The exact meaning of “LinkedIn profile details” should be agreed: preferably collect the profile URL and any additional details only if the reviewer needs them. Do not make resume upload a registration requirement.
-
-**Do not add role-specific fields to the public Member registration form by default.** A person is registering as a Member at this stage. Collect additional information only when the person later requests a role or feature that needs it.
-
-#### Stage B — Member profile completion
-
-After registration, allow the Member to complete professional and learning information progressively. A proposed field catalogue is:
-
-- Current/recent designation and employer.
-- Total experience and relevant technical experience.
-- Technical skills, vendors and technologies.
-- Current city/region and work preferences.
-- Resume upload, optional.
-- Learning interests and mentoring interests, where relevant.
-- Recruiter-facing fields such as current/last CTC, expected CTC and notice/availability only when the Member chooses to complete the Recruiter-Ready Profile and enables Open to recruiters.
-
-These are proposed profile fields, not a declaration that every field must be mandatory. Keep sensitive details out of the standard profile unless there is a clear product need and an explicit owner decision.
-
-#### Stage C — additional-role application
-
-Collect role-specific details at the point the person requests or is nominated for that role:
-
-| Role request | Proposed additional information | Existing eligibility / approval rule |
-|---|---|---|
-| HR / Recruiter | Organisation name and website/domain, applicant's position, hiring purpose, relevant business contact and requested recruitment scope | Community Admin approval of the HR user and organisation; explicit recruitment grant |
-| Mentor / Instructor | Relevant experience, professional history, LinkedIn evidence, technical areas, mentoring interests/availability and requested learner/session scope | More than two years' experience; Community Admin makes the final decision |
-| Volunteer | Motivation, contribution examples, availability, relevant skills and acknowledgement of community/confidentiality rules | Approved Member only; Community Admin approval; limited volunteer scope initially |
-| Admin | Reason for access, requested operational responsibility and proposed module/action/data scope | Community Admin approval and explicit delegated scope; no self-grant |
-
-The table is a proposed data-collection design. The exact required fields for each role still need owner approval.
-
-### Recommendation — show the evidence status honestly
-
-Avoid a single vague “verified profile” label. Use field-level or section-level review states such as:
-
-- **Member-provided:** entered by the Member.
-- **Imported — awaiting Member confirmation:** extracted from an optional resume parse.
-- **Reviewed against LinkedIn:** reviewer could see the corresponding claim on LinkedIn.
-- **Not independently corroborated:** information was not visible on LinkedIn or another evidence source.
-- **Needs clarification:** inconsistency, missing detail or inaccessible profile requires follow-up.
-
-This makes the review meaningful without implying that OTP or a LinkedIn profile proves every claim.
-
-### Recommended review workflow
-
-1. Member completes the initial fields and passes both OTP checks.
-2. The application enters the review queue; protected Member modules remain unavailable until approval.
-3. Admin checks all submitted profile details for completeness and consistency.
-4. Admin compares relevant professional claims against LinkedIn where visible and records the outcome.
-5. If information is materially inconsistent or the profile cannot be reviewed, Admin requests clarification or alternative evidence.
-6. Community Admin, or an Admin with the explicit scoped Member-approval grant, records the approval decision.
-7. The Member may then complete optional profile fields and role-specific requests without duplicating the initial account.
-
-### Developer assessment and acceptance checks
-
-The developer should confirm that the system can:
-
-1. Represent initial registration, profile completion and additional-role requests as separate form/workflow stages.
-2. Apply the same email/phone verification rules to every registration entry point.
-3. Maintain and update a disposable-domain blocklist or equivalent classification, while allowing legitimate personal and work addresses.
-4. Enforce separate OTP verification, expiry, resend limits and abuse/rate controls.
-5. Prevent an unverified application from entering the normal approval queue.
-6. Store resume parse output separately from Member-confirmed profile values, preserving corrections and source labels.
-7. Record who reviewed a profile, when, which information was checked and the review outcome.
-8. Support “needs clarification” without silently granting protected access.
-9. Keep role-specific fields conditional on a role request rather than requiring them from every new Member.
-10. Protect private and recruiter-only fields server-side according to Member consent and the approved HR scope.
-
-**RMP-09 owner decisions for the meeting**
-
-- Confirm the exact minimum Stage A Member registration fields.
-- Confirm which Stage B profile fields are optional, required later or required only for a feature.
-- Approve the proposed role-specific field groups or amend them.
-- Confirm whether an inaccessible LinkedIn profile triggers clarification, alternative evidence or a different review route.
+RMP-09 must remain **Partially resolved** until the remaining owner decisions in the dedicated specification are settled. Requirements approval is not evidence of implementation or security validation.
 
 ---
 
@@ -572,7 +477,7 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 | RMP | Decision / agreed default | Owner | Developer action | Status |
 |---|---|---|---|---|
 | RMP-03 | Approved specification dated 4 December 2026 | Community Admin | Implement and validate approved Volunteer/CA governance, access control, reminders, audit trail and recovery | Resolved — implementation validation pending |
-| RMP-09 | To be completed in meeting | Community Admin | Confirm staged form design, conditional fields and verification controls | Open |
+| RMP-09 | Owner-approved baseline dated 4 December 2026; remaining owner questions are listed in the dedicated RMP-09 specification | Community Admin | Implement the canonical field/authentication contract; return remaining role-specific and security-parameter questions | Partially resolved — baseline approved |
 | RMP-11 | To be completed in meeting | Community Admin | Return event schema, deduplication and freshness estimate | Open |
 | RMP-12 | To be completed after provider/architecture review | Community Admin | Return provider comparison, architecture, costs, risks and test plan | Open |
 
@@ -588,6 +493,7 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 
 - [Role × Module × Permission Matrix](role-module-permission-matrix.md) — current RMP status register and permission requirements.
 - [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — owner-approved requirements and implementation acceptance checks.
+- [RMP-09 — Registration, Profile, Login & Account Recovery](rmp-09-registration-profile-authentication.md) — single source of truth for Member registration, profile fields, login and recovery.
 - [Product Guide](../docs/product.md) — product scope and confirmed policies.
 - [Users, Screens & Page Flows](../docs/user-flows.md) — workflow and screen behaviour.
 - Notion [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11).

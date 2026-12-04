@@ -1,27 +1,27 @@
 # PacketPulse 2.0 — Pending RMP Developer & Internal Team Discussion Brief
 
-**Document status:** Discussion draft — recommendations are not owner-approved policy  
+**Document status:** RMP-03 owner-approved; RMP-09, RMP-11 and RMP-12 remain open/partially resolved  
 **Prepared:** 3 December 2026  
 **Owner for final decisions:** Community Admin / Product Owner  
 **Audience:** Developer, Community Admin, internal operations and relevant reviewers  
 **Purpose:** Explain every currently open or partially resolved RMP, recommend practical defaults, and prepare the decisions and technical questions needed before implementation.
 
-> **Important:** This brief does not close or change any RMP. The Role × Module × Permission Matrix remains the current source of truth for requirement status. Items marked **Confirmed** are already documented as owner-confirmed or established requirements. Items marked **Recommendation** are proposals for discussion. They become policy only after Community Admin explicitly accepts them and the canonical documentation is updated.
+> **Important:** RMP-03 has been explicitly approved by the Product Owner on 4 December 2026 and is recorded in the canonical specification. This brief now gives developers its approved requirements and implementation-validation checks. RMP-09, RMP-11 and RMP-12 remain open or partially resolved; recommendations for those items are not policy until Community Admin explicitly accepts them and the canonical documentation is updated.
 
 ## 1. Executive summary
 
-The current permission matrix identifies four remaining items:
+The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved:
 
 | RMP | What it is about | What is already settled | What remains open |
 |---|---|---|---|
-| RMP-03 | Mentor / Instructor and Volunteer / Moderator role lifecycle | Mentor / Instructor eligibility and approval; Volunteer / Moderator eligibility and limited initial duties | Volunteer onboarding, review checkpoints, renewal/revocation, and criteria for adding moderation powers |
+| RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026: Volunteer lifecycle and scoped permissions; moderation-conflict approval; review/reminders; CA limit, provisioning, appointment/removal, continuity and emergency recovery | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
 | RMP-09 | Mandatory fields by role and registration stage | Separate email and phone OTP; disposable-email controls; optional resume parsing; Admin review and LinkedIn cross-check where visible | Exact mandatory fields at registration and at later profile-completion stages, including by role |
 | RMP-11 | Meaningful Member activity and Community Admin activity view | 21-day rolling window; four activity categories; real-time platform-wide view for Community Admin; no raw-click metrics, composite score or public leaderboard | Exact qualifying events, evidence/quality rules, deduplication and whether any category weighting is needed |
 | RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
 
 **Recommended order of discussion**
 
-1. Agree the role lifecycle and moderation boundary for RMP-03.
+1. Validate implementation feasibility and acceptance evidence for owner-approved RMP-03; do not reopen its approved policy without returning a proposed change to Community Admin.
 2. Approve a two-stage registration/profile model for RMP-09.
 3. Agree a small, evidence-based event catalogue for RMP-11, without a score or ranking.
 4. Ask the developer for a payment-provider and architecture comparison for RMP-12; Community Admin then makes the owner decisions.
@@ -37,111 +37,79 @@ The developer may recommend a technical solution, but must not independently cho
 
 ---
 
-## 3. RMP-03 — Mentor / Instructor and Volunteer / Moderator lifecycle
+## 3. RMP-03 — Owner-approved Mentor / Instructor, Volunteer and Community Admin governance
 
-### What this RMP means
+**Status:** Resolved at the requirements level — owner-approved 4 December 2026. Implementation and security validation remain pending.
 
-RMP-03 defines how a Member becomes a Mentor / Instructor or a Volunteer / Moderator, what evidence is required, what happens after approval, and how much authority the person receives.
+### Confirmed Mentor / Instructor requirements
 
-The key distinction is that **being accepted as a volunteer must not automatically make someone a moderator**. Volunteer responsibilities and moderation powers are separate levels of trust and must be granted separately.
-
-### Confirmed requirements already documented
-
-**Mentor / Instructor**
-
-- Mentor and Instructor are one combined role, not two separate roles.
+- Mentor and Instructor are one combined role, not separate roles.
 - The role is not selectable during initial registration.
-- An eligible Member must have more than two years of experience.
-- An eligible Member may request the role; Community Admin may also assign it proactively.
-- LinkedIn profile and professional experience details are the initial evidence.
-- Community Admin makes the final eligibility decision and approves the role grant and explicit learner/session scope.
-- The role does not automatically grant content ownership, assessment authoring, grading or broad access to Member personal information.
+- Eligibility requires more than two years of relevant experience.
+- An eligible Member may request the role; Community Admin may nominate or proactively assign an eligible Member.
+- LinkedIn profile and relevant professional experience details are the initial evidence.
+- Community Admin makes the final eligibility decision and approves the role and explicit learner/session scope.
+- The role does not automatically grant content ownership, assessment authoring, grading, overrides or broad access to Member personal information.
 
-**Volunteer / Moderator**
+### Approved Volunteer governance
 
-- Only an Approved Member may request or be nominated.
-- The person should demonstrate constructive participation, good conduct, reliability and willingness to help.
-- No fixed minimum membership period has been decided.
-- Community Admin makes the final decision and grants a defined initial scope.
-- Initial approval provides limited volunteer duties. Moderation powers may be added only after onboarding/review and through a separate explicit scope.
-- Permanent content deletion and account suspension are privileged actions, not default volunteer permissions.
+**Role name and eligibility**
+- The sole community-support/moderation role name is **Volunteer**. There is no separate Moderator role.
+- Only an Approved Member may request or be nominated. No minimum membership duration applies.
+- The CA assesses constructive participation, good conduct, reliability, willingness to help and ability to follow community guidelines.
+- The CA makes the final appointment decision.
 
-### What is still open
+**Onboarding and activation**
+- Before moderation access, a Volunteer must accept Volunteer responsibilities and community guidelines, acknowledge confidentiality and responsible handling of Member information, complete basic orientation, and receive explicit action and community-space assignments from a CA.
+- Appointment alone does not grant moderation permissions.
 
-1. What onboarding must a newly approved volunteer complete?
-2. When should the first performance/conduct review happen?
-3. What evidence shows that the volunteer is ready for moderation responsibilities?
-4. Which moderation actions may be granted at each stage?
-5. How often should a volunteer/moderator grant be reviewed or renewed?
-6. What conditions require immediate restriction or revocation?
-7. Who records the review outcome and how is the person notified?
+**Permission model**
+- The CA assigns individual actions and one or more specific community spaces. A Volunteer can moderate only assigned spaces; the backend enforces the scope.
+- Where explicitly granted, actions include report review, hiding/restoring recoverable content and locking/unlocking discussions.
+- Hiding content requires a recorded reason. Hidden content remains recoverable.
+- Volunteers cannot permanently delete content, suspend/deactivate/restrict Member accounts, change Member roles/permissions, grant/revoke permissions, perform unrestricted account administration or change global platform configuration.
+- Serious incidents, including threats, harassment, repeated abuse, privacy violations, account compromise or disputes involving a Volunteer, are escalated to the CA.
+- There is no hierarchy between Volunteers. A Volunteer challenging, reversing or modifying another Volunteer's moderation action must notify the CA and obtain CA approval before the action changes. The original action, challenge, approval, reason and timestamps must be logged.
 
-### Recommendation — use a staged lifecycle
+**Review, resignation and removal**
+- Initial review: 15 days after appointment. Subsequent reviews: every 90 days.
+- Additional CA-initiated reviews are allowed at any time.
+- Automatic review reminders and upcoming/due/overdue visibility for the CA are required.
+- Volunteer appointments have no fixed expiry date.
+- A Volunteer resigns by notifying the CA through WhatsApp or email. There is no mandatory notice period; immediate resignation is permitted.
+- The CA may suspend some/all permissions, change responsibilities, reinstate access after review or revoke the appointment. Reasons, dates and affected permissions must be logged; preserve moderation history.
+- On resignation/revocation, all Volunteer permissions and assigned-space access are removed. Revocation of Volunteer status does not automatically revoke Approved Member status.
 
-| Stage | Recommended process | Permission boundary |
-|---|---|---|
-| 1. Request / nomination | Approved Member submits a request or is nominated; purpose, relevant contribution and availability are recorded | No new permission while pending |
-| 2. Community Admin review | Check conduct, reliability, contribution history, motivation and conflicts of interest | Community Admin approves or rejects |
-| 3. Basic onboarding | Accept the code of conduct and confidentiality expectations; explain privacy, reporting, escalation, respectful communication and incident documentation | No moderation powers yet |
-| 4. Initial volunteer period | Assign a small set of clear tasks in named spaces, such as event support, resource organisation or welcoming new members | Limited volunteer task permissions only |
-| 5. First checkpoint | Review completed tasks, reliability, communication, judgement and any reported concerns | Continue, coach, pause or end volunteer access |
-| 6. Separate moderator assessment | Consider only volunteers who have completed onboarding and demonstrated sound judgement; discuss the exact spaces and actions required | No automatic elevation; Community Admin must issue a separate moderation grant |
-| 7. Ongoing review | Review the active scope and conduct at a fixed interval; renew, narrow or revoke as appropriate | Time-bounded, scoped and auditable grant |
+### Approved Community Admin governance
 
-### Proposed onboarding checklist
+- Maximum active CAs: **5**. Initial active CAs: **1**.
+- The only initially provisioned CA account is **kartikbinzade@gmail.com**.
+- Founder identities: **kartikbinzade@gmail.com**, **packetpulse25@gmail.com** and **packetpulse@outlook.com**. These three addresses are controlled by three different people. The founder allowlist does not automatically create three CA accounts.
+- An additional CA must be an Approved Member, already a Volunteer, have completed Volunteer onboarding and be explicitly appointed.
+- CA appointment/removal requires authorization by another CA; the initial single-CA bootstrap exception allows the first CA to authorize appointment of the second CA.
+- At least one active CA must remain. A CA resigning notifies the other CAs through WhatsApp or email and arranges handover. A sole CA must appoint an eligible replacement before resignation takes effect.
+- Emergency recovery is used only when an actual access/continuity issue occurs. At least two of the three founder identities must authorize independently using **MFA or email OTP**. Each approval must come from a different person. All recovery attempts, authorizations and actions are logged.
+- Ordinary Admins, Volunteers and developers cannot independently authorize or bypass emergency CA recovery.
 
-Before any assigned volunteer task begins, require acknowledgement/training covering:
+### Developer implementation and acceptance checks
 
-- PacketPulse community rules and respectful conduct.
-- Confidentiality and appropriate handling of Member information.
-- What information must never be copied, exported or shared outside the platform.
-- How to receive, record and escalate a concern or report.
-- How to avoid acting on personal disputes or conflicts of interest.
-- The boundary between offering guidance and making an official moderation decision.
-- How to document an action and when to ask Community Admin for help.
+The developer must map the approved requirements to application routes, APIs, database policies, storage and runtime behaviour, then demonstrate:
 
-A short acknowledgement plus a practical scenario walkthrough should be sufficient for the initial volunteer scope. Do not turn this into a lengthy certification process unless the actual duties justify it.
+1. No separate Moderator role exists in the application role model or grants.
+2. Volunteer appointment is limited to Approved Members and the assigned onboarding state gates moderation access.
+3. Individually granted moderation actions and assigned-space scopes are checked server-side.
+4. Volunteers cannot perform permanent deletion, Member-account sanctions, role changes or permission administration.
+5. A Volunteer cannot reverse another Volunteer's moderation action without a recorded CA approval.
+6. Every moderation action, conflict, CA decision, permission grant/change/revocation and review is audit logged.
+7. The 15-day initial and 90-day recurring review dates are scheduled and reminders are visible to the CA; overdue reviews are identifiable.
+8. Resignation, suspension and revocation remove the appropriate Volunteer access without automatically changing Member approval state.
+9. The five-active-CA maximum is race-safe; initial provisioning creates only one CA account for kartikbinzade@gmail.com.
+10. Additional CA eligibility and appointment/removal safeguards are enforced, including the one-CA bootstrap exception and the at-least-one-CA continuity rule.
+11. Emergency recovery requires two distinct founder identities, each independently authenticated using MFA or email OTP; attempts and actions are logged.
+12. Ordinary Admins, Volunteers and developers cannot initiate an unauthorized CA appointment or bypass the recovery policy.
 
-### Proposed moderation progression
+**Implementation status must remain separate from requirements status:** RMP-03 is resolved as a product decision, but it must not be labelled implemented or validated until the developer supplies test evidence from the actual application.
 
-**Level A — Volunteer (initial grant):** Assigned non-moderation tasks. May flag or refer a concern if that action is explicitly granted, but cannot hide content, punish users or decide account sanctions.
-
-**Level B — Limited Moderator (separate grant):** May review reports and take only the explicitly granted low-risk actions in named community spaces. A possible first grant is report triage and temporary containment, with a clear escalation path.
-
-**Reserved to Community Admin unless a separate future policy is approved:** Permanent deletion, account suspension/deactivation, role revocation and broad platform-wide moderation. A moderator must not be able to expand their own scope or grant permissions to another person.
-
-### Proposed review and revocation defaults
-
-These are starting proposals for discussion, not existing policy:
-
-- First checkpoint: after approximately 30 days or after the first three assigned tasks, whichever occurs later.
-- Ongoing review: every 90 days while the role remains active.
-- Grant review: record the person, spaces, actions, approver, start date, review/expiry date and outcome.
-- Immediate restriction: suspected misuse of access, privacy breach, harassment, conflict-of-interest abuse or other serious conduct concern. Community Admin investigates and decides the final action.
-- Non-renewal or revocation: inactivity against agreed duties, repeated unreliability, conduct concerns, role no longer needed, or failure to follow onboarding rules.
-- Preserve an audit record of the grant and revocation; do not retain unnecessary access after revocation.
-
-### Developer assessment and acceptance checks
-
-The developer should confirm that the system can:
-
-1. Store Volunteer / Moderator as an approved role grant with its own state and scope.
-2. Separate volunteer task permissions from moderation permissions.
-3. Represent individual moderation actions and allowed community spaces, rather than a single unrestricted “moderator” switch.
-4. Record approver, reason, grant date, review/expiry date, scope changes and revocation.
-5. Enforce expiry/revocation server-side and invalidate existing sessions or access where required.
-6. Prevent a Volunteer / Moderator from changing their own permissions or escalating another account.
-7. Keep high-impact actions such as permanent deletion and account suspension outside the default moderator grant.
-8. Show Community Admin the current grant, review history and outstanding review date.
-
-**RMP-03 owner decisions for the meeting**
-
-- Approve or amend the staged lifecycle.
-- Decide whether the suggested 30-day/three-task first checkpoint and 90-day review are suitable.
-- Decide which low-risk moderator actions may be available at the first elevated stage.
-- Confirm whether any action must always remain Community Admin-only.
-
----
 
 ## 4. RMP-09 — Registration fields, verification and profile completion
 
@@ -152,7 +120,7 @@ RMP-09 answers two different questions:
 1. What information must a person provide to create and verify an account?
 2. What additional information is required later for a specific role or feature?
 
-These should not automatically become one large registration form. Initial public registration creates a Member account. HR, Mentor / Instructor, Volunteer / Moderator and Admin responsibilities are separate requests or grants that require Community Admin review.
+These should not automatically become one large registration form. Initial public registration creates a Member account. HR, Mentor / Instructor, Volunteer and Admin responsibilities are separate requests or grants that require Community Admin review.
 
 ### Confirmed requirements already documented
 
@@ -171,7 +139,7 @@ These should not automatically become one large registration form. Initial publi
 
 1. Which fields are mandatory before the initial Member application can be submitted?
 2. Which fields can be completed after account creation?
-3. Which fields are needed only when a person requests HR, Mentor / Instructor, Volunteer / Moderator or Admin access?
+3. Which fields are needed only when a person requests HR, Mentor / Instructor, Volunteer or Admin access?
 4. Which profile fields are mandatory only when a Member enables Open to recruiters?
 5. What should happen when a LinkedIn profile is private, unavailable or incomplete?
 6. Which fields should be Admin-reviewed, and which can remain Member-provided?
@@ -218,7 +186,7 @@ Collect role-specific details at the point the person requests or is nominated f
 |---|---|---|
 | HR / Recruiter | Organisation name and website/domain, applicant's position, hiring purpose, relevant business contact and requested recruitment scope | Community Admin approval of the HR user and organisation; explicit recruitment grant |
 | Mentor / Instructor | Relevant experience, professional history, LinkedIn evidence, technical areas, mentoring interests/availability and requested learner/session scope | More than two years' experience; Community Admin makes the final decision |
-| Volunteer / Moderator | Motivation, contribution examples, availability, relevant skills and acknowledgement of community/confidentiality rules | Approved Member only; Community Admin approval; limited volunteer scope initially |
+| Volunteer | Motivation, contribution examples, availability, relevant skills and acknowledgement of community/confidentiality rules | Approved Member only; Community Admin approval; limited volunteer scope initially |
 | Admin | Reason for access, requested operational responsibility and proposed module/action/data scope | Community Admin approval and explicit delegated scope; no self-grant |
 
 The table is a proposed data-collection design. The exact required fields for each role still need owner approval.
@@ -591,7 +559,7 @@ These principles should apply to all four items:
 
 | Agenda item | Desired outcome |
 |---|---|
-| RMP-03 | Agree volunteer lifecycle, first review point, moderation progression and reserved actions |
+| RMP-03 | Validate implementation approach and acceptance evidence for owner-approved Volunteer/CA governance |
 | RMP-09 | Agree initial Member fields, later profile fields and role-request form fields |
 | RMP-11 | Agree qualifying event catalogue, evidence rules, no-weighting default and freshness target |
 | RMP-12 | Assign developer to return provider/architecture comparison; identify owner decisions that must follow |
@@ -603,7 +571,7 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 
 | RMP | Decision / agreed default | Owner | Developer action | Status |
 |---|---|---|---|---|
-| RMP-03 | To be completed in meeting | Community Admin | Confirm permission model, grant expiry/review and audit support | Open |
+| RMP-03 | Approved specification dated 4 December 2026 | Community Admin | Implement and validate approved Volunteer/CA governance, access control, reminders, audit trail and recovery | Resolved — implementation validation pending |
 | RMP-09 | To be completed in meeting | Community Admin | Confirm staged form design, conditional fields and verification controls | Open |
 | RMP-11 | To be completed in meeting | Community Admin | Return event schema, deduplication and freshness estimate | Open |
 | RMP-12 | To be completed after provider/architecture review | Community Admin | Return provider comparison, architecture, costs, risks and test plan | Open |
@@ -619,9 +587,10 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 ## 10. Canonical references
 
 - [Role × Module × Permission Matrix](role-module-permission-matrix.md) — current RMP status register and permission requirements.
+- [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — owner-approved requirements and implementation acceptance checks.
 - [Product Guide](../docs/product.md) — product scope and confirmed policies.
 - [Users, Screens & Page Flows](../docs/user-flows.md) — workflow and screen behaviour.
 - Notion [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11).
 - Notion [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c).
 
-**Current status after preparing this discussion brief:** RMP-03, RMP-09, RMP-11 and RMP-12 remain open or partially resolved. This brief proposes discussion defaults; it does not close them.
+**Current status:** RMP-03 is resolved at the requirements level (owner-approved 4 December 2026); implementation and security validation remain pending. RMP-09 remains partially resolved; RMP-11 remains partially resolved; RMP-12 remains open/partially resolved pending developer review. This brief contains owner-approved RMP-03 requirements and discussion recommendations only for the still-open items.

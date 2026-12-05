@@ -40,9 +40,9 @@ These are requirements sources, not implementation evidence. The application rep
 **Gate:** evidence-backed as-is map, gap list, risks and recommended minimal architecture; any needed structural correction is decided before feature implementation.
 
 ### Phase 2 — Foundations and design-system remediation
-- Audit actual Figma/code assets, tokens, components and repeated patterns.
-- Establish canonical token source and build/validation path.
-- Correct semantic token and API drift.
+- Audit application assets, repository token definitions, components and repeated patterns using source and browser-rendered UI.
+- Establish a DTCG-compatible JSON token source and reproducible build/validation path; verify generated outputs when added.
+- Correct semantic-token and component-API drift; validate approved design specifications against browser-rendered screens, component variants/states and responsive behavior.
 - Promote only evidence-backed reusable patterns.
 - Document ownership, contribution, releases, support and outcome metrics.
 

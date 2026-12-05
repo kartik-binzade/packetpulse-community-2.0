@@ -3,7 +3,7 @@
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Canonical specification; implementation and visual audit pending  
 > **Status:** Canonical documentation
-> **Last reviewed:** 2026-12-01
+> **Last reviewed:** 2026-12-05
 > **Source:** Reconciled from Notion documentation and project decisions
 > **Authority:** Design System Laws are binding where applicable
 
@@ -25,20 +25,129 @@ Design-to-development: Figma and code align in component names, props, variants,
 ## 2. Brand and visual identity
 Brand character: confident, technical, distinctive and human. The connected network metaphor should represent real relationships—people, knowledge, evidence and opportunity—not generic circuitry.
 
-### Selected palette direction (current decision)
-This direction supersedes the previous default Violet and Forest assignments. Selection is documented; production implementation and visual/accessibility audit remain pending.
+### Owner-confirmed brand direction and palette extension
 
-- **Indigo Dusk — primary brand direction:** `linear-gradient(200deg, #1E1B4B 0%, #6366F1 100%)`. Replaces the former Violet brand direction; suitable as the identity direction for a technical learning/community and developer-oriented product.
-- **Forest Atelier — Forest accent direction:** `linear-gradient(135deg, #0F2F1F 0%, #1F5C3A 55%, #7FB069 100%)`. Replaces the previous Forest accent assignment.
-- **Studio Black — dark/black canvas direction:** `linear-gradient(135deg, #000000 0%, #1F1F23 60%, #3F3F46 100%)`. Replaces the former Matte Black / black-canvas treatment.
-- **Signal Lime — retained selective accent:** `#C7FE53`. Use sparingly for deliberate emphasis; it must not dominate surfaces or compete with primary actions.
-- **Payments Indigo — module-scoped identity:** retain within Payments where required; it is not a global brand colour or semantic status.
+The owner-selected brand direction (1 December 2026) and the Light Canvas approval (5 December 2026) form the current palette direction. The user has authorized documenting the recommended starter mappings below. Selected brand-family values and palette directions are confirmed; additional ramp and semantic values are recommendations pending visual, OKLCH, token and accessibility validation.
+
+| Palette role | Value | Decision / intended use |
+|---|---|---|
+| Indigo Dusk — primary brand | Deep #1E1B4B; brand #6366F1 | Owner-confirmed primary identity |
+| Indigo Dusk gradient | linear-gradient(200deg, #1E1B4B 0%, #6366F1 100%) | Scoped brand/feature expression; not a default component or text background |
+| Forest Atelier — accent | Deep #0F2F1F; core #1F5C3A; light #7FB069 | Owner-confirmed community, learning and growth accent |
+| Forest Atelier gradient | linear-gradient(135deg, #0F2F1F 0%, #1F5C3A 55%, #7FB069 100%) | Scoped community/growth visual treatment |
+| Studio Black / Graphite | #000000, #1F1F23, #3F3F46 | Owner-confirmed dark-neutral family for selected dark canvases and analytical/showcase compositions |
+| Studio Black gradient | linear-gradient(135deg, #000000 0%, #1F1F23 60%, #3F3F46 100%) | Scoped dark-neutral treatment; not a global pure-black theme mandate |
+| Signal Lime | #C7FE53 | Retained selective high-attention accent; use sparingly |
+| Payments Indigo | Existing dedicated Payments palette | Preserve as a module-scoped identity; do not promote to global brand or semantic status |
+| Light Canvas | White / near-white family | Owner-approved direction (5 December); recommended initial mapping below |
+
+### Light Canvas and neutral primitive ramp — recommended starter mapping
+
+The owner approved the Light Canvas direction. The following shade assignments are the accepted recommendation for documentation and design exploration, not yet production-validated tokens.
+
+| Primitive token | Recommended value | Intended use |
+|---|---|---|
+| color.neutral.0 | #FFFFFF | White content surfaces |
+| color.neutral.50 | #F8FAFC | Default light application canvas |
+| color.neutral.100 | #F1F5F9 | Subtle / recessed surfaces |
+| color.neutral.200 | #E2E8F0 | Decorative dividers and subtle separation only |
+| color.neutral.300 | #CBD5E1 | Non-critical separation; not a compliant essential boundary on pale canvas |
+| color.neutral.400 | #94A3B8 | Muted icons / disabled-state candidate; validate each use |
+| color.neutral.500 | #64748B | Muted text and stronger boundaries where contrast is verified |
+| color.neutral.600 | #475569 | Strong secondary text / icon candidate |
+| color.neutral.700 | #334155 | Secondary text |
+| color.neutral.800 | #1E293B | High-emphasis secondary / inverse-surface text candidate |
+| color.neutral.900 | #0F172A | Primary text |
+| color.neutral.950 | #020617 | Deep neutral / high-emphasis dark treatment |
+
+The neutral values are an initial sRGB candidate ramp. They must be reviewed and, where required, re-derived as an OKLCH ramp before becoming the canonical production primitive set.
+
+### Indigo primitive ramp — recommended starter extension
+
+The selected endpoints remain #6366F1 and #1E1B4B. Intermediate values below are proposed shade steps for semantic mapping, not additional owner-selected brand decisions.
+
+| Primitive token | Recommended value |
+|---|---|
+| color.indigo.50 | #EEF2FF |
+| color.indigo.100 | #E0E7FF |
+| color.indigo.200 | #C7D2FE |
+| color.indigo.300 | #A5B4FC |
+| color.indigo.400 | #818CF8 |
+| color.indigo.500 | #6366F1 — owner-selected brand hue |
+| color.indigo.600 | #4F46E5 |
+| color.indigo.700 | #4338CA |
+| color.indigo.800 | #3730A3 |
+| color.indigo.900 | #312E81 |
+| color.indigo.950 | #1E1B4B — owner-selected deep endpoint |
+
+### Recommended light-theme semantic mapping
+
+Components should consume semantic tokens rather than raw primitive values. These are starter assignments for review and validation.
+
+| Semantic token | Recommended value | Intended use / constraint |
+|---|---|---|
+| color.surface.canvas | #F8FAFC | Main light page background |
+| color.surface.raised | #FFFFFF | Cards, dialogs, forms and content panels |
+| color.surface.subtle | #F1F5F9 | Inset, secondary and recessed regions |
+| color.surface.inverse | #1F1F23 | Scoped inverse/dark surface; validate paired text |
+| color.text.primary | #0F172A | Main content |
+| color.text.secondary | #334155 | Supporting content |
+| color.text.muted | #64748B | Metadata and secondary descriptions |
+| color.text.inverse | #F8FAFC | Text on validated dark surfaces |
+| color.border.subtle | #E2E8F0 | Decorative separators only; not essential control boundaries |
+| color.border.default | #64748B | Candidate for meaningful boundaries after rendered validation |
+| color.action.primary.background | #4F46E5 | Primary solid action |
+| color.action.primary.foreground | #FFFFFF | Primary action label |
+| color.action.primary.hover | #4338CA | Hover / stronger primary action |
+| color.focus.ring | #6366F1 | Focus indicator candidate; test on every adjacent surface |
+| color.selection.background | #EEF2FF | Selected/active background |
+| color.selection.foreground | #3730A3 | Selected/active text and icon candidate |
+
+### Feedback / status semantic colors — recommended starter mapping
+
+Status roles remain independent from the brand and Forest families. Pair each color with explicit text and/or an icon; never communicate status through hue alone.
+
+| Semantic role | Foreground | Background | Border |
+|---|---|---|---|
+| Success | #166534 | #F0FDF4 | #BBF7D0 |
+| Warning | #92400E | #FFFBEB | #FDE68A |
+| Danger / error | #991B1B | #FEF2F2 | #FECACA |
+| Information | #1E40AF | #EFF6FF | #BFDBFE |
+
+These are recommended light-theme semantic candidates. Dark-theme status mappings and data-visualization palettes still require explicit derivation and validation.
+
+### Theme, module and application boundaries
+
+- Light Canvas is the approved direction. The recommended initial composition is canvas #F8FAFC, raised surface #FFFFFF, subtle/recessed surface #F1F5F9, and decorative border #E2E8F0.
+- Studio Black is a scoped dark-neutral family. Its three selected values do not, by themselves, define a complete dark theme. Dark semantic mappings must be separately tested.
+- Payments Indigo remains scoped to Payments. Community, Learning/Assessments and Recruitment/HRMS may use scoped module aliases only where justified; module identity must not recolour global surfaces or change semantic status.
+- Forest Atelier is not automatically semantic success. Signal Lime is not a status color.
+- Gradients are expressive treatments for brand moments, hero/marketing surfaces or approved compositions—not default component backgrounds, body text, borders or every page surface.
+- Former Violet #615AB9 and #8B7FF7 are no longer default brand assignments. Former Forest #156152 and #8BBBA5 are superseded as default Forest assignments.
+- Payments palette values must be read from the existing Payments source/token family; do not invent or replace its hex values during this palette update.
+
+### Preliminary static contrast observations
+
+The following are calculations for the exact listed hex pairs, not a rendered application audit:
+
+| Foreground / background | Preliminary contrast | Interpretation |
+|---|---:|---|
+| #0F172A / #F8FAFC | 17.06:1 | Exceeds normal-text 4.5:1 target |
+| #334155 / #F8FAFC | 9.90:1 | Exceeds normal-text target |
+| #64748B / #F8FAFC | 4.55:1 | Meets normal-text target narrowly; avoid opacity changes |
+| #4F46E5 / #FFFFFF | 6.29:1 | Suitable candidate for white primary-action text |
+| #4338CA / #FFFFFF | 7.90:1 | Suitable candidate for white text on hover/strong action |
+| #6366F1 / #FFFFFF | 4.47:1 | Below 4.5:1; do not use for normal-size white text |
+| #E2E8F0 / #F8FAFC | 1.18:1 | Decorative separation only; not an essential UI boundary |
+| #CBD5E1 / #F8FAFC | 1.42:1 | Not an essential UI boundary |
+
+The recommended status foreground/background pairs calculate above 6:1 in the initial light-theme combinations. Recalculate all values from the final token source and test actual text sizes, weights, borders, focus rings, disabled states, gradients, component states and dark-theme surfaces. WCAG 2.2 AA targets remain 4.5:1 for normal text and 3:1 for large text and meaningful UI component boundaries/graphical indicators.
 
 ### Application and supersession rules
-- Gradients are scoped expressive treatments for brand moments, hero/marketing surfaces or approved compositions—not default component backgrounds, body text, borders or every page surface.
+
 - Ordinary UI components, text, controls and states use accessible solid semantic tokens. A gradient is not a semantic token.
-- Former Violet values `#615AB9` and `#8B7FF7` are no longer default brand assignments. Former Forest values `#156152` and `#8BBBA5` are superseded as default Forest assignments; do not assume they remain approved tokens.
-- Forest Atelier is a brand/accent treatment, **not automatically semantic success**. Success, warning, danger and information remain separate roles with accessible mappings.
+- Do not use bright Indigo, Forest Atelier light stops, Signal Lime or gradient overlays as small-text foregrounds without measured contrast.
+- Use the darker Indigo action candidates where white labels are required; the selected brand hue #6366F1 is not automatically a compliant white-text button fill.
 - Historical palette references must be clearly labelled history, never current defaults.
 
 Logo, wordmark, favicon, assets and creative patterns still require a production audit. Evaluate provenance/licence, small-size recognition, accessibility, product fit and implementation. Record asset status and preserve superseded originals with a replacement pointer. Creative exploration may use composition, illustration, texture, colour, pattern, depth and interaction only where it clarifies, orients or serves a purposeful emotional tone.
@@ -47,10 +156,10 @@ Logo, wordmark, favicon, assets and creative patterns still require a production
 Use one DTCG-compatible token source and architecture **primitive → semantic → component**. Components consume semantic tokens, never raw primitives.
 
 ### Token architecture
-- **Primitive tokens:** raw palette values and gradient stops; values only, with no UI meaning.
-- **Semantic tokens:** brand/action, text, surface, border, focus, selected/disabled and feedback (success, warning, danger, info), with foreground/background/border/icon pairings.
+- **Primitive tokens:** raw brand hues, neutral/Indigo shade ramps and gradient stops; values only, with no UI meaning.
+- **Semantic tokens:** brand/action, text, surface, border, focus, selected/disabled and feedback (success, warning, danger, info), with foreground/background/border/icon pairings. The candidate light mappings are documented in Section 2 and remain validation-pending.
 - **Component tokens:** component-specific aliases mapped from semantic roles, only when a documented local contract is needed.
-- Themes map semantic roles to primitives. Audit light/dark parity, contrast and interactive states.
+- Themes map semantic roles to primitives. Audit light/dark parity, contrast and interactive states. The approved Light Canvas direction uses the recommended near-white mapping in Section 2; the complete dark theme is not yet defined.
 - Community, Learning/Assessments, Recruitment/HRMS, Payments and system alerts/badges may use scoped module aliases. Module identity must not recolour global surfaces or change semantic meaning.
 - Status must never rely on colour alone; pair colour with text, icon, shape or another perceivable cue.
 
@@ -63,7 +172,7 @@ Validate final foreground/background combinations, gradient overlays and compone
 - Do not presume bright Indigo, Forest Atelier light stops, Signal Lime or gradient overlays are safe for small text. Use validated semantic foreground/surface pairings.
 - Record tested combinations, results, evidence, owner and exceptions in the live audit register.
 
-Selected palette direction is documented; production token names, exact solid mappings, theme mappings, Figma/app assets and WCAG validation remain pending. No value is production-ready merely because it appears here.
+The palette direction and recommended starter mappings are documented; the DTCG JSON source, OKLCH derivation, production token names/outputs, full dark/high-contrast mappings, Payments token reconciliation, Figma/app assets and rendered WCAG validation remain pending. No value is production-ready merely because it appears here.
 
 ## 4. Foundations
 Tokenize and document typography (scale, weight, line-height, measure, multilingual/Indic/RTL), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.

@@ -57,7 +57,7 @@ Review:
 
 Use Tailwind CSS utilities with a production CSS compilation/purge step (Tailwind CLI or the application's existing build pipeline). CDN usage is for prototypes or constrained demos only. Tailwind's Play CDN is development-only; Flowbite recommends compiled/purged Tailwind for production.
 
-Flowbite CDN can serve a simple no-build HTML prototype, but CDN-only does not provide the complete governed pipeline: DTCG token generation, unused CSS removal, robust theme/plugin integration, typed component APIs, Figma/code parity or automated lint/test/release gates. Therefore **CDN-only/no-build is not the production standard**. If the app cannot compile CSS, document CDN usage as temporary/constrained and define remediation before scaling.
+Flowbite CDN can serve a simple no-build HTML prototype, but CDN-only does not provide the complete governed pipeline: DTCG token generation, unused CSS removal, robust theme/plugin integration, typed component APIs, alignment among the approved design specification, token definitions and application code, browser-rendered validation, or automated lint/test/release gates. Therefore **CDN-only/no-build is not the production standard**. If the app cannot compile CSS, document CDN usage as temporary/constrained and define remediation before scaling.
 
 ### Custom styles and tokens
 

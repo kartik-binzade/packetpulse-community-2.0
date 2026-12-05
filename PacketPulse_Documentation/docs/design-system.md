@@ -9,7 +9,10 @@
 
 
 ## Authority and scope
-The [Design System Laws](../governance/Design%20System%20Laws.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit actual Figma and app code before declaring anything implemented or approved.
+The [Design System Laws](../governance/Design%20System%20Laws.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit repository token definitions, application code and browser-rendered UI before declaring anything implemented or approved.
+
+## Project tooling decision — code-first, no Figma
+Figma is not part of PacketPulse 2.0's design, specification, handoff, collaboration or validation workflow. Do not require Figma files, libraries, variables, plugins, Code Connect, MCP integrations, links, sync or Figma/code parity checks. The original Design System Laws source is retained for provenance; its Figma-specific workflow clauses are not adopted for PacketPulse. Apply the underlying design-system intent through this code-first chain: approved decisions in this specification and linked decision records → DTCG-compatible JSON token source in the repository (to be established; implementation not yet verified) → generated CSS/platform token outputs → typed application components/APIs → browser-rendered screens and states. Keep the written specification, token definitions, component contracts, application code and rendered product aligned. Validate with repository evidence, browser-rendered results, automated checks and manual accessibility/responsive testing; documentation alone is not proof of implementation.
 
 ## 1. Experience philosophy and UX
 PacketPulse helps people **Connect, Learn & Grow Together** through clarity, trust, dignity, belonging, evidence and useful progress. Design from user context, task, uncertainty, accessibility, device and network—not to impress an observer.
@@ -20,7 +23,7 @@ PacketPulse helps people **Connect, Learn & Grow Together** through clarity, tru
 - Autonomy and dignity: allow skip/back/edit/cancel/dismiss and privacy control; no coercion, shame, false urgency or dark patterns.
 - Evidence over opinion; UX laws and psychology are lenses, not universal guarantees.
 - Performance is UX; test mobile, low-powered devices and constrained networks.
-Design-to-development: Figma and code align in component names, props, variants, states and tokens. Audit real usage before extraction; repeated patterns (3+ occurrences) are a signal, not automatic abstraction. Prefer composition to prop-heavy universal components.
+Design-to-development: the approved specification, token definitions, application code and rendered UI align in component names, props, variants, states and token meanings. Audit real usage before extraction; repeated patterns (3+ occurrences) are a signal, not automatic abstraction. Prefer composition to prop-heavy universal components.
 
 ## 2. Brand and visual identity
 Brand character: confident, technical, distinctive and human. The connected network metaphor should represent real relationships—people, knowledge, evidence and opportunity—not generic circuitry.
@@ -172,13 +175,13 @@ Validate final foreground/background combinations, gradient overlays and compone
 - Do not presume bright Indigo, Forest Atelier light stops, Signal Lime or gradient overlays are safe for small text. Use validated semantic foreground/surface pairings.
 - Record tested combinations, results, evidence, owner and exceptions in the live audit register.
 
-The palette direction and recommended starter mappings are documented; the DTCG JSON source, OKLCH derivation, production token names/outputs, full dark/high-contrast mappings, Payments token reconciliation, Figma/app assets and rendered WCAG validation remain pending. No value is production-ready merely because it appears here.
+The palette direction and recommended starter mappings are documented; the DTCG JSON source, OKLCH derivation, production token names/outputs, full dark/high-contrast mappings, Payments token reconciliation, application assets and browser-rendered WCAG validation remain pending. No value is production-ready merely because it appears here.
 
 ## 4. Foundations
 Tokenize and document typography (scale, weight, line-height, measure, multilingual/Indic/RTL), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
 
 ## 5. Components, patterns and templates
-For each component document purpose/anatomy, use/avoid, composition/slots, API/variants, interaction, responsive behavior, states, accessibility, token dependencies, examples, owner/status/version and migration. Build from audited repeated needs; avoid both one-off duplication and forced abstraction. Figma/code parity is required.
+For each component document purpose/anatomy, use/avoid, composition/slots, API/variants, interaction, responsive behavior, states, accessibility, token dependencies, examples, owner/status/version and migration. Build from audited repeated needs; avoid both one-off duplication and forced abstraction. Design-specification, token, application-code and rendered-UI alignment is required.
 
 Patterns are reusable task solutions (forms, search/filter, navigation, reading, onboarding, assessment, tables, empty/error recovery); templates compose patterns for page families without forcing every screen into one layout. Screen behavior belongs in [user-flows.md](user-flows.md).
 Definition of done: semantic token use, complete states, WCAG validation, tests, usage docs, API parity, release/version notes and migration path.
@@ -199,10 +202,10 @@ Resource experiences support discovery, trustworthy details, reading/viewing, ac
 WCAG 2.2 AA is a minimum release gate. Check contrast, keyboard/focus, names/roles/states, target size, announcements, reduced motion, 320px reflow and 200% zoom. Automated checks plus manual keyboard/assistive-technology review are required. Record evidence, exceptions, owner and remediation; do not claim conformance without tests.
 
 ## 11. Design-system governance
-Treat the system as a product: owner, roadmap, backlog, support/contribution, releases and adoption/outcome metrics. DTCG tokens are machine-readable with descriptions; typed/documented APIs and Figma/code names align; lint/tests enforce token use. Use semver, deprecation/migration guidance and decision provenance. Measure token/component coverage, detached instances, raw values, accessibility defects, adoption and time-to-ship—not component count alone. Engineering controls live in [engineering-quality.md](engineering-quality.md); current audit evidence lives in Notion.
+Treat the system as a product: owner, roadmap, backlog, support/contribution, releases and adoption/outcome metrics. DTCG tokens are machine-readable with descriptions; typed/documented application APIs align with the approved specification and token meanings; lint/tests enforce token use. Use semver, deprecation/migration guidance and decision provenance. Measure token/component coverage, rendered-UI coverage, raw-value violations, accessibility defects, adoption and time-to-ship—not component count alone. Engineering controls live in [engineering-quality.md](engineering-quality.md); current audit evidence lives in Notion.
 
 ## 12. Implementation boundary
-This is a target standard and record of selected palette direction, not evidence that tokens, themes, Figma sync, components, tests or production parity exist. Verify against actual app/design repositories and report observed facts separately. Palette direction is selected; implementation and visual/accessibility audit are outstanding.
+This is a target standard and record of selected palette direction, not evidence that tokens, themes, generated outputs, components, tests or production alignment exist. Verify against actual repositories and browser-rendered application screens; report observed facts separately. Palette direction is selected; token implementation and visual/accessibility audit are outstanding.
 
 ## Related documents
 

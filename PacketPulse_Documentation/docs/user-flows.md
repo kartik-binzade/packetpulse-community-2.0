@@ -124,6 +124,20 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 7. A Volunteer appointment has no fixed expiry. Resignation is notified to the CA through WhatsApp or email; no mandatory notice period applies. On resignation or revocation, the CA arranges handover where practical and all Volunteer permissions/space access are revoked.
 8. The CA may temporarily suspend some/all Volunteer permissions, modify duties, reinstate permissions after review or revoke the appointment. Preserve audit history; Member status is not automatically revoked.
 
+#### Volunteer request / nomination form
+
+For a Member-initiated request, use a short, flexible form. The form must not be offered to pending, rejected, suspended or deactivated accounts. The two required prompts are:
+
+- **Areas Where I Can Help** — required; allow multiple selections, an open text response and custom values. Example areas may include Member support, onboarding assistance, community engagement, report review, moderation support, events or resource coordination; the examples are not a closed taxonomy.
+- **Motivation and Proposed Contribution** — required; short free-text response describing how the Member would like to contribute.
+
+Optional prompts may include previous volunteering or community-support experience, preferred community spaces or activities, previous moderation experience, availability or preferred time commitment, languages, and additional notes. Keep the optional prompts adaptable; do not turn the examples into mandatory fields or rigid eligibility checks.
+
+Reuse the Member's existing approved profile information and resume where relevant. Do not ask again for identity/contact details, LinkedIn information or a resume already held in the Member profile. A CA nomination may be recorded through the same flexible intake when useful; it does not require the Member to submit a self-request form. The CA may request clarification where needed.
+
+The request or nomination is for review only. It does not grant Volunteer status or moderation access. The CA makes the final appointment decision. The existing onboarding, confidentiality acknowledgement, orientation and explicit action/community-space grant requirements remain mandatory before moderation permissions activate.
+
+
 ### 2.2 Mentor / Instructor request and designation workflow
 
 1. Mentor / Instructor is a separate role, not an initial registration choice. A Member-initiated request is available only after the Member's profile has been successfully reviewed and approved. More than two years of relevant professional experience is the normal guideline for a Member-initiated request; it is not a rigid form-validation threshold and the CA makes the final decision.

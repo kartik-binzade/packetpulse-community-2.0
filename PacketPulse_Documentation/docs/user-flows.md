@@ -168,29 +168,6 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
 5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.
 
-### HR profile registration and approval
-
-1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
-2. The applicant supplies the common identity/contact/LinkedIn fields through the common registration controls on the isolated HR route, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
-
-   **Required HR-specific fields**
-   - Organisation / Employer Name.
-   - Organisation Website.
-   - Applicant's Designation.
-   - Relationship to Organisation and Authority to Recruit.
-   - IT Recruitment Scope.
-   - Job Family and Designation (the IT families follow RMP-07; exact designations remain free text where needed).
-
-   **Optional HR-specific fields**
-   - Organisation LinkedIn URL.
-   - Supporting Organisation-Verification Document.
-   - Additional Verification Notes.
-
-   A corporate/work email is not mandatory; legitimate personal and work email addresses are accepted under the shared registration rules. The required Organisation Website must be supplied as an organisation web address.
-3. The submission enters a pending HR-review state and is visible to Community Admin. It does not grant access to recruitment modules.
-4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
-5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.
-
 ### 4. HR vacancy workflow
 
 1. Approved HR user opens recruitment/JD management.

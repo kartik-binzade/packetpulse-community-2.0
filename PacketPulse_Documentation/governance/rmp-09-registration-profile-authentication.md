@@ -195,7 +195,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 9. Out of scope / separate specifications
 
-- HR, Mentor / Instructor, Volunteer and Admin application-specific fields are collected in their respective role-request/application workflows, not added wholesale to public Member signup.
+- Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR-specific field set was owner-approved on 6 December 2026 and is defined in [Users, Screens & Page Flows](../docs/user-flows.md). Mentor / Instructor, Volunteer and Admin request-form fields remain subject to their respective owner decisions.
 - Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
 - MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
 - Changes to role eligibility, recruiter visibility/consent, account deletion or privileged governance must be made in their respective canonical specifications.
@@ -213,7 +213,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
 
-1. The exact required fields and validation rules on separate HR, Mentor / Instructor, Volunteer and Admin request forms, where their role-specific specifications do not already define them.
+1. The exact required fields and validation rules on separate Mentor / Instructor, Volunteer and Admin request forms, where their role-specific specifications do not already define them. The HR request-form field set is owner-approved and maintained in [Users, Screens & Page Flows](../docs/user-flows.md).
 2. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
 3. The detailed boundary cases for classifying experience (for example, how internships, freelance/contract work or part-time professional work affect Fresher versus Experienced Professional) if those cases require a stricter rule. The category choices and one-way transition rule above are confirmed.
 4. Numeric OTP expiry, resend, retry and cooldown thresholds.

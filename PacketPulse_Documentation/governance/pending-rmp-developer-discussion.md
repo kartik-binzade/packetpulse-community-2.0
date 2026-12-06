@@ -14,7 +14,7 @@ The current permission matrix records RMP-03 as resolved at the requirements lev
 
 | RMP | What it is about | What is already settled | What remains open |
 |---|---|---|---|
-| RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026: Volunteer lifecycle and scoped permissions; moderation-conflict approval; review/reminders; CA limit, provisioning, appointment/removal, continuity and emergency recovery | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
+| RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026, with Mentor / Instructor eligibility and appointment clarification approved 6 December 2026: flexible request form; CA final decision; CA may personally designate any Member with an approved profile | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
 | RMP-09 | Registration, profile, login and account recovery | Owner-confirmed two-stage Member flow; core field labels/identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn and Member resume; qualifying professional-experience rules; separate optional institute-training and official-certification sections; email/password login; non-CA password recovery by email or phone OTP; CA recovery under RMP-03 | Remaining role-specific/recruiter-ready field groups and exact security implementation parameters |
 | RMP-11 | Meaningful Member activity and Community Admin activity view | 21-day rolling window; four activity categories; real-time platform-wide view for Community Admin; no raw-click metrics, composite score or public leaderboard | Exact qualifying events, evidence/quality rules, deduplication and whether any category weighting is needed |
 | RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
@@ -45,10 +45,9 @@ The developer may recommend a technical solution, but must not independently cho
 
 - Mentor and Instructor are one combined role, not separate roles.
 - The role is not selectable during initial registration.
-- Eligibility requires more than two years of relevant experience.
-- An eligible Member may request the role; Community Admin may nominate or proactively assign an eligible Member.
-- LinkedIn profile and relevant professional experience details are the initial evidence.
-- Community Admin makes the final eligibility decision and approves the role and explicit learner/session scope.
+- For a Member-initiated request, more than two years of relevant professional experience is the normal guideline, not a rigid automatic rejection threshold. The request form remains concise and flexible; it uses the approved Member profile and resume rather than duplicating shared data. The core prompts are mentoring/instruction areas and proposed contribution/motivation; experience context is drawn from the approved profile, with optional prompts for teaching background, learner levels, contribution types, languages, delivery mode, availability and sample materials.
+- The CA may proactively nominate or designate any Member whose profile has successfully completed review and approval and whom the CA personally knows. This CA-initiated route is not restricted by the two-year guideline and does not require a separate Member application.
+- The CA makes the final appointment decision and approves the role and explicit learner/session scope.
 - The role does not automatically grant content ownership, assessment authoring, grading, overrides or broad access to Member personal information.
 
 ### Approved Volunteer governance
@@ -133,7 +132,7 @@ The complete field-level contract is maintained in [RMP-09 — Registration, Pro
 ### Developer work and remaining items
 
 1. Implement the exact UI labels and stable field identifiers in the canonical RMP-09 field tables. Do not rename fields or create aliases without owner approval.
-2. Implement the owner-approved HR request-form fields from [Users, Screens & Page Flows](../docs/user-flows.md), including the required Organisation Website. Keep Mentor / Instructor, Volunteer and Admin application fields in their respective role-request workflows, not in the public Member signup form.
+2. Implement the owner-approved HR and flexible Mentor / Instructor request-form contracts from [Users, Screens & Page Flows](../docs/user-flows.md). Keep Mentor / Instructor, Volunteer and Admin role-request fields in their respective role-request workflows, not in the public Member signup form. Mentor / Instructor requests must reuse approved Member-profile data, support optional/free-text details and preserve the CA's final appointment and scope decision; CA-initiated designation must support the approved-profile/personal-knowledge route.
 3. Keep Recruiter-Ready Profile fields and the **Open to recruiters** decision under RMP-05; do not duplicate or expose recruiter-only data in public signup.
 4. Implement the approved Courses & Institute Training and Official Professional Certifications entry fields and keep the two record types separate.
 5. Enforce the resume/CV requirement by workflow: mandatory for Member profiles (shared by Mentor / Instructor and Volunteer role requests), not required for HR applications, and optional for Admin profiles.

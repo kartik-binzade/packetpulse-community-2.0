@@ -55,6 +55,7 @@ The developer may recommend a technical solution, but must not independently cho
 **Role name and eligibility**
 - The sole community-support/moderation role name is **Volunteer**. There is no separate Moderator role.
 - Only an Approved Member may request or be nominated. No minimum membership duration applies.
+- **Owner-approved flexible request / nomination form (6 December 2026):** the two required prompts are **Areas Where I Can Help** (multiple selections plus free text/custom values; examples are non-exhaustive) and **Motivation and Proposed Contribution** (short free text). Optional prompts may cover previous volunteering/community-support experience, preferred spaces/activities, moderation experience, availability/time commitment, languages and additional notes. Reuse the existing approved Member profile and resume; do not duplicate identity/contact/LinkedIn/resume fields. A CA nomination may use the same intake details where helpful but does not require a Member self-request. Requests/nominations do not grant Volunteer status or moderation access; CA makes the final appointment decision. Existing onboarding, confidentiality, orientation and explicit action/space grants remain mandatory before moderation access.
 - The CA assesses constructive participation, good conduct, reliability, willingness to help and ability to follow community guidelines.
 - The CA makes the final appointment decision.
 

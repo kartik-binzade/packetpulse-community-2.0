@@ -17,7 +17,7 @@ This document records approved product requirements. It is not evidence that the
 - For a Member-initiated request, more than two years of relevant professional experience is the normal eligibility guideline; the CA makes the final decision rather than applying it as an automatic form-validation rule.
 - A Member may request the role after the Member profile has successfully completed review and approval. LinkedIn profile information and relevant professional experience details are reviewed using the existing approved Member profile; the role request must not duplicate shared profile or resume data.
 - The CA may also proactively nominate or designate any Member whose profile has successfully completed review and approval and whom the CA personally knows. This CA-initiated route is not restricted by the more-than-two-years guideline and does not require a separate Member application.
-- The CA makes the final appointment decision and approves the role grant and its explicit learner/session scope. The role does not automatically grant content ownership, assessment authoring, grading, result override or broad access to Member personal information.
+- The CA makes the final appointment decision and approves the role grant and its explicit learner/session scope.
 - The role does not automatically grant content ownership, assessment authoring, grading, result override or broad access to Member personal information.
 
 ## 3. Volunteer eligibility and appointment

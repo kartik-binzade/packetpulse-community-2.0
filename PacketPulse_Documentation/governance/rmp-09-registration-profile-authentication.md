@@ -61,7 +61,7 @@ After Stage 1 and successful OTP verification, the Member completes the professi
 | UI field label | Stable field identifier | Input type | Required | Rule |
 |---|---|---|---|---|
 | Professional Category | `professional_category` | Single-select | Yes | Exact options and stored values below |
-| Total Professional Experience (Years) | `professional_experience_years` | Number | Yes | Fresher enters 0; Experienced Professional supplies their total experience |
+| Total Professional Experience (Years) | `professional_experience_years` | Number | Yes | Fresher enters 0; Experienced Professional supplies qualifying professional work experience only; internships, projects, labs, training and certifications do not add to this total |
 | Education and Qualifications | `education_qualifications` | Repeatable structured entries | Yes | Record formal education and academic qualifications with the institution; keep official vendor / professional certifications in their separate field below |
 | Technical Skills | `technical_skills` | Multi-value tags/text | Yes | Member-declared skills; do not label verified from self-declaration |
 | Areas of Interest | `areas_of_interest` | Multi-value tags/text | Yes | At least one area is required |

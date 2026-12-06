@@ -148,7 +148,7 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 ### HR profile registration and approval
 
 1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
-2. The applicant supplies the common identity/contact/LinkedIn fields through the shared registration process, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
+2. The applicant supplies the common identity/contact/LinkedIn fields through the common registration controls on the isolated HR route, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
 
    **Required HR-specific fields**
    - Organisation / Employer Name.
@@ -171,7 +171,7 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 ### HR profile registration and approval
 
 1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
-2. The applicant supplies the common identity/contact/LinkedIn fields through the shared registration process, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
+2. The applicant supplies the common identity/contact/LinkedIn fields through the common registration controls on the isolated HR route, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
 
    **Required HR-specific fields**
    - Organisation / Employer Name.

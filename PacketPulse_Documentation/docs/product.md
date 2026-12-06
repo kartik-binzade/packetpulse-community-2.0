@@ -40,7 +40,8 @@ Keep these concepts distinct:
 - Self-declared skill
 - Assessment evidence
 - Verified skill
-- Certification
+- Institute-delivered courses and training
+- Official vendor / professional certifications
 - Employment evidence
 - Community contribution and reputation
 
@@ -56,9 +57,9 @@ Technical content should identify its audience and outcome, use reliable documen
 
 ### Content ownership and delegated content management
 
-**RMP-08 — Resolved (revised):** Admins may own and manage content only within the content scope and actions explicitly delegated by Community Admin. Community Admin is the global content owner and may create, edit, publish, unpublish, archive, withdraw or remove platform content directly, without approval from anyone. Community Admin may initially delegate selected content-management actions to up to two normal Admins. Each grant defines the content/module/record scope and permitted actions. Once granted, the Admin may perform those operations without case-by-case Community Admin approval. The grant is revocable and auditable; the Admin remains a normal Admin and gains no global authority.
+**RMP-08 — Resolved (revised):** Admins may own and manage content only within the content scope and actions explicitly delegated by Community Admin. Community Admin is the global content owner and may create, edit, publish, unpublish, archive, withdraw or remove platform content directly, without approval from anyone. Community Admin may initially delegate selected content-management actions to up to two normal Admins. Each grant defines the content/module/record scope and permitted actions, including managed content types such as Courses, Learning Resources and Blogs. A grant may allow these types and actions separately. Once granted, the Admin may perform those operations without case-by-case Community Admin approval. The grant is revocable and auditable; the Admin remains a normal Admin and gains no global authority.
 
-Members, HR users, Mentors / Instructors, Volunteers / Moderators and other contributors may submit content or change requests where their role permits, but contribution permissions do not grant content-management or publication authority. An Admin without the relevant content grant must refer the action to Community Admin or request a separate grant. Content actions and versions remain auditable; the audit record is traceability, not approval.
+For managed community content assets—including Courses, Learning Resources and Blogs—only Community Admin or a normal Admin with the relevant explicit, active grant may create or publish the content. Members, HR users, Mentors / Instructors, Volunteers / Moderators and other contributors may submit content or change requests where their role permits, but contribution permissions do not grant content-management or publication authority. Ordinary Q&A, discussions and community participation remain governed by their separate permissions. An Admin without the relevant content grant must refer the action to Community Admin or request a separate grant. Content actions and versions remain auditable; the audit record is traceability, not approval.
 
 **RMP-14 — Resolved (revised):** Community Admin is the highest authority and never needs anyone's approval. Community Admin may initially delegate selected user-management, content-management and operational actions to up to two normal Admins. The initial grant is the authorisation; Admins execute included operations without case-by-case Community Admin approval. Their authority remains limited to the active grant.
 

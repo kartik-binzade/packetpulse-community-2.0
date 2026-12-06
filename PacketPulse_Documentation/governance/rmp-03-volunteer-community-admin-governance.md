@@ -1,5 +1,5 @@
 **Document status:** Owner-approved requirements — implementation validation pending
-**Owner approval:** 4 December 2026
+**Owner approval:** 4 December 2026; Mentor / Instructor clarification approved 6 December 2026
 **Scope:** Mentor / Instructor eligibility; Volunteer role lifecycle and moderation authority; Community Admin governance; founder-controlled emergency recovery.
 
 ## 1. Purpose and role model
@@ -14,10 +14,10 @@ This document records approved product requirements. It is not evidence that the
 
 - Mentor and Instructor are one combined role, not separate roles.
 - The role is not selectable during initial registration.
-- Eligibility requires more than two years of relevant experience.
-- An eligible Member may request the role; a CA may also nominate or proactively assign an eligible Member.
-- LinkedIn profile information and relevant professional experience details are the initial evidence.
-- The CA makes the final eligibility decision and approves the role grant and its explicit learner/session scope.
+- For a Member-initiated request, more than two years of relevant professional experience is the normal eligibility guideline; the CA makes the final decision rather than applying it as an automatic form-validation rule.
+- A Member may request the role after the Member profile has successfully completed review and approval. LinkedIn profile information and relevant professional experience details are reviewed using the existing approved Member profile; the role request must not duplicate shared profile or resume data.
+- The CA may also proactively nominate or designate any Member whose profile has successfully completed review and approval and whom the CA personally knows. This CA-initiated route is not restricted by the more-than-two-years guideline and does not require a separate Member application.
+- The CA makes the final appointment decision and approves the role grant and its explicit learner/session scope. The role does not automatically grant content ownership, assessment authoring, grading, result override or broad access to Member personal information.
 - The role does not automatically grant content ownership, assessment authoring, grading, result override or broad access to Member personal information.
 
 ## 3. Volunteer eligibility and appointment

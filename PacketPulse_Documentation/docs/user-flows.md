@@ -99,7 +99,7 @@ Community Admin accounts are excluded from ordinary self-service email/phone rec
 - Member applications are approved by Community Admin, who may delegate the specific `member.approve` action to a trusted Admin through an explicit, scoped, revocable and auditable grant. General Admin status does not include Member-approval authority; delegated Admins cannot sub-delegate it.
 - HR / Recruiter and Admin applications require Community Admin approval.
 - HR applicants use a separate isolated URL that is not linked or directly exposed on the public website. The application is visible to Community Admin, who can review it, forward it for internal review where needed, and approve or reject the HR profile and scoped HR role grant. HR recruitment modules remain unavailable until approval.
-- HR review includes the relevant individual and organisation details. Approval records the HR role and exact recruitment module scope granted.
+- HR review checks the common identity/contact/LinkedIn information and the approved HR-specific field contract in the **HR profile registration and approval** workflow below. Approval records the HR role, organisation context and exact recruitment module scope granted.
 - Admin review records the operational role and delegated modules/data scope.
 - Mentor / Instructor and Volunteer permissions must be explicitly assigned; no elevated permissions are inferred from a Member account or title alone. Mentor / Instructor is not an initial registration option. A Member with more than two years of experience may request it, or Community Admin may assign it proactively. LinkedIn profile plus professional experience details are the initial evidence; Community Admin makes the final eligibility decision and approves the role and explicit learner/session scope. Volunteer is the sole community-support/moderation role name (there is no separate Moderator role). Only an Approved Member may request or be nominated; there is no fixed minimum membership period. Community Admin makes the final appointment decision.
 - One account may hold multiple approved roles simultaneously while retaining one account and one Member identity; duplicate accounts are not required.
@@ -148,7 +148,22 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 ### HR profile registration and approval
 
 1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
-2. The applicant supplies the common identity/contact/LinkedIn fields and the relevant HR/organisation-specific information. Any additional HR-specific fields are determined by the application requirements.
+2. The applicant supplies the common identity/contact/LinkedIn fields through the shared registration process, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
+
+   **Required HR-specific fields**
+   - Organisation / Employer Name.
+   - Organisation Website.
+   - Applicant's Designation.
+   - Relationship to Organisation and Authority to Recruit.
+   - IT Recruitment Scope.
+   - Job Family and Designation (the IT families follow RMP-07; exact designations remain free text where needed).
+
+   **Optional HR-specific fields**
+   - Organisation LinkedIn URL.
+   - Supporting Organisation-Verification Document.
+   - Additional Verification Notes.
+
+   A corporate/work email is not mandatory; legitimate personal and work email addresses are accepted under the shared registration rules. The required Organisation Website must be supplied as an organisation web address.
 3. The submission enters a pending HR-review state and is visible to Community Admin. It does not grant access to recruitment modules.
 4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
 5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.
@@ -156,7 +171,22 @@ For Volunteer, moderation permissions activate only after onboarding, confidenti
 ### HR profile registration and approval
 
 1. HR applicants enter through a separate isolated URL that is not linked or directly exposed on the public website.
-2. The applicant supplies the common identity/contact/LinkedIn fields and the relevant HR/organisation-specific information. Any additional HR-specific fields are determined by the application requirements.
+2. The applicant supplies the common identity/contact/LinkedIn fields through the shared registration process, then completes the HR-specific request fields below. Do not duplicate common identity/contact fields in the HR-specific section. The following HR field set was owner-approved on 6 December 2026.
+
+   **Required HR-specific fields**
+   - Organisation / Employer Name.
+   - Organisation Website.
+   - Applicant's Designation.
+   - Relationship to Organisation and Authority to Recruit.
+   - IT Recruitment Scope.
+   - Job Family and Designation (the IT families follow RMP-07; exact designations remain free text where needed).
+
+   **Optional HR-specific fields**
+   - Organisation LinkedIn URL.
+   - Supporting Organisation-Verification Document.
+   - Additional Verification Notes.
+
+   A corporate/work email is not mandatory; legitimate personal and work email addresses are accepted under the shared registration rules. The required Organisation Website must be supplied as an organisation web address.
 3. The submission enters a pending HR-review state and is visible to Community Admin. It does not grant access to recruitment modules.
 4. Community Admin reviews the profile, may forward it for internal review where needed, and approves or rejects the HR profile and its scoped recruitment-role grant.
 5. Only after approval does the HR user receive the specifically granted recruitment modules and organisation-scoped permissions.

@@ -26,7 +26,7 @@ This document records approved product requirements. It is not evidence that the
 
 Only an **Approved Member** may become a Volunteer. A pending, rejected, suspended or deactivated Member is not eligible while in that state.
 
-There is no minimum membership-duration requirement.
+A Member becomes eligible to submit a Volunteer request or receive a CA nomination only after at least **24 hours** have elapsed from the timestamp when the Member profile is approved. The period starts at profile approval, not account creation, and applies equally to Member-initiated requests and CA-initiated nominations.
 
 The CA considers:
 

@@ -62,15 +62,60 @@ After Stage 1 and successful OTP verification, the Member completes the professi
 |---|---|---|---|---|
 | Professional Category | `professional_category` | Single-select | Yes | Exact options and stored values below |
 | Total Professional Experience (Years) | `professional_experience_years` | Number | Yes | Fresher enters 0; Experienced Professional supplies their total experience |
-| Education and Qualifications | `education_qualifications` | Repeatable structured entries | Yes | Include qualification and institution; allow in-progress study where applicable |
+| Education and Qualifications | `education_qualifications` | Repeatable structured entries | Yes | Record formal education and academic qualifications with the institution; keep official vendor / professional certifications in their separate field below |
 | Technical Skills | `technical_skills` | Multi-value tags/text | Yes | Member-declared skills; do not label verified from self-declaration |
 | Areas of Interest | `areas_of_interest` | Multi-value tags/text | Yes | At least one area is required |
 | Current Location | `current_location` | Structured location | Yes | City, state/region and country; do not request a precise home/street address for this baseline |
 | Current / Most Recent Designation | `current_or_most_recent_designation` | Text | Conditional | Required for Experienced Professional |
 | Current / Most Recent Organization | `current_or_most_recent_organization` | Text | Conditional | Required for Experienced Professional; provide the most recent organization if not currently employed |
 | Work Preferences | `work_preferences` | Multi-select / structured preferences | No | Optional |
-| Internships and Projects | `internships_and_projects` | Repeatable structured entries | No | Optional supporting context, including for Freshers |
-| Resume / CV | `resume_file` | File upload | No | Optional; never a registration or approval prerequisite by itself |
+| Courses & Institute Training | `institute_training_records` | Repeatable structured entries | No | Optional; each added entry must contain the required provider, course, subject, dates and status details below |
+| Official Professional Certifications | `professional_certifications` | Repeatable structured entries | No | Optional; use for formally awarded global / vendor / professional credentials, separate from institute-delivered courses and training |
+| Resume / CV | `resume_file` | File upload | Yes | Required for Member Stage 2 profile submission; resume parsing remains optional |
+
+**Courses & Institute Training entry details**
+
+This section is optional and repeatable. When a Member adds an entry, the following details are required:
+
+- Institute / Training Provider Name (`provider_name`).
+- Course / Training Name (`course_name`).
+- Subject / Technology Area (`subject_area`).
+- Start Date (`start_date`).
+- Completion Date or Expected Completion Date (`completion_or_expected_date`).
+- Training Status (`training_status`): Completed or In Progress.
+- Completion Certificate / Credential Awarded (`completion_certificate_awarded`): Yes or No.
+- Completion Certificate / Credential Name (`completion_certificate_name`): required when a completion certificate or credential was awarded.
+
+Optional details:
+
+- Institute / Training Provider Website (`provider_website`).
+- Delivery Mode (`delivery_mode`): Online, Classroom or Hybrid.
+- Certificate / Completion Document (`completion_document`).
+- Credential or Certificate ID (`credential_id`), when provided.
+- Verification URL (`verification_url`), when available.
+- Additional Notes (`notes`).
+
+A course-completion or institute-issued participation certificate remains evidence of that course or training. It is not the same as an official vendor / professional certification listed below.
+
+**Official Professional Certification entry details**
+
+This section is optional and repeatable. It is reserved for formally awarded certifications issued by a global technology vendor or recognised professional certification body. Examples include Cisco CCNA, CCNP and CCIE, and Palo Alto Networks PCNSE. These credentials must not be entered as institute-level courses or training.
+
+Required details for each entry:
+
+- Certifying Vendor / Professional Body (`issuing_body`).
+- Official Certification Name (`certification_name`).
+- Date Awarded / Issued (`issue_date`).
+
+Optional details:
+
+- Valid Until / Expiry Date (`valid_until`), where the issuing body's credential has an expiry.
+- Credential / Certification ID (`credential_id`).
+- Official Credential Verification URL (`verification_url`).
+- Certificate File (`certificate_file`).
+- Additional Notes (`notes`).
+
+Only an awarded credential belongs in this section. Exam preparation or a training course belongs in Courses & Institute Training until the certification is actually awarded. Member-entered certification details and uploaded files remain self-declared unless independently verified.
 
 **Professional category options**
 
@@ -82,20 +127,23 @@ After Stage 1 and successful OTP verification, the Member completes the professi
 Rules:
 
 - Do not add Student, Self-employed or Not currently employed as category choices.
-- A person who has gained professional experience remains an **Experienced Professional**, even during a period without a current employer. Use the most recent designation and organization where applicable; do not make employment status a category.
-- Category movement is one-way: a Fresher may become an Experienced Professional after gaining professional experience; an Experienced Professional must not be changed back to Fresher through ordinary profile editing. Any correction of a mistaken category is an Admin-reviewed data correction, not a user self-service downgrade.
-- A Fresher is not required to invent an employer or designation. Their education, institution/qualification, declared skills, areas of interest, location and LinkedIn profile form the profile evidence for review.
-- A Fresher may provide internships and projects in the optional supporting section. Those entries remain Member-provided unless separately reviewed or corroborated.
-- Experienced Professionals provide their total experience and current/most recent designation and organization. If they are between jobs, they remain in the Experienced Professional category and provide their most recent professional details.
-- Technical skills and interests are self-declared. They must remain distinct from assessment results, verified skills, certifications and employment evidence.
+- A person who has gained qualifying professional work experience remains an **Experienced Professional**, even during a period without a current employer. Use the most recent designation and organization where applicable; do not make employment status a category.
+- Category movement is one-way: a Fresher may become an Experienced Professional after gaining qualifying professional work experience; an Experienced Professional must not be changed back to Fresher through ordinary profile editing. Any correction of a mistaken category is an Admin-reviewed data correction, not a user self-service downgrade.
+- Count genuine professional engagements with defined work responsibilities or deliverables, including full-time, part-time, fixed-term, contract and genuine freelance / client engagements, toward professional experience. Record the organisation / client, designation, engagement type, dates and responsibilities as employment history. Do not count overlapping periods more than once.
+- Do not add structured internship placements, academic / college projects, personal labs, self-learning, courses, institute training, professional certification study or volunteer technical contributions to the professional-experience total. These may provide relevant exposure for HR to assess separately, but they are not professional employment tenure for PacketPulse's Fresher / Experienced Professional classification.
+- A Member whose only experience consists of internships, academic projects, labs, self-learning, institute training or certifications remains a **Fresher** until they gain qualifying professional work experience.
+- Academic / college projects and internships are not separate structured profile fields. HR may review those details when they appear in the mandatory resume / CV.
+- A Fresher is not required to invent an employer or designation. Their education, institution / qualification, declared skills, areas of interest, location, resume and LinkedIn profile form the profile evidence for review.
+- Experienced Professionals provide their total qualifying professional work experience and current / most recent designation and organisation. If they are between jobs, they remain in the Experienced Professional category and provide their most recent professional details.
+- Technical skills and interests are self-declared. They must remain distinct from assessment results, verified skills, professional certifications and employment evidence.
 
-### Optional resume upload and parsing
+### Mandatory resume upload and optional parsing
 
-- Resume upload and resume parsing are optional. Resume verification is not required.
-- If parsing is offered, retain extracted values separately until the Member reviews and confirms/corrects them.
+- Every Member must upload a resume / CV to complete Stage 2 and submit the professional profile. The upload is mandatory, not a substitute for Member approval and not proof that every statement in the document is true.
+- Resume parsing is optional. If parsing is offered, retain extracted values separately until the Member reviews and confirms / corrects them.
 - Do not silently overwrite Member-entered values with parse output.
-- A parsed value is not verified evidence. The Member's confirmation means they accept the profile value, not that PacketPulse independently verified the claim.
-- Do not block submission solely because the Member did not upload a resume.
+- A parsed value, Member confirmation or uploaded resume is not independent verification of employment, education, skill or certification claims. Reviewers must distinguish Member-provided information from separately corroborated evidence.
+- Resume / CV requirements for other role workflows are defined in Section 9; HR applications are exempt and Admin profiles may provide a resume optionally.
 
 ## 3. Member profile review and approval
 
@@ -183,7 +231,9 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 - [ ] Stage 2 required/conditional/optional fields match Section 2.
 - [ ] Professional category offers only Fresher and Experienced Professional with the exact stored values.
 - [ ] Experienced Professional category is not downgraded through ordinary profile editing; job gap does not change the category.
-- [ ] Optional resume parsing preserves Member review/correction and does not establish verification.
+- [ ] A resume / CV upload is mandatory for Member Stage 2 submission; resume parsing remains optional and preserves Member review / correction.
+- [ ] Courses & Institute Training and Official Professional Certifications are separate repeatable optional sections with the required entry details specified in Section 2.
+- [ ] Professional experience classification excludes internships, academic projects, labs, self-learning, institute training, professional certification study and volunteer technical contributions; qualifying full-time, part-time, fixed-term, contract and genuine freelance / client work is included.
 - [ ] The Member cannot access protected modules before approval, even after successful login.
 - [ ] Profile review records reviewer, LinkedIn URL, timestamp, outcome and notes; claims not visible on LinkedIn are not marked independently verified.
 - [ ] Login uses registered email plus password.
@@ -196,6 +246,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 ## 9. Out of scope / separate specifications
 
 - Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR-specific field set was owner-approved on 6 December 2026 and is defined in [Users, Screens & Page Flows](../docs/user-flows.md). Mentor / Instructor, Volunteer and Admin request-form fields remain subject to their respective owner decisions.
+- Resume / CV policy by role workflow: mandatory for Member Stage 2 profiles; the shared Member resume is used for Mentor / Instructor and Volunteer role requests; not required for HR applications; optional for Admin profiles. The Community Admin role is appointment-governed and does not create a separate public resume-registration route.
 - Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
 - MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
 - Changes to role eligibility, recruiter visibility/consent, account deletion or privileged governance must be made in their respective canonical specifications.
@@ -215,16 +266,15 @@ RMP-09's core public Member registration, profile completion, login and password
 
 1. The exact required fields and validation rules on separate Mentor / Instructor, Volunteer and Admin request forms, where their role-specific specifications do not already define them. The HR request-form field set is owner-approved and maintained in [Users, Screens & Page Flows](../docs/user-flows.md).
 2. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
-3. The detailed boundary cases for classifying experience (for example, how internships, freelance/contract work or part-time professional work affect Fresher versus Experienced Professional) if those cases require a stricter rule. The category choices and one-way transition rule above are confirmed.
-4. Numeric OTP expiry, resend, retry and cooldown thresholds.
-5. The password strength policy and any additional session/device controls.
-6. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
+3. Numeric OTP expiry, resend, retry and cooldown thresholds.
+4. The password strength policy and any additional session/device controls.
+5. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
 
 The developer should surface technical choices and security trade-offs for review rather than silently changing the approved field names, stage boundaries, category options, recovery channels or Community Admin recovery safeguards.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member flow, core field catalogue, Fresher/Experienced Professional categories, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed on 4 December 2026. Remaining work is limited to the items in Section 11 and implementation/security validation.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed on 6 December 2026. Remaining owner decisions are limited to the items in Section 11; implementation and security validation remain pending.
 
 Related canonical documents:
 

@@ -40,6 +40,19 @@ The CA considers:
 
 An Approved Member may request to become a Volunteer, or a CA may proactively nominate an Approved Member. A request or nomination does not guarantee appointment; the CA makes the final decision.
 
+### 3.2.1 Volunteer request / nomination details
+
+For a Member-initiated request, keep the form short and flexible. The two required prompts are:
+
+- **Areas Where I Can Help:** allow multiple selections, free text and custom values. Examples may include Member support, onboarding assistance, community engagement, report review, moderation support, events and resource coordination; this is not a closed list.
+- **Motivation and Proposed Contribution:** a short free-text response describing the Member's intended contribution.
+
+Optional prompts may include previous volunteering or community-support experience, preferred community spaces or activities, previous moderation experience, availability or preferred time commitment, languages and additional notes. These prompts remain optional and adaptable; they are not rigid eligibility requirements.
+
+Reuse relevant information from the Member's existing approved profile and resume. Do not duplicate identity/contact details, LinkedIn information or the resume already collected for Member profile completion. A CA-initiated nomination may use the same flexible intake details where helpful, but does not require the Member to submit a self-request form. The CA may request clarification where needed.
+
+The request or nomination is considered by the CA and does not itself grant Volunteer status or moderation access. The CA makes the final appointment decision. Existing onboarding, confidentiality acknowledgement, orientation and explicit action/community-space assignment requirements remain mandatory before moderation permissions activate.
+
 ### 3.3 Onboarding and activation
 
 Before receiving moderation permissions, an appointed Volunteer must:

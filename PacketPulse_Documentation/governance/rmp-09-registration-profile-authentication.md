@@ -245,7 +245,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 9. Out of scope / separate specifications
 
-- Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR-specific field set and the flexible Mentor / Instructor request-form structure were owner-approved on 6 December 2026 and are defined in [Users, Screens & Page Flows](../docs/user-flows.md). Volunteer and Admin request-form fields remain subject to their respective owner decisions.
+- Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR, flexible Mentor / Instructor and flexible Volunteer request-form structures were owner-approved on 6 December 2026 and are defined in [Users, Screens & Page Flows](../docs/user-flows.md). Admin request-form fields remain subject to an owner decision.
 - Resume / CV policy by role workflow: mandatory for Member Stage 2 profiles; the shared Member resume is used for Mentor / Instructor and Volunteer role requests; not required for HR applications; optional for Admin profiles. The Community Admin role is appointment-governed and does not create a separate public resume-registration route.
 - Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
 - MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
@@ -264,7 +264,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
 
-1. The exact required fields and validation rules on separate Volunteer and Admin request forms, where their role-specific specifications do not already define them. The HR field set and flexible Mentor / Instructor request-form structure are owner-approved and maintained in [Users, Screens & Page Flows](../docs/user-flows.md).
+1. The exact required fields and validation rules on the separate Admin request form, where its role-specific specification does not already define them. The HR, flexible Mentor / Instructor and flexible Volunteer request-form structures are owner-approved and maintained in [Users, Screens & Page Flows](../docs/user-flows.md).
 2. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
 3. Numeric OTP expiry, resend, retry and cooldown thresholds.
 4. The password strength policy and any additional session/device controls.

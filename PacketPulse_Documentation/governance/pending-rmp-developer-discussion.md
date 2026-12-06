@@ -125,6 +125,7 @@ The complete field-level contract is maintained in [RMP-09 — Registration, Pro
 - A person who has gained professional experience remains an Experienced Professional even if they are temporarily between jobs. Do not add Student, Self-employed or Not currently employed as category choices.
 - Optional resume parsing requires Member review/correction. Resume verification is not required. Admin reviews submitted profile details and cross-checks professional claims against LinkedIn where visible; information not visible there remains Member-provided unless independently corroborated.
 - Protected Member access remains unavailable until required Stage 2 information is submitted and the Member is approved.
+- **HR application fields — owner-approved 6 December 2026:** Organisation / Employer Name, Organisation Website, Applicant's Designation, Relationship to Organisation and Authority to Recruit, IT Recruitment Scope, and Job Family and Designation are required. Organisation LinkedIn URL, Supporting Organisation-Verification Document and Additional Verification Notes are optional. The field contract is maintained in [Users, Screens & Page Flows](../docs/user-flows.md); common identity/contact/LinkedIn fields remain part of shared registration.
 - Login uses registered email address and password.
 - Every non-Community-Admin account can recover its password using OTP sent to either its registered, verified email address or registered, verified primary phone number.
 - Community Admin accounts are excluded from ordinary self-service recovery. The separate RMP-03 emergency recovery rule requires two distinct founder identities to authorize independently using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator; it does not replace the two-founder approval rule.
@@ -132,7 +133,7 @@ The complete field-level contract is maintained in [RMP-09 — Registration, Pro
 ### Developer work and remaining items
 
 1. Implement the exact UI labels and stable field identifiers in the canonical RMP-09 field tables. Do not rename fields or create aliases without owner approval.
-2. Keep HR, Mentor / Instructor, Volunteer and Admin application fields in their respective role-request workflows, not in the public Member signup form.
+2. Implement the owner-approved HR request-form fields from [Users, Screens & Page Flows](../docs/user-flows.md), including the required Organisation Website. Keep Mentor / Instructor, Volunteer and Admin application fields in their respective role-request workflows, not in the public Member signup form.
 3. Keep Recruiter-Ready Profile fields and the **Open to recruiters** decision under RMP-05; do not duplicate or expose recruiter-only data in public signup.
 4. Return recommendations for borderline experience classification cases (for example internships, freelance/contract and part-time work) where a stricter policy is needed.
 5. Document OTP expiry, resend, retry and cooldown thresholds, password-strength policy and the flow for users who have lost access to both registered recovery channels.

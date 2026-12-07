@@ -101,7 +101,7 @@ This applies when a Member cannot access both registered, verified recovery chan
 5. Revoke existing sessions and MFA authenticators that the Member cannot access or that are suspected compromised. Require fresh MFA enrollment appropriate to all active roles before protected access is restored. Do not allow contact or password recovery to bypass mandatory MFA.
 6. Audit the request, verification outcome, reviewer and CA approval, contact changes, session/factor revocations, MFA re-enrollment and final outcome. Never log passwords, OTP values or authenticator secrets.
 
-The developer must propose the acceptable evidence standard, verification/review method, anti-fraud safeguards, secure evidence handling and acceptance tests. This Member-specific approval does not extend to HR/Admin recovery and does not change the RMP-03 Community Admin process.
+The developer must propose the acceptable evidence standard, verification/review method, anti-fraud safeguards, secure evidence handling and acceptance tests. This Member-specific approval does not extend to HR/Admin recovery and does not change the RMP-03 Community Admin process. The separate case where all MFA authenticators are lost but at least one registered, verified contact channel remains accessible is still open for developer recommendation and owner review; do not infer an approved reset or re-enrollment route for that case.
 
 **Community Admin exception**
 

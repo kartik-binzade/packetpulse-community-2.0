@@ -69,7 +69,7 @@ These are owner-approved product/security parameters. The developer must impleme
 - Normalize and validate phone numbers consistently; WhatsApp is preferred but the primary contact number remains the field's purpose.
 - Email and phone verification are separate mandatory checks. OTP proves control of a communication channel; it does not prove legal identity or professional history.
 - Do not place an unverified registration into the normal approval queue.
-- Apply the owner-confirmed OTP security parameters below to both registration email/phone verification and non-Community-Admin password-recovery OTPs.
+- Apply the owner-confirmed OTP security parameters above to both registration email/phone verification and non-Community-Admin password-recovery OTPs.
 
 ### Stage 2 — Professional Profile Completion
 

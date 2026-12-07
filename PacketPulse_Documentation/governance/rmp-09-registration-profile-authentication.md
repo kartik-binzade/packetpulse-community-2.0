@@ -204,6 +204,22 @@ Rules:
 - Successful authentication establishes a signed-in session only. It does not change Pending Approval to Approved or bypass role/module permissions.
 - Use safe, non-enumerating failure responses; do not disclose whether an email address has an account.
 
+**Owner-confirmed session timeout policy — 7 December 2026**
+
+The following limits apply uniformly to every individual authenticated session, regardless of whether the account is Member, HR, Admin or Community Admin:
+
+| Timeout type | Owner-approved limit | Enforcement |
+|---|---:|---|
+| Inactivity timeout | **1 hour** | End the session after 1 continuous hour without qualifying user activity |
+| Maximum / absolute session lifetime | **48 hours** | End the session 48 hours after it is created, even if the user remains active |
+
+- Enforce both limits server-side. The earlier limit wins: a session ends when either its inactivity timeout or absolute lifetime is reached.
+- Qualifying user activity resets only the 1-hour inactivity timer. It does not extend the 48-hour absolute lifetime.
+- The absolute timer is per session and starts when the authenticated session is created. Successful full reauthentication using the registered email/password and required MFA resets both timers for the renewed session.
+- When either limit expires, invalidate the session server-side. The user must authenticate again with email/password and the required role-based MFA; do not silently continue the expired session.
+
+**Standards note:** The 1-hour inactivity limit matches the NIST SP 800-63B-4 AAL2 recommended maximum. The 48-hour absolute lifetime is longer than the AAL2 recommended overall timeout of no more than 24 hours. This is an explicit PacketPulse owner-approved setting and a deliberate departure from that AAL2 benchmark; it does not imply that PacketPulse has been assessed or certified at AAL2.
+
 ## 5. Password recovery — non-Community-Admin accounts
 
 Every non-Community-Admin account (including ordinary Members and other non-CA roles) uses the standard Forgot Password flow.
@@ -298,17 +314,16 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 11. Remaining decisions and implementation parameters
 
-RMP-09's core public Member registration, profile completion, email/password login with mandatory role-based MFA, password-recovery channels, OTP security parameters and password policy are owner-confirmed. The following owner decisions remain open:
+RMP-09's core public Member registration, profile completion, email/password login with mandatory role-based MFA, owner-confirmed session timeouts, password-recovery channels, OTP security parameters and password policy are owner-confirmed. The following owner decisions remain open:
 
-1. Additional session/device controls, including final inactivity and absolute session-timeout values.
-2. Exact UI validation/error-message copy.
-3. Recovery when both registered recovery channels are inaccessible, and secure recovery/re-enrollment when a user loses all registered MFA authenticators.
+1. Exact UI validation/error-message copy.
+2. Recovery when both registered recovery channels are inaccessible, and secure recovery/re-enrollment when a user loses all registered MFA authenticators.
 
-The developer must implement and test the owner-confirmed OTP, password and MFA policies; document the remaining NIST/OWASP password-policy deviations; and return technical choices, risk/mitigation options and acceptance tests for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits, password limits/composition rules, MFA role requirements or Community Admin recovery safeguards without explicit owner approval.
+The developer must implement and test the owner-confirmed OTP, password, MFA and session timeout policies; document the remaining NIST/OWASP deviations (including the 48-hour absolute session lifetime); and return technical choices, risk/mitigation options and acceptance tests for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits, password limits/composition rules, MFA role requirements or Community Admin recovery safeguards without explicit owner approval.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login with mandatory role-based MFA, non-CA recovery choices, CA recovery boundary, OTP security parameters and password policy are owner-confirmed. OTP and password parameters were approved on 7 December 2026. Mandatory MFA was approved on 7 December 2026 for all ordinary Member, HR, Admin and Community Admin sign-ins: Members may use a passkey (preferred) or authenticator-app TOTP; HR, Admin and Community Admin must use phishing-resistant passkey/WebAuthn with user verification or a FIDO2/WebAuthn hardware security key. The strongest requirement applies to accounts with multiple roles. Remaining owner decisions are the final session/device timeouts, validation/error copy and both-channel/MFA-authenticator-loss recovery. Implementation and security validation remain pending.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login with mandatory role-based MFA, owner-confirmed session timeouts, non-CA recovery choices, CA recovery boundary, OTP security parameters and password policy are owner-confirmed. OTP, password, mandatory MFA and session timeout parameters were approved on 7 December 2026. Mandatory MFA applies to all ordinary Member, HR, Admin and Community Admin sign-ins: Members may use a passkey (preferred) or authenticator-app TOTP; HR, Admin and Community Admin must use phishing-resistant passkey/WebAuthn with user verification or a FIDO2/WebAuthn hardware security key. The strongest requirement applies to accounts with multiple roles. Session limits are 1 hour inactivity and 48 hours maximum absolute lifetime for every account category. Remaining owner decisions are exact validation/error copy and both-channel/MFA-authenticator-loss recovery. Implementation and security validation remain pending.
 
 Related canonical documents:
 

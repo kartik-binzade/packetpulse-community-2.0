@@ -248,7 +248,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 - Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR, flexible Mentor / Instructor and flexible Volunteer form structures were owner-approved on 6 December 2026; the minimal Admin request / nomination workflow was owner-approved on 7 December 2026. The Admin request route is limited to Approved Members and requires only Requested Responsibility Group(s) and a short Reason / Proposed Contribution. CA nominations are limited to Approved Members and capture the same information internally. Both routes remain pending until CA action; only the CA decides and creates the final scoped Admin grant. Full workflow details are defined in [Users, Screens & Page Flows](../docs/user-flows.md).
 - Resume / CV policy by role workflow: mandatory for Member Stage 2 profiles; the shared Member resume is used for Mentor / Instructor and Volunteer role requests; not required for HR applications; optional for Admin profiles. The Community Admin role is appointment-governed and does not create a separate public resume-registration route.
-- Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
+- Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). The owner-confirmed eligibility gate is that only a currently Approved Member may enable recruiter visibility; Pending Members cannot enable it or appear in recruiter discovery, and suspension or any loss of Approved status must immediately suppress recruiter discovery and profile access regardless of a saved preference. Enforce this gate server-side for search and direct profile access. The behaviour of a saved preference after Approved status is restored remains open under RMP-05. Do not duplicate or expose those private fields in public registration.
 - MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
 - Changes to role eligibility, recruiter visibility/consent, account deletion or privileged governance must be made in their respective canonical specifications.
 
@@ -259,13 +259,14 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 - Do not use OTP verification as proof of identity, employment history, education or skill.
 - Do not treat LinkedIn visibility or resume parsing as proof of every profile claim.
 - Do not grant permissions or protected-module access from profile-category selection, a job title, successful login or a parsed resume.
+- Recruiter discovery and profile access require the Member's **Open to recruiters** opt-in, current Approved account/profile status and the HR user's approved permission/organisation scope. Enforce all gates server-side for both search and direct record access; a non-Approved status overrides any saved preference.
 - Keep the Member's entered profile data, imported values, reviewer observations and independently corroborated evidence distinguishable.
 
 ## 11. Remaining decisions and implementation parameters
 
 RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
 
-1. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
+1. The remaining exact Recruiter-Ready Profile field scope and the behaviour of a saved **Open to recruiters** preference after Approved status is restored; follow RMP-05. The eligibility gate is owner-confirmed: only currently Approved Members may enable visibility, and Pending or otherwise non-Approved states (including suspension) suppress recruiter discovery and direct profile access.
 2. Numeric OTP expiry, resend, retry and cooldown thresholds.
 3. The password strength policy and any additional session/device controls.
 4. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.

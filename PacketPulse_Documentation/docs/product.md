@@ -167,9 +167,11 @@ Pure software/application-development vacancies remain outside the intended recr
 
 ### 7. Recruiter candidate discovery
 
-**RMP-05 — Resolved: Recruiter-Ready Profile**
+**RMP-05 — Partially resolved: Recruiter-Ready Profile**
 
 To reduce repeated screening questions, each Member can maintain one structured Recruiter-Ready Profile and enter common hiring details once. The Member controls discoverability through a single **Open to recruiters** setting. When enabled, approved HR / Recruiter users with the relevant candidate-search permission can view the standard hiring information below. This is not a public profile and is not visible to other Members through recruiter visibility.
+
+**Owner-confirmed eligibility gate — 7 December 2026:** Only a Member whose account/profile state is currently **Approved** may enable **Open to recruiters**. Pending Members cannot enable it or appear in recruiter discovery. If a Member is suspended or otherwise loses Approved status, recruiter discovery and profile access must stop automatically, regardless of any previously saved preference. Enforce this gate server-side for both search results and direct profile access. The behaviour of a previously saved preference after Approved status is later restored remains open for owner confirmation.
 
 The profile supports:
 

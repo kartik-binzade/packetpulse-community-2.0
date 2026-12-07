@@ -47,7 +47,7 @@ This policy applies whenever a Member or other non-Community-Admin account creat
 - Do not require routine periodic password changes. Require a change when compromise is suspected or confirmed.
 - Store passwords using Argon2id with a unique salt and a benchmarked secure work factor. Never store or log plaintext passwords or use a fast general-purpose hash such as plain SHA-256 for password storage.
 
-**Security-standard deviation requiring explicit developer assessment:** This owner-selected 8–16 character policy with mandatory character classes is not aligned with current NIST SP 800-63B-4 / OWASP guidance. PacketPulse's currently specified ordinary login is email plus password, so it is single-factor; NIST specifies at least 15 characters for single-factor passwords, permits a minimum of 8 only when a password is part of a multi-factor authentication process, says not to impose composition rules, and recommends permitting at least 64 characters. The owner-approved limits above must not be silently changed, but the developer must document the risk and return mitigation options, including whether adding MFA to ordinary sign-in is needed. MFA for ordinary sign-in is not approved by this password-policy decision.
+**Security-standard deviation requiring explicit developer assessment:** The owner-approved 8–16 character policy with mandatory character classes remains a deliberate deviation from current NIST SP 800-63B-4 / OWASP guidance. NIST permits a minimum of 8 characters when the password is part of a multi-factor authentication process; PacketPulse has now approved mandatory MFA for ordinary sign-in. However, NIST advises against mandatory character-class composition and recommends permitting maximum password lengths of at least 64 characters, so the approved composition rules and 16-character maximum remain deviations. Do not silently change the owner-approved password policy. The developer must document these residual differences and assess any further mitigations.
 
 **OTP verification controls**
 
@@ -194,8 +194,13 @@ Rules:
 | Email Address | `email` | Email | Yes | Registered account email |
 | Password | `password` | Password | Yes | Password associated with that account |
 
-- Login method is **email address + password**.
-- Do not substitute passwordless email OTP as the ordinary login method.
+- Login method remains **registered email address + password**, followed by mandatory MFA.
+- **Owner-confirmed ordinary sign-in MFA — 7 December 2026:** MFA is mandatory for Member, HR, Admin and Community Admin sign-ins. The password remains the first factor; MFA is an additional factor and does not replace the approved email/password login.
+- **Member:** a WebAuthn/passkey is preferred. A standards-based authenticator-app TOTP factor is an allowed alternative.
+- **HR, Admin and Community Admin:** require a phishing-resistant WebAuthn/passkey with server-side user-verification validation, or a compatible FIDO2/WebAuthn hardware security key. TOTP-only, email OTP and SMS OTP are not acceptable as the sole second factor for these privileged accounts.
+- Where an account holds multiple roles, enforce the strongest MFA requirement associated with any active role. A remembered-device setting must not bypass mandatory MFA on a new sign-in.
+- Do not substitute passwordless email OTP as the ordinary login method. Registration and password-recovery email/phone OTPs remain separate from ordinary sign-in MFA.
+- This decision does not change the separate RMP-03 two-distinct-founder Community Admin emergency recovery procedure.
 - Successful authentication establishes a signed-in session only. It does not change Pending Approval to Approved or bypass role/module permissions.
 - Use safe, non-enumerating failure responses; do not disclose whether an email address has an account.
 
@@ -222,7 +227,7 @@ Every non-Community-Admin account (including ordinary Members and other non-CA r
 - The selected contact must already be verified and associated with the account.
 - A new password may be set only after successful recovery OTP verification.
 - Apply the same owner-confirmed OTP security parameters in Section 2 to password-recovery OTPs. Codes remain single-use and are sent only to the selected registered, verified contact. Use generic responses that do not reveal whether an account exists.
-- The OTP numeric values are owner-confirmed in Section 2. The password strength policy, additional session/device controls, exact validation/error-message copy and recovery when both registered channels are inaccessible remain open for developer assessment and owner review. Do not weaken the approved email/phone recovery choices.
+- The OTP numeric values and password strength policy are owner-confirmed in Section 2. Mandatory ordinary sign-in MFA is owner-confirmed in Section 4. Completing email/phone OTP password recovery must not silently remove, replace or bypass a registered MFA factor; a secure MFA-factor recovery/re-enrollment path remains to be specified. Additional session/device controls, exact validation/error-message copy, recovery when both registered contact channels are inaccessible and recovery when all MFA authenticators are lost remain open for developer assessment and owner review. Do not weaken the approved email/phone recovery choices or the new MFA requirement.
 
 ## 6. Community Admin recovery — privileged exception
 
@@ -278,7 +283,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 - Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR, flexible Mentor / Instructor and flexible Volunteer form structures were owner-approved on 6 December 2026; the minimal Admin request / nomination workflow was owner-approved on 7 December 2026. The Admin request route is limited to Approved Members and requires only Requested Responsibility Group(s) and a short Reason / Proposed Contribution. CA nominations are limited to Approved Members and capture the same information internally. Both routes remain pending until CA action; only the CA decides and creates the final scoped Admin grant. Full workflow details are defined in [Users, Screens & Page Flows](../docs/user-flows.md).
 - Resume / CV policy by role workflow: mandatory for Member Stage 2 profiles; the shared Member resume is used for Mentor / Instructor and Volunteer role requests; not required for HR applications; optional for Admin profiles. The Community Admin role is appointment-governed and does not create a separate public resume-registration route.
 - Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). The owner-confirmed eligibility and consent rules are: Only a Member whose account/profile state is currently **Approved** may enable **Open to recruiters**. Pending Members cannot enable it or appear in recruiter discovery. When a Member loses Approved status for any reason, including suspension, the system must automatically reset the saved **Open to recruiters** setting to **OFF** and suppress recruiter discovery and direct profile access. If Approved status is later restored, the setting must remain **OFF**; the previous opt-in must not reactivate, and the Member must explicitly enable it again. Enforce the status and consent rules server-side for both search results and direct profile access. Do not duplicate or expose those private fields in public registration.
-- MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
+- Ordinary sign-in MFA is owner-confirmed for all account categories under Section 4. This is separate from founder-controlled emergency Community Admin recovery, where authenticator-app MFA remains an approved factor under the RMP-03 two-of-three procedure.
 - Changes to role eligibility, recruiter visibility/consent, account deletion or privileged governance must be made in their respective canonical specifications.
 
 ## 10. Security and privacy invariants
@@ -293,17 +298,17 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 11. Remaining decisions and implementation parameters
 
-RMP-09's core public Member registration, profile completion, login, password-recovery channels, OTP security parameters and password policy are owner-confirmed. The following owner decisions remain open:
+RMP-09's core public Member registration, profile completion, email/password login with mandatory role-based MFA, password-recovery channels, OTP security parameters and password policy are owner-confirmed. The following owner decisions remain open:
 
-1. Additional session/device controls and whether MFA should be added to ordinary sign-in as a mitigation for the owner-approved 8–16 character password policy.
+1. Additional session/device controls, including final inactivity and absolute session-timeout values.
 2. Exact UI validation/error-message copy.
-3. Recovery when both registered recovery channels are inaccessible.
+3. Recovery when both registered recovery channels are inaccessible, and secure recovery/re-enrollment when a user loses all registered MFA authenticators.
 
-The developer must implement and test the owner-confirmed OTP and password policies, document the password policy's deviation from current NIST/OWASP guidance, and return technical choices, risk/mitigation options and acceptance tests for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits, password limits/composition rules or Community Admin recovery safeguards without explicit owner approval.
+The developer must implement and test the owner-confirmed OTP, password and MFA policies; document the remaining NIST/OWASP password-policy deviations; and return technical choices, risk/mitigation options and acceptance tests for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits, password limits/composition rules, MFA role requirements or Community Admin recovery safeguards without explicit owner approval.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices, CA recovery boundary, OTP security parameters and password policy are owner-confirmed. OTP parameters were approved on 7 December 2026: six numeric digits, 10-minute validity, five incorrect attempts per code, 60-second resend cooldown, send caps of 3 per 15 minutes / 5 per hour / 10 per 24 hours, and a 15-minute pause after 10 cumulative failures in a rolling 30-minute window. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are listed in Section 11; implementation and security validation remain pending.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login with mandatory role-based MFA, non-CA recovery choices, CA recovery boundary, OTP security parameters and password policy are owner-confirmed. OTP and password parameters were approved on 7 December 2026. Mandatory MFA was approved on 7 December 2026 for all ordinary Member, HR, Admin and Community Admin sign-ins: Members may use a passkey (preferred) or authenticator-app TOTP; HR, Admin and Community Admin must use phishing-resistant passkey/WebAuthn with user verification or a FIDO2/WebAuthn hardware security key. The strongest requirement applies to accounts with multiple roles. Remaining owner decisions are the final session/device timeouts, validation/error copy and both-channel/MFA-authenticator-loss recovery. Implementation and security validation remain pending.
 
 Related canonical documents:
 

@@ -288,7 +288,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 ### Proposed defaults in this first matrix
 - Publish the official Community Admin email as the public visitor contact route; keep in-platform messaging limited to signed-in users with verified accounts and anti-abuse controls.
 - Use deny-by-default permissions and assigned record/data scopes.
-- Candidate email and primary mobile/WhatsApp are visible to approved HR only when the Member enables **Open to recruiters**. Exact home/residential address, alternate personal contacts, date of birth and government identity numbers/documents remain excluded from the standard recruiter profile.
+- Candidate email and primary mobile/WhatsApp are part of the full professional Recruiter-Ready Profile and are visible to authorised HR only when the Member is currently Approved, has enabled **Open to recruiters**, and the HR user holds the relevant approved candidate-search permission and organisation/data scope. Exact home/residential address, alternate personal contacts, date of birth and government identity numbers/documents remain excluded from the standard recruiter profile.
 - Volunteer governance is owner-approved under RMP-03: individual action grants, assigned spaces, recoverable moderation, CA approval for cross-Volunteer moderation conflicts, scheduled reviews/reminders, and controlled CA governance/recovery. See the dedicated RMP-03 specification.
 - Log sensitive exports; never export authentication secrets.
 - Admin permissions are explicitly granted and revoked only by Community Admin, remain limited to their module/action/record scope, and never inherit SuperAdmin authority. Normal Admins cannot grant permissions or sub-delegate.
@@ -297,7 +297,6 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
-
 | RMP-09 | Which additional role-request and recruiter-ready field groups, and which borderline experience classifications, need owner confirmation? | Two-stage Member signup/profile; exact core UI labels/field identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn for both; email/password login; non-CA recovery by email or phone OTP; CA recovery under RMP-03 |
 
 | RMP-11 | Which exact events, evidence/quality rules and category weights should define meaningful activity? | Confirmed: 21-day rolling window; Community Admin gets a real-time platform-wide activity view; focus on learning, practical lab progress, assessments and helpful technical contributions; do not use raw clicks, login/time-spent totals, post volume, a single composite score or a public leaderboard. Exact qualifying events and weighting remain open |

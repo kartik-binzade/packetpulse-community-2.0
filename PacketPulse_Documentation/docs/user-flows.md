@@ -90,6 +90,19 @@ This flow has two required stages. The complete field labels, stable identifiers
 3. After successful verification, the user sets New Password (`new_password`) and Confirm New Password (`confirm_new_password`).
 4. Apply the owner-confirmed OTP thresholds and password policy in the canonical RMP-09 specification. OTPs expire, are single-use and have bounded attempt/resend limits and rate controls. Use generic responses that do not reveal account existence. Developer implementation and security-test evidence remain pending.
 
+**MFA-only-loss recovery — Member with an existing registered contact (owner-confirmed 8 December 2026)**
+
+This applies when a Member has lost all registered MFA authenticators but can still access at least one existing registered, verified email or primary phone number.
+
+1. Require the Member to authenticate with the registered email address and current password.
+2. Send a fresh, purpose-specific six-digit OTP to one of the existing registered, verified contact channels. Apply the owner-confirmed OTP controls in the canonical RMP-09 specification. Do not send the code to an arbitrary new/user-entered destination.
+3. Require both the registered password and OTP to succeed. OTP alone is not sufficient and is not a substitute for MFA during ordinary sign-in. This recovery flow does not reset or change the password.
+4. After successful verification, revoke all registered MFA authenticators and invalidate all existing authenticated sessions. Notify the Member through existing registered channel(s) where delivery is available. Any restricted handoff used to complete replacement-factor enrollment must permit only MFA enrollment, not protected access.
+5. Require the Member to enroll and successfully verify a new MFA authenticator before protected access is restored. Apply the MFA requirement for all active roles, including the strongest requirement for multi-role accounts.
+6. Audit the request, password and OTP verification outcomes, destination reference, factor/session revocations, new-factor enrollment and completion result. Never log passwords, OTP values or authenticator secrets.
+
+This policy is Member-specific; it does not extend to HR/Admin accounts or change Community Admin recovery under RMP-03. If no existing registered, verified contact channel remains accessible, use the separate combined-loss assisted-recovery process below. If the Member cannot authenticate with the registered password, this self-service path is unavailable; OTP-only recovery is prohibited and any alternative route requires a separate owner decision.
+
 **Assisted recovery — Member combined-loss case (owner-confirmed 7 December 2026)**
 
 This applies when a Member cannot access both registered, verified recovery channels and has lost all registered MFA authenticators.
@@ -101,7 +114,7 @@ This applies when a Member cannot access both registered, verified recovery chan
 5. Revoke existing sessions and MFA authenticators that the Member cannot access or that are suspected compromised. Require fresh MFA enrollment appropriate to all active roles before protected access is restored. Do not allow contact or password recovery to bypass mandatory MFA.
 6. Audit the request, verification outcome, reviewer and CA approval, contact changes, session/factor revocations, MFA re-enrollment and final outcome. Never log passwords, OTP values or authenticator secrets.
 
-The developer must propose the acceptable evidence standard, verification/review method, anti-fraud safeguards, secure evidence handling and acceptance tests. This Member-specific approval does not extend to HR/Admin recovery and does not change the RMP-03 Community Admin process. The separate case where all MFA authenticators are lost but at least one registered, verified contact channel remains accessible is still open for developer recommendation and owner review; do not infer an approved reset or re-enrollment route for that case.
+The developer must propose the acceptable evidence standard, verification/review method, anti-fraud safeguards, secure evidence handling and acceptance tests. This Member-specific approval does not extend to HR/Admin recovery and does not change the RMP-03 Community Admin process. The Member-only MFA-only-loss recovery process for this case is now owner-confirmed above. It does not extend to HR/Admin accounts or change the RMP-03 Community Admin recovery process.
 
 **Community Admin exception**
 

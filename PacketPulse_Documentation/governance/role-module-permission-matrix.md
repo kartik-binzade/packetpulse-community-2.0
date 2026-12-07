@@ -297,7 +297,7 @@ Audit events record actor, action, target, timestamp, result and relevant scope.
 
 | ID | Decision required | Safe default pending decision |
 |---|---|---|
-| RMP-05 | Confirm the remaining recruiter-profile field scope and what happens to a saved recruiter-visibility preference after Approved status is restored. | Only currently Approved Members may enable recruiter visibility; Pending and other non-Approved states, including suspension, suppress recruiter discovery and direct profile access server-side regardless of a saved preference |
+| RMP-05 | Confirm the remaining recruiter-profile field scope. | Only currently Approved Members may enable recruiter visibility. On any loss of Approved status, reset Open to recruiters to OFF and suppress recruiter discovery/direct access server-side; after Approved status is restored, keep it OFF until the Member explicitly opts in again |
 | RMP-09 | Which additional role-request and recruiter-ready field groups, and which borderline experience classifications, need owner confirmation? | Two-stage Member signup/profile; exact core UI labels/field identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn for both; email/password login; non-CA recovery by email or phone OTP; CA recovery under RMP-03 |
 
 | RMP-11 | Which exact events, evidence/quality rules and category weights should define meaningful activity? | Confirmed: 21-day rolling window; Community Admin gets a real-time platform-wide activity view; focus on learning, practical lab progress, assessments and helpful technical contributions; do not use raw clicks, login/time-spent totals, post volume, a single composite score or a public leaderboard. Exact qualifying events and weighting remain open |

@@ -33,8 +33,21 @@ Stage 1 collects identity/contact details, the LinkedIn reference and the passwo
 | Email Address | `email` | Email | Yes | Must pass syntax, receiving-domain and disposable-domain checks; verify by email OTP |
 | Primary Contact Number | `primary_phone` | Phone | Yes | WhatsApp preferred; verify by a separate phone OTP |
 | LinkedIn Profile URL | `linkedin_url` | URL | Yes | Required for Freshers and Experienced Professionals |
-| Password | `password` | Password | Yes | User creates the password used for login; never store or log plaintext |
+| Password | `password` | Password | Yes | Must satisfy the owner-confirmed 8–16 character password policy in this section; never store or log plaintext |
 | Confirm Password | `confirm_password` | Password | Yes | Must match Password; transient confirmation only, not a profile/database field |
+
+**Owner-confirmed password policy — 7 December 2026**
+
+This policy applies whenever a Member or other non-Community-Admin account creates or changes its password, including registration and password recovery:
+
+- **Length:** minimum 8 and maximum 16 characters, inclusive.
+- **Mandatory character classes:** at least one uppercase English letter (A–Z), one lowercase English letter (a–z), one digit (0–9) and one special character/symbol. No additional composition classes are required.
+- Accept supported punctuation/symbol characters and do not silently truncate input. The interface must clearly communicate the 8–16 character range and each mandatory character class.
+- Reject common, expected and known-compromised passwords using a maintained blocklist.
+- Do not require routine periodic password changes. Require a change when compromise is suspected or confirmed.
+- Store passwords using Argon2id with a unique salt and a benchmarked secure work factor. Never store or log plaintext passwords or use a fast general-purpose hash such as plain SHA-256 for password storage.
+
+**Security-standard deviation requiring explicit developer assessment:** This owner-selected 8–16 character policy with mandatory character classes is not aligned with current NIST SP 800-63B-4 / OWASP guidance. PacketPulse's currently specified ordinary login is email plus password, so it is single-factor; NIST specifies at least 15 characters for single-factor passwords, permits a minimum of 8 only when a password is part of a multi-factor authentication process, says not to impose composition rules, and recommends permitting at least 64 characters. The owner-approved limits above must not be silently changed, but the developer must document the risk and return mitigation options, including whether adding MFA to ordinary sign-in is needed. MFA for ordinary sign-in is not approved by this password-policy decision.
 
 **OTP verification controls**
 
@@ -194,7 +207,7 @@ Every non-Community-Admin account (including ordinary Members and other non-CA r
 |---|---|---|---|---|
 | Recovery Method | `recovery_method` | Single-select | Yes | Email OTP or Phone OTP |
 | Recovery Verification Code | `recovery_otp` | One-time code | Yes | Verify using the selected registered, verified contact |
-| New Password | `new_password` | Password | Yes | Set the replacement password after successful OTP verification |
+| New Password | `new_password` | Password | Yes | Set the replacement password after successful OTP verification; it must satisfy the owner-confirmed password policy in Section 2 |
 | Confirm New Password | `confirm_new_password` | Password | Yes | Must match New Password; transient confirmation only |
 
 **Recovery Method options**
@@ -280,17 +293,17 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 11. Remaining decisions and implementation parameters
 
-RMP-09's core public Member registration, profile completion, login, password-recovery channels and OTP security parameters are owner-confirmed. The following owner decisions remain open:
+RMP-09's core public Member registration, profile completion, login, password-recovery channels, OTP security parameters and password policy are owner-confirmed. The following owner decisions remain open:
 
-1. Password strength policy and any additional session/device controls.
+1. Additional session/device controls and whether MFA should be added to ordinary sign-in as a mitigation for the owner-approved 8–16 character password policy.
 2. Exact UI validation/error-message copy.
 3. Recovery when both registered recovery channels are inaccessible.
 
-The developer must assess the feasibility and security of the owner-confirmed OTP parameters, propose implementation/test details, and return technical choices and trade-offs for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits or Community Admin recovery safeguards without explicit owner approval.
+The developer must implement and test the owner-confirmed OTP and password policies, document the password policy's deviation from current NIST/OWASP guidance, and return technical choices, risk/mitigation options and acceptance tests for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits, password limits/composition rules or Community Admin recovery safeguards without explicit owner approval.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices, CA recovery boundary and OTP security parameters are owner-confirmed. OTP parameters were approved on 7 December 2026: six numeric digits, 10-minute validity, five incorrect attempts per code, 60-second resend cooldown, send caps of 3 per 15 minutes / 5 per hour / 10 per 24 hours, and a 15-minute pause after 10 cumulative failures in a rolling 30-minute window. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are listed in Section 11; implementation and security validation remain pending.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices, CA recovery boundary, OTP security parameters and password policy are owner-confirmed. OTP parameters were approved on 7 December 2026: six numeric digits, 10-minute validity, five incorrect attempts per code, 60-second resend cooldown, send caps of 3 per 15 minutes / 5 per hour / 10 per 24 hours, and a 15-minute pause after 10 cumulative failures in a rolling 30-minute window. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are listed in Section 11; implementation and security validation remain pending.
 
 Related canonical documents:
 

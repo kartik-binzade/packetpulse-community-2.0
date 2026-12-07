@@ -2,6 +2,7 @@
 
 **Document status:** Owner-confirmed baseline requirements; remaining role-specific and implementation parameters are listed in Section 11  
 **Owner decision date:** 4 December 2026  
+**Additional owner approval:** Admin request / nomination form approved 7 December 2026  
 **Owner:** Community Admin / Product Owner  
 **Purpose:** Single source of truth for Member registration fields, Member profile completion, login, password recovery and the boundary between ordinary account recovery and privileged Community Admin recovery.
 
@@ -245,7 +246,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 9. Out of scope / separate specifications
 
-- Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR, flexible Mentor / Instructor and flexible Volunteer request-form structures were owner-approved on 6 December 2026 and are defined in [Users, Screens & Page Flows](../docs/user-flows.md). Admin request-form fields remain subject to an owner decision.
+- Role-specific application fields are collected in their respective role-request workflows, not added wholesale to public Member signup. The HR, flexible Mentor / Instructor and flexible Volunteer form structures were owner-approved on 6 December 2026; the minimal Admin request / nomination workflow was owner-approved on 7 December 2026. The Admin request route is limited to Approved Members and requires only Requested Responsibility Group(s) and a short Reason / Proposed Contribution. CA nominations are limited to Approved Members and capture the same information internally. Both routes remain pending until CA action; only the CA decides and creates the final scoped Admin grant. Full workflow details are defined in [Users, Screens & Page Flows](../docs/user-flows.md).
 - Resume / CV policy by role workflow: mandatory for Member Stage 2 profiles; the shared Member resume is used for Mentor / Instructor and Volunteer role requests; not required for HR applications; optional for Admin profiles. The Community Admin role is appointment-governed and does not create a separate public resume-registration route.
 - Recruiter-facing fields and the **Open to recruiters** visibility choice remain governed by the Recruiter-Ready Profile policy (RMP-05). Do not duplicate or expose those private fields in public registration.
 - MFA enrollment policy for ordinary non-CA users is not decided by this document. This document records authenticator-app MFA as an approved factor for founder-controlled emergency CA recovery.
@@ -264,17 +265,16 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
 
-1. The exact required fields and validation rules on the separate Admin request form, where its role-specific specification does not already define them. The HR, flexible Mentor / Instructor and flexible Volunteer request-form structures are owner-approved and maintained in [Users, Screens & Page Flows](../docs/user-flows.md).
-2. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
-3. Numeric OTP expiry, resend, retry and cooldown thresholds.
-4. The password strength policy and any additional session/device controls.
-5. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
+1. The exact fields shown in the Recruiter-Ready Profile and the conditions under which a Member enables **Open to recruiters**; follow RMP-05.
+2. Numeric OTP expiry, resend, retry and cooldown thresholds.
+3. The password strength policy and any additional session/device controls.
+4. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
 
 The developer should surface technical choices and security trade-offs for review rather than silently changing the approved field names, stage boundaries, category options, recovery channels or Community Admin recovery safeguards.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed on 6 December 2026. Remaining owner decisions are limited to the items in Section 11; implementation and security validation remain pending.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are limited to the items in Section 11; implementation and security validation remain pending.
 
 Related canonical documents:
 

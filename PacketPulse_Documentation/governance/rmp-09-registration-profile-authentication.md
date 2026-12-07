@@ -2,7 +2,7 @@
 
 **Document status:** Owner-confirmed baseline requirements; remaining owner decisions and implementation parameters are listed in Section 11  
 **Owner decision date:** 4 December 2026  
-**Additional owner approval:** Admin request / nomination form approved 7 December 2026  
+**Additional owner approval:** Admin request / nomination form and mandatory ordinary sign-in MFA policy approved 7 December 2026  
 **Owner:** Community Admin / Product Owner  
 **Purpose:** Single source of truth for Member registration fields, Member profile completion, login, password recovery and the boundary between ordinary account recovery and privileged Community Admin recovery.
 

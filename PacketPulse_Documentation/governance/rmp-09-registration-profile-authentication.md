@@ -1,6 +1,6 @@
 # PacketPulse 2.0 — RMP-09 Registration, Profile, Login & Account Recovery Specification
 
-**Document status:** Owner-confirmed baseline requirements; remaining role-specific and implementation parameters are listed in Section 11  
+**Document status:** Owner-confirmed baseline requirements; remaining owner decisions and implementation parameters are listed in Section 11  
 **Owner decision date:** 4 December 2026  
 **Additional owner approval:** Admin request / nomination form approved 7 December 2026  
 **Owner:** Community Admin / Product Owner  
@@ -45,6 +45,22 @@ Stage 1 collects identity/contact details, the LinkedIn reference and the passwo
 
 OTP inputs are transient verification values, not permanent profile fields. Store verification outcomes/timestamps as system-managed state, not the OTP itself.
 
+**Owner-confirmed OTP security parameters — 7 December 2026**
+
+The following controls apply to both initial registration email/phone verification and non-Community-Admin password-recovery OTPs:
+
+- **Code format:** exactly 6 numeric digits, generated using a cryptographically secure random generator. Treat the code as a string so leading zeroes are preserved.
+- **Validity:** 10 minutes from issuance.
+- **Single use:** each code can be successfully used once only. Maintain no more than one active code per account, verification purpose and destination. A resend invalidates the previous code immediately.
+- **Attempts per code:** after 5 incorrect entries, invalidate that code/challenge. A resend does not reset the cumulative failure counter.
+- **Resend cooldown:** 60 seconds between sends.
+- **Send limits:** maximum 3 sends in 15 minutes, 5 sends in one hour and 10 sends in 24 hours, scoped per account, destination and purpose.
+- **Cumulative failed verification:** after 10 failed OTP entries in a rolling 30-minute window, pause OTP verification for that account and purpose for 15 minutes. Do not permanently lock the account because of OTP failures.
+- **Layered abuse controls:** enforce limits across account, destination, IP/device and provider/global levels. Network/provider-level controls supplement, and do not replace, the per-account/destination limits above.
+- Never log OTP values or store them in plaintext. Protect OTPs in transit and at rest, and record verification outcomes/timestamps rather than the submitted code.
+
+These are owner-approved product/security parameters. The developer must implement them, assess delivery/provider constraints, and provide abuse-case and acceptance-test evidence. Any proposed deviation requires renewed owner approval.
+
 **Registration validation**
 
 - Apply the email checks to every registration path, including the separate isolated HR application route: reject malformed addresses, domains not configured to receive email and known disposable/temporary email domains.
@@ -53,7 +69,7 @@ OTP inputs are transient verification values, not permanent profile fields. Stor
 - Normalize and validate phone numbers consistently; WhatsApp is preferred but the primary contact number remains the field's purpose.
 - Email and phone verification are separate mandatory checks. OTP proves control of a communication channel; it does not prove legal identity or professional history.
 - Do not place an unverified registration into the normal approval queue.
-- OTPs must expire, be single-use and have bounded verification attempts, resend limits and abuse/rate controls. Exact expiry, retry, resend and cooldown thresholds are implementation parameters for the developer to recommend and document; do not silently invent owner policy.
+- Apply the owner-confirmed OTP security parameters below to both registration email/phone verification and non-Community-Admin password-recovery OTPs.
 
 ### Stage 2 — Professional Profile Completion
 
@@ -192,8 +208,8 @@ Every non-Community-Admin account (including ordinary Members and other non-CA r
 - Do not send recovery codes to an arbitrary user-entered destination.
 - The selected contact must already be verified and associated with the account.
 - A new password may be set only after successful recovery OTP verification.
-- Recovery OTPs must expire, be single-use and have bounded attempt/resend limits and abuse/rate controls. Use generic responses that do not reveal whether an account exists.
-- The exact OTP expiry, retry, resend and cooldown thresholds, and the password strength policy, must be documented by the developer and reviewed as implementation/security parameters. Do not weaken the approved email/phone recovery choices.
+- Apply the same owner-confirmed OTP security parameters in Section 2 to password-recovery OTPs. Codes remain single-use and are sent only to the selected registered, verified contact. Use generic responses that do not reveal whether an account exists.
+- The OTP numeric values are owner-confirmed in Section 2. The password strength policy, additional session/device controls, exact validation/error-message copy and recovery when both registered channels are inaccessible remain open for developer assessment and owner review. Do not weaken the approved email/phone recovery choices.
 
 ## 6. Community Admin recovery — privileged exception
 
@@ -264,17 +280,17 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 ## 11. Remaining decisions and implementation parameters
 
-RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
+RMP-09's core public Member registration, profile completion, login, password-recovery channels and OTP security parameters are owner-confirmed. The following owner decisions remain open:
 
-1. Numeric OTP expiry, resend, retry and cooldown thresholds.
-2. The password strength policy and any additional session/device controls.
-3. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.
+1. Password strength policy and any additional session/device controls.
+2. Exact UI validation/error-message copy.
+3. Recovery when both registered recovery channels are inaccessible.
 
-The developer should surface technical choices and security trade-offs for review rather than silently changing the approved field names, stage boundaries, category options, recovery channels or Community Admin recovery safeguards.
+The developer must assess the feasibility and security of the owner-confirmed OTP parameters, propose implementation/test details, and return technical choices and trade-offs for the remaining open items. Do not change approved field names, stage boundaries, category options, recovery channels, OTP limits or Community Admin recovery safeguards without explicit owner approval.
 
 ## 12. Status and canonical references
 
-**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices and CA recovery boundary are owner-confirmed. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are limited to the items in Section 11; implementation and security validation remain pending.
+**RMP-09 — Partially resolved.** The two-stage Member registration, updated profile field catalogue, separate institute-training and official-certification sections, qualifying professional-experience classification, mandatory Member resume, LinkedIn requirement, email/password login, non-CA recovery choices, CA recovery boundary and OTP security parameters are owner-confirmed. OTP parameters were approved on 7 December 2026: six numeric digits, 10-minute validity, five incorrect attempts per code, 60-second resend cooldown, send caps of 3 per 15 minutes / 5 per hour / 10 per 24 hours, and a 15-minute pause after 10 cumulative failures in a rolling 30-minute window. HR, Mentor / Instructor and Volunteer request forms were approved on 6 December 2026; the minimal Admin request / nomination workflow was approved on 7 December 2026. Remaining owner decisions are listed in Section 11; implementation and security validation remain pending.
 
 Related canonical documents:
 

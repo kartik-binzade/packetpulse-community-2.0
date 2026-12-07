@@ -88,7 +88,20 @@ This flow has two required stages. The complete field labels, stable identifiers
 1. A non-Community-Admin user selects **Forgot Password** and chooses Recovery Method (`recovery_method`): Email OTP (`email_otp`) or Phone OTP (`phone_otp`).
 2. Send the code only to the account's registered, already verified email or primary phone. The user enters Recovery Verification Code (`recovery_otp`).
 3. After successful verification, the user sets New Password (`new_password`) and Confirm New Password (`confirm_new_password`).
-4. OTPs expire, are single-use and have bounded attempt/resend limits and rate controls. Use generic responses that do not reveal account existence. Exact thresholds and password-strength policy are developer implementation parameters to document and review.
+4. Apply the owner-confirmed OTP thresholds and password policy in the canonical RMP-09 specification. OTPs expire, are single-use and have bounded attempt/resend limits and rate controls. Use generic responses that do not reveal account existence. Developer implementation and security-test evidence remain pending.
+
+**Assisted recovery — Member combined-loss case (owner-confirmed 7 December 2026)**
+
+This applies when a Member cannot access both registered, verified recovery channels and has lost all registered MFA authenticators.
+
+1. Ordinary self-service recovery is unavailable. The Member may open an assisted recovery request using an account identifier and an alternative reachable email address or phone number for case communications only; the new contact is not proof of identity and is not immediately accepted as a recovery destination.
+2. Independently verify account ownership against existing account records. A Member-provided resume, LinkedIn profile or possession of the new contact channel alone is not conclusive evidence.
+3. Community Admin approval is required after independent verification and before changing recovery contacts, credentials or MFA enrollment. Ordinary Admins, Volunteers and developers cannot independently approve or bypass this control.
+4. After approval, separately verify each replacement email address and/or phone number with the owner-confirmed OTP controls before it becomes a recovery destination. OTP proves control of the new channel, not identity.
+5. Revoke existing sessions and MFA authenticators that the Member cannot access or that are suspected compromised. Require fresh MFA enrollment appropriate to all active roles before protected access is restored. Do not allow contact or password recovery to bypass mandatory MFA.
+6. Audit the request, verification outcome, reviewer and CA approval, contact changes, session/factor revocations, MFA re-enrollment and final outcome. Never log passwords, OTP values or authenticator secrets.
+
+The developer must propose the acceptable evidence standard, verification/review method, anti-fraud safeguards, secure evidence handling and acceptance tests. This Member-specific approval does not extend to HR/Admin recovery and does not change the RMP-03 Community Admin process.
 
 **Community Admin exception**
 

@@ -266,7 +266,7 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 
 RMP-09's core public Member registration, profile completion, login and password-recovery policy is owner-confirmed. The following are not silently decided by this document:
 
-1. The remaining exact Recruiter-Ready Profile field scope and the behaviour of a saved **Open to recruiters** preference after Approved status is restored; follow RMP-05. The eligibility gate is owner-confirmed: only currently Approved Members may enable visibility, and Pending or otherwise non-Approved states (including suspension) suppress recruiter discovery and direct profile access.
+1. The remaining exact Recruiter-Ready Profile field scope; follow RMP-05. The eligibility and consent rules are owner-confirmed: only currently Approved Members may enable visibility; whenever Approved status is lost, the saved setting is reset to OFF and recruiter discovery/direct access are suppressed server-side; restoring Approved status does not restore visibility, and the Member must explicitly opt in again.
 2. Numeric OTP expiry, resend, retry and cooldown thresholds.
 3. The password strength policy and any additional session/device controls.
 4. The UI's exact validation/error-message copy and the handling of a user who has lost access to both registered recovery channels.

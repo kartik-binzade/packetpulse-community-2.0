@@ -183,7 +183,7 @@ The profile supports:
 - **Location and work preferences:** current city/region, preferred locations, relocation preference, remote/hybrid/onsite preference, preferred role and employment type.
 - **Contact:** candidate email and primary mobile/WhatsApp number.
 
-One profile-level opt-in controls visibility of these standard hiring fields; candidates do not need a separate consent prompt for every routine field. Members may leave fields blank, update their details or turn recruiter visibility off. Exact residential address, date of birth, government identity numbers/documents and alternate personal contacts are excluded from the standard recruiter profile and are not disclosed by default.
+**Owner-approved recruiter-visible scope — 7 December 2026:** When the Member's account/profile status is currently **Approved** and the Member has enabled **Open to recruiters**, authorised HR / Recruiter users who also hold the relevant approved candidate-search permission and organisation/data scope may view **all professional details across every field group listed above**, not just the professional-identity fields. The single profile-level opt-in covers these routine professional details; separate field-by-field consent prompts are not required. Members may leave fields blank, update their details or turn recruiter visibility off. Exact residential address, date of birth, government identity numbers/documents and alternate personal contacts are excluded from the standard recruiter profile and are not disclosed by default.
 
 Authorised HR users must be able to discover eligible recruiter-visible Members through profile and resume search/filtering, including combinations of:
 

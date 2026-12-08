@@ -36,7 +36,7 @@ Use the following boundaries; do not treat every file as equally authoritative:
 
 When sources conflict, follow the Laws for governed design-system/quality matters, consult the live audit register for current findings, and resolve product decisions through the owner-approved canonical Notion record. Reconcile and version the resolution in Git. Never infer implementation or compliance from documentation alone.
 
-The implementation is a **greenfield build** based on current owner-approved requirements and separately approved architecture. The repository designation does not approve a framework, runtime, database, hosting platform, provider or architecture. Do not start coding until open owner decisions in the agreed initial scope and the required documentation are complete, followed by the developer briefing and handover of the complete documentation set.
+The implementation is a **greenfield build** based on current owner-approved requirements and the confirmed core stack: **Next.js, PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS**. The approved project domain is **packetpulse.in**. Claude may add justified supporting technologies/services; no component library is mandated, and Claude selects the best fit under the Design System Laws and quality requirements. Do not replace the confirmed core stack without owner approval. Do not start coding until open owner decisions in the agreed initial scope and the required documentation are complete, followed by the developer briefing and handover of the complete documentation set.
 
 ## Canonical documentation map
 
@@ -95,7 +95,7 @@ The owner manually manages Git commits and pushes. Connector-based review or edi
 
 ## Current snapshot note
 
-As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. This documentation update does not select a technology stack, modify application code, or establish implementation/test/deployment evidence.
+As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. The core stack and project domain are now recorded as owner-confirmed decisions. No application code was modified, and this documentation update does not establish implementation, DNS, test or deployment evidence.
 
 ## Product principle
 

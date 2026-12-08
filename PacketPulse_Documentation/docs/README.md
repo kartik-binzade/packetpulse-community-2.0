@@ -50,7 +50,7 @@ The following Notion pages are the living sources used to prepare and maintain t
 - [Design System & UX Guide](https://app.notion.com/p/424520a4e11381d1a6ffd3757d2fb3a2) → design-system.md
 - [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c) → user-flows.md
 - [Delivery Plan & Claude Handoff](https://app.notion.com/p/424520a4e1138188aaf3e5f4c7ecc570) → delivery.md
-- [Engineering Quality Master Guide](https://app.notion.com/p/454520a4e1138231874f012732b428a6) → engineering-quality.md
+- [Design & Engineering Quality Guide](https://app.notion.com/p/427520a4e1138148bd6ec42654217593) → engineering-quality.md
 - [Pending RMP Developer & Internal Team Discussion Brief](https://app.notion.com/p/42b520a4e11381c69873cb1697cfdf26) → ../governance/pending-rmp-developer-discussion.md
 
 The Notion Product Guide is the parent for the dedicated RMP-03 and RMP-09 specification pages. The detailed RMP specifications own their respective topic requirements; the Product Guide, User Flows, permission matrix and discussion brief contain concise summaries and links only.

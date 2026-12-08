@@ -11,7 +11,7 @@ PacketPulse is a technical community and career-growth platform that connects le
 3. [`docs/product.md`](docs/product.md) — product intent and current decisions.
 4. [`docs/design-system.md`](docs/design-system.md) — design-system application and audit status.
 5. [`docs/user-flows.md`](docs/user-flows.md) — user journeys, behavior and acceptance.
-6. [`docs/delivery.md`](docs/delivery.md) — audit-first delivery and phase gates.
+6. [`docs/delivery.md`](docs/delivery.md) — documentation-first greenfield delivery, developer handoff and phase gates.
 7. [`docs/engineering-quality.md`](docs/engineering-quality.md) — cross-cutting engineering quality.
 
 ## Dedicated governance specifications
@@ -24,7 +24,7 @@ PacketPulse is a technical community and career-growth platform that connects le
 
 This repository is the **versioned documentation source** for the listed PacketPulse product specifications. Notion remains the collaboration surface and audit tracker; its corresponding pages should link to these Git files rather than duplicate their full contents.
 
-The application repository is the source of truth for implementation. This repository does not establish that a design, feature, test, deployment, or accessibility condition is implemented.
+The owner-designated application repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). It is the source of truth for implementation once development begins. This documentation repository does not establish that a design, feature, test, deployment, or accessibility condition is implemented. The repository assignment does not by itself approve a framework, runtime, database, hosting platform, provider or architecture. Implementation is gated on completion of the open in-scope owner decisions and required documentation, followed by the developer briefing and full documentation handoff.
 
 ## Current source status
 

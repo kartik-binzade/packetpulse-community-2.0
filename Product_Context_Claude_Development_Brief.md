@@ -4,7 +4,11 @@
 >
 > **Handoff status:** Preparation only. Application implementation must not begin until the open owner decisions and required documentation for the agreed initial scope are complete, the greenfield architecture is approved, and the owner has held the developer briefing and handed over the complete documentation set.
 >
-> **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the designated target for the greenfield application build; the repository assignment does not approve a technology stack or architecture.
+> **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the designated target for the greenfield application build.
+>
+> **Confirmed core stack:** Next.js application framework/backend service; PostgreSQL through Supabase; Redis; Vercel and Render; Tailwind CSS. The confirmed project domain is **packetpulse.in**. Claude may add supporting technologies/services when justified and must document their rationale and impact. Do not replace the confirmed core stack without owner approval.
+>
+> **Component-library authority:** No component library is fixed. Claude selects the best fit under the Design System Laws, product requirements, accessibility, compatibility, performance, licensing and maintainability criteria.
 >
 > **Read this brief as an index only.** The current canonical Git and Notion specifications remain authoritative. Read the dedicated RMP-09 and RMP-03 specifications in full for registration, profile, authentication, account recovery and privileged governance.
 >
@@ -217,9 +221,20 @@ Trust requirements:
 
 ## 8. Engineering and Architecture Expectations
 
-No application stack or architecture is approved by the implementation-repository assignment. Do not carry forward a stack, database, cache, provider, hosting platform or service choice merely because it appears in a historical handoff or earlier project artifact.
+The Product Owner has confirmed the core stack that was previously agreed with the developer:
 
-Before the developer handoff, prepare a greenfield architecture and technical-design recommendation based on the confirmed product requirements and quality constraints. Evaluate suitable options, trade-offs, security/privacy implications, operating costs, maintainability and delivery risks. Record consequential choices in current architecture decision documentation and obtain the owner's approval where required. The selected architecture—not repository metadata or an earlier implementation—will govern the new build.
+- **Application framework/backend service:** Next.js.
+- **Database:** PostgreSQL through Supabase.
+- **Cache:** Redis.
+- **Hosting/deployment platforms:** Vercel and Render.
+- **Frontend styling:** Tailwind CSS.
+- **Project domain:** packetpulse.in.
+
+Use this as the fixed core baseline for the greenfield implementation. Claude may add other technologies, libraries or services where implementation needs justify them; document the requirement, alternatives, compatibility, security/privacy impact, license, cost and operational implications. Do not replace the confirmed core stack without owner approval. Provider choices that carry separate product, finance, privacy or data-handling decisions remain governed by their applicable RMP/owner-approval process.
+
+No component library is prescribed. Claude must choose the most suitable option—or build focused PacketPulse components where appropriate—based on requirements, Design System Laws, accessibility, API quality, Next.js/Tailwind compatibility, performance, provenance/licensing and long-term maintenance. Do not treat Flowbite or any other library as mandatory.
+
+The domain name is confirmed as packetpulse.in. Domain registration ownership, DNS records, certificate issuance, Vercel/Render routing and production deployment are operational setup items; do not claim they are configured until verified. The exact responsibility split between Vercel and Render should be documented during technical setup.
 
 The engineering approach must prioritize:
 

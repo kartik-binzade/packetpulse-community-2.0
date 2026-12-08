@@ -20,7 +20,7 @@ These repositories have separate responsibilities. The Owner-confirmed core tech
 | Frontend styling | Tailwind CSS |
 | Project domain | `packetpulse.in` |
 
-This baseline was agreed with the developer and is CONFIRMED. Claude may add supporting technologies, libraries or services when justified by implementation requirements. Document their purpose, alternatives, compatibility, security/privacy, license, cost and operational impact. Do not replace a confirmed core technology without owner approval. Consequential provider, financial, privacy or data-handling decisions remain subject to their relevant owner-approval gates. The exact deployment responsibility split between Vercel and Render, and the domain's DNS/hosting configuration, must be documented during technical setup; this record does not claim those configurations are already live.
+This baseline was agreed with the developer and is CONFIRMED. **Owner-confirmed operational status (8 December 2026):** the existing core stack and Vercel/Render deployment setup are already configured and working, and the project team has tested `packetpulse.in` successfully. This is the owner's reported operational status; this documentation update does not claim an independent infrastructure test. The developer should preserve the existing working setup and inspect its actual configuration after handoff only as needed to understand, maintain or change it—do not re-provision or reconfigure it as part of a greenfield code build unless a documented requirement justifies doing so. Claude may add supporting technologies, libraries or services when justified by implementation requirements. Document their purpose, alternatives, compatibility, security/privacy, license, cost and operational impact. Do not replace a confirmed core technology or unnecessarily disturb the working deployment/domain configuration without owner approval. Consequential provider, financial, privacy or data-handling decisions remain subject to their relevant owner-approval gates.
 
 ## Non-negotiable greenfield and handoff conditions
 
@@ -69,7 +69,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 ### Phase 2 — Greenfield architecture and technical design
 
 - Use the owner-confirmed Next.js, Supabase PostgreSQL, Redis, Vercel, Render and Tailwind CSS baseline.
-- Define and document the application boundaries, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, deployment mapping, backup/recovery and operational controls required by the initial scope.
+- Define and document the application boundaries, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, backup/recovery and operational controls required by the initial scope. Record the existing Vercel/Render and `packetpulse.in` configuration as the operational starting point; do not treat its setup as an outstanding task.
 - Evaluate any additional libraries or services for compatibility with the confirmed baseline, security, accessibility, license, maintainability, performance, cost and operational fit.
 - Keep the component-library choice open: Claude selects the best fit against product requirements and the Design System Laws, documenting the rationale and alternatives.
 - Distinguish owner-approved decisions from technical recommendations, assumptions and questions requiring owner approval.
@@ -103,7 +103,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 ### Phase 5 — Quality, release and as-built review
 
 - Test functional behavior, accessibility, responsive/reflow, performance, security and privacy.
-- Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness.
+- Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness. Preserve the owner-confirmed working Vercel/Render and `packetpulse.in` setup unless an approved change or evidenced technical issue requires modification.
 - Use feature flags, rollback and release notes where appropriate.
 - Compare actual implementation with the approved plan, Laws, decisions, architecture and design.
 - Correct deviations or record evidence-based rationale and obtain owner approval where required.

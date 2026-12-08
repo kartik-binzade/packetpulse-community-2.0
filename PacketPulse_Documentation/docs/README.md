@@ -2,15 +2,23 @@
 
 **Owner:** Product Owner  
 **Status:** Canonical documentation index  
-**Reviewed:** 2026-12-04
+**Reviewed:** 2026-12-08
 
 ## Authority order
 
 1. **Design System Laws** — binding governing standard supplied by the owner. It applies across planning, design, code, UX, tests, release and maintenance.
 2. **Notion Laws Audit Register** — live audit findings, reconciliation, evidence, actions and status. It does not replace the Laws.
 3. **Canonical product and governance specifications in this repository** — owner-approved product policy, workflows, roles, permissions and detailed topic contracts.
-4. **Implementation repository** — actual code, configuration, dependencies, runtime behavior and test evidence.
+4. **Implementation repository** — [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), the owner-designated target for the greenfield application build; actual code, configuration, dependencies, runtime behavior and test evidence live there.
 5. **Historical exports, prototypes and discussions** — provenance and context only; not current authority unless explicitly re-adopted.
+
+## Repository boundaries and developer handoff
+
+- **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0). It owns the versioned product, governance, design, workflow, quality and delivery documentation.
+- **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the owner-designated target for the greenfield application build.
+- Keep the two repositories separate. The implementation repository assignment does not approve a framework, runtime, database, hosting platform, vendor or architecture.
+- Build from the current owner-approved requirements and separately approved greenfield architecture. Do not treat any earlier application implementation or its technical choices as the baseline for this build.
+- **Handoff gate:** complete the open owner decisions and required documentation first; then hold the developer briefing and hand over the complete current documentation set. Implementation starts after that handoff, not merely because the repository has been identified.
 
 ## One-topic ownership
 
@@ -26,7 +34,7 @@
 | Cross-cutting code quality and review | [engineering-quality.md](engineering-quality.md) | Product/UX specifications |
 | Current Laws findings and evidence status | Notion [Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) | Local copied audit tables |
 | Current design/product collaboration index | Notion [Documentation Home](https://app.notion.com/p/34f520a4e11383088bfa01aac2ceca12) | Duplicate Git page content |
-| Actual app implementation | Application repository | This documentation repository |
+| Actual app implementation | [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) | This documentation repository |
 
 **RMP-09 field contract:** The dedicated RMP-09 file is the only source for exact UI labels, stable field identifiers, input types, required/optional/conditional rules and authentication behavior. Other documents may summarize access consequences and link to it, but must not maintain a second detailed field list. If a field identifier or owner-confirmed rule needs to change, update the canonical specification first and reconcile its links/summaries deliberately.
 

@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Engineering stewardship  
 **Status:** Cross-cutting quality standard  
-**Reviewed:** 2026-11-30
+**Reviewed:** 2026-12-08
 
 ## Purpose and authority
 
@@ -16,7 +16,7 @@ The Design System Laws and current Laws Audit Register take precedence. Product 
 - Audit before adding abstractions, packages, services, directories or components.
 - Keep responsibilities explicit and dependencies understandable.
 - Avoid duplicate sources of truth, shadow implementations and copied component forks.
-- Treat the current stack as an audit baseline, not a permanent constraint.
+- Use the owner-confirmed PacketPulse 2.0 core technology stack as the implementation baseline. Do not replace or remove a confirmed core technology without owner approval.
 - Document consequential architecture decisions with context, alternatives, impact and evidence.
 
 ## Security and privacy
@@ -49,28 +49,39 @@ Review:
 - Dependency and licensing impact.
 - Documentation, migration and release impact.
 
-## Frontend styling and component-library decision
+## Confirmed core technology stack and implementation choices
 
-**Decision:** Use Tailwind CSS with Flowbite as a candidate component source, subject to application-repository audit and integration approval. Flowbite is not PacketPulse's design authority; audit adopted components for accessibility, behavior, API, license and version, then adapt them to PacketPulse semantic tokens and documented APIs. Do not import its visual theme wholesale.
+The following core technologies are **CONFIRMED by the Product Owner**:
 
-### Production and CDN boundary
+| Area | Confirmed technology |
+|---|---|
+| Application framework and backend service | Next.js |
+| Database | PostgreSQL through Supabase |
+| Cache | Redis |
+| Hosting/deployment platforms | Vercel and Render |
+| Frontend styling | Tailwind CSS |
+| Project domain | `packetpulse.in` |
 
-Use Tailwind CSS utilities with a production CSS compilation/purge step (Tailwind CLI or the application's existing build pipeline). CDN usage is for prototypes or constrained demos only. Tailwind's Play CDN is development-only; Flowbite recommends compiled/purged Tailwind for production.
+The application is a greenfield build in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This stack is the agreed baseline from the prior developer discussion and is not merely an audit candidate. The domain name is the designated project domain; this document does not assert that DNS, registrar ownership, certificates, hosting routes or production deployment have been configured or verified.
 
-Flowbite CDN can serve a simple no-build HTML prototype, but CDN-only does not provide the complete governed pipeline: DTCG token generation, unused CSS removal, robust theme/plugin integration, typed component APIs, alignment among the approved design specification, token definitions and application code, browser-rendered validation, or automated lint/test/release gates. Therefore **CDN-only/no-build is not the production standard**. If the app cannot compile CSS, document CDN usage as temporary/constrained and define remediation before scaling.
+Additional technologies, libraries or services may be introduced when a real implementation need justifies them. Document the requirement served, alternatives considered, compatibility, security/privacy impact, licensing, cost, operational burden and maintenance implications. Do not add dependencies or services without a clear reason. A proposed addition that changes financial/provider policy, materially changes personal-data handling, creates a new external commitment or changes a confirmed core technology must be escalated for the required owner decision. Routine supporting implementation choices may be made within the confirmed baseline and approved product constraints.
+
+## Frontend styling and component-library selection
+
+Use Tailwind CSS for utility-based styling with a production CSS compilation/optimization step (Tailwind CLI or the Next.js build pipeline). CDN-only styling is not the production standard. Keep PacketPulse semantic tokens and documented component contracts as the design authority; do not scatter raw values or uncontrolled one-off overrides.
+
+**No component library is prescribed.** Claude is delegated to evaluate and select the component library that best fits the product requirements and Design System Laws, or to use tailored PacketPulse components where that is the better option. The selection must be justified against accessibility, responsive behavior, interaction states, API/composition quality, compatibility with Next.js and Tailwind CSS, bundle/performance impact, maintenance, provenance and licensing. Do not hard-code Flowbite, shadcn/ui or another library as a mandatory choice. A chosen library is a supporting source, not PacketPulse's design authority; adapt it to the approved tokens, accessibility requirements and documented component contracts.
 
 ### Custom styles and tokens
 
 Maintain a small, versioned PacketPulse stylesheet for semantic-token mappings and justified overrides. Generate CSS variables from the canonical DTCG token source; do not scatter raw hex values or one-off overrides. Never edit vendor files directly. Document overrides and review them on dependency upgrades.
 
-### Integration gate
+### Integration and quality checks
 
-Inspect the actual application repository (framework, Tailwind version, build, deployment and current component library) before installing, replacing or duplicating packages. Verify Flowbite version/license, JavaScript requirements, CSP/CDN availability, accessibility, responsive behavior, bundle/CSS size and performance. This decision does not claim the stack is already installed.
+Before adopting a supporting package or service, verify its current compatibility, license, security posture, accessibility, responsive behavior, bundle/runtime impact, operational cost and maintenance status. Confirm that it works with the agreed Next.js, Supabase PostgreSQL, Redis, Vercel/Render and Tailwind CSS baseline. Do not interpret this review as permission to replace any confirmed core technology.
 
-References:
-- Tailwind Play CDN: https://tailwindcss.com/docs/installation/play-cdn
-- Flowbite CDN quickstart: https://flowbite.com/docs/getting-started/quickstart/
-- Flowbite optimization: https://flowbite.com/docs/customize/optimization/
+Reference:
+- Tailwind CSS documentation: https://tailwindcss.com/docs
 
 ## Evidence discipline
 

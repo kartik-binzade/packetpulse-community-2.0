@@ -16,8 +16,10 @@
 
 - **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0). It owns the versioned product, governance, design, workflow, quality and delivery documentation.
 - **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the owner-designated target for the greenfield application build.
-- Keep the two repositories separate. The implementation repository assignment does not approve a framework, runtime, database, hosting platform, vendor or architecture.
+- Keep the two repositories separate. The owner-confirmed core stack is Next.js (application framework/backend service), PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS; the project domain is `packetpulse.in`.
 - Build from the current owner-approved requirements and separately approved greenfield architecture. Do not treat any earlier application implementation or its technical choices as the baseline for this build.
+- No component library is prescribed; Claude selects the best fit under the Design System Laws and documented quality criteria.
+- Supporting technologies, libraries and services may be added when justified, with rationale and impact documented. Do not replace the confirmed core stack without owner approval; separate product/provider/finance/privacy decisions still require their relevant approval.
 - **Handoff gate:** complete the open owner decisions and required documentation first; then hold the developer briefing and hand over the complete current documentation set. Implementation starts after that handoff, not merely because the repository has been identified.
 
 ## One-topic ownership

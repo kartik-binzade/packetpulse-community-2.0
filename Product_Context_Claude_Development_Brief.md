@@ -234,7 +234,7 @@ Use this as the fixed core baseline for the greenfield implementation. Claude ma
 
 No component library is prescribed. Claude must choose the most suitable option—or build focused PacketPulse components where appropriate—based on requirements, Design System Laws, accessibility, API quality, Next.js/Tailwind compatibility, performance, provenance/licensing and long-term maintenance. Do not treat Flowbite or any other library as mandatory.
 
-The domain name is confirmed as packetpulse.in. Domain registration ownership, DNS records, certificate issuance, Vercel/Render routing and production deployment are operational setup items; do not claim they are configured until verified. The exact responsibility split between Vercel and Render should be documented during technical setup.
+The owner confirms that the existing stack and Vercel/Render deployment configuration are already set up and working, and that `packetpulse.in` has been tested successfully by the project team. Treat this as the existing operational baseline. Do not ask the developer to provision these services or repeat domain setup as a new task. During handoff, the developer should review the actual configuration to understand how it is used and preserve it; modify it only when a documented requirement or evidenced issue requires a change. The reported status comes from the owner/team and has not been independently tested by this documentation update.
 
 The engineering approach must prioritize:
 
@@ -287,7 +287,7 @@ After the owner confirms the handoff is complete:
 - Work in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site).
 - Confirm the branch, working state and repository access; then establish the clean implementation foundation according to the approved architecture.
 - Do not copy earlier application code or assume prior data models, routes, components, dependencies, services or deployment choices are approved.
-- Implement foundations, design tokens, component contracts, data/API boundaries, security controls, CI and test tooling as defined by the approved documentation.
+- Implement the greenfield application foundations, design tokens, component contracts, data/API boundaries, security controls, CI and test tooling as defined by the approved documentation. Integrate with and preserve the already configured/working Vercel and Render setup and tested `packetpulse.in` domain; do not recreate infrastructure or domain configuration unnecessarily.
 
 ### Stage E — Implement complete product journeys incrementally
 

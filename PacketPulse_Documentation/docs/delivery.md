@@ -1,87 +1,119 @@
 # PacketPulse 2.0 — Delivery & Handoff
 
 **Owner:** Product Owner / Delivery stewardship  
-**Status:** Canonical audit-first delivery guide  
-**Reviewed:** 2026-11-29
+**Status:** Canonical documentation-first greenfield delivery guide  
+**Reviewed:** 2026-12-08
 
-## Non-negotiable start condition
+## Project repositories
 
-Before implementation, audit the actual application repository phase by phase. Read the Laws, this documentation set and the current Notion Laws Audit Register. Then inspect the real files, folders, dependency graph, runtime, routes, models, data relations, components, naming, design tokens, tests and user flows.
+- **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0) — canonical versioned product, governance, design, workflow, quality and delivery documentation.
+- **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) — owner-designated target for the greenfield application build.
 
-Do not preserve old architecture or folder structure merely because it existed. Do not infer implementation from dated Git documentation or prototype records.
+These repositories have separate responsibilities. The implementation-repository assignment does not approve a technology stack, framework, runtime, database, hosting platform, provider or architecture.
+
+## Non-negotiable greenfield and handoff conditions
+
+PacketPulse 2.0 will be implemented from scratch using the current owner-approved documentation as its requirements baseline. Do not adopt an earlier application implementation, its architecture, code, dependencies, routes, data models, components or other implementation artifacts as the starting point.
+
+**Do not begin application implementation until all of the following are complete:**
+
+1. Open owner decisions affecting the agreed initial delivery scope are resolved and recorded as CONFIRMED, or the owner has explicitly approved their deferral and documented the scope boundary.
+2. Current Notion decisions and the versioned Git documentation are reconciled. The applicable product, governance, user-flow, design-system, security, quality, delivery and acceptance documentation is complete enough to implement without inventing product policy.
+3. Greenfield architecture and technical-design decisions needed for the initial scope are documented. Recommendations remain recommendations until the owner approves consequential choices.
+4. A developer briefing meeting is held. The owner and developer review the delivery scope, key decisions, open/deferred items, architecture, acceptance criteria, risks and implementation sequence.
+5. The complete current documentation set is handed to the developer, with the canonical Notion and Git locations identified.
+
+Repository identification alone is not permission to start coding. Do not silently convert an OPEN or PENDING DEVELOPER REVIEW item into an approved requirement.
 
 ### Authentication and account-governance source requirements
 
-Before implementing or changing Member signup, profile completion, login or password recovery, read [RMP-09 — Registration, Profile, Login & Account Recovery](../governance/rmp-09-registration-profile-authentication.md) in full. It is the only detailed source for the exact Member field labels, stable identifiers, input types, required/conditional rules and authentication behavior. Do not recreate or rename those fields in delivery tickets or implementation notes.
+Before implementing or changing Member signup, profile completion, login or password recovery, read [RMP-09 — Registration, Profile, Login & Account Recovery](../governance/rmp-09-registration-profile-authentication.md) in full. It is the only detailed source for exact Member field labels, stable identifiers, input types, required/conditional rules and authentication behavior.
 
-Before implementing or changing Community Admin authentication, account recovery, founder authorization or privileged continuity controls, also read [RMP-03 — Volunteer & Community Admin Governance](../governance/rmp-03-volunteer-community-admin-governance.md). Keep its two-distinct-founder recovery safeguard separate from ordinary non-Community-Admin password recovery. Use the [Role × Module × Permission Matrix](../governance/role-module-permission-matrix.md) for account-state and access gates.
+Before implementing or changing Community Admin authentication, account recovery, founder authorization or privileged continuity controls, also read [RMP-03 — Volunteer & Community Admin Governance](../governance/rmp-03-volunteer-community-admin-governance.md). Keep its founder-controlled recovery safeguards separate from ordinary account recovery. Use the [Role × Module × Permission Matrix](../governance/role-module-permission-matrix.md) for account-state and access gates.
 
-These are requirements sources, not implementation evidence. The application repository must be inspected and behavior must be tested before reporting completion.
+These are requirements sources, not implementation evidence. Test the delivered behavior before reporting completion.
 
 ## Phase sequence and gates
 
-### Phase 0 — Source and documentation reconciliation
-- Read Laws and current audit findings.
-- Map each requirement to its single canonical document.
-- Identify duplicate, conflicting, stale and missing requirements.
-- Correct active documentation before building.
-- Record unresolved owner decisions and verified/unverified status.
+### Phase 0 — Close owner decisions and confirm scope
 
-**Gate:** no conflicting active specification; source ownership and open questions are clear.
+- Read the Design System Laws, current Laws Audit Register and all applicable canonical product/governance documents.
+- Review the RMP register and identify every OPEN and PENDING DEVELOPER REVIEW item affecting the initial implementation scope.
+- Obtain owner decisions for policy, workflow, privacy, permission, security and consequential user-facing questions.
+- Where an item is intentionally deferred, record the owner-approved scope boundary, rationale, dependencies and conditions for reopening it.
+- Preserve distinctions between CONFIRMED, RECOMMENDED, OPEN, PENDING DEVELOPER REVIEW and RESOLVED.
 
-### Phase 1 — Repository and architecture audit
-- Inventory every relevant directory/file and explain its responsibility.
-- Trace imports, routes, modules, models, data relations and service boundaries.
-- Confirm framework/runtime/dependency versions and run instructions from manifests and code.
-- Review auth, authorization, privacy, storage, uploads, external integrations, performance and maintainability.
-- Compare actual design tokens/components against the Laws and current UX specification.
-- Inspect tests, CI, deployment configuration and environment handling.
+**Gate:** no unresolved in-scope owner decision is silently passed to the developer as if it were approved.
 
-**Gate:** evidence-backed as-is map, gap list, risks and recommended minimal architecture; any needed structural correction is decided before feature implementation.
+### Phase 1 — Complete and reconcile the requirements documentation
 
-### Phase 2 — Foundations and design-system remediation
-- Audit application assets, repository token definitions, components and repeated patterns using source and browser-rendered UI.
-- Establish a DTCG-compatible JSON token source and reproducible build/validation path; verify generated outputs when added.
-- Correct semantic-token and component-API drift; validate approved design specifications against browser-rendered screens, component variants/states and responsive behavior.
-- Promote only evidence-backed reusable patterns.
-- Document ownership, contribution, releases, support and outcome metrics.
+- Confirm that each requirement has one canonical home and stable traceability.
+- Reconcile current Notion pages with their versioned Git references; preserve unique decisions, rationale, evidence and history.
+- Complete the product, roles/permissions, user flows, design-system, accessibility, security/privacy, data-lifecycle, quality, delivery and acceptance documentation needed for the agreed scope.
+- Identify assumptions, external dependencies, risks and out-of-scope items explicitly.
+- Confirm that developer-facing summaries link to the detailed canonical specifications rather than creating competing versions.
 
-**Gate:** foundations and components used by the pilot flow pass accessibility, API, documentation and validation criteria.
+**Gate:** the developer can trace the agreed scope from approved requirement to user flow, permission/data rule and acceptance evidence.
 
-### Phase 3 — Implement complete journeys
-- Implement approved behavior and all relevant branches/states.
-- Apply server-side authorization and privacy rules.
-- Include validation, loading/empty/error/recovery and interruption behavior.
-- Keep docs, design source and implementation synchronized.
+### Phase 2 — Greenfield architecture and technical design
 
-**Gate:** user acceptance, security/privacy review and accessibility evidence for the delivered scope.
+- Derive architecture options from the confirmed requirements and documented quality constraints.
+- Define and document the proposed application boundaries, runtime/framework, data persistence, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, deployment, backup/recovery and operational controls that the initial scope requires.
+- Evaluate candidate libraries and services for compatibility, security, accessibility, license, maintainability, performance, cost and operational fit.
+- Distinguish owner-approved decisions from technical recommendations, assumptions and questions requiring owner approval.
+- Do not infer a stack from repository metadata, historical handoff text or an earlier implementation.
+- Record consequential decisions with rationale, alternatives, trade-offs, security/privacy impact and acceptance/verification criteria.
 
-### Phase 4 — Quality, release and as-built review
-- Test functional behavior, accessibility, responsive/reflow, performance and security.
-- Review dependencies and licensing.
-- Use feature flags, rollback and clear release notes where appropriate.
-- Compare implementation with the approved plan, Laws, decisions and design.
-- Fix deviations or document evidence-based rationale and owner approval where needed.
-- Update canonical documentation to reflect shipped behavior.
+**Gate:** the initial-scope architecture and critical technical choices are documented and have the required owner approval. Any intentionally deferred decision has an explicit safe boundary.
 
-**Gate:** release evidence and known issues are explicit; no unsupported production-readiness claims.
+### Phase 3 — Developer briefing and documentation handoff
 
-## Reporting format
+- Hold a structured meeting with the owner and developer before implementation starts.
+- Walk through product intent, scope, roles, user journeys, approved requirements, security/privacy boundaries, design-system Laws, architecture, data/API contracts, open/deferred decisions, risks and delivery gates.
+- Hand over the complete current documentation set from the documentation repository, together with links to the living Notion sources and audit register.
+- Confirm the developer understands the authoritative source for each topic, the change-control rules, the first implementation scope and its acceptance criteria.
+- Record meeting outcomes, clarifications, assigned actions and any newly opened decisions in the appropriate canonical records.
 
-For each phase, report:
+**Gate:** the owner confirms that the developer briefing and documentation handoff are complete. No implementation is implied before this gate.
 
-- Inspected sources and exact paths.
-- Observed current state (evidence).
-- Law/requirement and mismatch.
-- Disposition: Retain / Refine / Restrict / Replace / Archive.
-- Proposed or completed correction.
-- Validation/test evidence.
-- Remaining uncertainty and owner decision, if any.
+### Phase 4 — Greenfield repository foundation and implementation
 
-Separate implemented, partially implemented, missing and unverified. Do not claim tests passed unless actually run and results observed.
+- Work in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), following the owner-approved architecture and repository setup.
+- Establish the project foundation from scratch. Do not copy prior application code or assume a pre-existing architecture, data model, route structure, component system or dependency set is approved.
+- Implement coherent vertical slices that connect UI, business logic, data, authorization and tests.
+- Apply the approved design tokens and component contracts.
+- Include validation, loading, empty, error, success, disabled, permission, verification, interruption and recovery states where relevant.
+- Enforce permissions, privacy and data-lifecycle rules server-side.
+- Keep implementation, tests and the relevant as-built documentation synchronized.
+
+**Gate:** each delivered slice meets its approved scope, acceptance criteria, security/privacy requirements and applicable quality checks.
+
+### Phase 5 — Quality, release and as-built review
+
+- Test functional behavior, accessibility, responsive/reflow, performance, security and privacy.
+- Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness.
+- Use feature flags, rollback and release notes where appropriate.
+- Compare actual implementation with the approved plan, Laws, decisions, architecture and design.
+- Correct deviations or record evidence-based rationale and obtain owner approval where required.
+- Update canonical documentation to reflect actual shipped behavior, while keeping requirements and implementation evidence distinct.
+
+**Gate:** release evidence, unresolved risks, known issues and operational ownership are explicit. Do not make unsupported production-readiness claims.
+
+## Reporting and evidence
+
+For each implementation phase or slice, report:
+
+- The canonical requirements and decisions applied.
+- The exact implementation files and change/commit references.
+- What is implemented, partially implemented, missing or unverified.
+- Tests and validation actually performed, with observed results.
+- Security, privacy, accessibility and operational evidence relevant to the scope.
+- Deviations, assumptions, unresolved decisions and owner actions.
+
+Do not claim a test passed, a control is effective, or a feature is complete unless the evidence was actually obtained and reviewed.
 
 ## Working authority
 
-The owner governs product scope, core workflows, privacy, permissions, security policy and consequential user-facing behavior. Routine UI/UX design and implementation details may be handled autonomously within the Laws and current requirements; meaningful deviations must be recorded.
+The owner governs product scope, core workflows, privacy, permissions, security policy and consequential user-facing behavior. Routine implementation details may be handled within the approved architecture, Design System Laws and current requirements. Meaningful deviations and consequential technical choices must be documented and approved by the appropriate owner.
 
-The accessible Git repository snapshot is a documentation-history repository pushed 27 November 2026, not an inspected application repository. This package therefore contains no app-specific folder architecture, stack lock or invented run command.
+The documentation repository is the requirements and decision record; the implementation repository is the source of truth for what is actually built. Neither substitutes for the other.

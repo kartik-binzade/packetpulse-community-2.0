@@ -6,7 +6,7 @@ PacketPulse is a technical community and career-growth platform connecting learn
 
 This repository is the **project documentation and provenance repository**. It is not the application source-code repository.
 
-**Claude / AI coding-agent entry point:** read [Product Context & Claude Development Brief](Product_Context_Claude_Development_Brief.md) before implementation. It defines the required reading sequence, repository-audit discipline and links to the canonical requirements. Do not treat this brief as a substitute for the dedicated specifications.
+**Developer handoff entry point:** read [Product Context & Developer Handover Brief](Product_Context_Claude_Development_Brief.md) when preparing for the developer briefing. It is an orientation and index, not a substitute for the canonical specifications. The implementation repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site).
 
 ## Start here
 
@@ -17,7 +17,7 @@ Read these in order:
 3. **[Product Guide](PacketPulse_Documentation/docs/product.md)** — product intent, scope, principles and decisions.
 4. **[Design System & UX](PacketPulse_Documentation/docs/design-system.md)** — how the Laws apply to design foundations, tokens, components and UX.
 5. **[Users, Screens & Page Flows](PacketPulse_Documentation/docs/user-flows.md)** — user groups, journeys, functional behavior and acceptance.
-6. **[Delivery Plan & Handoff](PacketPulse_Documentation/docs/delivery.md)** — audit-first delivery, phase gates and handoff expectations.
+6. **[Delivery Plan & Handoff](PacketPulse_Documentation/docs/delivery.md)** — documentation-first greenfield delivery, developer briefing, full documentation handoff and phase gates.
 7. **[Engineering Quality](PacketPulse_Documentation/docs/engineering-quality.md)** — cross-cutting engineering and review standards.
 8. **[Notion export policy](PacketPulse_Documentation/notion/README.md)** — export provenance, synchronization and preservation rules.
 
@@ -31,10 +31,12 @@ Use the following boundaries; do not treat every file as equally authoritative:
 - **Notion Laws Audit Register:** live record of audit findings, evidence, dispositions and remediation status.
 - **Canonical Notion pages:** living working documentation and owner-approved current decisions. The Git versions are reviewable snapshots/consolidated references and may not be verbatim exports.
 - **Canonical files under `PacketPulse_Documentation/docs/`:** versioned specifications. Keep each topic in its designated file and preserve decision history.
-- **Application repository:** source of truth for what is actually implemented. Verify code, routes, models, dependencies, tests and runtime behavior there.
+- **Application implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) is the designated target and becomes the source of truth for what is actually implemented once development begins. Verify code, routes, models, dependencies, tests and runtime behavior there.
 - **Historical exports, prototypes, discussions and research:** provenance or inspiration only; they are not automatically current requirements.
 
 When sources conflict, follow the Laws for governed design-system/quality matters, consult the live audit register for current findings, and resolve product decisions through the owner-approved canonical Notion record. Reconcile and version the resolution in Git. Never infer implementation or compliance from documentation alone.
+
+The implementation is a **greenfield build** based on current owner-approved requirements and separately approved architecture. The repository designation does not approve a framework, runtime, database, hosting platform, provider or architecture. Do not start coding until open owner decisions in the agreed initial scope and the required documentation are complete, followed by the developer briefing and handover of the complete documentation set.
 
 ## Canonical documentation map
 
@@ -56,14 +58,14 @@ The Notion Documentation Home maintains links to the corresponding living pages 
 
 ## Working method
 
-Before implementation or a substantial change:
+Before implementation:
 
-1. Read the Laws and relevant canonical product/documentation files.
-2. Inspect the **actual application repository** and current implementation before assuming stack, file structure, routes, models, dependencies or behavior.
-3. Identify conflicts, gaps, affected user journeys, risks and evidence requirements.
-4. Make the smallest coherent change within the applicable decision authority.
-5. Update the relevant canonical documentation and record important decisions.
-6. Validate with actual tests/reviews; report what was and was not verified.
+1. Read the Laws and all relevant current canonical Git and Notion documentation.
+2. Close the owner decisions required for the agreed initial scope; keep recommendations, OPEN items and developer-review items clearly distinguished.
+3. Complete and reconcile the requirements, user-flow, design-system, security/privacy, quality, architecture and acceptance documentation needed for that scope.
+4. Hold the developer briefing and hand over the complete documentation set.
+5. Start the greenfield build in the designated application repository using only the owner-approved requirements and architecture.
+6. Validate actual behavior with tests and evidence; report what was and was not verified.
 
 The product's trust boundary matters: self-declared skills, assessment evidence, verified skills, certificates, employment evidence and community reputation are distinct. Do not claim verification, accessibility, production readiness, test success or deployment without traceable evidence. Favor truthful progress, privacy, user autonomy and respectful, non-coercive UX.
 
@@ -77,7 +79,7 @@ The current repository is organized around:
 - `PacketPulse_Documentation/REPOSITORY_MANIFEST.tsv` — inventory of packaged files.
 - `PacketPulse_Documentation/*SHA256*` — integrity/checksum records for applicable source and package files.
 
-This repository does **not** contain the current application source or establish its technical stack. Do not use it as an implementation handoff without inspecting the separate app repository.
+This repository does **not** contain application source or establish the implementation stack. The separate target is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). Its designation does not itself approve the technical architecture; the current greenfield architecture must be documented and approved before implementation begins.
 
 ## Synchronization and history
 
@@ -93,7 +95,7 @@ The owner manually manages Git commits and pushes. Connector-based review or edi
 
 ## Current snapshot note
 
-As of **4 December 2026**, this README was updated to include the canonical RMP-09 registration/authentication specification and current Claude development entry point. The documentation snapshot and prior repository audit remain dated records; verify the live branch and files before relying on their state. The Notion Laws audit and canonical pages remain the living working context, while application implementation is still unverified by this documentation repository.
+As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. This documentation update does not select a technology stack, modify application code, or establish implementation/test/deployment evidence.
 
 ## Product principle
 

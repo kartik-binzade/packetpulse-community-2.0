@@ -9,7 +9,18 @@
 - **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0) — canonical versioned product, governance, design, workflow, quality and delivery documentation.
 - **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) — owner-designated target for the greenfield application build.
 
-These repositories have separate responsibilities. The implementation-repository assignment does not approve a technology stack, framework, runtime, database, hosting platform, provider or architecture.
+These repositories have separate responsibilities. The Owner-confirmed core technology baseline is:
+
+| Area | Confirmed choice |
+|---|---|
+| Application framework and backend service | Next.js |
+| Database | PostgreSQL through Supabase |
+| Cache | Redis |
+| Hosting/deployment platforms | Vercel and Render |
+| Frontend styling | Tailwind CSS |
+| Project domain | `packetpulse.in` |
+
+This baseline was agreed with the developer and is CONFIRMED. Claude may add supporting technologies, libraries or services when justified by implementation requirements. Document their purpose, alternatives, compatibility, security/privacy, license, cost and operational impact. Do not replace a confirmed core technology without owner approval. Consequential provider, financial, privacy or data-handling decisions remain subject to their relevant owner-approval gates. The exact deployment responsibility split between Vercel and Render, and the domain's DNS/hosting configuration, must be documented during technical setup; this record does not claim those configurations are already live.
 
 ## Non-negotiable greenfield and handoff conditions
 
@@ -57,11 +68,12 @@ These are requirements sources, not implementation evidence. Test the delivered 
 
 ### Phase 2 — Greenfield architecture and technical design
 
-- Derive architecture options from the confirmed requirements and documented quality constraints.
-- Define and document the proposed application boundaries, runtime/framework, data persistence, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, deployment, backup/recovery and operational controls that the initial scope requires.
-- Evaluate candidate libraries and services for compatibility, security, accessibility, license, maintainability, performance, cost and operational fit.
+- Use the owner-confirmed Next.js, Supabase PostgreSQL, Redis, Vercel, Render and Tailwind CSS baseline.
+- Define and document the application boundaries, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, deployment mapping, backup/recovery and operational controls required by the initial scope.
+- Evaluate any additional libraries or services for compatibility with the confirmed baseline, security, accessibility, license, maintainability, performance, cost and operational fit.
+- Keep the component-library choice open: Claude selects the best fit against product requirements and the Design System Laws, documenting the rationale and alternatives.
 - Distinguish owner-approved decisions from technical recommendations, assumptions and questions requiring owner approval.
-- Do not infer a stack from repository metadata, historical handoff text or an earlier implementation.
+- Do not replace confirmed core technologies or bypass owner approval for consequential provider, financial, privacy or data-handling decisions.
 - Record consequential decisions with rationale, alternatives, trade-offs, security/privacy impact and acceptance/verification criteria.
 
 **Gate:** the initial-scope architecture and critical technical choices are documented and have the required owner approval. Any intentionally deferred decision has an explicit safe boundary.

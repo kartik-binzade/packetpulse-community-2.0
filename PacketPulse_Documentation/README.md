@@ -24,7 +24,11 @@ PacketPulse is a technical community and career-growth platform that connects le
 
 This repository is the **versioned documentation source** for the listed PacketPulse product specifications. Notion remains the collaboration surface and audit tracker; its corresponding pages should link to these Git files rather than duplicate their full contents.
 
-The owner-designated application repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). It is the source of truth for implementation once development begins. This documentation repository does not establish that a design, feature, test, deployment, or accessibility condition is implemented. The repository assignment does not by itself approve a framework, runtime, database, hosting platform, provider or architecture. Implementation is gated on completion of the open in-scope owner decisions and required documentation, followed by the developer briefing and full documentation handoff.
+The owner-designated application repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). It is the source of truth for implementation once development begins. This documentation repository does not establish that a design, feature, test, deployment, or accessibility condition is implemented.
+
+The owner-confirmed core stack is **Next.js (application framework/backend service), PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS**. The project domain is **packetpulse.in**. Claude chooses the component library; none is hard-coded. Supporting technologies/services may be added when justified, but the confirmed core stack cannot be replaced without owner approval. DNS, domain routing and deployment configuration are not asserted as complete by this documentation.
+
+Implementation is gated on completion of the open in-scope owner decisions and required documentation, followed by the developer briefing and full documentation handoff.
 
 ## Current source status
 

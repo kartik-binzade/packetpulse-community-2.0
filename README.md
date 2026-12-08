@@ -95,7 +95,7 @@ The owner manually manages Git commits and pushes. Connector-based review or edi
 
 ## Current snapshot note
 
-As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. The core stack and project domain are now recorded as owner-confirmed decisions. No application code was modified, and this documentation update does not establish implementation, DNS, test or deployment evidence.
+As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. The core stack and project domain are owner-confirmed. The owner also confirms that the existing stack and Vercel/Render deployment setup are configured and working, and that `packetpulse.in` has been tested successfully by the project team. Preserve this existing operational setup; this documentation update itself did not modify application code or independently retest infrastructure/domain behavior.
 
 ## Product principle
 

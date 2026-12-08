@@ -16,7 +16,7 @@ The current permission matrix records RMP-03 as resolved at the requirements lev
 |---|---|---|---|
 | RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026, with 6 December 2026 role clarifications: Mentor / Instructor flexible request form and CA designation route; Volunteer requests and CA nominations only after 24 hours from Member profile approval (not account creation); CA final appointment | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
 | RMP-09 | Registration, profile, login and account recovery | Owner-confirmed two-stage Member flow; core field labels/identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn and Member resume; qualifying professional-experience rules; separate optional institute-training and official-certification sections; HR, Mentor / Instructor and Volunteer request forms owner-approved; minimal Admin request / nomination policy approved 7 December 2026; email/password login with mandatory role-based MFA; 1-hour inactivity and 48-hour absolute session timeouts for all account categories; non-CA password recovery by email or phone OTP; CA recovery under RMP-03; OTP, password, MFA and session timeout policies owner-confirmed 7 December 2026; Member-assisted recovery for combined loss of both registered contact channels and all MFA authenticators approved 7 December 2026; Member-only MFA-only-loss recovery using an existing registered, verified contact channel approved 8 December 2026 | Exact validation/error copy; developer design/security assessment and acceptance tests for approved Member assisted recovery; security review and implementation/validation |
-| RMP-11 | Meaningful Member activity and Community Admin activity view | 21-day rolling window; four activity categories; real-time platform-wide view for Community Admin; no raw-click metrics, composite score or public leaderboard | Exact qualifying events, evidence/quality rules, deduplication and whether any category weighting is needed |
+| RMP-11 | Meaningful Member activity, weighted Member scoring and community leaderboard | 21-day rolling window; four activity categories; Community Admin real-time platform-wide view; approved category weights (30% Learning, 40% Practical Labs, 25% Assessments, 5% Helpful Contributions); overall leaderboard plus Fresher and Experienced Professional group leaderboards; CA publish/hide control | Qualifying events/evidence, score normalization and caps, zero/incomplete-activity treatment, tie rules, display fields, freshness target, publication access enforcement and validation |
 | RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
 
 **Recommended order of discussion**
@@ -154,37 +154,40 @@ RMP-09 remains **Partially resolved**. OTP, password-strength, mandatory role-ba
 
 ### What this RMP means
 
-RMP-11 defines what counts as meaningful recent participation. It is intended to help Community Admin understand whether Members are learning, practising, demonstrating skills and helping the community—not merely whether they logged in or spent time on the platform.
-
-It is an activity and operational visibility requirement, not a Member ranking system or a measure of personal worth.
+RMP-11 defines how PacketPulse records meaningful recent participation and uses that evidence for Member scoring and community leaderboards. It is intended to show whether Members are learning, practising, demonstrating skills and helping the community—not merely whether they logged in or spent time on the platform. Scores and ranks must remain explainable, evidence-backed and tied to the approved activity categories; they are not a measure of a person's worth or professional value.
 
 ### Confirmed requirements already documented
 
 - Use one **21-day rolling activity window**.
 - Community Admin receives a **real-time, platform-wide activity view** as qualifying events are recorded.
-- Initial activity categories are:
-  1. Learning milestones.
-  2. Practical lab progress/completion.
-  3. Assessment activity.
-  4. Helpful technical contributions.
-- Do not use logins, raw clicks, time spent or post volume as meaningful activity measures.
-- Do not create a single composite score or public leaderboard under the current decision.
-- Normal Admin analytics, if delegated, remain within the exact delegated scope.
-- The exact events, evidence/quality rules and any category weighting remain open.
+- The four scoring categories and approved first-build weights are:
+  1. **Learning milestones — 30%.**
+  2. **Practical lab progress/completion — 40%.**
+  3. **Assessment activity — 25%.**
+  4. **Helpful technical contributions — 5%.**
+- Calculate an overall weighted Member score and provide one overall leaderboard across the PacketPulse Member community.
+- Also provide separate experience-group leaderboards for Members classified under the existing profile categories **Fresher** and **Experienced Professional**. The same score formula and weights apply to all views; the experience classification determines group placement only and does not itself add or subtract score.
+- Community Admin controls Member-facing publication through a publish/hide setting and may switch it on or off at any time. When hidden, Members cannot view the leaderboard; Community Admin retains the internal platform-wide activity view. When published, the leaderboard is visible to signed-in PacketPulse Members, not unauthenticated internet visitors.
+- Do not use logins, raw clicks, time spent or raw post volume as meaningful activity measures or score inputs.
+- Normal Admin analytics, if delegated, remain within the exact delegated scope and do not inherit Community Admin's global view or publication control.
+- The exact events, evidence/quality rules, score normalization, caps, handling of no/incomplete activity, tie rules, display fields and freshness target remain open for developer assessment and owner review.
 
 ### What is still open
 
-1. Which specific user actions qualify within each category?
-2. What evidence proves that an event actually happened?
-3. How should repeated attempts, duplicate events and automated actions be handled?
-4. What makes a technical contribution “helpful” rather than simply published?
-5. Should categories be weighted? If so, why and for what operational purpose?
-6. What does “real-time” mean in measurable technical terms?
-7. What should the dashboard show to Community Admin and to any delegated Admin?
+1. Which specific user actions qualify within each category, and what persisted evidence proves that each event occurred?
+2. How should repeated attempts, duplicate events, retries and automated actions be handled?
+3. What makes a technical contribution “helpful” rather than simply published, and who may approve that quality signal?
+4. How should each category's raw activity be normalized into a comparable category score before the approved weights are applied?
+5. What score scale, per-event values, caps, decay/recalculation behavior and minimum-evidence rules should be used?
+6. How should no activity, incomplete evidence, unavailable categories, ties, newly joined Members and profile-category changes be handled?
+7. What Member display fields and score breakdown/evidence details should appear on the leaderboard without exposing private profile or assessment data?
+8. How should the CA publish/hide control, publication state, audit history and server-side access enforcement work?
+9. What does “real-time” mean in measurable technical terms, and what dashboard/event freshness target is achievable?
+10. What may a delegated Admin see in the internal analytics view, within the existing grant scope?
 
 ### Recommendation — use an evidence-based event catalogue
 
-Start with a small set of events that can be objectively recorded. Treat categories separately and do not calculate a single Member score.
+Start with a small set of events that can be objectively recorded. Map each event to one approved category and define its evidence and score contribution. The developer must return a transparent, reproducible scoring proposal for owner review; do not invent event values or normalization rules in implementation.
 
 | Category | Candidate qualifying events | Do not count as meaningful activity by themselves |
 |---|---|---|
@@ -195,17 +198,29 @@ Start with a small set of events that can be objectively recorded. Treat categor
 
 The event catalogue should define qualifying evidence in each module. For example, an assessment event should be tied to a saved attempt/result; a lab event should be tied to a persisted checkpoint or completion; a helpful contribution should have a quality signal rather than counting every post.
 
-### Recommendation — no weights or composite score in the first version
+### Approved first-build scoring and leaderboard direction
 
-The current owner decision already rules out a single composite score and public leaderboard. My recommendation is to go one step further for the first implementation:
+The Product Owner approved a weighted Member score and a community leaderboard for the first build. The weights are fixed for this first-build scope:
 
-- Show category-specific activity and the underlying event history.
-- Do not assign weights across learning, labs, assessments and contributions.
-- Do not rank Members against each other.
-- Do not treat inactivity within a 21-day period as proof of poor performance; working professionals may have different schedules.
-- Keep the view for operational understanding and support, not automatic role, recruitment, disciplinary or account decisions.
+| Category | Weight |
+|---|---:|
+| Learning milestones | 30% |
+| Practical lab progress/completion | 40% |
+| Assessment activity | 25% |
+| Helpful technical contributions | 5% |
+| **Total** | **100%** |
 
-If a future need for weighting is raised, define the purpose, evidence and possible bias first, then return it to Community Admin for approval.
+The first build must include:
+
+- One overall leaderboard covering the PacketPulse Member community.
+- Separate **Fresher** and **Experienced Professional** leaderboards, using the existing Member experience classification. The classification determines which group view a Member appears in; it is not a score multiplier or bonus.
+- The same weighted score model across the overall and group views.
+- A Community Admin publish/hide control that can be switched at any time. When disabled, the leaderboard is hidden from Members; the CA's internal activity view remains available. When enabled, it is visible to signed-in PacketPulse Members and not exposed to unauthenticated internet visitors.
+- Category breakdowns and evidence references sufficient to explain how a Member's score was produced, subject to approved privacy and source-record access rules.
+
+The developer must propose—not silently decide—the score scale, category normalization, event values, caps, no-activity/incomplete-evidence treatment, recalculation behavior, ties and minimum evidence. The proposal must address fairness between Freshers and Experienced Professionals and avoid using years of experience as an unapproved score multiplier. Any material alteration to the approved 30/40/25/5 weights requires further owner approval.
+
+Leaderboard scores are progress/participation indicators only. They must not automatically determine role grants, recruitment eligibility, moderation actions, account sanctions or other consequential decisions. Do not interpret inactivity during a 21-day period as proof of poor performance; working professionals may have different schedules.
 
 ### Recommended event record
 
@@ -224,19 +239,26 @@ Do not copy unnecessary content into the analytics event. Link to the source rec
 
 ### Recommended dashboard behaviour
 
-Community Admin view:
+Community Admin internal view:
 
-- Default to the current 21-day rolling window.
-- Show the four categories separately.
-- Show the latest qualifying events and enough detail to understand the evidence.
-- Allow filtering by date, category and relevant platform area.
-- Provide a path to the source record only where Community Admin is allowed to view it.
-- Do not present a leaderboard or a single “engagement score”.
+- Show the real-time platform-wide activity view using the current 21-day rolling window.
+- Show four category indicators, the overall weighted score model and its underlying qualifying events/evidence.
+- Provide the overall leaderboard and the two experience-group views (Fresher and Experienced Professional).
+- Include the publication control and current publication state. The CA can publish or hide the Member-facing leaderboard at any time; record who changed the setting, when, and the prior/new state.
+- Allow filtering by date, category and relevant platform area. Provide source-record links only where access is authorised.
+- Hiding the Member-facing leaderboard must not remove the CA's internal analytics access.
 
-Delegated Admin view:
+Member-facing leaderboard:
+
+- Show no leaderboard while CA publication is off.
+- When published, show the overall Member leaderboard and the separate experience-group views to signed-in PacketPulse Members only.
+- Do not expose the leaderboard through unauthenticated pages, public APIs, search indexing, metadata or caches.
+- The developer must propose the minimum safe display fields (for example, a Member display name and score breakdown) for owner review; do not expose private contact, compensation, recruiter-only or assessment-detail data.
+
+Delegated Admin analytics:
 
 - Show only the specific teams, spaces, records or categories included in the grant.
-- Do not inherit the platform-wide Community Admin view.
+- Do not inherit the platform-wide Community Admin view or gain the ability to publish/hide the Member leaderboard.
 
 **Proposed technical interpretation of “real-time”:** event-driven updates, with a measurable freshness target agreed by the developer. A reasonable starting target to evaluate is a dashboard update within 60 seconds for 95% of qualifying events. This is a proposal for technical review, not a confirmed product SLA.
 
@@ -244,23 +266,29 @@ Delegated Admin view:
 
 The developer should confirm that the system can:
 
-1. Emit events only after the corresponding action is persisted successfully.
-2. Maintain an explicit event catalogue and category mapping.
-3. Prevent duplicate counting from retries, repeated webhooks or client resubmission.
-4. Apply the 21-day rolling window using reliable server timestamps.
-5. Separate event occurrence time from processing/display time where useful.
-6. Show category breakdowns and source evidence without calculating a composite score.
-7. Enforce Community Admin global visibility and delegated Admin scope server-side.
-8. Measure dashboard freshness and report actual latency.
-9. Exclude raw logins, clicks, time-spent and post volume from meaningful activity.
-10. Avoid exposing private learner, assessment or contribution details to an Admin who lacks access to the underlying record.
+1. Emit scoring events only after the corresponding action and source record are persisted successfully.
+2. Maintain an explicit event catalogue, evidence rule and mapping to one of the four approved score categories.
+3. Prevent duplicate counting from retries, repeated webhooks, replay or client resubmission.
+4. Apply the 21-day rolling window using reliable server timestamps and document recalculation behavior as events enter/leave the window.
+5. Produce deterministic, explainable category scores and the weighted overall score using the approved 30/40/25/5 weights; return the proposed normalization, caps, no/incomplete-activity treatment and tie rules for owner approval.
+6. Populate the overall leaderboard and the Fresher / Experienced Professional group leaderboards using the existing profile classification, without experience-based score multipliers.
+7. Enforce the CA publish/hide setting server-side, make the Member-facing leaderboard unavailable whenever publication is off, and preserve CA internal activity visibility.
+8. Restrict published leaderboard access to signed-in PacketPulse Members; prevent exposure through unauthenticated routes, APIs, search indexing, metadata and caches.
+9. Record an auditable history for CA publication changes, including actor, timestamp and previous/new state.
+10. Enforce delegated Admin analytics scope; no global visibility or leaderboard publication authority is inherited.
+11. Measure dashboard freshness and report actual latency; the proposed 60-second/95th-percentile target remains a technical proposal, not an approved SLA.
+12. Exclude logins, raw clicks, time-spent and raw post volume from activity scoring.
+13. Avoid exposing private learner, assessment, contact, compensation or recruitment-only data through scores, evidence links or leaderboard fields.
+14. Confirm that leaderboard position/score does not automatically trigger role, recruitment, moderation or account decisions.
 
-**RMP-11 owner decisions for the meeting**
+**RMP-11 owner decisions still required after developer assessment**
 
-- Approve or amend the candidate qualifying-event catalogue.
-- Decide how a contribution becomes “helpful” (for example, explicit reviewer decision, accepted solution or another evidence rule).
-- Confirm that category weights remain unused in the first version.
-- Accept or change the proposed 60-second/95th-percentile freshness target.
+- Approve or amend the candidate qualifying-event catalogue and persisted evidence rules.
+- Decide how a contribution becomes “helpful” and who may approve that quality signal.
+- Review and approve the developer's score normalization, category point values, caps, no/incomplete-activity treatment, recalculation and tie proposals. The 30/40/25/5 weights and overall/experience-group leaderboard structure are already approved.
+- Approve the minimum Member display fields and score/evidence breakdown after privacy review.
+- Confirm the detailed publication/access acceptance criteria if developer review identifies a material issue. CA's publish/hide authority and Member-only publication scope are already approved.
+- Accept or change the proposed 60-second/95th-percentile freshness target after technical assessment.
 
 ---
 

@@ -1,12 +1,14 @@
-# PacketPulse 2.0 — Product Context & Claude Development Brief
+# PacketPulse 2.0 — Product Context & Developer Handover Brief
 
-> **Purpose:** This README is the entry point for any developer or AI coding agent—especially Claude—working on PacketPulse 2.0. It explains the product, the documentation system, the governing rules, and the expected development approach.
+> **Purpose:** This document is the orientation and reading entry point for the developer briefing. It explains the product, documentation system, governing rules and required greenfield delivery approach.
 >
-> **Read this file first, then read every applicable Git and Notion document linked or referenced below before making implementation decisions.**
+> **Handoff status:** Preparation only. Application implementation must not begin until the open owner decisions and required documentation for the agreed initial scope are complete, the greenfield architecture is approved, and the owner has held the developer briefing and handed over the complete documentation set.
 >
-> **Registration/authentication authority:** For any signup, profile, login, password recovery or privileged-account recovery work, read the dedicated RMP-09 and RMP-03 specifications in full. RMP-09 owns the exact Member field labels and identifiers; do not rename or recreate them in this brief or other summaries.
+> **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the designated target for the greenfield application build; the repository assignment does not approve a technology stack or architecture.
 >
-> **Documentation snapshot / updated:** 4 December 2026  
+> **Read this brief as an index only.** The current canonical Git and Notion specifications remain authoritative. Read the dedicated RMP-09 and RMP-03 specifications in full for registration, profile, authentication, account recovery and privileged governance.
+>
+> **Documentation snapshot / updated:** 8 December 2026  
 > **Product owner:** PacketPulse project owner  
 > **Product tagline:** *Connect, Learn & Grow Together*
 
@@ -51,7 +53,7 @@ Community contribution or reputation must **not** be conflated with verified ski
 
 ## 3. Product Principles
 
-Claude and every contributor must preserve these principles throughout planning, design, implementation, and review:
+Every contributor must preserve these principles throughout planning, design, implementation and review:
 
 1. Features should support the capability-growth loop and a clear user need.
 2. Evidence must precede verified claims or verified labels.
@@ -66,21 +68,26 @@ Claude and every contributor must preserve these principles throughout planning,
 
 ## 4. Documentation Is the Product's Development Contract
 
-PacketPulse has detailed documentation in both Notion and Git. Claude must read and follow **both surfaces**. This README is an orientation and index, not a replacement for the underlying specifications.
+PacketPulse has detailed documentation in both Notion and Git. The developer must read and follow **both surfaces**. This brief is an orientation and index, not a replacement for the underlying specifications.
 
 ### Required reading sequence
 
-Before coding, Claude must:
+Before the developer handoff meeting, the owner and project team must:
 
-1. Read this README completely.
-2. Read the repository's documentation index (`PacketPulse_Documentation/docs/README.md`) and root README.
-3. Read the canonical product, design-system, user-flow, delivery and engineering-quality documents, plus the Role × Module × Permission Matrix.
-4. For account, registration, profile, authentication or recovery work, read [RMP-09 — Registration, Profile, Login & Account Recovery](PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md) and [RMP-03 — Volunteer & Community Admin Governance](PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md) in full. Read RMP-03 whenever changing Community Admin or founder recovery behavior.
-5. Read the corresponding current Notion canonical pages, including the Product Guide, dedicated RMP-03 and RMP-09 pages, latest owner decisions, amendments, audit findings and relevant discussions or linked evidence.
-6. Read the original Design System Laws source and the current Laws Adoption & Full Audit register.
-7. Review dated exports, historical packages, source crosswalks and change logs where needed to understand provenance or resolve a conflict. Treat dated exports as historical, not current instructions.
-8. Inspect the actual application repository and compare its code, schema, dependencies, routes, assets, tests and runtime behavior against the documentation.
-9. Record any mismatch, missing decision or unresolved question before implementing the affected scope.
+1. Finalize or explicitly defer the owner decisions that affect the agreed initial delivery scope.
+2. Reconcile the current Notion source pages with the versioned Git documentation.
+3. Complete the required product, governance, user-flow, design-system, accessibility, security/privacy, architecture, data/API, quality, delivery and acceptance documentation for that scope.
+4. Record recommendations, assumptions, open decisions, developer-review items, dependencies and risks without presenting them as approvals.
+5. Prepare the complete current documentation set and identify the authoritative source for each topic.
+
+At the handoff meeting, the developer must:
+
+6. Review this brief and the complete current Git and Notion documentation set.
+7. Confirm understanding of the approved scope, architecture, permissions, security/privacy rules, acceptance criteria and change-control process.
+8. Raise conflicts or missing technical details before implementing the affected scope.
+9. Begin the greenfield implementation in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) only after the owner confirms that the briefing and documentation handoff are complete.
+
+The repository must be built from the approved requirements and approved greenfield architecture. Do not treat an earlier application implementation or its technical choices as an approved baseline.
 
 Do not rely only on a summarized handoff, a previous AI conversation, a README excerpt, or an old ZIP snapshot. Read the source documents themselves.
 
@@ -147,9 +154,9 @@ These Git documents are **consolidated reference documents** and may not be verb
 
 ### Application source of truth
 
-The application repository—not the documentation repository, Notion, a prototype, or an archived ZIP—is the source of truth for what is actually implemented.
+The designated implementation repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). Once development begins, it is the source of truth for what is actually implemented. The documentation repository and Notion define approved requirements and decisions; they are not evidence that code or runtime behavior exists.
 
-Claude must verify the current repository, branch, commit, working tree, framework, package versions, database schema, integrations, build system, deployment configuration, and tests. Do not claim an audit or implementation is complete without direct evidence.
+The greenfield build must follow the separately owner-approved architecture. The repository designation does not approve framework, package, database, service, hosting or deployment choices. Do not treat an earlier application implementation or its technical choices as the baseline. After the formal handoff, verify the target repository's branch and working state before creating the agreed clean implementation baseline. Report actual code, test and runtime evidence; do not claim an audit or implementation is complete without it.
 
 ### Conflict and change handling
 
@@ -171,13 +178,13 @@ The final design direction is governed by the Laws and the current audit—not b
 
 Claude must:
 
-- Audit existing brand assets, logos, favicon, colors, typography, themes, foundations, components, patterns, and layouts before selecting or replacing them.
+- Use the current owner-approved Design System Laws and Design System & UX Guide as the design authority. Establish the new implementation's assets, tokens, foundations, components, patterns and layouts from those sources; do not assume a prior application's components or implementation are approved or reusable.
 - Treat historical visual explorations and palette values as evidence/candidates, not automatically final constraints.
 - Establish a machine-readable token source compatible with the Laws, using the required token hierarchy and generated outputs.
 - Use semantic tokens and consistent component APIs; avoid uncontrolled hard-coded visual values.
 - Align design and implementation component names, props, variants, states, and behavior.
 - Prefer composition and clear, typed APIs over giant configurable components.
-- Audit existing components and actual usage before creating new abstractions.
+- Define and document the greenfield component contracts before implementation. Reuse only shared patterns and assets explicitly approved in the current design documentation or selected through the approved architecture/design process.
 - Include documentation, ownership, lifecycle, accessibility, and validation in component completion.
 - Apply accessible color, typography, focus, keyboard, responsive, reduced-motion, and interaction behavior.
 - Use visual creativity purposefully; do not copy inspiration references as templates or add decorative complexity without user value.
@@ -210,9 +217,9 @@ Trust requirements:
 
 ## 8. Engineering and Architecture Expectations
 
-The stack mentioned in the handoff is an **audit baseline**, not an immutable architecture or proof of the current application state. Claude must inspect the actual repository before choosing to retain, refactor, or replace it.
+No application stack or architecture is approved by the implementation-repository assignment. Do not carry forward a stack, database, cache, provider, hosting platform or service choice merely because it appears in a historical handoff or earlier project artifact.
 
-The documented baseline mentions Next.js, an existing backend service, PostgreSQL/Supabase, Redis, Vercel, and Render. Validate each of these against actual source, dependency manifests, configuration, database migrations, deployment files, and running behavior. Do not assume every listed service is currently active or correctly integrated.
+Before the developer handoff, prepare a greenfield architecture and technical-design recommendation based on the confirmed product requirements and quality constraints. Evaluate suitable options, trade-offs, security/privacy implications, operating costs, maintainability and delivery risks. Record consequential choices in current architecture decision documentation and obtain the owner's approval where required. The selected architecture—not repository metadata or an earlier implementation—will govern the new build.
 
 The engineering approach must prioritize:
 
@@ -226,141 +233,124 @@ The engineering approach must prioritize:
 - Tests that verify real acceptance criteria and important failure paths.
 - Production build discipline and truthful completion claims.
 
-The current documentation records a **Flowbite** component-library direction over shadcn in the consolidated engineering standard. Tailwind Play CDN / CDN-only styling is prototype-only; production should use a proper compiled, optimized CSS/build pipeline. Confirm the committed canonical engineering guide and current audit before implementing or changing this direction. A third-party library is not PacketPulse's design authority: adapt it to the Laws, semantic tokens, accessibility, and component contracts.
+The current Engineering Quality document contains candidate implementation guidance. Treat an item marked candidate or RECOMMENDED as a proposal, not as an approved technology choice. Confirm library, framework and build-pipeline choices during greenfield architecture review; adapt any approved third-party source to the Laws, semantic tokens, accessibility requirements and documented component contracts.
 
-## 9. Claude's Required Development Method
+## 9. Required Greenfield Development Method
 
-The owner wants Claude to **begin developing PacketPulse 2.0 as a complete product from the ground up**, guided by all Git and Notion documentation—not merely continue writing documentation or produce isolated UI mockups.
+The owner has designated [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) as the implementation repository. The build is greenfield and documentation-first.
 
-“From scratch” means build the product foundation and coherent implementation from the approved product requirements. It does **not** mean blindly deleting an existing repository, ignoring reusable code, discarding history, or assuming the architecture without inspection.
+**The developer must not begin application implementation until the owner has completed the required open decisions and documentation, held the developer briefing meeting, and handed over the complete documentation set.** The repository assignment alone is not a coding authorization or architecture approval.
 
-### Stage A — Repository and documentation reconnaissance
+### Stage A — Complete the owner decisions and requirements baseline
 
-Before modifying code:
+- Read the current continuity record, Product Guide, Design System Laws and Laws Audit Register.
+- Read all applicable canonical Git and Notion specifications, including user flows, permissions, RMP specifications, design-system and engineering-quality guidance.
+- Review OPEN and PENDING DEVELOPER REVIEW items affecting the agreed initial delivery scope.
+- Obtain owner decisions or explicit owner-approved deferrals. Never convert a recommendation or developer proposal into an owner decision.
+- Confirm requirements, role/data scope, user journeys, privacy/security boundaries and acceptance criteria.
 
-1. Confirm the application repository and documentation repository are correctly identified.
-2. Inspect the full file tree and working state.
-3. Read all project instructions, README files, canonical docs, Laws, audit register, and relevant Notion amendments.
-4. Inspect package manifests, app entry points, routes, components, services, data models, migrations, assets, environment-variable names (never expose secret values), scripts, tests, and deployment configuration.
-5. Map actual dependencies and relationships between files and subsystems.
-6. Run available setup/build/type/lint/test commands where safe; record the results and failures.
-7. Compare actual state with documented intent. Identify obsolete code, missing capabilities, architectural issues, conflicts, and reusable assets.
-8. Produce an evidence-based baseline and phase-by-phase implementation plan.
+### Stage B — Complete greenfield technical documentation
 
-### Stage B — Resolve the foundation before layering features
+- Derive architecture options from approved requirements and quality constraints.
+- Document the proposed application boundaries, framework/runtime, data model, APIs, identity/authentication, authorization, storage, external integrations, observability, hosting/deployment, backup/recovery and operational controls for the initial scope.
+- Evaluate technical alternatives and trade-offs. Mark recommendations and assumptions clearly; obtain owner approval for consequential choices.
+- Complete the design, security/privacy, data/API, test strategy, release and operations documentation needed for the initial scope.
+- Reconcile the final Git documents with the current Notion source pages.
 
-For each phase defined in the current Delivery Plan:
+### Stage C — Developer briefing and full documentation handoff
 
-- **Planned intent:** requirements, user value, scope, acceptance criteria, dependencies, and risks.
-- **Observed state:** actual files, symbols, routes, components, schema, services, configuration, and tests.
-- **Gap and conflict:** what differs, is missing, is obsolete, or violates the Laws.
-- **Decision:** documented choice, migration, refactor, replacement, or open question.
-- **Correction:** update inaccurate source documentation and architecture/data/design records before implementation.
-- **Plan:** sequence the implementation into reviewable tasks.
-- **Validation:** specify tests, build checks, accessibility/security checks, and acceptance evidence.
-- **Gate:** do not enter full implementation of the affected phase until its audit is accepted and blockers are resolved or explicitly approved.
+- Attend the owner-led developer briefing before coding.
+- Review the full current documentation set, not only this brief or a summarized task.
+- Confirm the source of truth for each requirement and decision, the approved architecture, initial scope, acceptance criteria, delivery sequence and change-control procedure.
+- Raise conflicts, ambiguity, missing constraints and implementation risks before beginning affected work.
+- Record meeting outcomes, clarifications and assigned actions in the relevant canonical project records.
 
-Do not invent phases or bypass the actual handoff sequence. If foundational issues are found, repair them before adding new features.
+### Stage D — Establish the greenfield implementation foundation
 
-### Stage C — Implement the product incrementally
+After the owner confirms the handoff is complete:
 
-Develop in coherent, vertical slices that connect UI, business logic, data, authorization, and tests. Do not create disconnected static screens that only resemble a finished product.
+- Work in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site).
+- Confirm the branch, working state and repository access; then establish the clean implementation foundation according to the approved architecture.
+- Do not copy earlier application code or assume prior data models, routes, components, dependencies, services or deployment choices are approved.
+- Implement foundations, design tokens, component contracts, data/API boundaries, security controls, CI and test tooling as defined by the approved documentation.
+
+### Stage E — Implement complete product journeys incrementally
+
+Develop coherent vertical slices that connect UI, business logic, data, authorization and tests. Do not create disconnected static screens that only resemble a finished product.
 
 For each slice:
 
-1. Trace it to the documented requirement and user flow.
-2. Define data/API/component contracts before coupling layers.
+1. Trace it to an approved requirement and user flow.
+2. Define data, API and component contracts before coupling layers.
 3. Implement the complete happy path and meaningful edge/error states.
-4. Apply design tokens and shared components.
-5. Add authorization, privacy, validation, and observability.
+4. Apply approved design tokens and component contracts.
+5. Enforce authorization, privacy, validation and observability.
 6. Add or update automated tests and relevant manual validation.
-7. Update documentation and implementation status in the same phase.
+7. Update implementation status and as-built documentation.
 8. Demonstrate the result against acceptance criteria.
 
-Prioritize a stable, end-to-end foundation before expanding breadth. Keep decisions and assumptions visible.
+### Stage F — Review after every phase
 
-### Stage D — Review after every phase
+Compare the actual result with the approved plan, architecture, Product Guide, user flows, Design System Laws, security/privacy rules, tests and runtime behavior. Record deviations and evidence. Correct them or obtain a documented owner-approved exception.
 
-After implementation, compare the actual result with:
+Run applicable build, type-check, lint, unit, integration, end-to-end, accessibility, migration, security and regression checks. Update as-built documentation in the same phase.
 
-- The audited phase plan and acceptance criteria.
-- Product and architecture decisions.
-- User flows and screen/state requirements.
-- Design System Laws and approved design-system contracts.
-- Actual tests and runtime behavior.
-
-Record deviations and evidence. Correct them or obtain a documented, owner-approved exception. Run applicable build, type-check, lint, unit, integration, end-to-end, accessibility, migration, security, and regression checks. Update as-built documentation in the same phase.
-
-**A phase is not complete merely because code was written or a screen renders.** It is complete when requirements, implementation, tests, documentation, and evidence agree.
+**A phase is not complete merely because code was written or a screen renders.** Requirements, implementation, tests, documentation and evidence must agree.
 
 ## 10. Required Working Artifacts
 
-Claude should maintain, within the repository's established conventions:
+Maintain, within the approved repository conventions:
 
-- Repository and subsystem map.
 - Requirement-to-screen/API/data/test traceability.
-- Phase audit and discrepancy register.
-- Architecture and data-model decisions.
-- Open questions, assumptions, risks, and owner decisions.
+- Approved greenfield architecture and decision records.
+- Data model, API and permission contracts.
+- Open questions, assumptions, risks, owner decisions and approved deferrals.
 - Implementation plan and phase status.
-- Test/validation evidence.
+- Test, security, privacy, accessibility and runtime evidence.
 - Change log and as-built documentation.
-- Git/Notion reconciliation notes when canonical documentation changes.
+- Git/Notion reconciliation notes whenever canonical documentation changes.
 
-Use existing identifiers and templates from the Delivery Plan rather than inventing a competing tracking system.
+Use existing RMP identifiers and approved project templates. Do not create a competing requirements or decision-tracking system.
 
 ## 11. Definition of Done
 
-A feature, component, or phase is not “done” until applicable criteria are satisfied:
+A feature, component or phase is not complete until applicable criteria are satisfied:
 
-- It fulfills a documented user need and acceptance criterion.
+- It fulfills an approved, documented user need and acceptance criterion.
 - Its design and implementation comply with the Laws and canonical decisions.
-- Its data model, API, permissions, and lifecycle are correct.
-- Its loading, empty, error, success, and edge states are addressed.
+- Its data model, API, permissions and lifecycle are correct.
+- Its loading, empty, error, success, permission and edge states are addressed.
 - It is responsive and accessible, with required evidence.
-- It uses the established tokens and component contracts.
-- It has relevant tests and passes applicable checks.
-- Security, privacy, and operational risks are addressed.
+- It uses approved tokens and component contracts.
+- Relevant tests and checks have actually run and passed.
+- Security, privacy and operational risks are addressed.
 - Documentation and source-of-truth records are updated.
-- The implementation has been reviewed against the plan and actual behavior.
+- The implementation has been reviewed against actual behavior.
 - Any deviation is corrected or explicitly approved and recorded.
 
 ## 12. Repository and Git Discipline
 
-- Confirm the correct repository before changing files.
-- Preserve user changes and inspect `git status` before work.
-- Do not delete, rewrite, or replace existing source without an evidence-based plan.
-- Prefer small, reviewable commits with meaningful messages.
-- Do not commit secrets, credentials, private user data, build artifacts, or generated files unless the repository explicitly requires them.
-- Keep source files and generated outputs distinct.
-- Do not claim a push, deployment, test, audit, or integration succeeded unless it was actually verified.
-- The documentation repository is for documentation/provenance; the application repository contains implementation.
-- Reconcile documentation updates between Git and Notion deliberately; they do not sync automatically.
+- **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0).
+- **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site).
+- Keep documentation and application source responsibilities distinct.
+- Begin implementation only after the owner confirms that the developer briefing and complete documentation handoff are finished.
+- Confirm repository, branch and working state before making changes.
+- Preserve user changes and use small, reviewable commits with meaningful messages.
+- Do not commit secrets, credentials, private user data or unintended generated artifacts.
+- Do not claim a push, deployment, test, audit or integration succeeded unless it was actually verified.
+- Reconcile documentation changes between Git and Notion deliberately; they do not synchronize automatically.
 
-## 13. Immediate Instruction to Claude
+## 13. Instruction Before and After Developer Handoff
 
-**Start the PacketPulse 2.0 product development process now.**
+**Before the handoff meeting:** do not start application implementation. Read the current documents, help identify unresolved decisions and documentation gaps, and prepare technical recommendations without presenting them as approvals.
 
-Do not stop at summarizing the documentation, proposing a generic roadmap, or creating another design-only deliverable. Begin with the required repository reconnaissance and phase audit, then establish the clean, maintainable product foundation and proceed through the documented delivery phases.
+**At the handoff meeting:** confirm the owner-approved scope, architecture, required documents, open/deferred items, risks, acceptance criteria and first implementation phase. The owner hands over the complete documentation set and confirms that implementation may begin.
 
-Follow every applicable Git and Notion document, including the original Design System Laws and current audit register. Where the documentation or code conflicts, report the evidence, reconcile the source, and resolve the issue before building on it. Do not silently invent requirements or mark unverified work complete.
-
-At the start of the work, report:
-
-1. Which repositories and branches were inspected.
-2. Which documentation sources were read.
-3. What the actual application stack and current implementation are.
-4. The main discrepancies and blockers.
-5. The first audited phase and its acceptance criteria.
-6. The first concrete implementation slice you will deliver.
-
-Then execute the work, validate it, and keep the documentation and implementation synchronized.
-
----
+**After handoff:** build PacketPulse 2.0 from scratch in the designated implementation repository, follow the approved documentation, surface conflicts before making consequential assumptions, and report actual implementation and validation evidence.
 
 ## 14. Important Status Disclaimer
 
-This README describes product context and the required development contract. It is **not** proof that the application repository has already been audited, that every design-system Law has been implemented, that all Notion exports have been reconciled with Git, or that any feature is production-ready.
+This brief describes product context and the developer handoff contract. It is **not** proof that the developer handoff has occurred, that the application repository has been implemented, that every design-system Law has been implemented, that all Notion sources have been reconciled with Git, or that any feature is production-ready.
 
 Verify current repository state, Notion page revisions, Git commits, and audit evidence before making those claims.
 

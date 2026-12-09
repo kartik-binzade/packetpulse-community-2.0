@@ -221,7 +221,9 @@ Community Admin controls Member-facing leaderboard publication and can publish o
 
 Owner-approved Learning milestone event rules — 10 December 2026: count completion of a defined learning module, completion of a defined lesson milestone or checkpoint, and completion of a structured learning path. Count an event only after its completion is persisted in the platform source record linked to the Member and relevant learning item, with a server-recorded timestamp. Exclude simply opening a lesson, repeated lesson views, page refreshes and time spent. These are qualifying-event rules only; no per-event point values or normalization have been approved.
 
-Qualifying-event and evidence rules for Practical Labs, Assessments and Helpful Technical Contributions (including the quality/approval signal for helpful contributions), plus score normalization, caps, no/incomplete-activity treatment, tie rules, display fields and freshness target remain open under **RMP-11 — Partially resolved**.
+Owner-approved Practical Lab event rules — 10 December 2026: count (1) a saved lab checkpoint, (2) a validated task result, and (3) a completed practical exercise. Count only meaningful milestones successfully persisted in the lab record linked to the Member and relevant lab/task, with a server-recorded timestamp. A validated result or completed exercise must have supporting evidence in the lab record. Exclude lab launches, reconnects, ordinary autosave activity and reopening an existing task. These are qualifying-event rules only; no per-event point values or score normalization have been approved.
+
+Qualifying-event and evidence rules for Assessments and Helpful Technical Contributions (including the quality/approval signal for helpful contributions), plus score normalization, caps, no/incomplete-activity treatment, tie rules, display fields and freshness target remain open under **RMP-11 — Partially resolved**.
 
 ### 9. Community Admin identity and contact
 

@@ -23,7 +23,7 @@ The current permission matrix records RMP-03 as resolved at the requirements lev
 
 1. Validate implementation feasibility and acceptance evidence for owner-approved RMP-03; do not reopen its approved policy without returning a proposed change to Community Admin.
 2. Implement the owner-confirmed RMP-09 baseline from its dedicated specification and return only the remaining role-specific/recruiter-ready and security-parameter questions for owner review.
-3. Agree a small, evidence-based event catalogue for RMP-11, without a score or ranking.
+3. Confirm the remaining evidence-based RMP-11 event catalogue, keeping the already-approved 30/40/25/5 weighted score and leaderboard structure; owner decisions will be made category by category, and per-event point values/normalization remain unapproved.
 4. Ask the developer for a payment-provider and architecture comparison for RMP-12; Community Admin then makes the owner decisions.
 
 ## 2. How to read this brief
@@ -282,10 +282,9 @@ The developer should confirm that the system can:
 13. Avoid exposing private learner, assessment, contact, compensation or recruitment-only data through scores, evidence links or leaderboard fields.
 14. Confirm that leaderboard position/score does not automatically trigger role, recruitment, moderation or account decisions.
 
-**RMP-11 owner decisions still required after developer assessment**
+**RMP-11 remaining owner decisions — handled directly by Community Admin, category by category**
 
 - Approve or amend the remaining qualifying-event/evidence rules for Practical Labs, Assessments and Helpful Technical Contributions; Learning milestone event rules were confirmed on 10 December 2026.
-- Decide what makes a technical contribution helpful and who may approve that quality signal.
 - Decide how a contribution becomes “helpful” and who may approve that quality signal.
 - Review and approve the developer's score normalization, category point values, caps, no/incomplete-activity treatment, recalculation and tie proposals. The 30/40/25/5 weights and overall/experience-group leaderboard structure are already approved.
 - Approve the minimum Member display fields and score/evidence breakdown after privacy review.
@@ -504,7 +503,7 @@ These principles should apply to all four items:
 |---|---|
 | RMP-03 | Validate implementation approach and acceptance evidence for owner-approved Volunteer/CA governance |
 | RMP-09 | Agree initial Member fields, later profile fields and role-request form fields |
-| RMP-11 | Agree qualifying event catalogue, evidence rules, no-weighting default and freshness target |
+| RMP-11 | Complete remaining event/evidence decisions and review scoring normalization and freshness target; approved score weights remain 30/40/25/5 |
 | RMP-12 | Assign developer to return provider/architecture comparison; identify owner decisions that must follow |
 | Documentation | Record accepted decisions, rejected alternatives, owner and date; update canonical documents only after approval |
 

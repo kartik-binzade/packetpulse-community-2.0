@@ -223,7 +223,9 @@ Owner-approved Learning milestone event rules — 10 December 2026: count comple
 
 Owner-approved Practical Lab event rules — 10 December 2026: count (1) a saved lab checkpoint, (2) a validated task result, and (3) a completed practical exercise. Count only meaningful milestones successfully persisted in the lab record linked to the Member and relevant lab/task, with a server-recorded timestamp. A validated result or completed exercise must have supporting evidence in the lab record. Exclude lab launches, reconnects, ordinary autosave activity and reopening an existing task. These are qualifying-event rules only; no per-event point values or score normalization have been approved.
 
-Qualifying-event and evidence rules for Assessments and Helpful Technical Contributions (including the quality/approval signal for helpful contributions), plus score normalization, caps, no/incomplete-activity treatment, tie rules, display fields and freshness target remain open under **RMP-11 — Partially resolved**.
+Owner-approved Assessment event rules — 10 December 2026: count (1) a submitted assessment attempt with a recorded outcome and (2) completion of a required assessment step. Count an event only after the submission or required step is successfully recorded, with a saved outcome or completion record linked to the Member and relevant assessment. Exclude opening an assessment page, abandoned attempts and repeated client-side events. These are qualifying-event rules only; no per-event point values or score normalization have been approved.
+
+Qualifying-event and evidence rules for Helpful Technical Contributions (including the quality/approval signal for helpful contributions), plus score normalization, caps, no/incomplete-activity treatment, tie rules, display fields and freshness target remain open under **RMP-11 — Partially resolved**. Assessment event rules are owner-approved (10 December 2026).
 
 ### 9. Community Admin identity and contact
 

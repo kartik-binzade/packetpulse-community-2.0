@@ -219,7 +219,9 @@ For the first build, calculate a weighted overall Member score using these appro
 
 Community Admin controls Member-facing leaderboard publication and can publish or hide it at any time. When hidden, the leaderboard is unavailable to Members; Community Admin retains the internal platform-wide activity view. When published, it is visible to signed-in PacketPulse Members and is not exposed to unauthenticated internet visitors. Normal Admins may see analytics only within explicitly delegated scope and do not inherit Community Admin's global view or leaderboard publication control.
 
-Exact qualifying events, evidence/quality rules, score normalization, caps, handling of no or incomplete activity, tie rules and display fields remain for developer assessment and owner review under **RMP-11 — Partially resolved**.
+Owner-approved Learning milestone event rules — 10 December 2026: count completion of a defined learning module, completion of a defined lesson milestone or checkpoint, and completion of a structured learning path. Count an event only after its completion is persisted in the platform source record linked to the Member and relevant learning item, with a server-recorded timestamp. Exclude simply opening a lesson, repeated lesson views, page refreshes and time spent. These are qualifying-event rules only; no per-event point values or normalization have been approved.
+
+Qualifying-event and evidence rules for Practical Labs, Assessments and Helpful Technical Contributions (including the quality/approval signal for helpful contributions), plus score normalization, caps, no/incomplete-activity treatment, tie rules, display fields and freshness target remain open under **RMP-11 — Partially resolved**.
 
 ### 9. Community Admin identity and contact
 

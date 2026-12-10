@@ -12,6 +12,8 @@ PacketPulse 2.0 is a technical community and career-growth platform. It connects
 
 **Core loop:** Learn → Practice → Prove → Verify → Connect → Get hired → Grow.
 
+**Release direction — CONFIRMED:** PacketPulse is being planned for one full-scale production release, not an MVP, pilot or phased/partial public release. Internal development may proceed iteratively, but the target release scope remains complete and production-ready.
+
 PacketPulse is not merely a job portal. Durable technical knowledge, peer learning and useful contribution are core product value.
 
 ## Value by audience
@@ -230,9 +232,11 @@ Delegation is organised into five selectable permission groups: user and account
 
 Community Admin receives a real-time, platform-wide activity view and can identify recent meaningful Member participation over a **21-day rolling window**. This period reflects the community's working-professional audience and the limited, variable time Members may have for learning and practice. Activity signals focus on learning milestones, practical lab progress/completion, assessment activity and helpful technical contributions—not logins, raw clicks, time spent or raw post volume.
 
-For the first build, calculate a weighted overall Member score using these approved category weights: **Learning milestones 30%**, **Practical lab progress 40%**, **Assessment activity 25%**, and **Helpful technical contributions 5%**. Provide one community-wide overall leaderboard and separate experience-group leaderboards for Members classified as **Fresher** and **Experienced Professional**. The same scoring model and weights apply to all three views; experience classification determines group placement and does not itself add or subtract score.
+For the full-scale production release, calculate a weighted overall Member score using these approved category weights: **Learning milestones 30%**, **Practical lab progress 40%**, **Assessment activity 25%**, and **Helpful technical contributions 5%**. Provide one community-wide overall leaderboard and separate experience-group leaderboards for Members classified as **Fresher** and **Experienced Professional**. The same scoring model and weights apply to all three views; experience classification determines group placement and does not itself add or subtract score.
 
 Community Admin controls Member-facing leaderboard publication and can publish or hide it at any time. When hidden, the leaderboard is unavailable to Members; Community Admin retains the internal platform-wide activity view. When published, it is visible to signed-in PacketPulse Members and is not exposed to unauthenticated internet visitors. Normal Admins may see analytics only within explicitly delegated scope and do not inherit Community Admin's global view or leaderboard publication control.
+
+**CONFIRMED — Member-facing leaderboard display (10 December 2026):** When the CA has published the leaderboard, show only each Member's rank, platform-configured Member display name, overall weighted score, the 21-day rolling reporting window and the last-updated date/time. Do not show category-level score summaries, event-level point values or details, individual learning/lab/assessment activity, source/evidence links, or private learner/profile data (including contact, compensation, employer/client or recruiter-only information). Keep category breakdowns, qualifying-event evidence and detailed analytics in the Community Admin's internal view; delegated Admin access remains limited to explicit grant scope. Do not expose the internal event-to-score mapping or imply contribution rewards, points, badges or leaderboard advantage.
 
 Owner-approved Learning milestone event rules — 10 December 2026: count completion of a defined learning module, completion of a defined lesson milestone or checkpoint, and completion of a structured learning path. Count an event only after its completion is persisted in the platform source record linked to the Member and relevant learning item, with a server-recorded timestamp. Exclude simply opening a lesson, repeated lesson views, page refreshes and time spent. These are qualifying-event rules only; no per-event point values or normalization have been approved.
 

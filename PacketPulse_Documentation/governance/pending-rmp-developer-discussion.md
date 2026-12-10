@@ -342,8 +342,9 @@ The developer should confirm that the system can:
 10. Enforce delegated Admin analytics scope; no global visibility or leaderboard publication authority is inherited.
 11. Measure dashboard freshness and report actual latency; the proposed 60-second/95th-percentile target remains a technical proposal, not an approved SLA.
 12. Exclude logins, raw clicks, time-spent and raw post volume from activity scoring.
-13. Enforce the approved Member-facing display contract (rank, configured Member display name, overall weighted score, 21-day reporting window and last-updated date/time only); do not expose category summaries, event/evidence details, individual learning/lab/assessment activity or private learner/contact/compensation/employer/recruitment-only data.
+13. Enforce the approved Member-facing display contract (rank, configured Member display name, overall weighted score, 21-day reporting window and leaderboard-data last-refreshed date/time (not a Member activity timestamp) only); do not expose category summaries, event/evidence details, individual learning/lab/assessment activity or private learner/contact/compensation/employer/recruitment-only data.
 14. Confirm that leaderboard position/score does not automatically trigger role, recruitment, moderation or account decisions.
+15. Ensure the internal dashboard and Member-facing leaderboard follow the project's approved mobile-first responsive/accessibility requirements, including 320px viewport support and 200% zoom; controls must be keyboard-operable with visible focus, readable contrast and appropriate semantic labels.
 
 **RMP-11 remaining owner decisions — handled directly by Community Admin, category by category**
 

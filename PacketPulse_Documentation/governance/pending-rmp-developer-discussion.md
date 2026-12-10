@@ -160,7 +160,7 @@ RMP-11 defines how PacketPulse records meaningful recent participation and uses 
 
 - Use one **21-day rolling activity window**.
 - Community Admin receives a **real-time, platform-wide activity view** as qualifying events are recorded.
-- The four scoring categories and approved first-build weights are:
+- The four scoring categories and approved full-scale production-release weights are:
   1. **Learning milestones — 30%.**
   2. **Practical lab progress/completion — 40%.**
   3. **Assessment activity — 25%.**
@@ -245,10 +245,9 @@ Final Member-facing legal wording requires review before use as binding submissi
 4. How should each category's raw activity be normalized into a comparable category score before the approved weights are applied?
 5. What score scale, per-event values, caps, decay/recalculation behavior and minimum-evidence rules should be used?
 6. How should no activity, incomplete evidence, unavailable categories, ties, newly joined Members and profile-category changes be handled?
-7. What Member display fields and score breakdown/evidence details should appear on the leaderboard without exposing private profile or assessment data?
-8. How should the CA publish/hide control, publication state, audit history and server-side access enforcement work?
-9. What does “real-time” mean in measurable technical terms, and what dashboard/event freshness target is achievable?
-10. What may a delegated Admin see in the internal analytics view, within the existing grant scope?
+7. How should the CA publish/hide control, publication state, audit history and server-side access enforcement work?
+8. What does “real-time” mean in measurable technical terms, and what dashboard/event freshness target is achievable?
+9. What may a delegated Admin see in the internal analytics view, within the existing grant scope?
 
 ### Recommendation — use an evidence-based event catalogue
 
@@ -263,9 +262,9 @@ Start with a small set of events that can be objectively recorded. Map each even
 
 The event catalogue should define qualifying evidence in each module. An assessment event must be tied to a successfully recorded submission with a saved outcome or a required-step completion record linked to the Member and relevant assessment; a lab event must be tied to a persisted checkpoint or completion; a Helpful Technical Contribution must be tied to an Approved Member's resource request, a recorded review decision by the CA or appropriately delegated Admin, and a published resource record. Developer assessment must define the event-record fields, server timestamps, deduplication and retry handling.
 
-### Approved first-build scoring and leaderboard direction
+### Approved full-scale production scoring and leaderboard direction
 
-The Product Owner approved a weighted Member score and a community leaderboard for the first build. The weights are fixed for this first-build scope:
+The Product Owner approved a weighted Member score and a community leaderboard for the full-scale production release. The weights are fixed for this release scope:
 
 | Category | Weight |
 |---|---:|
@@ -275,13 +274,13 @@ The Product Owner approved a weighted Member score and a community leaderboard f
 | Helpful technical contributions | 5% |
 | **Total** | **100%** |
 
-The first build must include:
+The full-scale production release must include:
 
 - One overall leaderboard covering the PacketPulse Member community.
 - Separate **Fresher** and **Experienced Professional** leaderboards, using the existing Member experience classification. The classification determines which group view a Member appears in; it is not a score multiplier or bonus.
 - The same weighted score model across the overall and group views.
 - A Community Admin publish/hide control that can be switched at any time. When disabled, the leaderboard is hidden from Members; the CA's internal activity view remains available. When enabled, it is visible to signed-in PacketPulse Members and not exposed to unauthenticated internet visitors.
-- Category breakdowns and evidence references sufficient to explain how a Member's score was produced, subject to approved privacy and source-record access rules.
+- Community Admin's internal analytics view must include category breakdowns and qualifying-event/source evidence sufficient to explain how scores were produced, subject to the applicable privacy rules and delegated Admin access scope. This detail is internal and is not part of the Member-facing leaderboard display.
 
 The developer must propose—not silently decide—the score scale, category normalization, event values, caps, no-activity/incomplete-evidence treatment, recalculation behavior, ties and minimum evidence. The proposal must address fairness between Freshers and Experienced Professionals and avoid using years of experience as an unapproved score multiplier. Any material alteration to the approved 30/40/25/5 weights requires further owner approval.
 
@@ -318,7 +317,7 @@ Member-facing leaderboard:
 - Show no leaderboard while CA publication is off.
 - When published, show the overall Member leaderboard and the separate experience-group views to signed-in PacketPulse Members only.
 - Do not expose the leaderboard through unauthenticated pages, public APIs, search indexing, metadata or caches.
-- The developer must propose the minimum safe display fields (for example, a Member display name and score breakdown) for owner review; do not expose private contact, compensation, recruiter-only or assessment-detail data.
+- **CONFIRMED Member-facing display (10 December 2026):** Show only rank, the platform-configured Member display name, overall weighted score, the 21-day rolling reporting window and last-updated date/time. Do not show category-level score summaries, event-level point values/details, individual learning/lab/assessment activity, source/evidence links, or private learner/profile data (including contact, compensation, employer/client or recruiter-only information). Keep category breakdowns and qualifying-event evidence in the CA's internal analytics view. Do not expose the internal event-to-score mapping or imply contribution rewards, points, badges or leaderboard advantage.
 
 Delegated Admin analytics:
 
@@ -343,7 +342,7 @@ The developer should confirm that the system can:
 10. Enforce delegated Admin analytics scope; no global visibility or leaderboard publication authority is inherited.
 11. Measure dashboard freshness and report actual latency; the proposed 60-second/95th-percentile target remains a technical proposal, not an approved SLA.
 12. Exclude logins, raw clicks, time-spent and raw post volume from activity scoring.
-13. Avoid exposing private learner, assessment, contact, compensation or recruitment-only data through scores, evidence links or leaderboard fields.
+13. Enforce the approved Member-facing display contract (rank, configured Member display name, overall weighted score, 21-day reporting window and last-updated date/time only); do not expose category summaries, event/evidence details, individual learning/lab/assessment activity or private learner/contact/compensation/employer/recruitment-only data.
 14. Confirm that leaderboard position/score does not automatically trigger role, recruitment, moderation or account decisions.
 
 **RMP-11 remaining owner decisions — handled directly by Community Admin, category by category**
@@ -351,7 +350,6 @@ The developer should confirm that the system can:
 - The source/rights-evidence policy for Helpful Technical Contributions is now owner-approved. Have the developer assess its submission fields, evidence capture, private storage/access, reviewer/audit workflow, resource-version linkage and RMP-10 retention/deletion handling. Also have the developer recommend a safe supported file-format allowlist and technical upload constraints; the initial resource types, seven subject categories and exclusion of executable files, binaries and unreviewed software packages are already owner-approved. The submission/review/publication workflow, reviewer authority under RMP-08/RMP-06 and Approved-Member-only audience are also owner-approved.
 - Apply the approved quality-review checklist to determine publication suitability; only Community Admin or a normal Admin with the relevant active explicit content-management grant may review and publish. Do not add a numeric quality score or Member-facing reward.
 - Review and approve the developer's score normalization, category point values, caps, no/incomplete-activity treatment, recalculation and tie proposals. The 30/40/25/5 weights and overall/experience-group leaderboard structure are already approved.
-- Approve the minimum Member display fields and score/evidence breakdown after privacy review.
 - Confirm the detailed publication/access acceptance criteria if developer review identifies a material issue. CA's publish/hide authority and Member-only publication scope are already approved.
 - Accept or change the proposed 60-second/95th-percentile freshness target after technical assessment.
 

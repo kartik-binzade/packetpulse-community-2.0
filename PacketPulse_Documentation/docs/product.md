@@ -55,6 +55,21 @@ Community value includes technical Q&A, incident/problem discussions, expert con
 
 Technical content should identify its audience and outcome, use reliable documentation or reproducible labs, review commands/terminology/security, carry appropriate level and topic tags, and be maintained or archived as technology changes.
 
+### Resource Library subject taxonomy
+
+**Owner-approved — 10 December 2026:** The initial Resource Library uses these top-level technical subject categories:
+
+1. Network Engineering, Operations & Support
+2. Network Security & Security Operations
+3. Systems & Infrastructure
+4. Cloud & Platform Infrastructure
+5. DevOps, SRE & IT Automation
+6. IT Support & Service Management
+7. Other Related IT Technical Operations
+
+This taxonomy classifies the technical subject of a resource. It is separate from the approved resource types (what kind of resource it is) and does not change the RMP-07 IT recruitment job-family taxonomy. Resource-quality review criteria, exact rights/attribution evidence and upload-format constraints remain separate open decisions or developer recommendations.
+
+
 ### Content ownership and delegated content management
 
 **RMP-08 — Resolved (revised):** Admins may own and manage content only within the content scope and actions explicitly delegated by Community Admin. Community Admin is the global content owner and may create, edit, publish, unpublish, archive, withdraw or remove platform content directly, without approval from anyone. Community Admin may initially delegate selected content-management actions to up to 10 normal Admins. Each grant defines the content/module/record scope and permitted actions, including managed content types such as Courses, Learning Resources and Blogs. A grant may allow these types and actions separately. Once granted, the Admin may perform those operations without case-by-case Community Admin approval. The grant is revocable and auditable; the Admin remains a normal Admin and gains no global authority.
@@ -227,7 +242,7 @@ Owner-approved Assessment event rules — 10 December 2026: count (1) a submitte
 
 Owner-approved Helpful Technical Contribution rule — 10 December 2026: an Approved Member may submit a resource they created or own, such as personal technical notes, lab guides or troubleshooting write-ups, and may also submit third-party material where they are authorised to share it. Encourage original Member-created material; third-party items must retain source/author attribution and include the relevant licence, permission or other authority-to-share information. Submission alone does not publish the resource and does not count as a qualifying activity event. Community Admin, or a normal Admin with an active explicit content-management grant covering the relevant resource type and review/approval/publication actions, reviews the submission. Only after approval and publication does it count as a qualifying Helpful Technical Contribution for internal RMP-11 analytics. Approved resources are visible only to signed-in Approved Members; they are not visible to public visitors or Pending Members. This follows RMP-08 content governance; a normal Admin's role alone is not sufficient.
 
-The contribution classification is an internal analytics rule, not a user incentive. Do not tell or market Members that submitting, obtaining approval for, or publishing a resource earns points, activity credit, rewards, badges or leaderboard advantage. Member-facing copy should encourage knowledge sharing for the benefit of the community and should not expose the internal event-to-score mapping. Show ordinary submission/review/publication status and constructive review feedback, not reward messaging. The initial eligible resource-type scope is owner-approved (10 December 2026): (1) technical notes and study guides; (2) lab guides, practical exercises and troubleshooting write-ups; (3) technical tutorials and case studies; and (4) curated external technical references and documentation links. Exclude executable files, binaries and unreviewed software packages from the initial submission scope. This approval defines resource categories only, not an upload extension/MIME-type allowlist. Supported file formats and technical handling, resource-quality review criteria, exact source/attribution/licence/permission/authority-to-share evidence, and detailed event-record implementation remain open for specification/developer assessment. No per-event point values or score normalization are approved.
+The contribution classification is an internal analytics rule, not a user incentive. Do not tell or market Members that submitting, obtaining approval for, or publishing a resource earns points, activity credit, rewards, badges or leaderboard advantage. Member-facing copy should encourage knowledge sharing for the benefit of the community and should not expose the internal event-to-score mapping. Show ordinary submission/review/publication status and constructive review feedback, not reward messaging. The initial eligible resource-type scope is owner-approved (10 December 2026): (1) technical notes and study guides; (2) lab guides, practical exercises and troubleshooting write-ups; (3) technical tutorials and case studies; and (4) curated external technical references and documentation links. Exclude executable files, binaries and unreviewed software packages from the initial submission scope. The four eligible resource types and the seven top-level technical subject categories are approved as separate classifications; neither approval defines an upload extension/MIME-type allowlist. Supported file formats and technical handling, resource-quality review criteria, exact source/attribution/licence/permission/authority-to-share evidence, and detailed event-record implementation remain open for specification/developer assessment. No per-event point values or score normalization are approved.
 
 ### 9. Community Admin identity and contact
 

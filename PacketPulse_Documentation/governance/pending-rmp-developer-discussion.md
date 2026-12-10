@@ -317,7 +317,7 @@ Member-facing leaderboard:
 - Show no leaderboard while CA publication is off.
 - When published, show the overall Member leaderboard and the separate experience-group views to signed-in PacketPulse Members only.
 - Do not expose the leaderboard through unauthenticated pages, public APIs, search indexing, metadata or caches.
-- **CONFIRMED Member-facing display (10 December 2026):** Show only rank, the platform-configured Member display name, overall weighted score, the 21-day rolling reporting window and last-updated date/time. Do not show category-level score summaries, event-level point values/details, individual learning/lab/assessment activity, source/evidence links, or private learner/profile data (including contact, compensation, employer/client or recruiter-only information). Keep category breakdowns and qualifying-event evidence in the CA's internal analytics view. Do not expose the internal event-to-score mapping or imply contribution rewards, points, badges or leaderboard advantage.
+- **CONFIRMED Member-facing display (10 December 2026):** Show only rank, the platform-configured Member display name, overall weighted score, the 21-day rolling reporting window and leaderboard-data last-refreshed date/time (not a Member activity timestamp). Do not show category-level score summaries, event-level point values/details, individual learning/lab/assessment activity, source/evidence links, or private learner/profile data (including contact, compensation, employer/client or recruiter-only information). Keep category breakdowns and qualifying-event evidence in the CA's internal analytics view. Do not expose the internal event-to-score mapping or imply contribution rewards, points, badges or leaderboard advantage.
 
 Delegated Admin analytics:
 

@@ -67,7 +67,7 @@ Technical content should identify its audience and outcome, use reliable documen
 6. IT Support & Service Management
 7. Other Related IT Technical Operations
 
-This taxonomy classifies the technical subject of a resource. It is separate from the approved resource types (what kind of resource it is) and does not change the RMP-07 IT recruitment job-family taxonomy. Resource-quality review criteria, exact rights/attribution evidence and upload-format constraints remain separate open decisions or developer recommendations.
+This taxonomy classifies the technical subject of a resource. It is separate from the approved resource types (what kind of resource it is) and does not change the RMP-07 IT recruitment job-family taxonomy. The Resource Library quality-review standard is owner-approved under RMP-11; exact rights/attribution evidence remains an open owner decision and upload-format constraints await developer recommendation.
 
 
 ### Content ownership and delegated content management
@@ -242,7 +242,50 @@ Owner-approved Assessment event rules — 10 December 2026: count (1) a submitte
 
 Owner-approved Helpful Technical Contribution rule — 10 December 2026: an Approved Member may submit a resource they created or own, such as personal technical notes, lab guides or troubleshooting write-ups, and may also submit third-party material where they are authorised to share it. Encourage original Member-created material; third-party items must retain source/author attribution and include the relevant licence, permission or other authority-to-share information. Submission alone does not publish the resource and does not count as a qualifying activity event. Community Admin, or a normal Admin with an active explicit content-management grant covering the relevant resource type and review/approval/publication actions, reviews the submission. Only after approval and publication does it count as a qualifying Helpful Technical Contribution for internal RMP-11 analytics. Approved resources are visible only to signed-in Approved Members; they are not visible to public visitors or Pending Members. This follows RMP-08 content governance; a normal Admin's role alone is not sufficient.
 
-The contribution classification is an internal analytics rule, not a user incentive. Do not tell or market Members that submitting, obtaining approval for, or publishing a resource earns points, activity credit, rewards, badges or leaderboard advantage. Member-facing copy should encourage knowledge sharing for the benefit of the community and should not expose the internal event-to-score mapping. Show ordinary submission/review/publication status and constructive review feedback, not reward messaging. The initial eligible resource-type scope is owner-approved (10 December 2026): (1) technical notes and study guides; (2) lab guides, practical exercises and troubleshooting write-ups; (3) technical tutorials and case studies; and (4) curated external technical references and documentation links. Exclude executable files, binaries and unreviewed software packages from the initial submission scope. The four eligible resource types and the seven top-level technical subject categories are approved as separate classifications; neither approval defines an upload extension/MIME-type allowlist. Supported file formats and technical handling, resource-quality review criteria, exact source/attribution/licence/permission/authority-to-share evidence, and detailed event-record implementation remain open for specification/developer assessment. No per-event point values or score normalization are approved.
+The contribution classification is an internal analytics rule, not a user incentive. Do not tell or market Members that submitting, obtaining approval for, or publishing a resource earns points, activity credit, rewards, badges or leaderboard advantage. Member-facing copy should encourage knowledge sharing for the benefit of the community and should not expose the internal event-to-score mapping. Show ordinary submission/review/publication status and constructive review feedback, not reward messaging. The initial eligible resource-type scope is owner-approved (10 December 2026): (1) technical notes and study guides; (2) lab guides, practical exercises and troubleshooting write-ups; (3) technical tutorials and case studies; and (4) curated external technical references and documentation links. Exclude executable files, binaries and unreviewed software packages from the initial submission scope. The four eligible resource types and the seven top-level technical subject categories are approved as separate classifications; neither approval defines an upload extension/MIME-type allowlist. Supported file formats and technical handling, exact source/attribution/licence/permission/authority-to-share evidence, and detailed event-record implementation remain open for owner decision or developer assessment as appropriate. The Resource Library quality-review standard is owner-approved (10 December 2026) and is specified below. No per-event point values or score normalization are approved.
+
+### Resource Library quality-review standard — RMP-11
+
+**CONFIRMED — owner-approved 10 December 2026.** The initial Resource Library uses mandatory publication gates, six qualitative review dimensions, resource-type-specific minimum expectations and three standard review outcomes. This is a checklist and documented judgement process, not a numeric quality score or public rating system.
+
+**Mandatory publication gates — all must pass**
+
+1. **Community relevance:** The resource must relate to PacketPulse's technical community and provide a useful learning, practical or reference outcome.
+2. **Ownership and sharing rights:** The submitter must have created/own the resource or be authorised to share it. Third-party material must retain source/author attribution and relevant licence, permission or other authority-to-share information. The exact evidence and capture requirements remain a separate open owner decision.
+3. **Technical integrity:** No materially incorrect, misleading or unsupported technical claims, commands, configuration examples or conclusions.
+4. **Security and privacy:** No exposed credentials, secrets, confidential employer/client information or unauthorised personal data.
+5. **Scope and content safety:** The resource must fit one of the four approved resource types and the Resource Library's approved technical subject taxonomy. Executable files, binaries and unreviewed software packages remain excluded from the initial submission scope.
+
+**Six quality dimensions**
+
+- **Technical accuracy:** Correct commands, configurations, terminology, explanations and technical conclusions.
+- **Practical usefulness:** Helps someone learn, implement, troubleshoot or understand a real technical problem.
+- **Completeness and context:** Supplies enough context and information for the stated purpose.
+- **Reproducibility and evidence:** Steps, outputs, examples or references sufficiently support the claims and allow a reader to verify or follow the work where applicable.
+- **Clarity and organisation:** Logical structure, readable language, useful headings, diagrams and examples.
+- **Currency and maintainability:** Identifies relevant product/software versions and does not present known-outdated instructions as current.
+
+**Resource-type-specific minimum expectations**
+
+- **Technical notes and study guides:** Clear topic and learning objective; correct concept explanations; useful examples, diagrams or configurations where relevant; prerequisites where needed; references for externally sourced technical information.
+- **Lab guides and practical exercises:** Required environment and prerequisites; clear step-by-step instructions; expected results or outputs; verification procedure; cleanup or rollback instructions where applicable.
+- **Troubleshooting write-ups:** Symptoms and environment/context; diagnostic process; root cause; resolution; verification; prevention or recurrence guidance where relevant.
+- **Technical tutorials and case studies:** Realistic scenario/problem; objective and constraints; technical approach; implementation or analysis; results; lessons learned.
+- **Curated external technical references and documentation links:** Relevant, working source link; original author/publisher identified; attribution and applicable licence/permission or sharing authority; concise explanation of why the reference is useful. Prefer authoritative vendor, standards-body or recognised technical sources.
+
+The rubric is applied proportionately to the resource type and intended audience. A resource is not rejected merely because its author is a beginner or its presentation is visually simple; technical value and the applicable criteria matter more than design polish.
+
+**Review outcomes**
+
+- **Approve and publish:** All mandatory gates pass and the resource meets the applicable minimum quality expectations.
+- **Needs revision:** Deficiencies are correctable; the reviewer provides specific, actionable feedback.
+- **Reject:** The resource is outside scope, materially inaccurate, unsafe, unauthorised or otherwise unsuitable for publication.
+
+Record the reviewer, decision date, outcome, reason and relevant feedback. A published resource may be reviewed again when reported as inaccurate, outdated or unsafe. Any resulting unpublish, withdrawal or content action remains subject to RMP-08/RMP-06 authority and the active grant scope.
+
+Only Community Admin, or a normal Admin with an active explicit content-management grant for the relevant resource type and review/approval/publication actions, may review and publish. Submission remains distinct from approval and publication. Only an approved and published resource qualifies for internal RMP-11 analytics. Member-facing messaging must continue to omit points, rewards, badges, activity credit and leaderboard advantage.
+
+This approval does not define exact source/attribution/licence/permission/authority-to-share evidence, supported file extensions/MIME types, file-size limits or upload handling. Those remain open for owner decision or developer recommendation as appropriate.
 
 ### 9. Community Admin identity and contact
 

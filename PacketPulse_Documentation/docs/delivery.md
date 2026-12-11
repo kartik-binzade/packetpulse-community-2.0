@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Delivery stewardship  
 **Status:** Canonical documentation-first greenfield delivery guide  
-**Reviewed:** 2026-12-08
+**Reviewed:** 2026-12-11
 
 ## Project repositories
 
@@ -18,13 +18,14 @@ These repositories have separate responsibilities. The Owner-confirmed core tech
 | Cache | Redis |
 | Hosting/deployment platforms | Vercel and Render |
 | Frontend styling | Tailwind CSS |
-| Project domain | `packetpulse.in` |
+| Testing domain | [test.packetpulse.in](https://test.packetpulse.in/) |
+| Production domain | [packetpulse.in](https://packetpulse.in/) |
 
-This baseline was agreed with the developer and is CONFIRMED. **Owner-confirmed operational status (8 December 2026):** the existing core stack and Vercel/Render deployment setup are already configured and working, and the project team has tested `packetpulse.in` successfully. This is the owner's reported operational status; this documentation update does not claim an independent infrastructure test. The developer should preserve the existing working setup and inspect its actual configuration after handoff only as needed to understand, maintain or change it—do not re-provision or reconfigure it as part of a greenfield code build unless a documented requirement justifies doing so. Claude may add supporting technologies, libraries or services when justified by implementation requirements. Document their purpose, alternatives, compatibility, security/privacy, license, cost and operational impact. Do not replace a confirmed core technology or unnecessarily disturb the working deployment/domain configuration without owner approval. Consequential provider, financial, privacy or data-handling decisions remain subject to their relevant owner-approval gates.
+This baseline was agreed with the developer and is CONFIRMED. **Owner-confirmed operational status (8 December 2026):** the existing core stack and Vercel/Render deployment setup are already configured and working, and the project team has tested `packetpulse.in` successfully. This is the owner's reported operational status; this documentation update does not claim an independent infrastructure test. **Deployment domain direction — owner-provided (11 December 2026):** `https://test.packetpulse.in/` is the designated testing URL and `https://packetpulse.in/` is the designated production URL. These are target environment roles; this documentation update does not independently verify DNS, TLS, routing, application deployment or environment isolation for the test URL. The developer should preserve the existing working setup and inspect its actual configuration after handoff only as needed to understand, maintain or change it—do not re-provision or reconfigure it as part of a greenfield code build unless a documented requirement justifies doing so. Claude may add supporting technologies, libraries or services when justified by implementation requirements. Document their purpose, alternatives, compatibility, security/privacy, license, cost and operational impact. Do not replace a confirmed core technology or unnecessarily disturb the working deployment/domain configuration without owner approval. Consequential provider, financial, privacy or data-handling decisions remain subject to their relevant owner-approval gates.
 
 ## Non-negotiable greenfield and handoff conditions
 
-PacketPulse 2.0 will be implemented from scratch using the current owner-approved documentation as its requirements baseline. Do not adopt an earlier application implementation, its architecture, code, dependencies, routes, data models, components or other implementation artifacts as the starting point.
+PacketPulse 2.0 will be implemented from scratch using the current owner-approved documentation as its requirements baseline. Do not adopt an earlier application implementation, its architecture, code, dependencies, routes, data models, components or other implementation artifacts as the starting point. The legacy repository `kartik-binzade/packetpulse` is out of scope: do not use it as a baseline, copy from it or modify it. The only designated application target is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site).
 
 **Do not begin application implementation until all of the following are complete:**
 
@@ -69,7 +70,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 ### Phase 2 — Greenfield architecture and technical design
 
 - Use the owner-confirmed Next.js, Supabase PostgreSQL, Redis, Vercel, Render and Tailwind CSS baseline.
-- Define and document the application boundaries, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, backup/recovery and operational controls required by the initial scope. Record the existing Vercel/Render and `packetpulse.in` configuration as the operational starting point; do not treat its setup as an outstanding task.
+- Define and document the application boundaries, data model, APIs, identity/authentication, authorization, file handling, external integrations, observability, backup/recovery and operational controls required by the initial scope. Record the existing Vercel/Render and `packetpulse.in` configuration as the operational starting point; do not treat its setup as an outstanding task. Preserve the owner-designated `test.packetpulse.in` testing target and document its environment configuration separately from production; verify the actual setup after handoff rather than assuming that the test environment is already deployed or validated.
 - Evaluate any additional libraries or services for compatibility with the confirmed baseline, security, accessibility, license, maintainability, performance, cost and operational fit.
 - Keep the component-library choice open: Claude selects the best fit against product requirements and the Design System Laws, documenting the rationale and alternatives.
 - Distinguish owner-approved decisions from technical recommendations, assumptions and questions requiring owner approval.
@@ -90,7 +91,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 
 ### Phase 4 — Greenfield repository foundation and implementation
 
-- Work in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), following the owner-approved architecture and repository setup.
+- Claude performs the greenfield implementation in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), following the owner-approved architecture and repository setup. The developer reviews Claude's proposed and completed changes before acceptance.
 - Establish the project foundation from scratch. Do not copy prior application code or assume a pre-existing architecture, data model, route structure, component system or dependency set is approved.
 - Implement coherent vertical slices that connect UI, business logic, data, authorization and tests.
 - Apply the approved design tokens and component contracts.
@@ -103,7 +104,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 ### Phase 5 — Quality, release and as-built review
 
 - Test functional behavior, accessibility, responsive/reflow, performance, security and privacy.
-- Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness. Preserve the owner-confirmed working Vercel/Render and `packetpulse.in` setup unless an approved change or evidenced technical issue requires modification.
+- Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness. Preserve the owner-confirmed working Vercel/Render and `packetpulse.in` setup unless an approved change or evidenced technical issue requires modification. Review the testing target `test.packetpulse.in` separately from the production target `packetpulse.in`; do not claim either application deployment is validated without direct evidence.
 - Use feature flags, rollback and release notes where appropriate.
 - Compare actual implementation with the approved plan, Laws, decisions, architecture and design.
 - Correct deviations or record evidence-based rationale and obtain owner approval where required.
@@ -129,3 +130,11 @@ Do not claim a test passed, a control is effective, or a feature is complete unl
 The owner governs product scope, core workflows, privacy, permissions, security policy and consequential user-facing behavior. Routine implementation details may be handled within the approved architecture, Design System Laws and current requirements. Meaningful deviations and consequential technical choices must be documented and approved by the appropriate owner.
 
 The documentation repository is the requirements and decision record; the implementation repository is the source of truth for what is actually built. Neither substitutes for the other.
+
+## Implementation and technical-review responsibilities
+
+- **Product Owner:** owns product scope, user-facing outcomes, policy, privacy, permissions, security rules and consequential decisions. The owner may establish technical direction and constraints without prescribing every implementation detail. Recommendations remain recommendations until approved where owner approval is required.
+- **Planning and documentation support:** ChatGPT supports product analysis, requirements clarification, technical-option framing and maintenance of the canonical documentation. It does not independently approve product policy or replace the owner as decision authority.
+- **Claude — implementation:** after the Phase 3 briefing and complete handoff gate, Claude implements the greenfield application in `packetpulse-community/packetpulse-site`. Claude may select and apply implementation-level details within the approved requirements, architecture and constraints. It must document material technical choices, assumptions and trade-offs, and return consequential deviations or unresolved owner-controlled decisions for approval rather than silently deciding them.
+- **Developer — technical review:** the developer reviews Claude's technical proposals and implementation for correctness, architecture fit, security/privacy, scalability, performance, maintainability, accessibility, testing and operational quality. Review findings and required corrections must be recorded with evidence. Developer review does not replace Product Owner approval for product policy, core workflows, privacy, permissions, security policy or other owner-reserved decisions.
+- **Acceptance and evidence:** implementation is not accepted merely because Claude generated code or a developer reviewed it. Acceptance requires the applicable approved criteria, completed review, actual test/runtime evidence and updated as-built documentation.

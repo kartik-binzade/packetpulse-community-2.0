@@ -6,7 +6,7 @@
 
 ## Authority order
 
-1. **Design System Laws** — binding governing standard supplied by the owner. It applies across planning, design, code, UX, tests, release and maintenance.
+1. **[Design System Laws](../governance/Design%20System%20Laws.md)** — active PacketPulse-adapted binding standard. It applies across planning, design, code, UX, tests, release and maintenance. The [Origin](../governance/Design%20System%20Laws-%28Origin%29.md) is preserved unchanged as backup/reference only.
 2. **Notion Laws Audit Register** — live audit findings, reconciliation, evidence, actions and status. It does not replace the Laws.
 3. **Canonical product and governance specifications in this repository** — owner-approved product policy, workflows, roles, permissions and detailed topic contracts.
 4. **Implementation repository** — [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), the owner-designated target for the greenfield application build; actual code, configuration, dependencies, runtime behavior and test evidence live there.
@@ -28,7 +28,7 @@
 | Topic | Canonical home | Not duplicated in |
 |---|---|---|
 | Product purpose, scope, policy and product decisions | [product.md](product.md) | Design guide, handoff, repeated overview text |
-| Design-system rules and applied design direction | [design-system.md](design-system.md) + Laws | Product requirements, flow specifications |
+| Design-system rules and applied design direction | [Design System Laws](../governance/Design%20System%20Laws.md) + [design-system.md](design-system.md) | Product requirements, flow specifications |
 | User journeys, screens and workflow acceptance | [user-flows.md](user-flows.md) | Product overview, design guide |
 | Role × module × action permissions and data scope | [role-module-permission-matrix.md](../governance/role-module-permission-matrix.md) | Repeated role/permission matrices |
 | Volunteer and Community Admin governance, including privileged recovery | [rmp-03-volunteer-community-admin-governance.md](../governance/rmp-03-volunteer-community-admin-governance.md) | Product summaries and developer brief |
@@ -50,11 +50,15 @@ The following Notion pages are the living sources used to prepare and maintain t
 - [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11) → product.md
 - [RMP-03 — Volunteer & Community Admin Governance](https://app.notion.com/p/42c520a4e113814b8906dcbd1b0d9d64) → ../governance/rmp-03-volunteer-community-admin-governance.md
 - [RMP-09 — Registration, Profile, Login & Account Recovery](https://app.notion.com/p/42c520a4e11381d6b3b2d11c45ecd381) → ../governance/rmp-09-registration-profile-authentication.md
-- [Design System & UX Guide](https://app.notion.com/p/424520a4e11381d1a6ffd3757d2fb3a2) → design-system.md
+- [Design System & UX Guide](https://app.notion.com/p/424520a4e11381d1a6ffd3757d2fb3a2) → ../governance/Design System Laws.md + design-system.md
+- [Design System Laws (Origin)](https://app.notion.com/p/427520a4e11380fd8019d4fd1136470d) → ../governance/Design System Laws-(Origin).md (backup/reference only)
+- [Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) → live audit evidence and remediation status (not duplicated in Git)
 - [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c) → user-flows.md
 - [Delivery Plan & Claude Handoff](https://app.notion.com/p/424520a4e1138188aaf3e5f4c7ecc570) → delivery.md
 - [Design & Engineering Quality Guide](https://app.notion.com/p/427520a4e1138148bd6ec42654217593) → engineering-quality.md
 - [Pending RMP Developer & Internal Team Discussion Brief](https://app.notion.com/p/42b520a4e11381c69873cb1697cfdf26) → ../governance/pending-rmp-developer-discussion.md
+
+**Laws pointer note — owner direction, 11 December 2026:** `governance/Design System Laws.md` is the active adapted standard. The legacy link to the Origin within `docs/design-system.md` is intentionally left unchanged under the owner's explicit instruction not to modify that file; it must not be interpreted as making the Origin the active governing version. The applied design specification remains read-only for this change.
 
 The Notion Product Guide is the parent for the dedicated RMP-03 and RMP-09 specification pages. The detailed RMP specifications own their respective topic requirements; the Product Guide, User Flows, permission matrix and discussion brief contain concise summaries and links only.
 

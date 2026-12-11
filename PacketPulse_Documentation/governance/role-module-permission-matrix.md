@@ -325,7 +325,7 @@ Volunteer onboarding must preserve the distinction between being accepted as a v
 - [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — owner-approved lifecycle, permissions, CA governance and emergency recovery.
 - [RMP-09 — Registration, Profile, Login & Account Recovery](rmp-09-registration-profile-authentication.md) — canonical registration fields, profile stages, login and recovery requirements.
 - [Users, Screens & Page Flows](../docs/user-flows.md) — account journeys, route behaviour, states and workflow acceptance.
-- [Design System Laws](Design%20System%20Laws-(Origin).md) — binding cross-product quality and governance.
+- [Design System Laws](Design%20System%20Laws.md) — active PacketPulse-adapted binding cross-product quality and governance. The Origin file is backup/reference only.
 - [NIST SP 800-209, §4.2.1](https://csrc.nist.gov/pubs/sp/800/209/final) — recommends defining backup frequency/type/retention, encryption, isolation/immutability, lifecycle deletion and restore procedures.
 - [NIST SP 800-53 Rev. 5, CP-9](https://csrc.nist.gov/CSRC/media/Projects/risk-management/800-53%20Downloads/800-53r5/SP_800-53_v5_1-derived-OSCAL.pdf) — backup confidentiality/integrity/availability and reliability/restore testing controls.
 - Notion [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11), [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c), and [Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) — living decisions and evidence status.

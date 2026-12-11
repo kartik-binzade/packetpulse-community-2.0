@@ -3,13 +3,13 @@
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Canonical specification; implementation and visual audit pending  
 > **Status:** Canonical documentation
-> **Last reviewed:** 2026-12-05
+> **Last reviewed:** 2026-12-11
 > **Source:** Reconciled from Notion documentation and project decisions
 > **Authority:** Design System Laws are binding where applicable
 
 
 ## Authority and scope
-The [Design System Laws](../governance/Design%20System%20Laws.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit repository token definitions, application code and browser-rendered UI before declaring anything implemented or approved.
+The [Design System Laws](../governance/Design%20System%20Laws-%28Origin%29.md) are binding. The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns live findings, evidence and dispositions. This file owns design-system and UX standards—not product policy, screen-specific workflows or engineering governance. Audit repository token definitions, application code and browser-rendered UI before declaring anything implemented or approved.
 
 ## Project tooling decision — code-first, no Figma
 Figma is not part of PacketPulse 2.0's design, specification, handoff, collaboration or validation workflow. Do not require Figma files, libraries, variables, plugins, Code Connect, MCP integrations, links, sync or Figma/code parity checks. The original Design System Laws source is retained for provenance; its Figma-specific workflow clauses are not adopted for PacketPulse. Apply the underlying design-system intent through this code-first chain: approved decisions in this specification and linked decision records → DTCG-compatible JSON token source in the repository (to be established; implementation not yet verified) → generated CSS/platform token outputs → typed application components/APIs → browser-rendered screens and states. Keep the written specification, token definitions, component contracts, application code and rendered product aligned. Validate with repository evidence, browser-rendered results, automated checks and manual accessibility/responsive testing; documentation alone is not proof of implementation.

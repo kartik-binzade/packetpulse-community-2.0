@@ -6,13 +6,14 @@ PacketPulse is a technical community and career-growth platform that connects le
 
 ## Start here
 
-1. [Design System Laws (original source)](governance/Design%20System%20Laws-%28Origin%29.md) — binding product-wide design-system standard.
-2. [`docs/README.md`](docs/README.md) — document map and source-of-truth policy.
-3. [`docs/product.md`](docs/product.md) — product intent and current decisions.
-4. [`docs/design-system.md`](docs/design-system.md) — design-system application and audit status.
-5. [`docs/user-flows.md`](docs/user-flows.md) — user journeys, behavior and acceptance.
-6. [`docs/delivery.md`](docs/delivery.md) — documentation-first greenfield delivery, developer handoff and phase gates.
-7. [`docs/engineering-quality.md`](docs/engineering-quality.md) — cross-cutting engineering quality.
+1. [Design System Laws](governance/Design%20System%20Laws.md) — active PacketPulse-adapted, binding design-system standard.
+2. [Design System Laws (Origin)](governance/Design%20System%20Laws-%28Origin%29.md) — unchanged backup and reference only.
+3. [`docs/README.md`](docs/README.md) — document map and source-of-truth policy.
+4. [`docs/product.md`](docs/product.md) — product intent and current decisions.
+5. [`docs/design-system.md`](docs/design-system.md) — design-system application and audit status.
+6. [`docs/user-flows.md`](docs/user-flows.md) — user journeys, behavior and acceptance.
+7. [`docs/delivery.md`](docs/delivery.md) — documentation-first greenfield delivery, developer handoff and phase gates.
+8. [`docs/engineering-quality.md`](docs/engineering-quality.md) — cross-cutting engineering quality.
 
 ## Dedicated governance specifications
 
@@ -22,7 +23,7 @@ PacketPulse is a technical community and career-growth platform that connects le
 
 ## Documentation versus application
 
-This repository is the **versioned documentation source** for the listed PacketPulse product specifications. Notion remains the collaboration surface and audit tracker; its corresponding pages should link to these Git files rather than duplicate their full contents.
+This repository is the **versioned documentation source** for the listed PacketPulse product specifications. `governance/Design System Laws.md` is the active adapted standard; `governance/Design System Laws-(Origin).md` is its unchanged backup/reference. Notion remains the living collaboration surface and audit tracker; its corresponding pages should link to these Git files rather than duplicate their full contents.
 
 The owner-designated application repository is [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). It is the source of truth for implementation once development begins. This documentation repository does not establish that a design, feature, test, deployment, or accessibility condition is implemented.
 

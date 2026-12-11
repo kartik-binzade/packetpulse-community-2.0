@@ -6,7 +6,7 @@ PacketPulse is a technical community and career-growth platform that connects le
 
 ## Start here
 
-1. [`governance/Design System Laws.md`](governance/Design%20System%20Laws.md) — binding product-wide design-system standard.
+1. [`governance/Design System Laws.md`](governance/Design%20System%20Laws-%28Origin%29.md) — binding product-wide design-system standard.
 2. [`docs/README.md`](docs/README.md) — document map and source-of-truth policy.
 3. [`docs/product.md`](docs/product.md) — product intent and current decisions.
 4. [`docs/design-system.md`](docs/design-system.md) — design-system application and audit status.

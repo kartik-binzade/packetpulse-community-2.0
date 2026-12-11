@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner  
 **Status:** Canonical documentation index  
-**Reviewed:** 2026-12-08
+**Reviewed:** 2026-12-11
 
 ## Authority order
 
@@ -16,7 +16,8 @@
 
 - **Documentation repository:** [kartik-binzade/packetpulse-community-2.0](https://github.com/kartik-binzade/packetpulse-community-2.0). It owns the versioned product, governance, design, workflow, quality and delivery documentation.
 - **Implementation repository:** [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). This is the owner-designated target for the greenfield application build.
-- Keep the two repositories separate. The owner-confirmed core stack is Next.js (application framework/backend service), PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS; the project domain is `packetpulse.in`.
+- **Legacy application repository:** `kartik-binzade/packetpulse` is out of scope. Do not use it as a baseline, copy from it or modify it.
+- Keep the documentation and implementation repositories separate. The owner-confirmed core stack is Next.js (application framework/backend service), PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS. The owner-designated deployment targets are `https://test.packetpulse.in/` for testing and `https://packetpulse.in/` for production; target designation does not independently establish deployment or environment readiness.
 - Build from the current owner-approved requirements and separately approved greenfield architecture. Do not treat any earlier application implementation or its technical choices as the baseline for this build.
 - No component library is prescribed; Claude selects the best fit under the Design System Laws and documented quality criteria.
 - Supporting technologies, libraries and services may be added when justified, with rationale and impact documented. Do not replace the confirmed core stack without owner approval; separate product/provider/finance/privacy decisions still require their relevant approval.
@@ -42,7 +43,9 @@
 
 ## Notion migration contract
 
-The following Notion pages are the living sources used to prepare and maintain this Git package:
+The following Notion pages are the living sources used to prepare and maintain this Git package.
+
+**Notion synchronization boundary — owner direction, 11 December 2026:** Read and update living Notion pages through the Notion app. The dated exports under `PacketPulse_Documentation/notion/` are snapshots, not live Notion pages; leave them unchanged when editing current documentation. The owner will refresh and push those export files manually later. Do not treat a Git export edit as a Notion app update, or a Notion app update as an automatic Git synchronization.
 
 - [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11) → product.md
 - [RMP-03 — Volunteer & Community Admin Governance](https://app.notion.com/p/42c520a4e113814b8906dcbd1b0d9d64) → ../governance/rmp-03-volunteer-community-admin-governance.md

@@ -12,7 +12,7 @@ This repository is the **project documentation and provenance repository**. It i
 
 Read these in order:
 
-1. **[Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws-%28Origin%29.md)** — binding product-wide design-system standard. It governs planning, design, UX, documentation, implementation quality, testing and releases.
+1. **[Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md)** — active PacketPulse-adapted, binding design-system standard. It governs planning, design, UX, documentation, implementation quality, testing and releases.
 2. **[Documentation map and authority](PacketPulse_Documentation/docs/README.md)** — canonical file ownership, precedence, migration and reconciliation rules.
 3. **[Product Guide](PacketPulse_Documentation/docs/product.md)** — product intent, scope, principles and decisions.
 4. **[Design System & UX](PacketPulse_Documentation/docs/design-system.md)** — how the Laws apply to design foundations, tokens, components and UX.
@@ -27,7 +27,7 @@ The [documentation package README](PacketPulse_Documentation/README.md) is the e
 
 Use the following boundaries; do not treat every file as equally authoritative:
 
-- **Design System Laws:** binding governing standard. Conflicting legacy design or quality guidance must be corrected or explicitly superseded.
+- **Design System Laws:** `PacketPulse_Documentation/governance/Design System Laws.md` is the active, PacketPulse-adapted binding standard. The file suffixed `(Origin)` is preserved unchanged as backup/reference only. Conflicting legacy design or quality guidance must be corrected or explicitly superseded.
 - **Notion Laws Audit Register:** live record of audit findings, evidence, dispositions and remediation status.
 - **Canonical Notion pages:** living working documentation and owner-approved current decisions. The Git versions are reviewable snapshots/consolidated references and may not be verbatim exports.
 - **Canonical files under `PacketPulse_Documentation/docs/`:** versioned specifications. Keep each topic in its designated file and preserve decision history.
@@ -47,7 +47,8 @@ The implementation is a **greenfield build** based on current owner-approved req
 | Volunteer and Community Admin governance / privileged recovery | `PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md` |
 | Role, module, action permissions and data scope | `PacketPulse_Documentation/governance/role-module-permission-matrix.md` |
 | Design-system application and UX | `PacketPulse_Documentation/docs/design-system.md` |
-| Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws-(Origin).md` |
+| Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws.md` |
+| Original Laws source (backup/reference only) | `PacketPulse_Documentation/governance/Design System Laws-(Origin).md` |
 | Roles, journeys, screens and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
 | Delivery phases and handoff | `PacketPulse_Documentation/docs/delivery.md` |
 | Engineering quality and review | `PacketPulse_Documentation/docs/engineering-quality.md` |

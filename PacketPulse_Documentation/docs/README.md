@@ -29,6 +29,7 @@
 |---|---|---|
 | Product purpose, scope, policy and product decisions | [product.md](product.md) | Design guide, handoff, repeated overview text |
 | Design-system rules and applied design direction | [Design System Laws](../governance/Design%20System%20Laws.md) + [design-system.md](design-system.md) | Product requirements, flow specifications |
+| General UX/UI principles and heuristic reference | [ux_ui_design_principles_guide.md](../governance/ux_ui_design_principles_guide.md) | Active PacketPulse Laws and applied design specification |
 | User journeys, screens and workflow acceptance | [user-flows.md](user-flows.md) | Product overview, design guide |
 | Role × module × action permissions and data scope | [role-module-permission-matrix.md](../governance/role-module-permission-matrix.md) | Repeated role/permission matrices |
 | Volunteer and Community Admin governance, including privileged recovery | [rmp-03-volunteer-community-admin-governance.md](../governance/rmp-03-volunteer-community-admin-governance.md) | Product summaries and developer brief |
@@ -39,6 +40,14 @@
 | Current design/product collaboration index | Notion [Documentation Home](https://app.notion.com/p/34f520a4e11383088bfa01aac2ceca12) | Duplicate Git page content |
 | Actual app implementation | [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site) | This documentation repository |
 
+### Design-document reading order
+
+1. **Active governing standard:** governance/Design System Laws.md.
+2. **Applied PacketPulse specification:** docs/design-system.md. This is where the selected palette direction and applied design mappings are maintained.
+3. **Supporting general reference:** governance/ux_ui_design_principles_guide.md. Use its UX/UI principles as context-dependent heuristics, not as project policy.
+4. **Historical source:** governance/Design System Laws-(Origin).md. Preserve for provenance; do not treat it as the active standard.
+
+The approved design workflow is **code-first, no Figma**: written decisions/specifications → DTCG-compatible JSON token source (to be established) → generated CSS/platform tokens → typed components/APIs → rendered screens/states and validation. The owner-confirmed palette direction must remain distinct from recommended token ramps/semantic mappings and from verified implementation.
 **RMP-09 field contract:** The dedicated RMP-09 file is the only source for exact UI labels, stable field identifiers, input types, required/optional/conditional rules and authentication behavior. Other documents may summarize access consequences and link to it, but must not maintain a second detailed field list. If a field identifier or owner-confirmed rule needs to change, update the canonical specification first and reconcile its links/summaries deliberately.
 
 ## Notion migration contract

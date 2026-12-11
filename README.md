@@ -12,7 +12,7 @@ This repository is the **project documentation and provenance repository**. It i
 
 Read these in order:
 
-1. **[Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md)** — binding product-wide design-system standard. It governs planning, design, UX, documentation, implementation quality, testing and releases.
+1. **[Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws-%28Origin%29.md)** — binding product-wide design-system standard. It governs planning, design, UX, documentation, implementation quality, testing and releases.
 2. **[Documentation map and authority](PacketPulse_Documentation/docs/README.md)** — canonical file ownership, precedence, migration and reconciliation rules.
 3. **[Product Guide](PacketPulse_Documentation/docs/product.md)** — product intent, scope, principles and decisions.
 4. **[Design System & UX](PacketPulse_Documentation/docs/design-system.md)** — how the Laws apply to design foundations, tokens, components and UX.
@@ -36,7 +36,7 @@ Use the following boundaries; do not treat every file as equally authoritative:
 
 When sources conflict, follow the Laws for governed design-system/quality matters, consult the live audit register for current findings, and resolve product decisions through the owner-approved canonical Notion record. Reconcile and version the resolution in Git. Never infer implementation or compliance from documentation alone.
 
-The implementation is a **greenfield build** based on current owner-approved requirements and the confirmed core stack: **Next.js, PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS**. The approved project domain is **packetpulse.in**. Claude may add justified supporting technologies/services; no component library is mandated, and Claude selects the best fit under the Design System Laws and quality requirements. Do not replace the confirmed core stack without owner approval. Do not start coding until open owner decisions in the agreed initial scope and the required documentation are complete, followed by the developer briefing and handover of the complete documentation set.
+The implementation is a **greenfield build** based on current owner-approved requirements and the confirmed core stack: **Next.js, PostgreSQL through Supabase, Redis, Vercel, Render and Tailwind CSS**. The owner-designated deployment targets are **testing: [test.packetpulse.in](https://test.packetpulse.in/)** and **production: [packetpulse.in](https://packetpulse.in/)**. The legacy application repository `kartik-binzade/packetpulse` is out of scope and must not be used as a baseline, copied from or modified. Claude may add justified supporting technologies/services; no component library is mandated, and Claude selects the best fit under the Design System Laws and quality requirements. Do not replace the confirmed core stack without owner approval. Do not start implementation until open owner decisions in the agreed initial scope and the required documentation are complete, followed by the developer briefing and handover of the complete documentation set.
 
 ## Canonical documentation map
 
@@ -47,7 +47,7 @@ The implementation is a **greenfield build** based on current owner-approved req
 | Volunteer and Community Admin governance / privileged recovery | `PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md` |
 | Role, module, action permissions and data scope | `PacketPulse_Documentation/governance/role-module-permission-matrix.md` |
 | Design-system application and UX | `PacketPulse_Documentation/docs/design-system.md` |
-| Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws.md` |
+| Binding design-system governance | `PacketPulse_Documentation/governance/Design System Laws-(Origin).md` |
 | Roles, journeys, screens and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
 | Delivery phases and handoff | `PacketPulse_Documentation/docs/delivery.md` |
 | Engineering quality and review | `PacketPulse_Documentation/docs/engineering-quality.md` |
@@ -66,6 +66,9 @@ Before implementation:
 4. Hold the developer briefing and hand over the complete documentation set.
 5. Start the greenfield build in the designated application repository using only the owner-approved requirements and architecture.
 6. Validate actual behavior with tests and evidence; report what was and was not verified.
+
+
+During implementation, Claude builds the approved greenfield application in the designated implementation repository; the developer reviews Claude's technical proposals and changes. Product Owner approval remains required for owner-controlled decisions and consequential deviations. See the Delivery Plan for the responsibility boundaries and review evidence requirements.
 
 The product's trust boundary matters: self-declared skills, assessment evidence, verified skills, certificates, employment evidence and community reputation are distinct. Do not claim verification, accessibility, production readiness, test success or deployment without traceable evidence. Favor truthful progress, privacy, user autonomy and respectful, non-coercive UX.
 
@@ -91,11 +94,11 @@ Git and Notion do not synchronize automatically:
 - Before making a Notion page pointer-only, reconcile all unique decisions, tables, evidence and traceability. Do not delete original source material until loss and reference checks are complete.
 - Preserve historical artifacts and checksums; clearly label superseded material rather than presenting it as current.
 
-The owner manually manages Git commits and pushes. Connector-based review or edits must not be described as a push unless a commit/push result confirms it.
+Living Notion pages are read and updated through the Notion app. The dated exports under `PacketPulse_Documentation/notion/` remain snapshots and are not edited as substitutes for live Notion updates; the owner will refresh and push those exports manually later. A Notion edit must be deliberately reconciled into the relevant versioned Git file when it changes versioned guidance, and a Git edit must be reflected in Notion when the living page, audit record or owner decision needs updating. The owner manually manages Git commits and pushes. Connector-based review or edits must not be described as a push unless a commit/push result confirms it.
 
 ## Current snapshot note
 
-As of **8 December 2026**, the implementation target is confirmed as [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. The core stack and project domain are owner-confirmed. The owner also confirms that the existing stack and Vercel/Render deployment setup are configured and working, and that `packetpulse.in` has been tested successfully by the project team. Preserve this existing operational setup; this documentation update itself did not modify application code or independently retest infrastructure/domain behavior.
+As of **11 December 2026**, the implementation target remains [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site). The legacy `kartik-binzade/packetpulse` application repository is excluded. The delivery process is documentation-first and greenfield: complete in-scope owner decisions and required documentation, then hold the developer briefing and hand over the full documentation set before implementation starts. The owner-designated deployment targets are `https://test.packetpulse.in/` for testing and `https://packetpulse.in/` for production. The owner previously confirmed (8 December) that the core stack and Vercel/Render setup are configured and working and that `packetpulse.in` was tested by the project team; the test-domain target has not been independently verified by this documentation update. Preserve the existing operational setup. This update does not modify application code or independently test infrastructure/domain behavior.
 
 ## Product principle
 

@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Product Design  
 **Status:** Canonical workflow specification; implementation evidence pending  
-**Reviewed:** 2026-11-30
+**Reviewed:** 2026-12-11
 
 ## Authority and scope
 This file owns user contexts, account/product journeys, screens/routes/windows, parent-child navigation, workflow behavior, edge cases and acceptance. Product policy belongs in [product.md](product.md); design-system rules in [design-system.md](design-system.md); delivery gates in [delivery.md](delivery.md); engineering controls in [engineering-quality.md](engineering-quality.md). The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns current findings/evidence. A documented flow is not proof of implementation.

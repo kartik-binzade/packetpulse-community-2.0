@@ -138,7 +138,8 @@ Expected canonical mapping:
 | User roles, journeys, screens, states, and acceptance | `PacketPulse_Documentation/docs/user-flows.md` |
 | Delivery sequence, gates, and handoff | `PacketPulse_Documentation/docs/delivery.md` |
 | Engineering quality and implementation standards | `PacketPulse_Documentation/docs/engineering-quality.md` |
-| Binding Design System Laws | `PacketPulse_Documentation/governance/Design System Laws-(Origin).md` |
+| Binding Design System Laws | `PacketPulse_Documentation/governance/Design System Laws.md` |
+| Original Design System Laws backup/reference | `PacketPulse_Documentation/governance/Design System Laws-(Origin).md` (unchanged; not the active standard) |
 | Notion export provenance and handling | `PacketPulse_Documentation/notion/README.md` and dated export folders, if present |
 
 ### Registration, login and account recovery contract (RMP-09)

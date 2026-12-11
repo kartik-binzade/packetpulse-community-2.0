@@ -14,7 +14,20 @@ PacketPulse is a technical community and career-growth platform that connects le
 6. [`docs/user-flows.md`](docs/user-flows.md) — user journeys, behavior and acceptance.
 7. [`docs/delivery.md`](docs/delivery.md) — documentation-first greenfield delivery, developer handoff and phase gates.
 8. [`docs/engineering-quality.md`](docs/engineering-quality.md) — cross-cutting engineering quality.
+9. [`governance/ux_ui_design_principles_guide.md`](governance/ux_ui_design_principles_guide.md) — supporting reference for general UX/UI heuristics (30 Laws of UX and 13 Laws of UI); not a PacketPulse governing standard.
 
+## Design document map and authority
+
+| Design document | Purpose | Authority |
+|---|---|---|
+| [`governance/Design System Laws.md`](governance/Design%20System%20Laws.md) | PacketPulse-wide design and UX principles, binding standards, accessibility, interaction, component and design governance. | **Active governing standard** |
+| [`docs/design-system.md`](docs/design-system.md) | Applied PacketPulse design specification: confirmed identity/palette direction, recommended token mappings, themes, foundations, components and validation requirements. | **Canonical applied specification** |
+| [`governance/ux_ui_design_principles_guide.md`](governance/ux_ui_design_principles_guide.md) | General design knowledge: 30 Laws of UX, 13 Laws of UI, practical heuristics, examples and glossary. | **Supporting reference only**; it does not override PacketPulse Laws or product requirements. |
+| [`governance/Design System Laws-(Origin).md`](governance/Design%20System%20Laws-%28Origin%29.md) | Preserved original source for provenance and historical comparison. | **Historical backup/reference only**; not the active PacketPulse standard. |
+
+**Approved workflow — code-first, no Figma:** approved written decisions/specifications → DTCG-compatible JSON token source (to be established) → generated CSS/platform tokens → typed components and APIs → rendered screens, states and validation. Figma files, libraries, plugins, synchronization and Figma/code parity are not part of this workflow.
+
+**Palette status:** the selected brand families and Light Canvas direction are owner-confirmed. Intermediate ramps and semantic mappings in the applied design specification remain explicitly recommended until the required OKLCH, rendered and WCAG validation is complete. Documentation does not prove token or application implementation.
 ## Dedicated governance specifications
 
 - [`governance/role-module-permission-matrix.md`](governance/role-module-permission-matrix.md) — role, module, action and data-scope boundaries.

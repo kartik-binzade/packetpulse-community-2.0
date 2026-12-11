@@ -171,8 +171,9 @@ The greenfield build must follow the separately owner-approved architecture. The
 - Use Users, Screens & Page Flows for functional and workflow behavior.
 - Use Delivery Plan for sequence and gates.
 - Use the Quality Guide for cross-cutting engineering discipline.
-- Use Git for committed, reviewable snapshots and history; use Notion for living collaboration and current decisions.
-- Git and Notion do **not** synchronize automatically. Any change in one must be deliberately reconciled to the other.
+- Use the canonical Git files for versioned specifications and history; use the Notion app for living collaboration, current decisions and the audit register.
+- During the current documentation phase, read and update live Notion pages through the Notion app only. Files under `PacketPulse_Documentation/notion/` are dated exports, not live pages; leave them unchanged. The owner will refresh and push those export snapshots manually later.
+- Git and Notion do **not** synchronize automatically. Reconcile a living-page change into the relevant canonical Git specification when versioned guidance changes, and refresh dated Notion exports only through the owner's later export/push process.
 - Preserve original research, approved decisions, dated exports, and audit evidence. Supersede rather than silently erase meaningful history.
 - If a decision is ambiguous, contradictory, absent, or unsupported, document it as an open question/blocker. Do not invent a product-owner decision.
 

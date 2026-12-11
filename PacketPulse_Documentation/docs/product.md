@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner  
 **Status:** Living canonical product specification  
-**Reviewed:** 2026-11-29
+**Reviewed:** 2026-12-11
 
 ## Product identity
 

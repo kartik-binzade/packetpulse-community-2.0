@@ -180,6 +180,21 @@ The palette direction and recommended starter mappings are documented; the DTCG 
 ## 4. Foundations
 Tokenize and document typography (scale, weight, line-height, measure, multilingual/Indic/RTL), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
 
+### Owner-confirmed typography direction — 12 December 2026
+
+The owner confirmed the following font-family roles for PacketPulse:
+
+- **Poppins — brand/display:** prominent brand statements, page titles, section headings and selected community/learning highlights.
+- **Roboto — product/interface:** body text, navigation, controls, forms, buttons, tables, dashboards and operational screens.
+- **Montserrat — alternative only:** retain as a display-font comparison candidate; it is not part of the default pairing.
+- **JetBrains Mono NL — code/CLI:** remains a separate utility candidate and is not part of this font-family decision.
+
+**Language scope:** The owner has clarified that PacketPulse user-facing product language is English. Prioritize English/Latin-script specimens for this font selection.
+
+**Status:** The font families and intended roles are owner-confirmed. Exact weights, type scale, line heights, fallback/system stack, loading strategy, licensing evidence, real-content rendering and accessibility validation remain pending. This decision documents direction; it does not prove implementation.
+
+**Governance note:** This typography scope clarification does not itself amend the binding Design System Laws' separate script-coverage criteria. Any exception to that standard must be recorded through a separate owner decision.
+
 ## 5. Components, patterns and templates
 For each component document purpose/anatomy, use/avoid, composition/slots, API/variants, interaction, responsive behavior, states, accessibility, token dependencies, examples, owner/status/version and migration. Build from audited repeated needs; avoid both one-off duplication and forced abstraction. Design-specification, token, application-code and rendered-UI alignment is required.
 

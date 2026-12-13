@@ -180,6 +180,24 @@ The palette direction and recommended starter mappings are documented; the DTCG 
 ## 4. Foundations
 Tokenize and document English/Latin-script typography (family, roles, weights, scale, line-height and measure), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
 
+### Owner-delegated design-system implementation — 13 December 2026
+
+The Product Owner has delegated routine design-system and UI-foundation decisions and implementation to Claude. This delegation becomes actionable only after the Phase 3 developer briefing and complete documentation handoff gate in [delivery.md](delivery.md). Claude should make the remaining routine design and engineering choices independently; the Product Owner does not need to approve each token, style, component or visual detail.
+
+**Delegated implementation scope:** Claude may derive/refine primitive ramps and semantic colour mappings within the owner-confirmed palette directions; complete light, dark and high-contrast themes; choose exact Poppins/Roboto weights, role mapping, type scale, line heights and loading/fallback behavior; define spacing/layout/grid/breakpoints/density, radius, borders, elevation/shadows, focus, motion/easing, icons and reusable component contracts; choose appropriate component libraries or tailored components; and establish the DTCG-compatible token source, generation and enforcement approach.
+
+**Fixed constraints to preserve:**
+- Indigo Dusk remains the primary brand direction; Forest Atelier remains the community/learning/growth accent; Studio Black / Graphite remains a scoped dark-neutral family; Signal Lime remains selective; Payments Indigo remains module-scoped.
+- Poppins is the finalized brand/display family and Roboto the finalized product/interface family. Current user-facing product language is English (Latin script) only.
+- The owner has finalized the logo and favicon. Use the owner's supplied assets; do not redesign, replace or generate alternatives.
+- Retain the confirmed 4px spacing base, mobile-first design, 320px reflow and 200% zoom requirements, WCAG 2.2 AA, and the code-first/no-Figma workflow.
+- Preserve the confirmed core technology stack and the primitive → semantic → component token architecture. Components consume semantic tokens rather than raw primitive values.
+- Existing starter shade/semantic mappings are recommendations, not immutable values. Claude may refine them where justified by OKLCH consistency, real UI usage, contrast and accessibility validation, while preserving the confirmed brand-family directions and selected endpoints.
+
+**Escalation boundary:** This delegation does not authorize changes to product scope, user journeys/business rules, authentication, authorization/permissions, privacy/consent, retention, security policy, core technology choices, financial/payment/provider decisions, material cost or external commitments, or production infrastructure/domain configuration. Escalate these owner-reserved matters instead of deciding them.
+
+**Review and evidence:** Claude documents material design/technical decisions and validates the actual browser-rendered product. The developer's code/architecture review, required automated and manual testing, WCAG 2.2 AA checks, security/privacy review and release gates remain mandatory. The Product Owner intends to review the deployed experience after deployment; routine intermediate design approvals are not required. Post-deployment review does not replace the technical release gates.
+
 ### Finalized typography selection — owner-confirmed (13 December 2026)
 
 The owner reviewed the side-by-side typography specimen and finalized the following default font-family pairing for PacketPulse:

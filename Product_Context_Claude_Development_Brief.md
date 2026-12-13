@@ -9,10 +9,12 @@
 > **Confirmed core stack:** Next.js application framework/backend service; PostgreSQL through Supabase; Redis; Vercel and Render; Tailwind CSS. The owner-designated testing URL is **https://test.packetpulse.in/** and the production URL is **https://packetpulse.in/**. The legacy application repository `kartik-binzade/packetpulse` is out of scope and must not be used as a baseline, copied from or modified. Claude may add supporting technologies/services when justified and must document their rationale and impact. Do not replace the confirmed core stack without owner approval.
 >
 > **Component-library authority:** No component library is fixed. Claude selects the best fit under the Design System Laws, product requirements, accessibility, compatibility, performance, licensing and maintainability criteria.
+
+> **Owner-confirmed design-system delegation (13 December 2026):** After the Phase 3 developer briefing and complete documentation handoff, Claude is delegated to make and implement routine design-foundation, token, theme, typography-detail, layout, component and related UI/UX decisions without per-item owner approval. Preserve the finalized Poppins + Roboto pairing, owner-finalized logo/favicon, confirmed brand-family directions, 4px spacing base, mobile-first/WCAG requirements, English-only product-language scope, DTCG token architecture and confirmed core stack. Product scope, workflows, privacy, permissions, security, financial/provider choices, material costs and production infrastructure remain owner-reserved. The Product Owner intends to review the deployed experience after deployment; technical review, testing and release gates remain mandatory. See [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md) and [Design System Specification](PacketPulse_Documentation/docs/design-system.md) for the full authority and constraints.
 >
 > **Read this brief as an index only.** The current canonical Git and Notion specifications remain authoritative. Read the dedicated RMP-09 and RMP-03 specifications in full for registration, profile, authentication, account recovery and privileged governance.
 >
-> **Documentation snapshot / updated:** 11 December 2026  
+> **Documentation snapshot / updated:** 13 December 2026  
 > **Product owner:** PacketPulse project owner  
 > **Product tagline:** *Connect, Learn & Grow Together*
 

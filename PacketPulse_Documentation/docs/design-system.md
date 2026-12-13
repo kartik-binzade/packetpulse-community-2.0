@@ -3,7 +3,7 @@
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Canonical specification; implementation and visual audit pending  
 > **Status:** Canonical documentation
-> **Last reviewed:** 2026-12-11
+> **Last reviewed:** 2026-12-13
 > **Source:** Reconciled from Notion documentation and project decisions
 > **Authority:** Design System Laws are binding where applicable
 
@@ -178,22 +178,22 @@ Validate final foreground/background combinations, gradient overlays and compone
 The palette direction and recommended starter mappings are documented; the DTCG JSON source, OKLCH derivation, production token names/outputs, full dark/high-contrast mappings, Payments token reconciliation, application assets and browser-rendered WCAG validation remain pending. No value is production-ready merely because it appears here.
 
 ## 4. Foundations
-Tokenize and document typography (scale, weight, line-height, measure, multilingual/Indic/RTL), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
+Tokenize and document English/Latin-script typography (family, roles, weights, scale, line-height and measure), spacing and layout rhythm, shape/radius, elevation, iconography, states, breakpoints and motion. Define default, hover, focus-visible, active, selected, disabled, loading, invalid and success states as applicable. No uncontrolled hard-coded production values.
 
-### Owner-confirmed typography direction — 12 December 2026
+### Finalized typography selection — owner-confirmed (13 December 2026)
 
-The owner confirmed the following font-family roles for PacketPulse:
+The owner reviewed the side-by-side typography specimen and finalized the following default font-family pairing for PacketPulse:
 
-- **Poppins — brand/display:** prominent brand statements, page titles, section headings and selected community/learning highlights.
+- **Poppins — brand/display:** brand statements, prominent page titles, section headings and selected community/learning highlights.
 - **Roboto — product/interface:** body text, navigation, controls, forms, buttons, tables, dashboards and operational screens.
-- **Montserrat — alternative only:** retain as a display-font comparison candidate; it is not part of the default pairing.
-- **JetBrains Mono NL — code/CLI:** remains a separate utility candidate and is not part of this font-family decision.
+- **Montserrat — evaluated, not selected:** it is not part of the default typography system.
+- **JetBrains Mono NL — separate code/CLI candidate:** not part of the finalized Poppins/Roboto pairing and not yet selected as the code font.
 
-**Language scope:** The owner has clarified that PacketPulse user-facing product language is English. Prioritize English/Latin-script specimens for this font selection.
+**Language scope:** Current user-facing product language is English (Latin script) only. Multilingual, Indic-script and RTL support are not current product requirements. Revisit font and layout coverage if the product-language scope changes.
 
-**Status:** The font families and intended roles are owner-confirmed. Exact weights, type scale, line heights, fallback/system stack, loading strategy, licensing evidence, real-content rendering and accessibility validation remain pending. This decision documents direction; it does not prove implementation.
+**Decision status: CONFIRMED / FINALIZED.** Treat Poppins + Roboto as the permanent default family pairing for the current PacketPulse product-language scope. Reconsider only through a new explicit owner-approved decision.
 
-**Governance note:** This typography scope clarification does not itself amend the binding Design System Laws' separate script-coverage criteria. Any exception to that standard must be recorded through a separate owner decision.
+**Still pending:** exact weights, role-to-weight mapping, type scale, line heights, fallback/system stack, loading strategy, final licensing evidence, real-content rendering, and accessibility/responsive validation. The family selection is finalized; these remaining specifications and validations are not.
 
 ## 5. Components, patterns and templates
 For each component document purpose/anatomy, use/avoid, composition/slots, API/variants, interaction, responsive behavior, states, accessibility, token dependencies, examples, owner/status/version and migration. Build from audited repeated needs; avoid both one-off duplication and forced abstraction. Design-specification, token, application-code and rendered-UI alignment is required.
@@ -208,7 +208,7 @@ Motion communicates cause/effect, feedback or orientation—not decoration. Pref
 **Mobile-first throughout.** Begin at narrow widths, then enhance. Use content-driven breakpoints/container behavior where practical; support touch, long content, low bandwidth, orientation and zoom. Validate 320 CSS-pixel reflow, 200% zoom, no unintended horizontal scroll, readable text and usable controls. Desktop density is task-led. Breakpoints and responsive values are tokens.
 
 ## 8. Content and vocabulary
-Use plain, respectful, action-oriented language and a consistent product glossary. Microcopy explains what happened and the next action; errors are specific, non-blaming and recoverable. Avoid hype, shame and unsupported certainty. Allow localisation/text expansion and Indic/RTL. Product terminology/policy belongs in [product.md](product.md); flow-specific copy is documented in [user-flows.md](user-flows.md).
+Use plain, respectful, action-oriented English and a consistent product glossary. Microcopy explains what happened and the next action; errors are specific, non-blaming and recoverable. Avoid hype, shame and unsupported certainty. Keep layouts resilient to long English labels. Localisation, Indic-script and RTL behavior are not current product requirements; revisit them if the product-language scope changes. Product terminology/policy belongs in [product.md](product.md); flow-specific copy is documented in [user-flows.md](user-flows.md).
 
 ## 9. Resources and media
 Resource experiences support discovery, trustworthy details, reading/viewing, access, save/share/collections, feedback, moderation and maintenance as applicable. Include source/attribution, level, prerequisites, outcome and access/environment needs where relevant. Embeds/media must be responsive, accessible (captions/transcripts, keyboard), privacy-aware, not autoplay sound, and provide loading/error/unsupported fallbacks. Workflow is in [user-flows.md](user-flows.md).

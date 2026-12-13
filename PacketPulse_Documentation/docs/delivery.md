@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Delivery stewardship  
 **Status:** Canonical documentation-first greenfield delivery guide  
-**Reviewed:** 2026-12-11
+**Reviewed:** 2026-12-13
 
 ## Project repositories
 
@@ -29,7 +29,7 @@ PacketPulse 2.0 will be implemented from scratch using the current owner-approve
 
 **Do not begin application implementation until all of the following are complete:**
 
-1. Open owner decisions affecting the agreed initial delivery scope are resolved and recorded as CONFIRMED, or the owner has explicitly approved their deferral and documented the scope boundary.
+1. Open owner decisions affecting the agreed initial delivery scope are resolved and recorded as CONFIRMED, or the owner has explicitly approved their deferral and documented the scope boundary. Routine design-system choices covered by the explicit Claude delegation in Working authority are not separate owner-decision blockers and do not require item-by-item approval.
 2. Current Notion decisions and the versioned Git documentation are reconciled. The applicable product, governance, user-flow, design-system, security, quality, delivery and acceptance documentation is complete enough to implement without inventing product policy.
 3. Greenfield architecture and technical-design decisions needed for the initial scope are documented. Recommendations remain recommendations until the owner approves consequential choices.
 4. A developer briefing meeting is held. The owner and developer review the delivery scope, key decisions, open/deferred items, architecture, acceptance criteria, risks and implementation sequence.
@@ -94,7 +94,7 @@ These are requirements sources, not implementation evidence. Test the delivered 
 - Claude performs the greenfield implementation in [packetpulse-community/packetpulse-site](https://github.com/packetpulse-community/packetpulse-site), following the owner-approved architecture and repository setup. The developer reviews Claude's proposed and completed changes before acceptance.
 - Establish the project foundation from scratch. Do not copy prior application code or assume a pre-existing architecture, data model, route structure, component system or dependency set is approved.
 - Implement coherent vertical slices that connect UI, business logic, data, authorization and tests.
-- Apply the approved design tokens and component contracts.
+- Apply the approved design-system constraints and the design/token/component decisions Claude is expressly delegated to complete under [design-system.md](design-system.md). Claude may refine recommended starter mappings and select routine design/implementation details without per-item owner approval, while preserving the owner-confirmed brand, typography, logo/favicon, 4px spacing, accessibility, responsiveness and token-architecture constraints.
 - Include validation, loading, empty, error, success, disabled, permission, verification, interruption and recovery states where relevant.
 - Enforce permissions, privacy and data-lifecycle rules server-side.
 - Keep implementation, tests and the relevant as-built documentation synchronized.
@@ -107,7 +107,10 @@ These are requirements sources, not implementation evidence. Test the delivered 
 - Review dependencies, licensing, build and deployment configuration, environment handling, backup/recovery and operational readiness. Preserve the owner-confirmed working Vercel/Render and `packetpulse.in` setup unless an approved change or evidenced technical issue requires modification. Review the testing target `test.packetpulse.in` separately from the production target `packetpulse.in`; do not claim either application deployment is validated without direct evidence.
 - Use feature flags, rollback and release notes where appropriate.
 - Compare actual implementation with the approved plan, Laws, decisions, architecture and design.
-- Correct deviations or record evidence-based rationale and obtain owner approval where required.
+- Correct deviations or record evidence-based rationale and obtain owner approval where required; routine design-system choices within Claude's explicit delegation do not require per-item owner approval.
+- Deploy only after the required developer review, test evidence, accessibility/security/privacy checks and release criteria are satisfied. Use the approved deployment process and environment roles; do not bypass safeguards.
+- After deployment, provide the Product Owner with the deployed URL/environment, release commit, concise change summary, key design/token decisions, browser-rendered evidence, test results and known limitations. The Product Owner's intended design/UX review is post-deployment, not an intermediate approval gate.
+- Record post-deployment owner feedback and track any requested corrections through the normal change process. Owner review does not substitute for technical review or required release checks.
 - Update canonical documentation to reflect actual shipped behavior, while keeping requirements and implementation evidence distinct.
 
 **Gate:** release evidence, unresolved risks, known issues and operational ownership are explicit. Do not make unsupported production-readiness claims.
@@ -127,14 +130,23 @@ Do not claim a test passed, a control is effective, or a feature is complete unl
 
 ## Working authority
 
-The owner governs product scope, core workflows, privacy, permissions, security policy and consequential user-facing behavior. Routine implementation details may be handled within the approved architecture, Design System Laws and current requirements. Meaningful deviations and consequential technical choices must be documented and approved by the appropriate owner.
+The Product Owner governs product scope, core workflows, privacy, permissions, security policy, financial/provider commitments and consequential user-facing behavior. Routine design-system decisions and their implementation are expressly delegated to Claude within the scope and fixed constraints below; they do not require separate owner approval one item at a time.
+
+**Owner-confirmed delegation — design foundations and tokens (13 December 2026):** After the Phase 3 developer briefing and complete documentation handoff gate, Claude has authority to make and implement the remaining routine design-system and UI-foundation decisions independently. This includes the detailed token values, semantic mappings, theme construction, typography weights/scales, spacing/layout, breakpoints/density, radius/borders/elevation, motion, iconography, component contracts and component-library implementation needed to deliver a coherent production system. Claude should choose the best compliant option, record material rationale and trade-offs, and validate it rather than return routine visual choices for approval.
+
+**Fixed owner-approved constraints:** Claude must preserve the confirmed brand-family directions and their intended roles, the Poppins + Roboto family pairing and English-only current product-language scope, the owner-finalized logo/favicon assets, the 4px spacing base, mobile-first responsiveness, WCAG 2.2 AA, code-first/no-Figma workflow, DTCG-compatible primitive → semantic → component token architecture, the confirmed core technology stack and Payments Indigo module boundary. Recommended starter shades and semantic mappings may be refined where evidence, OKLCH review or accessibility testing requires it; do not change owner-selected brand endpoints or module ownership without approval.
+
+**Autonomy boundary:** Claude must not use this delegation to change product scope, user journeys or business rules; authentication, authorization or role permissions; privacy/consent or data-retention rules; security policy; core stack; payment/finance/provider decisions; material costs or external commitments; production domain/infrastructure configuration; or other consequential owner-reserved behavior. Escalate those matters for the required owner decision. Keep existing repository, deployment and change-control gates in force.
+
+**Owner review point:** The Product Owner intends to review the completed design-system and user experience after the application has been deployed to the approved environment. Do not require routine intermediate design approvals. This post-deployment review does not waive the developer's technical review, required testing, WCAG/accessibility and security/privacy checks, release criteria or rollback safeguards.
 
 The documentation repository is the requirements and decision record; the implementation repository is the source of truth for what is actually built. Neither substitutes for the other.
 
 ## Implementation and technical-review responsibilities
 
-- **Product Owner:** owns product scope, user-facing outcomes, policy, privacy, permissions, security rules and consequential decisions. The owner may establish technical direction and constraints without prescribing every implementation detail. Recommendations remain recommendations until approved where owner approval is required.
+- **Product Owner:** owns product scope, user-facing outcomes, policy, privacy, permissions, security rules and consequential decisions; has delegated routine design-system choices and implementation to Claude as stated above; reviews the deployed experience after deployment.
 - **Planning and documentation support:** ChatGPT supports product analysis, requirements clarification, technical-option framing and maintenance of the canonical documentation. It does not independently approve product policy or replace the owner as decision authority.
-- **Claude — implementation:** after the Phase 3 briefing and complete handoff gate, Claude implements the greenfield application in `packetpulse-community/packetpulse-site`. Claude may select and apply implementation-level details within the approved requirements, architecture and constraints. It must document material technical choices, assumptions and trade-offs, and return consequential deviations or unresolved owner-controlled decisions for approval rather than silently deciding them.
-- **Developer — technical review:** the developer reviews Claude's technical proposals and implementation for correctness, architecture fit, security/privacy, scalability, performance, maintainability, accessibility, testing and operational quality. Review findings and required corrections must be recorded with evidence. Developer review does not replace Product Owner approval for product policy, core workflows, privacy, permissions, security policy or other owner-reserved decisions.
-- **Acceptance and evidence:** implementation is not accepted merely because Claude generated code or a developer reviewed it. Acceptance requires the applicable approved criteria, completed review, actual test/runtime evidence and updated as-built documentation.
+- **Claude — implementation:** only after the Phase 3 briefing and complete handoff gate, Claude implements the greenfield application in `packetpulse-community/packetpulse-site`. Within the explicit design-system delegation, Claude independently completes the design foundations and token system and selects routine design/implementation details without per-item owner approval. Claude maintains the approved fixed constraints, documents material decisions/assumptions/trade-offs, and escalates matters outside the delegation rather than silently deciding them.
+- **Developer — technical review:** the developer independently reviews Claude's technical proposals and implementation for correctness, architecture fit, security/privacy, scalability, performance, maintainability, accessibility, testing and operational quality. Review findings and required corrections must be recorded with evidence. Developer review does not replace Product Owner approval for owner-reserved decisions.
+- **Post-deployment owner review:** after deployment and completion of the release checks, provide the Product Owner with the deployed URL/environment, release commit, concise change summary, key design/token decisions, screenshots or browser-rendered evidence, validation results and known limitations. Capture owner feedback as review findings and track corrective work through the normal process.
+- **Acceptance and evidence:** code generation, deployment or developer review alone is not proof of complete acceptance. Completion requires the applicable criteria, completed technical review, actual test/runtime evidence, as-built documentation and the post-deployment owner review outcome.

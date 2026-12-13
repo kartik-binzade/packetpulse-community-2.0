@@ -3,7 +3,7 @@
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Active, project-adapted governing standard  
 **Edition:** Initial PacketPulse 2.0 adaptation  
-**Reviewed:** 11 December 2026  
+**Reviewed:** 13 December 2026  
 **Scope:** Product-wide design foundations, visual identity, user experience, marketing surfaces, interactions, components, accessibility, documentation, implementation quality and design-system governance.
 
 > These Laws adapt the original SaaS / EdTech Design System Playbook to PacketPulse 2.0. The original is preserved unchanged as a backup and source reference. This file is the active PacketPulse governing version.
@@ -227,10 +227,12 @@ The connected network metaphor should represent meaningful relationships—peopl
 - Use a tokenized type scale with clear roles for display, headings, body, labels, captions and code.
 - Use readable line-height and measure. Long-form reading should generally remain within 45–75 characters per line and be capped around 70ch.
 - Prefer <code>rem</code> for text sizing so browser scaling and zoom are respected.
-- Choose fonts based on legibility, Latin and Indic script coverage, RTL support where needed, licensing, loading performance and available weights.
-- Inter, JetBrains Mono and other previously mentioned fonts remain candidates unless separately validated and approved.
+- Choose fonts based on legibility and the documented product-language/script scope, licensing, loading performance and available weights.
+- **Owner-confirmed default family pairing:** Poppins for brand/display typography and Roboto for product/interface typography. This pairing is finalized for the current PacketPulse product-language scope. Montserrat was evaluated but was not selected for the default system.
+- **Current language scope:** user-facing product language is English (Latin script) only. Additional Indic, RTL and multilingual coverage are not current requirements; revisit font and layout support if the product-language scope changes.
+- JetBrains Mono NL remains a separate code/CLI font candidate; it is not part of the finalized Poppins/Roboto pairing.
 - Use tabular numerals where aligned numbers aid comparison, such as data tables, timers and scores.
-- Verify real content, long labels, multilingual text expansion, fallback and 200% zoom. Do not lock a font family solely because it appears in an inspiration board.
+- Verify real content, long labels, fallback, loading behavior and 200% zoom. Validate additional scripts and RTL only if the product-language scope expands. Do not lock a font family solely because it appears in an inspiration board.
 
 ### 4.4 Spacing, layout, shape and elevation
 

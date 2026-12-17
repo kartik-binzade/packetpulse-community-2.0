@@ -120,11 +120,13 @@ These are design implications and proposed architecture, not implementation clai
 - Notifications, deadlines, appeals and exception handling.
 - Acceptance criteria, analytics events, developer assessment and implementation validation.
 
-## 8. Related proposed RMPs
+## 8. Related RMPs and critical prioritisation
 
-The broader roadmap proposals are RMP-16 Practical Labs & Lab Management; RMP-17 Assessments, Skill Verification & Certificates; RMP-18 Community Q&A, Discussions & Groups; RMP-19 Mentoring, Sessions & Events; RMP-20 Services Catalogue, Pricing & Entitlements; RMP-21 Member Dashboard & Progress Centre; RMP-22 Search, Discovery & Recommendations; RMP-23 Messaging & Notification Centre; RMP-24 Community Operations Centre workflows; RMP-25 Public Website & Information Architecture; and RMP-26 Community Policies, Privacy Notices & Trust.
+The recommended critical requirements sequence is RMP-16 Practical Labs & Lab Management; RMP-17 Assessments, Skill Verification & Certificates; RMP-18 Community Q&A, Discussions & Groups; RMP-19 Mentoring, Sessions & Events; RMP-23 Messaging & Notification Centre; RMP-24 Community Operations Centre Workflows; and RMP-26 Community Policies, Privacy Notices & Trust.
 
-These are proposed workstreams registered for planning, not approved scope or completed specifications.
+RMP-20 Services Catalogue, Pricing & Entitlements; RMP-21 Member Dashboard & Progress Centre; RMP-22 Search, Discovery & Recommendations; and RMP-25 Public Website & Information Architecture remain on the roadmap but are deferred as standalone specifications for the reasons recorded in [Critical RMP Prioritisation](critical-rmp-prioritisation.md). Essential module-level search, progress views and existing public routes are not removed by this prioritisation.
+
+The Product Guide confirms one full-scale production release. This criticality recommendation determines requirements-work order only; it does not cancel or reduce confirmed release scope. All new RMP specifications are recommended drafts, not approved requirements or implementation evidence.
 
 ## 9. Change control
 

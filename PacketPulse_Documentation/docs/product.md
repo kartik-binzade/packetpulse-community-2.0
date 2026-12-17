@@ -362,3 +362,21 @@ Community Admin controls access to this workspace and may delegate selected Comm
 ## Learning and course management requirements
 
 The detailed, evolving learning and course-management requirements are maintained in [RMP-15 — Learning & Course Management](../governance/rmp-15-learning-course-management.md). RMP-15 is in progress; only explicitly confirmed decisions in that specification are approved. Proposed and selected-but-unconfirmed options remain open.
+
+
+## Critical next RMP sequence — recommended 17 December 2026
+
+**Priority recommendation, not a new owner-approved scope decision.** The confirmed release direction remains one full-scale production release. The criticality assessment selects the next requirements workstreams; it does not reduce or cancel other confirmed product scope.
+
+The recommended critical sequence is:
+- [RMP-16 — Practical Labs & Lab Management](../governance/rmp-16-practical-labs-lab-management.md)
+- [RMP-17 — Assessments, Skill Verification & Certificates](../governance/rmp-17-assessments-skill-verification-certificates.md)
+- [RMP-18 — Community Q&A, Discussions & Groups](../governance/rmp-18-community-qa-discussions-groups.md)
+- [RMP-19 — Mentoring, Sessions & Events](../governance/rmp-19-mentoring-sessions-events.md)
+- [RMP-23 — Messaging & Notification Centre](../governance/rmp-23-messaging-notification-centre.md)
+- [RMP-24 — Community Operations Centre Workflows](../governance/rmp-24-community-operations-centre-workflows.md)
+- [RMP-26 — Community Policies, Privacy Notices & Trust](../governance/rmp-26-community-policies-privacy-trust.md)
+
+RMP-20, RMP-21, RMP-22 and RMP-25 remain on the roadmap but are deferred as standalone specifications: RMP-20 depends on RMP-12 finance/developer decisions; RMP-21 should follow the core progress/evidence records in RMP-15/16/17 and preserve RMP-11; RMP-22 defers cross-platform recommendations while retaining module-level search/filtering; and RMP-25 should extend existing public/protected routes and boundaries in this guide and Users, Screens & Page Flows rather than duplicate them.
+
+The detailed prioritisation rationale and cross-RMP constraints are in [Critical RMP Prioritisation](../governance/critical-rmp-prioritisation.md). All seven new specifications are recommended drafts. Their proposed requirements remain OPEN until explicitly approved; developer feasibility and implementation validation remain separate.

@@ -352,11 +352,11 @@ Every authoring/import mutation must be server-authorized, scoped to the active 
 
 ## 10. External lab import and conversion
 
-**Status: RECOMMENDED — requires technical and rights review.** The objective is to reuse suitable topology and configuration work without running the original simulator or importing device images.
+**Product direction: CONFIRMED — conversion-only import; no source emulator execution.** The objective is to reuse supported topology and configuration information by translating it into PacketPulse's logical model. Exact source formats, parser coverage, supported versions, rights checks and production implementation remain subject to legal/security and developer review.
 
-### 10.1 Import principle
+### 10.1 Import principle — CONFIRMED
 
-Import is a **conversion into PacketPulse's logical data model**, not execution of an EVE-NG or Packet Tracer environment. A source file is parsed in a restricted import pipeline, mapped to logical nodes/links/device profiles, reviewed by an authorised author and saved as an unpublished draft.
+External lab import is a **conversion into PacketPulse's logical data model**, not execution of an EVE-NG, Packet Tracer or other source environment. PacketPulse may parse supported topology metadata and supported text configuration, map the understood parts to logical nodes/links/device profiles and normalized state, and create an unpublished draft after explicit Admin acceptance. PacketPulse must not install, host, boot or operate the source emulator, virtual appliances, vendor OS images or external lab infrastructure.
 
 Only Community Admin or a normal Admin whose active RMP-08 grant explicitly covers the relevant RMP-16 import action and target lab/asset scope may upload, import, map, correct, accept or discard an import. Other roles may not upload source packages into the authoring/import pipeline. Imported content remains a private draft until an authorised Admin completes the review and publication steps.
 
@@ -364,11 +364,12 @@ An imported lab must never automatically publish. Import success must not imply 
 
 ### 10.2 EVE-NG — candidate first importer
 
-EVE-NG's official documentation describes an XML lab format, ZIP-based lab/folder export and import, and text-file startup-configuration import/export. The Professional Cookbook also documents configuration sets and per-node startup configurations. See the [EVE-NG feature list](https://www.eve-ng.net/index.php/features/) and [EVE-NG Professional Cookbook, version 7.4 (June 2026)](https://www.eve-ng.net/wp-content/uploads/2026/06/EVE-PE-BOOK-7.4-2026.pdf).
+EVE-NG's official feature list identifies an XML lab-file format and import/export capabilities. The current official Professional Cookbook is version 7.10 (October 2026); it documents EVE lab export/import as ZIP and separately documents configuration-set ZIPs and single-node startup configurations as `.txt` files. EVE-NG's release-notes page lists Professional platform release 7.4.0-2 dated 1 November 2026; cookbook version 7.10 and platform release 7.4.0-2 are separate version identifiers. See the [EVE-NG feature list](https://www.eve-ng.net/index.php/features/), [Professional Cookbook 7.10 (October 2026)](https://lv.eve-ng.net/files/CookBook.pdf), and [EVE-NG Professional release notes](https://www.eve-ng.net/index.php/documentation/release-notes/).
 
 Recommended import scope, subject to parser validation:
 
-- **P1 input:** accept an EVE-NG exported `.zip` package. Inspect supported `.unl` lab-definition files and plain-text startup configuration files inside that package. EVE-NG's documented lab-import workflow uses ZIP packages; its feature documentation identifies an XML lab-file format, and its cookbook documents text configuration files. Do not offer standalone `.unl` upload in P1 until separately validated against representative files.
+- **P1 topology input:** accept one EVE-NG exported lab `.zip` package. Inspect only supported XML lab-definition files (commonly `.unl`) and verified topology metadata inside that archive. EVE-NG documents that the exported lab is saved as ZIP and that the ZIP is the importable lab package. Do not accept a standalone `.unl` file in P1 until separately validated against representative exports.
+- **Optional P1 configuration input:** an authorised Admin may attach supported plain-text startup configuration `.txt` files separately to the same conversion job and map each file to a node. Do not assume these files are embedded in the lab ZIP. Do not accept a separate EVE configuration-set ZIP in P1; it remains a future input candidate until independently tested.
 - Parse supported topology metadata into candidate logical nodes, links, interface endpoints, labels and canvas positions where available.
 - Read supported text startup configurations only as input to a controlled vendor-configuration parser.
 - Map each recognised node to a PacketPulse device family and supported CLI profile.
@@ -417,8 +418,8 @@ Keep the uploaded package in a restricted, encrypted quarantine only for the con
 #### 10.6.1 Supported input boundary for P1
 
 - Accept one EVE-NG exported **ZIP package** per import job. The author uploads the exported ZIP as-is; they are not asked to unzip it first.
-- Inspect the package for supported EVE lab-definition files (EVE uses an XML lab-file format and commonly exposes lab files with the `.unl` extension) and supported plain-text startup configurations (`.txt`).
-- The official EVE-NG cookbook documents importing/exporting labs as ZIP packages and importing individual startup configurations as text files. The exact package directory layout and XML field structure must still be verified against real representative exports before implementation is declared compatible.
+- Inspect the lab ZIP for supported EVE XML lab-definition files (commonly `.unl`) and metadata entries verified by the supported sample set. Treat separately attached startup-config `.txt` files as optional companion inputs to the import job; do not assume they exist inside the lab ZIP.
+- The official EVE-NG Professional Cookbook 7.10 documents lab export and import as ZIP and separately documents startup-configuration import from `.txt`. Its configuration-set ZIP is a distinct workflow and is excluded from P1. The exact lab ZIP layout, XML field structure, file relationships and supported topology metadata must still be verified against representative real exports before compatibility is declared.
 - Do not accept a standalone `.unl` file in P1. Consider it only after separate sample-based compatibility tests.
 - Do not connect to an EVE-NG instance, invoke an EVE-NG API, launch a console, or request credentials to an EVE server. This is offline file conversion only.
 - Do not support nested archives, config-set ZIPs inside the main ZIP, arbitrary scripts, vendor appliance images, virtual disks, firmware, ISO files, Docker images, executables, certificates/private-key bundles or other binary runtime assets in P1. Unsupported entries must be reported; suspicious or prohibited payloads must cause the package to be rejected.
@@ -481,8 +482,8 @@ The imported node/template identity is metadata for mapping; it does not cause a
 
 #### 10.6.5 Startup-configuration conversion
 
-- Accept only plain-text startup-configuration files in the explicitly supported package locations/layouts.
-- Show candidate configuration-to-node matches using verified package metadata or exact filename/node-name matches. Similar names or partial matches may be suggested but must never be silently assigned. The Admin confirms every mapping.
+- Accept only Admin-selected plain-text startup-configuration `.txt` files attached as optional companion inputs to the authorised import job. P1 does not parse a separate configuration-set ZIP. Validate file encoding, size and line count before parsing.
+- Show candidate configuration-to-node matches using verified EVE metadata or exact filename/node-name matches. Similar names or partial matches may be suggested but must never be silently assigned. The Admin confirms every mapping.
 - Parse each configuration using the same allowlisted, vendor-style command/configuration parser and normalized state operations defined in RMP-16/D12. Do not create a separate command interpreter for imports.
 - Parse only supported configuration commands and supported features for the selected PacketPulse device profile. Convert recognised commands into candidate normalized logical state.
 - Report unsupported, ambiguous, malformed, contradictory or order-dependent lines for Admin review. Do not silently discard such lines or claim a complete import.
@@ -667,7 +668,7 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
 | D15 — External lab import/conversion | RECOMMENDED; legal/developer review OPEN | EVE-NG logical conversion candidate; Packet Tracer native import gated by written Cisco approval; prefer neutral interchange schema |
 | D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
-| D17 — EVE-NG conversion importer design | RECOMMENDED; PENDING DEVELOPER REVIEW | P1 ZIP-only offline converter; parse verified XML lab definitions and supported text configs into PacketPulse logical graph/state; bounded secure parsing, explicit Admin mapping/acceptance, no VM images or emulation |
+| D17 — EVE-NG conversion-only importer direction | CONFIRMED product direction; PENDING DEVELOPER REVIEW | Convert supported offline source data into PacketPulse logical graph/state only; never execute source emulators or devices. P1 lab ZIP plus optional separately attached `.txt` configurations is the recommended input design; exact versions, schemas, parser and limits require validation |
 
 ## 16. Open decisions and developer assessment
 
@@ -687,8 +688,9 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 - Protocol-rule feasibility, dependency recalculation and test strategy.
 - Vendor-profile compatibility and command/feature coverage.
 - Topology builder, authoring workflow and versioning model.
-- EVE-NG .unl/ZIP/config conversion feasibility, parser coverage and secure archive handling.
-- EVE-NG ZIP package structure and XML lab-definition parser adapters for each proposed supported release; confirm exact `.unl` fields through representative exports rather than assumptions.
+- EVE-NG lab ZIP/XML conversion feasibility, representative package layouts, tested platform/cookbook versions, optional separately attached `.txt` configuration mapping, parser coverage and secure archive handling.
+- Confirm EVE-NG lab ZIP structure and XML lab-definition parser adapters against representative exports from the platform/cookbook versions proposed for support; verify exact `.unl` fields rather than assumptions.
+- Validate optional separate `.txt` startup-configuration inputs and node-mapping workflow. Treat EVE configuration-set ZIP as a separate future candidate, not as P1 support.
 - EVE node-template, interface, link and network-object mapping registry; confirm manual mapping/confirmation UX and unresolved-item handling.
 - Reuse of the RMP-16 allowlisted CLI/configuration parser for startup-config conversion, including credential detection/redaction and secret-safe diagnostics.
 - ZIP/XML threat model, quarantine lifecycle, idempotency, audit fields, import queue and measured CPU/RAM/temp-storage/processing-time limits.
@@ -714,5 +716,5 @@ Relevant project sources:
 External format/licensing references reviewed 17 December 2026:
 
 - [EVE-NG official website](https://www.eve-ng.net/) — feature list identifies XML lab-file format and lab/configuration import/export; version and support claims must be checked at implementation time.
-- [EVE-NG Professional Cookbook, version 7.4 (June 2026)](https://www.eve-ng.net/wp-content/uploads/2026/06/EVE-PE-BOOK-7.4-2026.pdf) — sections 7.2.1.8/7.2.2.6 document ZIP lab import, sections 7.2.2.5/7.2.2.6 describe lab ZIP export/import, and section 10.3.14 documents importing an individual startup configuration as a text file. These references establish the source workflow, not PacketPulse parser compatibility.
+- [EVE-NG Professional Cookbook 7.10 (October 2026)](https://lv.eve-ng.net/files/CookBook.pdf) — sections 7.2.2.5–7.2.2.6 document lab ZIP export/import; sections 10.3.11–10.3.14 document configuration-set ZIP and individual `.txt` startup-configuration import/export. These references establish the source workflow, not PacketPulse parser compatibility.
 - [Cisco Packet Tracer Software — Offer Description](https://www.cisco.com/c/dam/en_us/about/doing_business/legal/seula/cisco-packet-tracer-software.pdf) — clause 4.1 contains the limited-use terms relevant to .pkt, .pkz and .pka files.

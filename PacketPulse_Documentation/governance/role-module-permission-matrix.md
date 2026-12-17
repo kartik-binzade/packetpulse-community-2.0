@@ -120,6 +120,16 @@ External JD shares must resolve to the canonical PacketPulse JD URL. Published J
 - Mentor and Instructor are one combined role. Mentor / Instructor is not an initial registration option: public registration creates a Member account. More than two years of relevant professional experience is the normal guideline for a Member-initiated request. Community Admin may proactively designate any Member whose profile has successfully completed review and approval and whom the CA personally knows; this CA-initiated route is not restricted by the two-year guideline. The CA makes the final appointment decision and grants explicit learner/session scope. For Volunteer, only an Approved Member with at least 24 hours elapsed since Member profile approval (not account creation) may request or be nominated; Community Admin checks constructive participation, good conduct, reliability and willingness to help, then grants the initial volunteer scope. The owner-approved flexible Volunteer request / nomination intake is defined in User Flows and RMP-03. Existing onboarding and scoped moderation safeguards remain mandatory.
 
 ### 5.3 Learning, practice, assessment and skill evidence
+
+#### RMP-16 practical-lab runtime versus authoring permissions
+
+- **Member — Approved:** may launch published labs when access checks pass, use supported simulated CLI/GUI interactions, alter only their own attempt/session state, save their own checkpoints and submit their own task results. These actions never alter shared lab definitions or assets.
+- **Member — Pending:** no protected lab access and no authoring/import access.
+- **HR, Mentor / Instructor and Volunteer:** no lab authoring/import or shared lab-content mutation rights by virtue of those roles. A separately approved Member role may allow the same personal runtime access available to an Approved Member, but never shared authoring.
+- **Admin:** may import or manage labs only when Community Admin has granted the exact RMP-16 module, actions and lab/asset record scope. The grant must identify relevant actions such as import, create, edit, configure, test, review, approve, publish, unpublish or archive. No blanket lab-management permission is implied by normal Admin appointment.
+- **Community Admin:** retains global authority over all RMP-16 lab content and import operations.
+- Deny every unauthorised authoring/import action server-side, including direct API and object-ID requests. Audit every successful mutation. Only Community Admin may create, change or revoke the Admin grant itself.
+
 - Approved Members may consume learning content, complete practice, attempt assessments and view their own outcomes.
 - Pending Members may read only public blogs, public technical notes and public resources. Courses, learning paths and interactive learning content are not included in the confirmed pending-access allowance unless explicitly approved as public.
 - A Member may skip concept-learning content where the learning path permits, but cannot bypass required assessment criteria for a verified skill or badge.
@@ -317,7 +327,8 @@ Volunteer onboarding must preserve the distinction between being accepted as a v
 7. Test that Community Admin operations execute without an approval dependency; only Community Admin can create/change/revoke Admin grants; no more than 10 normal Admin appointments can be active; enforce the cap server-side and safely against simultaneous approvals; test each of the five permission groups, exact module/action/record boundaries, denied out-of-scope actions, revocation, no self-escalation, no permission grants by Admins, no sub-delegation, audit history and content versioning.
 8. Test RMP-03: Approved Member-only Volunteer appointment; onboarding gate; assigned-space/action enforcement; Volunteer peer conflicts blocked until CA approval; hide/restore and lock/unlock scope; denial of permanent deletion and Member-account sanctions; 15/90-day review scheduling and reminders; resignation/revocation access removal; maximum-five CA limit; initial single-CA provisioning; additional CA eligibility/approval; two-of-three founder recovery and its audit trail.
 9. Test Community Admin unrestricted platform-data export, HR candidate-export approval and eligibility gates, normal Admin delegated export scope, Member denial of all general exports with assessment-certificate-only download, audit history and secret-field exclusion.
-10. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
+10. Test RMP-16 role boundary: deny shared lab import and authoring mutations for Member, HR, Mentor / Instructor and Volunteer; allow normal Admin only the exact active RMP-08 actions/lab scope; confirm Member GUI/CLI changes remain confined to own attempt/session; verify audit records for every shared mutation.
+11. Record evidence and acceptance results. Do not mark the matrix implemented or security-validated until the application repository and runtime are inspected.
 
 ## 8. Source references
 

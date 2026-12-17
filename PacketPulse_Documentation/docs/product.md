@@ -358,3 +358,7 @@ Community Admin controls access to this workspace and may delegate selected Comm
 - Do not claim implementation, verification, publication, fulfilment or export success without system evidence.
 
 **Detailed permission specification:** See [Role × Module × Permission Matrix](../governance/role-module-permission-matrix.md). Open decisions in that matrix remain unresolved until explicitly confirmed.
+
+## Learning and course management requirements
+
+The detailed, evolving learning and course-management requirements are maintained in [RMP-15 — Learning & Course Management](../governance/rmp-15-learning-course-management.md). RMP-15 is in progress; only explicitly confirmed decisions in that specification are approved. Proposed and selected-but-unconfirmed options remain open.

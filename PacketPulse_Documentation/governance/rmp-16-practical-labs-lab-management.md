@@ -524,11 +524,11 @@ Owner-confirmed requirements and approved directions are distinguished from reco
 
 Relevant project sources:
 
-- [RMP-06 — Admin Delegation](https://github.com/kartik-binzade/packetpulse-community-2.0)
-- [RMP-08 — Content Governance](https://github.com/kartik-binzade/packetpulse-community-2.0)
-- [RMP-11 — Activity Analytics](https://github.com/kartik-binzade/packetpulse-community-2.0)
-- [RMP-15 — Learning/Courses](https://github.com/kartik-binzade/packetpulse-community-2.0)
-- [RMP-17 — Assessments](https://github.com/kartik-binzade/packetpulse-community-2.0)
+- [Role × Module × Permission Matrix — RMP-06/RMP-08 delegation and content authority](../governance/role-module-permission-matrix.md)
+- [Product Guide — RMP-06/RMP-08/RMP-11 product rules](../docs/product.md)
+- [Users, Screens & Page Flows — access and member workflows](../docs/user-flows.md)
+- [RMP-15 — Learning & Course Management](rmp-15-learning-course-management.md)
+- [RMP-17 — Assessments, Skill Verification & Certificates](rmp-17-assessments-skill-verification-certificates.md)
 
 External format/licensing references reviewed 17 December 2026:
 

@@ -368,7 +368,7 @@ EVE-NG's official documentation describes an XML lab format, ZIP-based lab/folde
 
 Recommended import scope, subject to parser validation:
 
-- Accept a supported .unl lab file or an EVE-NG exported ZIP package.
+- **P1 input:** accept an EVE-NG exported `.zip` package. Inspect supported `.unl` lab-definition files and plain-text startup configuration files inside that package. EVE-NG's documented lab-import workflow uses ZIP packages; its feature documentation identifies an XML lab-file format, and its cookbook documents text configuration files. Do not offer standalone `.unl` upload in P1 until separately validated against representative files.
 - Parse supported topology metadata into candidate logical nodes, links, interface endpoints, labels and canvas positions where available.
 - Read supported text startup configurations only as input to a controlled vendor-configuration parser.
 - Map each recognised node to a PacketPulse device family and supported CLI profile.
@@ -408,7 +408,146 @@ Before an import is accepted, show:
 - Unsupported features/commands and fidelity limitations.
 - Required author corrections and rights/provenance declaration.
 
-Keep the original source private and access-controlled where retention is permitted. Record its provenance, uploader, timestamp, source hash and conversion result. Imported material must follow RMP-08 content governance and RMP-10 retention/deletion controls.
+Keep the uploaded package in a restricted, encrypted quarantine only for the conversion job and configured expiry period; it is not part of the published lab. By default, delete the raw package and raw configuration text after conversion or expiry. Retain the source hash, uploader, timestamp, source/package metadata, parser version, mapping decisions and conversion report. Never retain or log unredacted credential values as part of the import report. Any longer source-file retention requires an explicit, reviewed retention policy under RMP-10. Imported material must follow RMP-08 content governance and RMP-10 retention/deletion controls.
+
+### 10.6 EVE-NG importer — detailed technical requirements
+
+**Status: RECOMMENDED; PENDING DEVELOPER REVIEW.** This section defines a conversion workflow, not a connection to an EVE-NG server or a promise of compatibility with every EVE-NG release.
+
+#### 10.6.1 Supported input boundary for P1
+
+- Accept one EVE-NG exported **ZIP package** per import job. The author uploads the exported ZIP as-is; they are not asked to unzip it first.
+- Inspect the package for supported EVE lab-definition files (EVE uses an XML lab-file format and commonly exposes lab files with the `.unl` extension) and supported plain-text startup configurations (`.txt`).
+- The official EVE-NG cookbook documents importing/exporting labs as ZIP packages and importing individual startup configurations as text files. The exact package directory layout and XML field structure must still be verified against real representative exports before implementation is declared compatible.
+- Do not accept a standalone `.unl` file in P1. Consider it only after separate sample-based compatibility tests.
+- Do not connect to an EVE-NG instance, invoke an EVE-NG API, launch a console, or request credentials to an EVE server. This is offline file conversion only.
+- Do not support nested archives, config-set ZIPs inside the main ZIP, arbitrary scripts, vendor appliance images, virtual disks, firmware, ISO files, Docker images, executables, certificates/private-key bundles or other binary runtime assets in P1. Unsupported entries must be reported; suspicious or prohibited payloads must cause the package to be rejected.
+- Do not import EVE custom topology pictures or vendor logo files automatically in P1. Use PacketPulse's approved visual-asset library; unresolved visual references fall back to a neutral PacketPulse device icon after Admin review.
+
+The P1 importer must not claim full EVE-NG format compatibility. Maintain explicit tested parser versions/package variants. Unknown, malformed or untested schema variants fail safely with a clear report; do not guess at fields or silently generate a potentially incorrect topology.
+
+#### 10.6.2 Admin-only permission checks and import job lifecycle
+
+Only Community Admin or a normal Admin with an active RMP-08 grant that explicitly includes the relevant RMP-16 import and target lab/asset scope may upload or process an EVE-NG package.
+
+Recommended action names for the RMP-08 grant catalogue (names are proposed implementation identifiers, not additional roles):
+
+- `rmp16.import.eve_zip` — upload and start an EVE-NG ZIP import.
+- `rmp16.import.review` — inspect the import report, resolve node/config mappings and accept or reject conversion.
+- `rmp16.lab.create` — create a new lab draft from the conversion.
+- `rmp16.lab.update` — create/update a draft version of an existing lab within the granted record scope.
+- `rmp16.lab.test` — run the authoring sandbox and validation tests.
+- `rmp16.lab.publish` — publish a reviewed lab version.
+- `rmp16.lab.archive` — archive or withdraw a lab within the applicable scope.
+
+Community Admin has global authority. A normal Admin needs each relevant action and the relevant lab/asset scope explicitly granted. A grant for generic content editing, a different content type or another lab does not imply EVE import permission. Only Community Admin can create, change or revoke these grants. An Admin with an existing grant acts independently within it; do not add an unapproved per-import CA approval gate.
+
+Server-side authorization must run before upload, before parsing, when accepting mappings, when creating/updating a draft, when testing and when publishing. Revoked or expired grants stop subsequent actions. A client-side hidden button is not an access control.
+
+Recommended job states:
+
+1. `RECEIVED` — authorised upload received and hashed.
+2. `INSPECTING` — archive and file safety checks are running.
+3. `MAPPING_REQUIRED` — source elements require Admin mapping or confirmation.
+4. `READY_FOR_REVIEW` — conversion preview and warnings are available.
+5. `DRAFT_CREATED` — Admin explicitly accepted conversion and a new PacketPulse draft/version was created.
+6. `REJECTED` or `FAILED` — input was rejected or processing failed; no partial lab draft is published.
+
+Import never auto-publishes. It must not overwrite a published lab or silently merge into an existing draft. An Admin may choose to create a new lab draft or create a new draft version of a specific existing lab, but the target and scope must be explicitly confirmed before writing.
+
+#### 10.6.3 Secure ZIP and XML processing
+
+- Stream the uploaded ZIP to a restricted quarantine area while calculating a cryptographic source hash. Do not extract it to a public or web-served folder.
+- Validate the archive directory and every entry before processing. Reject absolute paths, path traversal, duplicate/conflicting paths, symbolic links, encrypted entries, nested archives, malformed ZIP structures and prohibited executable/runtime payloads.
+- Enforce developer-defined maximum compressed size, total expanded size, compression ratio, number of entries, per-entry size, XML depth/element count, text/config size, node/link count and processing time. Exact numeric limits remain OPEN pending developer benchmarking.
+- Parse XML with external entities and DTD processing disabled. No external network resolution, XInclude, stylesheets, script execution or filesystem references are permitted. Apply bounded parser depth, size and time limits.
+- Treat every filename, XML attribute, label, node name, link name, comment and configuration line as untrusted data. Escape it for display and reject malformed encoding or control characters that are outside the supported format.
+- Do not execute, boot, mount, inspect with vendor tools or otherwise run any file from the package.
+- If a package contains a prohibited VM image, executable, firmware or other runtime payload, reject the package rather than retaining the payload and continuing as if the input were clean. The report may identify the rejected file name/type, but must not expose file contents.
+
+#### 10.6.4 Topology conversion and mapping
+
+The conversion pipeline should use staged, versioned adapters:
+
+1. **Package inventory:** identify supported lab-definition files, text configuration files and unsupported/unknown entries.
+2. **Lab-definition parse:** parse only schema fields verified by the supported EVE sample set. Extract candidate lab name/description, logical node records, network objects, links, interface endpoints, labels and canvas positions only where the source schema actually provides them.
+3. **Node mapping:** map source node template/type identifiers to PacketPulse device families and supported CLI profiles through a versioned mapping registry. Exact matches may be suggested automatically, but the Admin must confirm the resulting mapping. Unrecognised templates remain unresolved; never map them to a guessed vendor/device.
+4. **Interface/link mapping:** resolve source interface identifiers to PacketPulse interface definitions and logical link endpoints. If source port numbering or interface types cannot be mapped confidently to the selected profile, require correction. Do not create a link with a guessed endpoint.
+5. **Network-object mapping:** convert a source network/cloud/bridge object only when an explicit PacketPulse logical network-object mapping exists. It becomes an internal logical segment, never an external network connection, NAT gateway to the public Internet or bridge to real hardware. Unknown network-object types remain unresolved.
+6. **Layout mapping:** preserve node coordinates, labels and supported text annotations when they are understood and validated. Unsupported shapes, custom pictures, overlays and visual assets are listed in the report and are not silently recreated.
+7. **Candidate topology preview:** render the proposed PacketPulse logical graph and show all unresolved, dropped or changed elements before acceptance.
+
+The imported node/template identity is metadata for mapping; it does not cause an EVE appliance, OS image, boot image, CPU/RAM setting or virtual hardware configuration to be imported.
+
+#### 10.6.5 Startup-configuration conversion
+
+- Accept only plain-text startup-configuration files in the explicitly supported package locations/layouts.
+- Show candidate configuration-to-node matches using verified package metadata or exact filename/node-name matches. Similar names or partial matches may be suggested but must never be silently assigned. The Admin confirms every mapping.
+- Parse each configuration using the same allowlisted, vendor-style command/configuration parser and normalized state operations defined in RMP-16/D12. Do not create a separate command interpreter for imports.
+- Parse only supported configuration commands and supported features for the selected PacketPulse device profile. Convert recognised commands into candidate normalized logical state.
+- Report unsupported, ambiguous, malformed, contradictory or order-dependent lines for Admin review. Do not silently discard such lines or claim a complete import.
+- Configuration lines must never be executed in a shell, PowerShell process, vendor runtime, EVE device or external network.
+- Detect and redact credential-bearing or sensitive configuration, including passwords/hashes, enable secrets, local-user secrets, SNMP communities, shared/pre-shared keys, private keys, certificates, API tokens and AAA/RADIUS/TACACS secrets. These values must not enter logical state, Member-visible output, ordinary logs or conversion reports. The report may state that a secret-bearing line was excluded, without showing the value.
+- If redaction or parsing cannot safely distinguish a secret from usable configuration, exclude the line and require Admin review rather than risking disclosure.
+- Imported configs may establish initial logical state only. They do not establish that the source vendor OS version or complete runtime behaviour is supported by PacketPulse.
+
+#### 10.6.6 Conversion report and explicit acceptance
+
+Before creating the PacketPulse draft, show an Admin-only report containing:
+
+- Source package hash, detected package type/version markers and parser-adapter version.
+- Supported lab-definition files and text configuration files found.
+- Recognised, unresolved and rejected nodes, network objects, interfaces and links.
+- Candidate PacketPulse device/profile mappings and every Admin-confirmed correction.
+- Count of configuration commands converted, excluded as secrets, unsupported, ambiguous or requiring manual review.
+- Unsupported source features, assets, custom shapes and fidelity limitations.
+- Security checks and rejected package entries.
+- Rights/provenance declaration and the identity of the authorised uploader/reviewer.
+- The intended target: create a new draft or create a new draft version of a named existing lab.
+
+The Admin must explicitly accept the conversion before PacketPulse creates the draft. The created draft must display an import-origin marker and retain the conversion report, mappings, source hash, parser version and audit reference. It must remain unpublished until the separately authorised test/review/publication steps are completed.
+
+#### 10.6.7 Low-resource execution model
+
+The importer performs bounded file parsing and graph/configuration conversion only:
+
+- No EVE-NG server or EVE management VM is installed or started by PacketPulse.
+- No device VM, container, emulator, hypervisor, guest OS or appliance image is launched.
+- No device-specific CPU/RAM allocation exists.
+- Do not run virtual boot, device startup, packet capture, terminal console, traffic generation or external connectivity.
+- Process the ZIP and configuration text with streaming/bounded parsers and a bounded import-job queue. Avoid expanding an entire package into persistent storage.
+- Enforce limits on upload size, expanded archive size, file count, parser depth, number of nodes/links, configuration lines, mapped commands, validation work and job duration.
+- Exact limits, concurrency and acceptable processing time are OPEN pending developer benchmarks. The developer must measure import CPU, memory, temporary storage and processing time using representative small, medium and near-limit packages.
+
+#### 10.6.8 Import audit, retention and idempotency
+
+Record the acting Admin, active grant/scope, import time, source hash, source type/version marker, parser version, conversion report, mapping decisions, target draft/version and job outcome. Do not store raw credentials or secret-bearing configuration values in audit logs.
+
+A repeated upload of the same source hash must be detected and shown to the Admin. Do not silently create duplicate published labs. The Admin may explicitly start a new conversion when duplication is intentional; each attempt has its own audit record.
+
+The raw source package remains in restricted quarantine only for the conversion job and configured expiry period. Delete the raw package and raw configuration text after completion or expiry by default; retain only the source hash, safe metadata, mapping record and redacted conversion report under the approved retention policy. Exact quarantine TTL and any exceptional source-retention policy remain OPEN under RMP-10.
+
+#### 10.6.9 Developer test requirements
+
+Before declaring EVE-NG import supported, test representative exported ZIPs from the EVE-NG versions proposed for support, including:
+
+- A minimal lab with two nodes and one link.
+- Multiple nodes, multiple interfaces and several links.
+- Several network-object types, including an unsupported object.
+- Nodes with and without startup configurations.
+- Multiple vendor-style configuration samples and unsupported command lines.
+- Duplicate/ambiguous node names or configuration filenames.
+- Unknown node templates, missing interface mappings and missing links.
+- Unsupported node properties, custom topology pictures and visual overlays.
+- Malformed ZIP/XML, invalid encoding and truncated files.
+- ZIP path traversal, duplicate paths, symlink, encrypted archive, high expansion ratio and oversized entries.
+- XML DTD/external-entity attempts, deep nesting and oversized text.
+- Credential-bearing configuration and private-key material.
+- Duplicate source hash and interrupted/failed conversion.
+- Grant revocation during import and attempts by non-authorised roles to upload, inspect, accept or publish.
+
+A failed, unsupported or interrupted conversion must not leave a partial published lab. Re-running the same valid input against the same parser version and mapping registry should produce the same candidate topology and normalized initial state.
+
 
 ## 11. Member lab experience, results and evidence
 
@@ -500,6 +639,13 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 20. Only Community Admin or a normal Admin with the exact active RMP-08 grant can import or mutate shared lab definitions, topology, profiles, CLI catalogues, validation, assets or publication state; direct API attempts by all other roles are denied.
 21. Member CLI/GUI actions can change only that Member's own attempt/session state and cannot modify shared content or another Member's records.
 22. Every accepted authoring/import mutation records actor, action, target/version, scope, timestamp and outcome.
+23. P1 EVE-NG import accepts only a supported EVE exported ZIP package; raw .unl and nested archives are not accepted in P1.
+24. The importer processes only verified XML lab-definition data and supported plain-text startup configurations; unknown schemas, nodes, interfaces and links are reported for correction or rejected without guessing.
+25. No VM/appliance image, firmware, executable, container, guest OS, external connection or real network activity is imported or run.
+26. Credential-bearing configuration is excluded and redacted before persistence, display or logging; raw credentials never enter normalized lab state or Member-facing output.
+27. ZIP/XML safety limits, parser resource bounds, source quarantine expiry, duplicate detection and non-authorised role denial are tested.
+28. An import creates only a private draft after explicit Admin acceptance; it cannot overwrite a published lab or auto-publish.
+29. Representative source packages, supported EVE version markers, positive/negative cases and low-resource measurements pass developer acceptance tests before the importer is described as supported.
 
 ## 15. Decision and status register
 
@@ -521,6 +667,7 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
 | D15 — External lab import/conversion | RECOMMENDED; legal/developer review OPEN | EVE-NG logical conversion candidate; Packet Tracer native import gated by written Cisco approval; prefer neutral interchange schema |
 | D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
+| D17 — EVE-NG conversion importer design | RECOMMENDED; PENDING DEVELOPER REVIEW | P1 ZIP-only offline converter; parse verified XML lab definitions and supported text configs into PacketPulse logical graph/state; bounded secure parsing, explicit Admin mapping/acceptance, no VM images or emulation |
 
 ## 16. Open decisions and developer assessment
 
@@ -541,6 +688,11 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 - Vendor-profile compatibility and command/feature coverage.
 - Topology builder, authoring workflow and versioning model.
 - EVE-NG .unl/ZIP/config conversion feasibility, parser coverage and secure archive handling.
+- EVE-NG ZIP package structure and XML lab-definition parser adapters for each proposed supported release; confirm exact `.unl` fields through representative exports rather than assumptions.
+- EVE node-template, interface, link and network-object mapping registry; confirm manual mapping/confirmation UX and unresolved-item handling.
+- Reuse of the RMP-16 allowlisted CLI/configuration parser for startup-config conversion, including credential detection/redaction and secret-safe diagnostics.
+- ZIP/XML threat model, quarantine lifecycle, idempotency, audit fields, import queue and measured CPU/RAM/temp-storage/processing-time limits.
+- Representative EVE-NG package test corpus and acceptance evidence for every claimed supported version.
 - PacketPulse-neutral import/export schema design.
 - Numerical quotas, concurrency, latency, storage and performance targets.
 - Threat model, file-upload security, authorization and privacy tests.
@@ -561,6 +713,6 @@ Relevant project sources:
 
 External format/licensing references reviewed 17 December 2026:
 
-- [EVE-NG official feature list](https://www.eve-ng.net/index.php/features/) — describes the XML lab format, topology designer and import/export capabilities.
-- [EVE-NG Professional Cookbook, version 7.4 (June 2026)](https://www.eve-ng.net/wp-content/uploads/2026/06/EVE-PE-BOOK-7.4-2026.pdf) — documents ZIP lab import/export and text startup-configuration import/export.
+- [EVE-NG official website](https://www.eve-ng.net/) — feature list identifies XML lab-file format and lab/configuration import/export; version and support claims must be checked at implementation time.
+- [EVE-NG Professional Cookbook, version 7.4 (June 2026)](https://www.eve-ng.net/wp-content/uploads/2026/06/EVE-PE-BOOK-7.4-2026.pdf) — sections 7.2.1.8/7.2.2.6 document ZIP lab import, sections 7.2.2.5/7.2.2.6 describe lab ZIP export/import, and section 10.3.14 documents importing an individual startup configuration as a text file. These references establish the source workflow, not PacketPulse parser compatibility.
 - [Cisco Packet Tracer Software — Offer Description](https://www.cisco.com/c/dam/en_us/about/doing_business/legal/seula/cisco-packet-tracer-software.pdf) — clause 4.1 contains the limited-use terms relevant to .pkt, .pkz and .pka files.

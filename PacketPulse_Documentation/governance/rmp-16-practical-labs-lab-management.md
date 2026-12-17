@@ -21,7 +21,7 @@ The approved product direction is a **logical network practice environment**, no
 - **Access:** Protected labs are available only to Approved Members who satisfy the relevant lab, account, prerequisite and entitlement checks. Pending Members may read only explicitly public content; registration alone does not grant protected lab access.
 - **RMP-15:** RMP-15 owns courses, learning paths, enrolment, prerequisites and course progression. RMP-16 owns practical labs, lab attempts and lab evidence. A course-to-lab relationship must be explicit.
 - **RMP-11:** Owner-approved practical-lab activity events are a saved lab checkpoint, a validated task result and a completed practical exercise. Count only persisted events linked to the Member and lab/task, with a server-recorded timestamp and supporting evidence where required. Lab launches, reconnects, ordinary autosaves and reopening an existing task do not qualify.
-- **RMP-06 / RMP-08:** Community Admin owns global content governance. A normal Admin may create, edit, test, approve or publish managed lab content only where the relevant module, action and record/data scope are explicitly granted. Once delegated, the Admin acts within that grant without per-action Community Admin approval. Only Community Admin may create, change or revoke Admin grants. Mentor / Instructor status alone provides no lab-authoring or publishing authority.
+- **RMP-06 / RMP-08 — lab-management boundary:** Only Community Admin or a normal Admin with an active, explicit RMP-08 grant for the relevant RMP-16 module, action and lab/asset record scope may import, create, add, edit, configure, test, review, approve, publish, unpublish, archive or remove shared lab content. Each normal-Admin action and scope must be explicitly granted; Admin status alone is not sufficient. Once delegated, an Admin acts within the grant without per-action Community Admin approval. Only Community Admin may create, change or revoke Admin grants. HR, Mentor / Instructor, Volunteer and Member roles have no lab-authoring/import rights by default.
 - **RMP-17:** Assessment authoring, grading, assessment outcomes and verified-skill decisions remain separate. Lab completion must not automatically award a verified skill or badge.
 - **RMP-10:** Apply the approved export, deletion, retention and backup rules to lab records, evidence and imported source material.
 
@@ -329,6 +329,27 @@ Community Admin may act globally. An Admin may perform only actions included in 
 
 Published lab versions and their validation definitions are immutable. Changes create a new draft/version. Historical Member attempts remain tied to the version originally attempted. Unpublishing/archiving prevents new starts as defined by policy but must not erase historical evidence.
 
+### 9.5 RMP-16 authoring, import and shared-content permission boundary
+
+**CONFIRMED — Admin-only shared lab management.** All actions that create or change a shared lab definition or any reusable lab asset are restricted to Community Admin and normal Admins with the relevant active RMP-08 grant.
+
+The restricted actions include, individually as applicable:
+
+- Importing EVE-NG or other supported source files, uploading source assets, and accepting or mapping an import.
+- Creating labs, topologies, nodes, links, device profiles, interface definitions and shared initial configurations.
+- Adding, replacing or editing vendor icons, visual assets, CLI profiles, command catalogues and supported-feature definitions.
+- Creating or changing instructions, tasks, hints, validation cases, completion rules and scoring/result presentation rules.
+- Testing or changing shared drafts, reviewing, approving, publishing, unpublishing, archiving, withdrawing or deleting a lab/version/asset.
+- Exporting or downloading private source files and authoring materials where the active grant explicitly includes that action.
+
+Community Admin has global authority. A normal Admin must have each relevant RMP-16 module/action and lab, content-type or asset scope explicitly included in the active grant. A broad Admin role, a different content grant, HR access, Mentor / Instructor status or Volunteer duties do not imply RMP-16 authoring/import rights. Only Community Admin may create, change or revoke the grants.
+
+**Member runtime interaction is separate from lab authoring.** An Approved Member may issue supported simulated CLI commands, use permitted GUI controls, change logical state within their own lab attempt, save their own checkpoints and submit their own task results. Those actions must affect only that Member's attempt/session state. They must never modify the published lab definition, shared topology, initial device state, device profiles, command catalogue, tasks, validation rules, shared assets or another Member's attempt.
+
+Members and other non-authoring roles may report an issue or submit a suggestion through an approved feedback route. A report or suggestion is not a write to lab content and must enter an Admin-controlled review workflow. No Member, HR user, Mentor / Instructor or Volunteer may directly import, add, edit, configure, test or publish shared lab content.
+
+Every authoring/import mutation must be server-authorized, scoped to the active grant, versioned and auditable with actor, action, target/version, scope, timestamp and outcome. UI hiding alone is not an authorization control.
+
 ## 10. External lab import and conversion
 
 **Status: RECOMMENDED — requires technical and rights review.** The objective is to reuse suitable topology and configuration work without running the original simulator or importing device images.
@@ -336,6 +357,8 @@ Published lab versions and their validation definitions are immutable. Changes c
 ### 10.1 Import principle
 
 Import is a **conversion into PacketPulse's logical data model**, not execution of an EVE-NG or Packet Tracer environment. A source file is parsed in a restricted import pipeline, mapped to logical nodes/links/device profiles, reviewed by an authorised author and saved as an unpublished draft.
+
+Only Community Admin or a normal Admin whose active RMP-08 grant explicitly covers the relevant RMP-16 import action and target lab/asset scope may upload, import, map, correct, accept or discard an import. Other roles may not upload source packages into the authoring/import pipeline. Imported content remains a private draft until an authorised Admin completes the review and publication steps.
 
 An imported lab must never automatically publish. Import success must not imply that every device, command, feature, scoring rule or protocol behaviour was preserved.
 
@@ -427,6 +450,8 @@ A lab result is not a verified skill, assessment grade or employment credential.
 ## 12. Access, privacy and security
 
 - Enforce authoring grants, Member run access and record-level privacy server-side on every relevant route/API.
+- Deny all shared lab authoring/import mutations to Members, HR, Mentors / Instructors and Volunteers. For normal Admins, enforce each RMP-16 action and target scope from the active RMP-08 grant; Community Admin retains global authority.
+- Keep Member CLI/GUI mutations confined to the Member's own attempt/session state; never persist them into a shared published lab definition or another user's records.
 - Members may view their own lab history and evidence only. Changing an ID or URL must not expose another Member's run or evidence.
 - Mentor / Instructor access is limited to assigned learners/sessions and only the lab records required by that assignment, where explicitly granted.
 - HR visibility is not automatic. It follows approved candidate visibility, Member consent, purpose and the relevant HR scope.
@@ -472,6 +497,9 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 17. Packet Tracer native import remains disabled unless written Cisco approval and legal review are recorded.
 18. Session, upload, topology, command and validation limits are enforced and load-tested against agreed targets.
 19. Lab completion is never presented as verified skill unless a separate approved RMP-17 criterion is met.
+20. Only Community Admin or a normal Admin with the exact active RMP-08 grant can import or mutate shared lab definitions, topology, profiles, CLI catalogues, validation, assets or publication state; direct API attempts by all other roles are denied.
+21. Member CLI/GUI actions can change only that Member's own attempt/session state and cannot modify shared content or another Member's records.
+22. Every accepted authoring/import mutation records actor, action, target/version, scope, timestamp and outcome.
 
 ## 15. Decision and status register
 
@@ -492,6 +520,7 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 | D13 — Protocol/traffic-behaviour model | CONFIRMED direction; detailed rules RECOMMENDED | Logical, deterministic L2/L3 and service behaviour; no real packet simulation |
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
 | D15 — External lab import/conversion | RECOMMENDED; legal/developer review OPEN | EVE-NG logical conversion candidate; Packet Tracer native import gated by written Cisco approval; prefer neutral interchange schema |
+| D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
 
 ## 16. Open decisions and developer assessment
 

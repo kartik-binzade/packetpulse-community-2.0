@@ -33,7 +33,7 @@ Use one COC entry point with permission-filtered operational work queues. Recomm
 5. **Resources and knowledge:** Resource Library quality/rights review, maintenance flags and publication controls under RMP-11/RMP-08.
 6. **Sessions and events:** operational overview and coordination linked to RMP-19.
 7. **Tasks, schedules and internal records:** task owner, due date, priority, status, related record, notes, meeting records and operational documentation.
-8. **Analytics and reporting:** CA views and explicitly delegated Admin views, respecting RMP-11 and the 21-day/leaderboard boundaries.
+8. **Analytics and reporting:** CA views and explicitly delegated Admin views, respecting RMP-11's real-time qualifying-activity data requirement, no-21-day-cap instruction and the reporting/scoring period that remains OPEN pending owner discussion.
 
 These areas may be separate routes or workspaces after developer UX assessment; do not make the list a fixed navigation design.
 

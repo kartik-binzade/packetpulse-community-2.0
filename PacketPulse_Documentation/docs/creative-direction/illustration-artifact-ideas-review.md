@@ -209,7 +209,7 @@ The role model has no separate Moderator role: moderation is a set of explicitly
 - **Where / audience:** Member progress, assessment and activity views. Learners/engineers; recruiter-facing evidence should show relevant outcomes, not weekly volume.
 - **Effort:** Low to avoid; medium if a scoring dashboard is built around it.
 - **Expected impact:** Higher trust by avoiding misleading awards; neutral-to-positive retention through meaningful progress.
-- **Refinement note:** The owner-approved RMP-11 weighted model is Learning 30%, Practical Labs 40%, Assessments 25%, Helpful Technical Contributions 5%, with a 21-day window. Score normalization and values remain pending developer/owner review. Do not reinterpret this as a speed or throughput contest. The Member leaderboard's visible fields are limited to rank, configured display name, overall weighted score, reporting window and data freshness.
+- **Refinement note:** The owner-approved RMP-11 weighted model is Learning 30%, Practical Labs 40%, Assessments 25% and Helpful Technical Contributions 5%. Do not apply a 21-day activity cap; real-time qualifying activity data is required. The reporting/scoring period, score normalization and per-event values remain open for later owner/developer review. Do not reinterpret this as a speed or throughput contest. The Member leaderboard's visible fields are limited to rank, configured display name, overall weighted score, reporting window and data freshness.
 
 ### D3. Job applications: “In transit → Acknowledged → Delivered”
 

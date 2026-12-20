@@ -99,7 +99,7 @@ Seven reference screens were supplied: Preferences, Notifications, Privacy, Bill
 
 | Reference trait | Why it is a problem for us | Our approach |
 |---|---|---|
-| Very small helper and meta text | Our scale has body.sm at 14/20 and caption at 12/16. Anything that conveys a *consequence* must stay readable at 200% zoom. | Helper text uses body.sm. Caption only for non-essential meta. |
+| Very small helper and meta text | Our scale has body.sm at 14/20 and caption at 12/16. Anything that conveys a *consequence* must remain readable and reflow appropriately across supported screen sizes and applicable WCAG text-resizing settings. | Helper text uses body.sm. Caption only for non-essential meta. |
 | Low-contrast muted text and placeholders on dark | WCAG 2.2 AA needs 4.5:1 for text and 3:1 for meaningful UI boundaries | Measure every muted text and surface pair in both themes. Fix at the token level, not per page. |
 | Dark theme only | Laws require light and dark parity from day one | Design light and dark together. In light mode, borders do more of the separating. |
 | Colour-led status (orange meter, green and red text) | Never rely on colour alone | Pair every status with an icon and text. A near-limit meter gets a text label. |
@@ -163,7 +163,7 @@ Express relationships through spacing intents rather than raw pixels. Proportion
 Row minimum height should be a **component token** so every row aligns. Density is a token mode (comfortable and compact), not a second component.
 
 ### 5.4 Typography
-- Fixed, predictable sizes for dense app UI, sized in rem, verified at 200% zoom and 320px reflow.
+- Fixed, predictable sizes for dense app UI, sized in rem, checked for responsive reflow at 320px and applicable WCAG text-resizing behavior; no separate full-page browser-zoom checkpoint.
 - Page title uses the page-title step. Our scale has heading.xl at 32/40, and the reference looks smaller. In a dense app area we may choose heading.lg (24/32). This is a delegated UI decision. Record it.
 - Section heading uses heading.sm (16/24, semibold).
 - Row label uses body.md. Helper text uses body.sm. Do not go below body.sm for text that explains a consequence.
@@ -311,7 +311,7 @@ Design the narrow layout first, then enhance.
 - **Tile grids.** Three to two to one columns. Meters four to two to one. Comparison cards stack.
 - **Tables.** Notification and session lists convert to stacked records rather than horizontal scroll where content is text.
 - **Sticky bars.** A sticky save bar must never cover a focused control (focus not obscured).
-- **Checks.** 320px reflow, 200% zoom, long translated labels, Indic scripts, RTL via logical properties.
+- **Checks.** Responsive reflow at 320px, long labels, content expansion, and script/layout variants only where in current product scope.
 
 ---
 
@@ -347,7 +347,7 @@ Labels name the setting. Helper text states the consequence. Errors say what hap
 - **Focus.** Visible focus ring in every theme, not clipped by group overflow, not hidden under sticky bars.
 - **Contrast.** Measure every text and boundary pair in light, dark and forced-colours modes.
 - **Motion.** Reduced-motion alternatives for every transition.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom and forced-colours review. Record environments and known issues. Do not claim conformance without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing and forced-colours review. Record environments and known issues. Do not claim conformance without evidence.
 
 ---
 
@@ -372,7 +372,7 @@ Settings is a good candidate for the design-system pilot flow, because it uses m
 - Usability sessions with five or more representative users, including mobile and at least one assistive-technology user. Suggested tasks: change profile visibility, set quiet hours, find and end another session, understand what a toggle does before pressing it.
 - Contrast results for every rendered pair, in all themes.
 - Keyboard and screen-reader pass notes.
-- 320px and 200% zoom screenshots.
+- Responsive screenshots at 320px and representative wider screen sizes.
 - Performance on a mid-range phone on a throttled network.
 
 **Measures (baseline first, targets later)**

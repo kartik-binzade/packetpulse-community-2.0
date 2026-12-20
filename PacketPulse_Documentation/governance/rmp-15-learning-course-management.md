@@ -23,8 +23,9 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D4 | Course and learning-path enrolment/access model | **CONFIRMED — hybrid model** |
 | D5 | Enrolment in a learning path automatically grants path-derived access to its constituent courses, with access provenance retained and existing account, permission, course and payment-entitlement safeguards enforced | **CONFIRMED** |
 | D6 | Multiple valid access grants (direct course enrolment, authorised assignment, invitation/restricted enrolment and path-derived access) coexist independently; access is available while at least one valid source remains, subject to global controls and RMP-20 entitlements | **CONFIRMED** |
+| D7 | Controlled, single-recipient invitation workflow for an existing Member account, with authenticated single-use acceptance, eligibility/entitlement checks, expiry, pre-acceptance revocation and auditability | **CONFIRMED** |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4, D5 and D6 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4, D5, D6 and D7 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -121,7 +122,20 @@ Multiple access sources must not create duplicate course identities or duplicate
 
 D6 does not define course/path prices, paid/free catalogue rules, subscription or bundle models, payment provider, refunds, credits or creator revenue sharing. It also does not decide whether a previous purchase is credited against a later path/package purchase that includes the same course. Those commercial rules belong to RMP-20, with payment execution and financial controls under RMP-12. A technical access grant must not itself create a charge or silently alter a displayed purchase price.
 
-The following details remain open: invitation expiry and acceptance; the operational states and procedures for enrolment suspension, withdrawal and revocation; and how changes to a path's course composition affect Members who are already enrolled. D5 and D6 define the access inheritance and multi-source coexistence rules, but do not complete these lifecycle workflows. Free/paid pricing, purchase overlap/credit policy and entitlement rules remain with RMP-20.
+The invitation issuance, acceptance, expiry and pre-acceptance revocation baseline is defined under confirmed D7. The exact invitation validity duration and policy bounds, reminder schedule and delivery channel, support for invitations before a Member account exists, post-acceptance suspension/withdrawal/revocation procedures, and the effect of path-composition changes on existing enrolments remain open. Free/paid pricing, purchase overlap/credit policy and entitlement rules remain with RMP-20.
+
+### 5.3 Invitation issuance, acceptance and expiry — confirmed D7
+
+An invitation is a controlled, restricted enrolment route for one identified existing Member account to one specified course or learning path when open self-enrolment is not available or is not the configured route. It is not an invitation to create an account, a recruitment invitation, a role/permission grant or a standalone credential that bypasses normal access checks.
+
+- **Issuer authority:** An invitation may be issued only by an operator whose active permission explicitly covers invitation issuance for the relevant course/path and recipient record scope. Authority must not be inferred from an Admin, Mentor/Instructor or other role label alone. Issuance must be checked against the operator's current permission and scope.
+- **Target and use:** Each invitation is bound to one existing Member account and one course or learning path. It is non-transferable and can be accepted only by an authenticated session belonging to that target account. One invitation can produce no more than one accepted enrolment/access source. Repeated acceptance requests must be idempotent and must not create duplicate enrolments, grants or progress tracks. A reissue is a new auditable invitation record; it must not rewrite the history of an earlier expired or revoked invitation.
+- **Issue and pending state:** The invitation record must identify its issuer, target Member, target course/path, relevant scope, issue timestamp and a mandatory expiry timestamp. An issued/pending invitation does not itself provide course access. The exact validity duration and policy bounds remain open; an invitation must not be issued without an expiry.
+- **Acceptance checks:** At acceptance, authenticate the recipient and verify that the account matches the invitation target. Revalidate account state and Member approval, course/path availability, audience and eligibility restrictions, applicable permissions and record scope, any prerequisites once defined, and any required RMP-20 commercial entitlement. Acceptance must not bypass protected-access rules or make a paid course/path free, create a charge, or alter a displayed price. If the invitation is for a learning path, successful acceptance creates the path enrolment and its constituent-course access follows D5. If it is for a course, successful acceptance creates the invitation-derived course access source under D6.
+- **Expiry and revocation:** An invitation becomes expired when its recorded expiry is reached and cannot then be accepted. An operator with the relevant explicit permission and scope may revoke an invitation before acceptance; a revoked invitation cannot be accepted. Once accepted, the resulting path enrolment or invitation-derived course grant is governed by D5/D6. Later suspension, withdrawal and revocation procedures for an accepted enrolment/grant remain part of the wider lifecycle work still open.
+- **Audit:** Preserve the invitation identity, issuer, target Member, course/path, issue/expiry/acceptance/revocation timestamps, actor responsible for each state change and a reason where an authorised operator revokes it. Keep the invitation record traceable after acceptance, expiry or revocation. Do not expose private Member data through the invitation itself.
+
+D7 defines invitations for existing Member accounts only. Whether invitations may be sent before registration or to an unregistered email address, the identity-binding process for such invitations, notification/delivery channels, reminder cadence and templates, and the exact validity period remain open. These open details must not be filled by implementation assumptions.
 
 ## 6. Existing governance and product constraints
 
@@ -144,12 +158,13 @@ The following details remain open: invitation expiry and acceptance; the operati
 8. Path-derived course access and independently traceable concurrent access grants, while preserving canonical course identity and a single applicable course-progress history.
 9. Server-side evaluation of source-specific grant validity together with global account/permission/content controls and RMP-20 entitlement checks.
 10. Reporting that distinguishes historical completion, current reassessment requirements, course progress and path progress.
+11. Single-target invitation issuance and authenticated acceptance, expiry/revocation state handling, eligibility revalidation, idempotent acceptance and auditable invitation provenance.
 
 These are design implications and proposed architecture, not implementation claims. Developer feasibility and detailed schema/API design have not yet been reviewed.
 
 ## 8. Open requirements — next discussion sequence
 
-- Invitation expiry and acceptance; operational procedures for enrolment suspension, withdrawal and revocation; and the effect of path composition changes on existing enrolments. Free/paid pricing, purchase overlap/credit policy and entitlement boundaries belong with RMP-20.
+- Invitation validity duration and policy bounds; reminder schedule, notification channel and delivery template; pre-registration invitations; post-acceptance suspension, withdrawal and revocation procedures; and the effect of path composition changes on existing enrolments. Free/paid pricing, purchase overlap/credit policy and entitlement boundaries belong with RMP-20.
 - Prerequisites, sequence enforcement, waivers and skip rules.
 - Course, module, lesson and learning-material hierarchy and content-block types.
 - Lesson/module/course/path completion criteria and required checkpoints.

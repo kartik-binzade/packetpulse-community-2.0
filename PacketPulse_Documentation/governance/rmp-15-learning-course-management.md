@@ -20,9 +20,9 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | **CONFIRMED — Option C** |
 | D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | **CONFIRMED — Option C** |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
-| D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
+| D4 | Course and learning-path enrolment/access model | **CONFIRMED — hybrid model** |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C and D3D are confirmed. D4 remains open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D and D4 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -85,7 +85,19 @@ When a Member attempts a credential-dependent action requiring an updated compet
 
 This is not a blanket block on viewing, downloading or retaining historical learning records.
 
-## 5. Existing governance and product constraints
+## 5. Confirmed course and learning-path enrolment/access model (D4)
+
+PacketPulse supports three configurable enrolment/access methods. A course or learning path may enable one or more methods according to its access configuration:
+
+- **Self-enrolment:** a Member may enrol directly when self-enrolment is enabled for that course or path.
+- **Authorised assignment:** an authorised platform operator may assign a course or path to a Member. Authority must come from explicit permission and record scope; it must not be inferred from an Admin or other role label alone.
+- **Invitation/restricted enrolment:** access may be granted through an invitation or a defined restricted-eligibility process instead of open self-enrolment.
+
+All methods must enforce the existing account-state, role/permission, record-scope and access-control requirements. Invitation or assignment must not bypass protected-access rules or grant permissions beyond the actor's authority. Free/paid pricing, payment and entitlement boundaries remain owned by RMP-20 and are not decided by D4.
+
+The following details remain open: whether enrolling in a learning path automatically grants access/enrolment to its constituent courses; how multiple enrolment sources interact; and the rules for invitation expiry, enrolment suspension, withdrawal and revocation.
+
+## 6. Existing governance and product constraints
 
 - Managed Courses are platform content assets. Under RMP-08, only Community Admin or a normal Admin with an active explicit grant for the relevant content type and actions may create/manage/publish them.
 - Mentor/Instructor status does not itself confer course ownership or publication rights.
@@ -94,7 +106,7 @@ This is not a blanket block on viewing, downloading or retaining historical lear
 - Preserve privacy, consent, auditability and scoped access to Member evidence.
 - Persist progress as source records; do not infer completion from page visits, clicks or time spent. RMP-11 qualifying-event rules remain separate.
 
-## 6. Technical implications to assess
+## 7. Technical implications to assess
 
 1. Many-to-many LearningPath–Course relationship with path-specific ordering and requirements.
 2. Course-level progress/completion records reusable across paths, with independent path progress.
@@ -107,9 +119,9 @@ This is not a blanket block on viewing, downloading or retaining historical lear
 
 These are design implications and proposed architecture, not implementation claims. Developer feasibility and detailed schema/API design have not yet been reviewed.
 
-## 7. Open requirements — next discussion sequence
+## 8. Open requirements — next discussion sequence
 
-- Enrolment and access: self-enrolment, assignment, invitation/restricted access; free/paid entitlement boundaries belong with RMP-20.
+- Detailed enrolment/access lifecycle: path-to-course access inheritance, precedence when multiple enrolment sources exist, invitation expiry, suspension, withdrawal and revocation. Free/paid entitlement boundaries belong with RMP-20.
 - Prerequisites, sequence enforcement, waivers and skip rules.
 - Course, module, lesson and learning-material hierarchy and content-block types.
 - Lesson/module/course/path completion criteria and required checkpoints.
@@ -122,7 +134,7 @@ These are design implications and proposed architecture, not implementation clai
 - Notifications, deadlines, appeals and exception handling.
 - Acceptance criteria, analytics events, developer assessment and implementation validation.
 
-## 8. Related RMPs and critical prioritisation
+## 9. Related RMPs and critical prioritisation
 
 The recommended critical requirements sequence is RMP-16 Practical Labs & Lab Management; RMP-17 Assessments, Skill Verification & Certificates; RMP-18 Community Q&A, Discussions & Groups; RMP-19 Mentoring, Sessions & Events; RMP-23 Messaging & Notification Centre; RMP-24 Community Operations Centre Workflows; and RMP-26 Community Policies, Privacy Notices & Trust.
 
@@ -130,6 +142,6 @@ RMP-20 Services Catalogue, Pricing & Entitlements; RMP-21 Member Dashboard & Pro
 
 The Product Guide confirms one full-scale production release. This criticality recommendation determines requirements-work order only; it does not cancel or reduce confirmed release scope. All new RMP specifications are recommended drafts, not approved requirements or implementation evidence.
 
-## 9. Change control
+## 10. Change control
 
 Do not treat this document as implementation evidence. Keep confirmed decisions distinct from selected/pending options and recommendations. Update this specification only after explicit owner decisions; preserve rationale and unresolved items.

@@ -22,8 +22,9 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | **CONFIRMED — hybrid model** |
 | D5 | Enrolment in a learning path automatically grants path-derived access to its constituent courses, with access provenance retained and existing account, permission, course and payment-entitlement safeguards enforced | **CONFIRMED** |
+| D6 | Multiple valid access grants (direct course enrolment, authorised assignment, invitation/restricted enrolment and path-derived access) coexist independently; access is available while at least one valid source remains, subject to global controls and RMP-20 entitlements | **CONFIRMED** |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4 and D5 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4, D5 and D6 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -106,7 +107,7 @@ Path-derived access remains subject to the Member's account state, applicable ro
 
 Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently. Treatment of courses added to or removed from a path after a Member has enrolled remains open and must be addressed with path versioning and enrolment lifecycle rules.
 
-The following details remain open: how access from multiple enrolment sources is combined or prioritised; invitation expiry and acceptance; enrolment suspension, withdrawal and revocation; and how changes to a path's course composition affect Members who are already enrolled. These lifecycle rules do not alter the confirmed D5 inheritance rule. Free/paid pricing and entitlement policy remain with RMP-20.
+The following details remain open: invitation expiry and acceptance; the operational states and procedures for enrolment suspension, withdrawal and revocation; and how changes to a path's course composition affect Members who are already enrolled. D5 and D6 define the access inheritance and multi-source coexistence rules, but do not complete these lifecycle workflows. Free/paid pricing, purchase overlap/credit policy and entitlement rules remain with RMP-20.
 
 ## 6. Existing governance and product constraints
 
@@ -126,14 +127,15 @@ The following details remain open: how access from multiple enrolment sources is
 5. Centralised credential eligibility evaluation for credential-dependent uses.
 6. Auditable reassessment decisions and controlled equivalent-evidence exceptions.
 7. Server-side access enforcement and scoped content-management permissions.
-8. Path-derived course access with traceable source provenance, while preserving canonical course identity and independent path progress.
-9. Reporting that distinguishes historical completion, current reassessment requirements, course progress and path progress.
+8. Path-derived course access and independently traceable concurrent access grants, while preserving canonical course identity and a single applicable course-progress history.
+9. Server-side evaluation of source-specific grant validity together with global account/permission/content controls and RMP-20 entitlement checks.
+10. Reporting that distinguishes historical completion, current reassessment requirements, course progress and path progress.
 
 These are design implications and proposed architecture, not implementation claims. Developer feasibility and detailed schema/API design have not yet been reviewed.
 
 ## 8. Open requirements — next discussion sequence
 
-- Access precedence when multiple enrolment sources exist; invitation expiry and acceptance; suspension, withdrawal and revocation; and the effect of path composition changes on existing enrolments. Free/paid pricing and entitlement boundaries belong with RMP-20.
+- Invitation expiry and acceptance; operational procedures for enrolment suspension, withdrawal and revocation; and the effect of path composition changes on existing enrolments. Free/paid pricing, purchase overlap/credit policy and entitlement boundaries belong with RMP-20.
 - Prerequisites, sequence enforcement, waivers and skip rules.
 - Course, module, lesson and learning-material hierarchy and content-block types.
 - Lesson/module/course/path completion criteria and required checkpoints.

@@ -3,7 +3,7 @@
 **Owner:** Product Owner / Design System stewardship  
 **Status:** Active, project-adapted governing standard  
 **Edition:** Initial PacketPulse 2.0 adaptation  
-**Reviewed:** 13 December 2026  
+**Reviewed:** 20 December 2026  
 **Scope:** Product-wide design foundations, visual identity, user experience, marketing surfaces, interactions, components, accessibility, documentation, implementation quality and design-system governance.
 
 > These Laws adapt the original SaaS / EdTech Design System Playbook to PacketPulse 2.0. The original is preserved unchanged as a backup and source reference. This file is the active PacketPulse governing version.
@@ -84,6 +84,32 @@ Errors, learning feedback and empty states should explain what happened and offe
 ### 1.7 Performance and resilience are part of UX
 
 Design for mobile-first use, lower-powered devices, variable connectivity, interrupted sessions, slow requests and recovery. A visually impressive interface that delays or blocks a user's task is not a good experience.
+
+### 1.8 Design for human attention and mental models
+
+Reduce avoidable cognitive effort without removing information or choices that users genuinely need. Group related information, use clear labels and familiar patterns, sequence complex tasks, and reveal advanced detail when it becomes relevant. Keep the user's location, progress and next useful action understandable.
+
+Hick's Law, choice overload, chunking, working-memory limits and mental-model theory are design lenses—not permission to impose arbitrary menu limits, hide consequential choices or assume that every user thinks alike. Do not treat Miller's “7 ± 2” as a fixed maximum for navigation, cards or form fields. Test comprehension and task completion with both less-experienced and experienced users.
+
+### 1.9 Use behavioral influence ethically
+
+Priming, curiosity, defaults, social proof, commitment, rewards and scarcity can influence perception and action. Use them only to make useful information easier to understand or a user-chosen task easier to complete—not to pressure, confuse or exploit people.
+
+Testimonials, ratings, partner logos, certifications, outcome claims and security signals must be genuine, current, attributable where appropriate, permissioned and supported by evidence. Never manufacture proof, imply unearned verification, disguise advertising, use false scarcity or countdowns, hide material terms, preselect consent, or obstruct a user's ability to decline, cancel or leave. Follow the existing privacy, product and permission rules.
+
+### 1.10 Make progress and endings meaningful
+
+Show real progress, saved work, pending states and completion only when supported by the underlying system state. Preserve a useful way to pause, exit, resume or continue. Acknowledge successful completion and provide a relevant next step without forcing it.
+
+The Zeigarnik Effect and Peak-End Rule may inform progress and completion design, but they must not be used to create anxiety, guilt or compulsive return behavior. Do not invent unfinished tasks, completion percentages, streaks or rewards.
+
+### 1.11 Choose layout by task, content and context
+
+Choose cards, grids, lists, tables, split layouts, editorial compositions, symmetry or asymmetry according to the content relationship and task—not because a pattern is fashionable. Give each view a clear reading order, primary purpose and perceivable interactive affordances. F-pattern and Z-pattern descriptions are scanning heuristics, not universal eye-tracking rules or rigid placement templates.
+
+A minimalist or container-free layout still needs unmistakable grouping, hierarchy and interaction cues. Do not make elements clickable merely to invite exploratory clicking. Validate the chosen pattern at narrow and wide widths, keyboard use, zoom and with representative users.
+
+---
 
 ---
 
@@ -818,6 +844,41 @@ The following concepts from the Origin are useful lenses for reviewing interface
 - **Pareto Principle:** a smaller number of patterns may account for much of the UI. Use real usage evidence to prioritize.
 - **Parkinson's Law:** work can expand to fill available time. Keep both user tasks and system work appropriately scoped.
 
+### Applied web-design psychology and visual composition
+
+The following ideas extend the reference lens above. Their effects vary by audience, culture, task and context; validate them rather than treating them as deterministic rules.
+
+#### Priming, curiosity and social proof
+
+- Set accurate expectations early with a clear value proposition, meaningful imagery and concise supporting text. A visual or headline should prepare the user for the actual content—not promise a capability that does not exist.
+- Curiosity-led titles and storytelling may help people explore complex ideas, but do not withhold essential facts, eligibility, pricing, limitations or next steps to create a curiosity gap.
+- Place evidence where it helps a decision. Use only genuine, permissioned testimonials, reviews, partner marks, certifications and outcomes; explain what they do and do not prove.
+- Use clear, verifiable trust signals: consistent navigation and identity, visible contact/help routes, understandable privacy information, accurate capability descriptions and transparent security statements.
+
+#### Scanning and page-composition heuristics
+
+- **F-pattern / E-pattern:** may help organize text-heavy articles, result lists and dense content with strong left alignment and meaningful headings. Front-load useful labels and summaries; do not force every page into an F.
+- **Z-pattern:** may help a sparse page with one primary goal and a clear call to action. It is not suitable as a universal layout for dashboards or dense tools.
+- **Cards and grids:** use for browsing distinct, comparable items. A card should communicate one main idea, show only decision-useful summary information and expose a clear link/action. Avoid ambiguous partial click targets and competing nested actions.
+- **Editorial / magazine composition:** may help frequently updated content across several categories when one genuinely important feature deserves prominence. Preserve predictable reading order and avoid decorative image density.
+- **Split screen:** may help when two choices or two complementary forms of content have comparable importance. Keep one navigation model; do not use it when the content must expand into a long, dense workflow.
+- **Container-free composition:** may suit minimal, low-density presentations only when spacing, typography and alignment still make grouping and interaction obvious. It is risky for operational or data-heavy screens.
+- **Symmetry and asymmetry:** symmetry can reinforce order in repeated content; restrained asymmetry can highlight one feature. Too many competing focal points weaken hierarchy. Radial layouts are a specialist treatment, not a default navigation pattern.
+- **Asynchronous / single-view interactions:** when a view updates without a full page load, preserve a meaningful URL, browser history, deep-linking, orientation and return context. This is a UX continuity requirement, not a mandate to choose a particular application architecture.
+
+#### Color, typography and trust
+
+- Warm/cool color associations (for example, energy versus calm) are cultural and contextual tendencies, not guaranteed emotional responses. Use the approved PacketPulse palette and semantic token roles; color must never be the only carrier of meaning.
+- A 60/30/10 palette split is an optional composition heuristic, not a fixed token or brand requirement. Contrast, state semantics, hierarchy and the existing module-color decisions take precedence.
+- Readability governs typography: test real content, font size, line height, line length, weight, wrapping and scaling on actual themes and screen widths. A body-size or type-scale example from a reference is a starting point, not an override of the tokenized type system.
+- Visual polish can improve perceived usability and credibility, but it does not prove usability, security, privacy or product capability. Validate those qualities independently.
+
+#### Engagement and experience memory
+
+Investment loops, small first steps, gamification and rewards are acceptable only when they support a user-chosen learning or contribution goal and preserve autonomy. Keep milestones, rewards, progress, reminders and next-item queues truthful, optional where appropriate, accessible and consistent with the approved product rules. Use a clear completion or exit point; never rely on artificial scarcity, shame, compulsive checking or hidden exits. The more specific PacketPulse boundaries in Section 8 remain binding.
+
+---
+
 ---
 
 ## 16. Research and further reading
@@ -864,5 +925,5 @@ The following sources informed the contemporary interaction, responsive, marketi
 
 ---
 
-**Document control:** Product Owner / Design System stewardship · Active PacketPulse-adapted governing standard · Reviewed 11 December 2026.  
+**Document control:** Product Owner / Design System stewardship · Active PacketPulse-adapted governing standard · Reviewed 20 December 2026.  
 **Implementation status:** This document defines requirements and recommendations. It does not establish that any token, component, visual design, motion behavior, marketing experience, retention workflow or accessibility condition has been implemented or validated.

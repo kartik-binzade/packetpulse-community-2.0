@@ -611,7 +611,7 @@ Type scale, weight, spacing, and line length help users identify headings, suppo
 **Practical application**
 - Create a restrained type scale with defined heading, body, caption, and control styles.
 - Use weight and spacing to show structure instead of making every element large.
-- Keep text readable across devices and zoom levels.
+- Keep text readable across supported screen sizes and user text-resizing settings.
 
 **Example:** A page title, section heading, body copy, and field label should be distinguishable without looking like unrelated design systems.
 
@@ -805,7 +805,7 @@ The two sites use slightly different emphases, but these are not separate compet
 - [ ] Can users understand progress and resume unfinished work?
 - [ ] Does the system reduce repetitive input without hiding important decisions?
 - [ ] Can users recover from mistakes without losing their work?
-- [ ] Does the design work at different screen sizes and zoom levels?
+- [ ] Does the design work across supported screen sizes and user text-resizing settings?
 - [ ] Have real users tested the important tasks?
 
 ## 8. Glossary
@@ -879,7 +879,7 @@ Emotion, visual quality and context can influence perception, but no interface t
 - Contrast directs attention. Reserve the strongest emphasis for the most important action or information, while maintaining the required contrast and non-color cues for every state.
 - Whitespace separates groups, reduces visual competition and makes important content easier to locate. Grids and consistent alignment help users compare related information.
 - F-pattern and Z-pattern are page-scanning heuristics, not universal eye-tracking rules. Use them only where the page's density and goal support them.
-- Typography must be readable across devices and zoom levels. Use the approved type system, clear hierarchy and comfortable line length; test actual content rather than relying on placeholder copy.
+- Typography must be readable across devices and responsive layouts. Use the approved type system, clear hierarchy and comfortable line length; test actual content and applicable WCAG text-resizing behavior rather than relying on placeholder copy.
 - Images, video and illustration should explain a relationship, demonstrate a feature or provide meaningful context. Optimize them for loading and provide accessible alternatives.
 
 ### 9.6 Layout patterns: choose by the content problem
@@ -897,7 +897,7 @@ Emotion, visual quality and context can influence perception, but no interface t
 | Symmetry / approximate symmetry | Recurring content needs order, balance and a calm rhythm. | Balance is not identical to symmetry; repeated visual sameness must not flatten hierarchy. |
 | Asymmetry / radial composition | A deliberate focal point or distinctive brand composition adds meaning. | Use sparingly; too many interruptions or an unclear center create confusion. |
 
-No layout pattern is universally best. Select it from the task, content, audience, access context and available space. Test the actual rendered composition at all required widths and zoom levels.
+No layout pattern is universally best. Select it from the task, content, audience, access context and available space. Test the actual rendered composition across the required responsive widths and applicable text-resizing behavior.
 
 ### 9.7 PacketPulse application and boundaries
 
@@ -909,7 +909,7 @@ No layout pattern is universally best. Select it from the task, content, audienc
 - **Navigation:** keep primary groups understandable, show the active location, use breadcrumbs for deep hierarchies where useful and provide effective search. Miller's Law is not a hard item-count limit.
 - **Forms and onboarding:** use visible labels, a clear required/optional distinction, sensible defaults, meaningful steps and progress, specific errors and recoverable input. Do not rely on placeholders as labels.
 - **Color and module identity:** warm/cool psychology and the 60/30/10 split are heuristics only. The notes' suggested sky-blue Learning, emerald Payments and terracotta Recruitment mappings are not adopted; the confirmed PacketPulse palette and module boundaries control.
-- **Accessibility and performance:** retain WCAG 2.2 AA, 320px reflow, 200% zoom, keyboard access, visible focus and reduced-motion support. Keep parallax, 3D and heavy motion out of task-critical areas unless a tested, accessible benefit justifies them. Optimize images, fonts and media.
+- **Accessibility and performance:** retain WCAG 2.2 AA, responsive reflow at 320 CSS pixels, keyboard access, visible focus and reduced-motion support, including applicable text-resizing behavior. Do not require separate full-page 200% browser-zoom checks or screenshots. Keep parallax, 3D and heavy motion out of task-critical areas unless a tested, accessible benefit justifies them. Optimize images, fonts and media.
 - **High-contrast presentation:** continue evaluating it within the delegated theme work; this reference does not claim a high-contrast theme has been completed or validated.
 
 ### 9.8 Practical design review
@@ -921,7 +921,7 @@ Before accepting a page or component, check:
 - Is visual emphasis proportionate to real importance?
 - Are social proof, progress, claims, badges and security statements genuine and supported?
 - Can users decline, pause, cancel, exit and recover without penalty?
-- Does the selected layout fit the content and reflow at the project's required widths and zoom?
+- Does the selected layout fit the content and reflow across the project's required responsive widths?
 - Are controls visibly interactive, keyboard-operable and large enough for their context?
 - Are loading, empty, error, success and saved states truthful and understandable?
 - Have representative Fresher, Experienced Professional and other relevant users tested the important task?

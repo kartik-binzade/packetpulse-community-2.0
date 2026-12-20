@@ -18,11 +18,11 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D3 | Shared course completion across paths | **CONFIRMED — Option A** |
 | D3A | Preserve completed course status in path progress while a new reassessment is pending | **CONFIRMED — Option A** |
 | D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | **CONFIRMED — Option C** |
-| D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | Option C selected; package confirmation pending |
+| D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | **CONFIRMED — Option C** |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B and D3D are confirmed. D3C remains selected but pending explicit confirmation. D4 remains open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C and D3D are confirmed. D4 remains open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -67,9 +67,9 @@ Apply conditional certificate status:
 
 Credential types, expiry/renewal policy, verification-page disclosure and certificate format remain open.
 
-### 4.4 Reassessment based on credential usage
+### 4.4 Reassessment based on credential usage — confirmed D3C
 
-The selected direction is that reassessment is based on use/claim of an affected credential under the updated standard, not merely possession, viewing or downloading of a historical certificate.
+Reassessment is based on use/claim of an affected credential under the updated standard, not merely possession, viewing or downloading of a historical certificate.
 
 Viewing/downloading historical records must not trigger reassessment. A credential-dependent action may require current evidence when the relevant credential is used to claim a current competency or satisfy a role requirement. Exact triggers and integrations with recruitment remain to be specified.
 

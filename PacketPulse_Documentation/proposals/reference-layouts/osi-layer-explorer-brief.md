@@ -248,11 +248,11 @@ UX laws to record (1 to 3): Common Region and Proximity (list card), Serial Posi
 - **Colour.** Selection is shown by fill, weight, marker and exposed state, not by accent colour alone. Layers are never distinguished by colour only.
 - **Contrast.** Measure the selected-row text, descriptor text, plate numbers, the selected plate outline and the detail text in light, dark and forced-colours modes. Unselected decorative outlines are exempt only if all information is available elsewhere.
 - **Forced colours.** Plates and rows keep a visible border and a distinct selected treatment using system colours.
-- **Zoom and reflow.** At 200% and 320px the layout stacks and all text reflows. No text inside the scaled artwork.
+- **Responsive reflow.** At 320px and narrow supported widths, the layout stacks and text reflows. No text inside the scaled artwork. No separate full-page browser-zoom checkpoint is required.
 - **Motion.** Reduced-motion alternative for the highlight and swap. No autoplay.
 - **Screen reader.** The detail region has a name tied to the selected layer. Content updates on selection are polite and concise. Heading order stays correct.
 - **Print.** All seven layers print as a readable list or table.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom and forced-colours review. Record environments and known issues. No conformance claim without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing and forced-colours review. Record environments and known issues. No conformance claim without evidence.
 
 ---
 
@@ -299,7 +299,7 @@ Design the narrow layout first, then enhance.
 - **Wide widths.** Stack on one side, list card on the other, and the detail card below spanning both, with reserved height so the page does not jump on selection.
 - **Container behaviour.** The component adapts to its container, not the viewport, so it works inside a narrow reading column.
 - **Touch.** Tapping a row selects it. Tapping a plate also selects it. Neither depends on hover.
-- **Checks.** 320px reflow, 200% zoom, long translated names, Indic scripts, RTL with logical properties (the stack and list swap sides), forced colours and print.
+- **Checks.** Responsive reflow at 320px, long names and content, forced colours and print. Additional script or RTL checks apply only if they enter the supported product-language scope.
 
 ---
 
@@ -327,7 +327,7 @@ Performance notes: keep the illustration light, avoid heavy blur or glow effects
 - A short comprehension check before and after, with attention to the common misconception that every protocol belongs to exactly one layer.
 - Contrast results for every text and meaningful graphic pair in all themes.
 - Keyboard and screen-reader notes for the list, detail card and controls.
-- 320px and 200% zoom screenshots, and a print check.
+- Responsive screenshots at 320px and representative wider screen sizes, and a print check.
 
 **Measures (baseline first, targets later)**
 - Task success and time to answer layer questions.

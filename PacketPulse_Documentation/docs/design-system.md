@@ -199,7 +199,7 @@ The Product Owner has delegated routine design-system and UI-foundation decision
 - Indigo Dusk remains the primary brand direction; Forest Atelier remains the community/learning/growth accent; Studio Black / Graphite remains a scoped dark-neutral family; Signal Lime remains selective; Payments Indigo remains module-scoped.
 - Poppins is the finalized brand/display family and Roboto the finalized product/interface family. Current user-facing product language is English (Latin script) only.
 - The owner has finalized the logo and favicon. Use the owner's supplied assets; do not redesign, replace or generate alternatives.
-- Retain the confirmed 4px spacing base, mobile-first design, 320px reflow and 200% zoom requirements, WCAG 2.2 AA, and the code-first/no-Figma workflow.
+- Retain the confirmed 4px spacing base, mobile-first design, responsive reflow at 320 CSS pixels, WCAG 2.2 AA and the code-first/no-Figma workflow. Do not require a separate full-page 200% browser-zoom checkpoint; retain text-resizing support required by WCAG 2.2 AA.
 - Preserve the confirmed core technology stack and the primitive → semantic → component token architecture. Components consume semantic tokens rather than raw primitive values.
 - Existing starter shade/semantic mappings are recommendations, not immutable values. Claude may refine them where justified by OKLCH consistency, real UI usage, contrast and accessibility validation, while preserving the confirmed brand-family directions and selected endpoints.
 
@@ -232,7 +232,7 @@ Definition of done: semantic token use, complete states, WCAG validation, tests,
 Motion communicates cause/effect, feedback or orientation—not decoration. Prefer short, purposeful, interruptible, non-looping transitions. Respect `prefers-reduced-motion`, provide stable alternatives, avoid flashing/parallax/heavy 3D without benefit, never delay actions or imply false real-time data. Pause nonessential offscreen effects; use CSS/SVG for simple motion and measure mobile performance. Timing/easing use tokens.
 
 ## 7. Layout and responsiveness
-**Mobile-first throughout.** Begin at narrow widths, then enhance. Use content-driven breakpoints/container behavior where practical; support touch, long content, low bandwidth, orientation and zoom. Validate 320 CSS-pixel reflow, 200% zoom, no unintended horizontal scroll, readable text and usable controls. Desktop density is task-led. Breakpoints and responsive values are tokens.
+**Mobile-first throughout.** Begin at narrow widths, then enhance. Use content-driven breakpoints/container behavior where practical; support touch, long content, low bandwidth and orientation. Validate responsive reflow at 320 CSS pixels and across supported screen widths, no unintended horizontal scrolling, readable text and usable controls. Meet applicable WCAG 2.2 AA text-resizing criteria; do not add a separate full-page browser-zoom checkpoint. Desktop density is task-led. Breakpoints and responsive values are tokens.
 
 ### Pattern selection by task and content
 
@@ -266,7 +266,7 @@ Use plain, respectful, action-oriented English and a consistent product glossary
 Resource experiences support discovery, trustworthy details, reading/viewing, access, save/share/collections, feedback, moderation and maintenance as applicable. Include source/attribution, level, prerequisites, outcome and access/environment needs where relevant. Embeds/media must be responsive, accessible (captions/transcripts, keyboard), privacy-aware, not autoplay sound, and provide loading/error/unsupported fallbacks. Workflow is in [user-flows.md](user-flows.md).
 
 ## 10. Accessibility and validation
-WCAG 2.2 AA is a minimum release gate. Check contrast, keyboard/focus, names/roles/states, target size, announcements, reduced motion, 320px reflow and 200% zoom. Automated checks plus manual keyboard/assistive-technology review are required. Record evidence, exceptions, owner and remediation; do not claim conformance without tests.
+WCAG 2.2 AA is a minimum release gate. Check contrast, keyboard/focus, names/roles/states, target size, announcements, reduced motion, responsive reflow at 320 CSS pixels and applicable text-resizing behavior. Automated checks plus manual keyboard/assistive-technology review are required. Record evidence, exceptions, owner and remediation; do not claim conformance without tests. A separate full-page 200% browser-zoom checkpoint is not a PacketPulse deliverable.
 
 ## 11. Design-system governance
 Treat the system as a product: owner, roadmap, backlog, support/contribution, releases and adoption/outcome metrics. DTCG tokens are machine-readable with descriptions; typed/documented application APIs align with the approved specification and token meanings; lint/tests enforce token use. Use semver, deprecation/migration guidance and decision provenance. Measure token/component coverage, rendered-UI coverage, raw-value violations, accessibility defects, adoption and time-to-ship—not component count alone. Engineering controls live in [engineering-quality.md](engineering-quality.md); current audit evidence lives in Notion.

@@ -107,10 +107,10 @@ You also listed the screens and components needed for an **admin-only Finances a
 |---|---|---|
 | Merchant and card-network logos | Trademarks, licensing and brand-guideline obligations. Not ours to use freely. | Neutral icon tile with a generic glyph or initials. Card brand as text plus a generic card icon unless the owner licenses marks. |
 | Brand-colour selection fill (saturated blue) | Off-palette surface that bypasses semantic roles | Selected-state role with a paired on-colour, plus a non-colour cue (marker or `aria-current`). |
-| Very small muted text (memo, scope lines, timeline dates) | WCAG 2.2 AA needs 4.5:1. Consequence-bearing text must survive 200% zoom. | Memo and scope lines use body.sm. Caption only for non-essential meta. Measure each pair per theme. |
+| Very small muted text (memo, scope lines, timeline dates) | WCAG 2.2 AA needs 4.5:1. Consequence-bearing text must remain readable across responsive layouts and applicable text-resizing settings. | Memo and scope lines use body.sm. Caption only for non-essential meta. Measure each pair per theme. |
 | Dark theme only | Laws require light and dark parity from day one | Design both together. In light mode, borders do more of the separating. |
 | Lighter minor units in the large amount | Lower contrast on part of a number can be misread | The lighter part still meets 4.5:1. The amount is announced as one value. |
-| Custom scrollbar arrows and a list that scrolls inside a card | Nested scroll traps keyboard, touch and zoom users | Native scrolling. Prefer page scroll with a sticky summary. If an inner scroll region is kept, it is focusable, labelled and absent on mobile. |
+| Custom scrollbar arrows and a list that scrolls inside a card | Nested scroll traps keyboard and touch users and create small-screen friction | Native scrolling. Prefer page scroll with a sticky summary. If an inner scroll region is kept, it is focusable, labelled and absent on mobile. |
 | Counts on chips with no explanation | A count that ignores other active filters misleads | Counts follow a documented rule (reflect the other active filters) and update with them. |
 | Timeline marks done and not done by circle fill | Colour and shape alone | Ordered list with state text for each step ("completed", "current", "expected"). |
 | "Expected" dates mixed with real ones | An expectation can read as a fact | Expected and actual are labelled differently, and only evidence-backed steps are marked completed. |
@@ -174,7 +174,7 @@ Approximate proportions from a scaled screenshot. Express as intents, not pixels
 Row height, panel width and master-detail ratio are **layout and component tokens**. Density is a token mode (comfortable and compact), not a second component.
 
 ### 5.5 Typography
-- Fixed, predictable sizes in rem, verified at 200% zoom and 320px reflow.
+- Fixed, predictable sizes in rem, checked for responsive reflow at 320px and applicable WCAG text-resizing behavior; no separate full-page browser-zoom checkpoint.
 - Page title: page-title step. As with the other briefs, a smaller step than heading.xl may suit a dense app area. Delegated decision, record it.
 - **Money values** use a tabular numeral style, right-aligned in lists. The detail amount uses the largest metric step. If our scale has no metric or display step, record it as a token gap in the audit rather than inventing a size in a screen.
 - Labels: body.sm, medium weight. Memo and meta lines: body.sm. Group headings: heading.sm.
@@ -291,7 +291,7 @@ Design the narrow layout first, then enhance.
 - **Tables.** Where a table view exists, it becomes stacked records on mobile, not horizontal scroll for text.
 - **Invoice editor.** One column. Line items become stacked cards, each with labelled fields.
 - **Charts.** Simplify at narrow widths and always offer the table equivalent. Do not make a chart the only route to the numbers.
-- **Checks.** 320px reflow, 200% zoom, long names, large and small amounts, negative values, Indic scripts, RTL via logical properties, and forced-colours mode.
+- **Checks.** Responsive reflow at 320px, long names, large and small amounts, negative values and forced-colours mode. Additional script or RTL checks apply only if they enter the supported product-language scope.
 
 ---
 
@@ -348,7 +348,7 @@ Labels name the thing. Statuses are plain words with an icon. Errors say what ha
 - **Invoice editor.** Every field has a visible label with helper and error text associated. Line-item rows have row-level names ("Line 2: description"). Add and remove controls name the row. Computed totals are announced when they change, at a sensible threshold.
 - **Contrast.** Measure every text, boundary and chart pair in light, dark and forced-colours modes, including the lighter minor-unit text and muted memo lines.
 - **Motion.** Reduced-motion alternatives for every transition.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom and forced-colours review, including a full task through list, detail and one action. Record environments and known issues. No conformance claim without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing and forced-colours review, including a full task through list, detail and one action. Record environments and known issues. No conformance claim without evidence.
 
 ---
 
@@ -378,7 +378,7 @@ This follows `delivery.md`: audit first, then foundations, then journeys. It sha
 - Usability sessions with five or more representative admins, including mobile and at least one assistive-technology user. Suggested tasks: find a specific payment using filters, explain exactly what state it is in and why, open an invoice and find its history, perform a mark-paid action correctly with its required record, export a filtered set and confirm what it contains.
 - Contrast results for every rendered pair, in all themes.
 - Keyboard and screen-reader notes for the list, detail panel, dialogs, chart and editor.
-- 320px and 200% zoom screenshots.
+- Responsive screenshots at 320px and representative wider screen sizes.
 - Performance with realistic and worst-case row counts on a mid-range phone and a throttled network.
 - Reconciliation checks: displayed totals against ledger totals for a sample of views.
 

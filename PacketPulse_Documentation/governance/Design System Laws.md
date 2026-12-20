@@ -107,7 +107,7 @@ The Zeigarnik Effect and Peak-End Rule may inform progress and completion design
 
 Choose cards, grids, lists, tables, split layouts, editorial compositions, symmetry or asymmetry according to the content relationship and task—not because a pattern is fashionable. Give each view a clear reading order, primary purpose and perceivable interactive affordances. F-pattern and Z-pattern descriptions are scanning heuristics, not universal eye-tracking rules or rigid placement templates.
 
-A minimalist or container-free layout still needs unmistakable grouping, hierarchy and interaction cues. Do not make elements clickable merely to invite exploratory clicking. Validate the chosen pattern at narrow and wide widths, keyboard use, zoom and with representative users.
+A minimalist or container-free layout still needs unmistakable grouping, hierarchy and interaction cues. Do not make elements clickable merely to invite exploratory clicking. Validate the chosen pattern at narrow and wide screen widths, keyboard use and with representative users.
 
 ---
 
@@ -252,13 +252,13 @@ The connected network metaphor should represent meaningful relationships—peopl
 
 - Use a tokenized type scale with clear roles for display, headings, body, labels, captions and code.
 - Use readable line-height and measure. Long-form reading should generally remain within 45–75 characters per line and be capped around 70ch.
-- Prefer <code>rem</code> for text sizing so browser scaling and zoom are respected.
+- Prefer <code>rem</code> for text sizing so user-controlled text-resizing settings can be respected.
 - Choose fonts based on legibility and the documented product-language/script scope, licensing, loading performance and available weights.
 - **Owner-confirmed default family pairing:** Poppins for brand/display typography and Roboto for product/interface typography. This pairing is finalized for the current PacketPulse product-language scope. Montserrat was evaluated but was not selected for the default system.
 - **Current language scope:** user-facing product language is English (Latin script) only. Additional Indic, RTL and multilingual coverage are not current requirements; revisit font and layout support if the product-language scope changes.
 - JetBrains Mono NL remains a separate code/CLI font candidate; it is not part of the finalized Poppins/Roboto pairing.
 - Use tabular numerals where aligned numbers aid comparison, such as data tables, timers and scores.
-- Verify real content, long labels, fallback, loading behavior and 200% zoom. Validate additional scripts and RTL only if the product-language scope expands. Do not lock a font family solely because it appears in an inspiration board.
+- Verify real content, long labels, fallback, loading behavior and applicable WCAG text-resizing behavior. Do not add a separate full-page 200% browser-zoom checkpoint. Validate additional scripts and RTL only if the product-language scope expands. Do not lock a font family solely because it appears in an inspiration board.
 
 ### 4.4 Spacing, layout, shape and elevation
 
@@ -386,9 +386,9 @@ Start with the narrow-screen experience, then progressively expand. Treat 320 CS
 - Do not use tiny text, dense multi-column forms or horizontally scrolling data tables as the default mobile presentation.
 - Make keyboard alternatives available for drag, swipe, reorder and other gestures.
 
-### 6.3 Reflow, zoom and content integrity
+### 6.3 Responsive reflow and content integrity
 
-Validate 320px reflow and 200% browser zoom. Verify that content remains readable, actions remain available, focus is visible, and information is not hidden or clipped. Test long names, multilingual content, large text settings, validation messages, tables, code samples and media controls.
+Validate responsive reflow at 320 CSS pixels and across supported screen widths. Verify that content remains readable, actions remain available, focus is visible, and information is not hidden or clipped. Test long names, text-resizing behavior required by WCAG 2.2 AA, validation messages, tables, code samples and media controls. PacketPulse does not require a separate full-page 200% browser-zoom checkpoint or zoom-specific screenshots. This does not waive WCAG 2.2 AA text-resizing criteria; support a suitable user-agent text-resizing mechanism without loss of content or functionality.
 
 ---
 
@@ -650,7 +650,7 @@ Document applicable states, including:
 - Empty, no results and permission denied.
 - Partial data, stale data and recovery.
 - Long content, truncation and overflow.
-- Light/dark theme, high contrast, RTL, 320px reflow and 200% zoom where applicable.
+- Light/dark theme, high contrast, RTL where in scope, responsive reflow at 320 CSS pixels and applicable WCAG text-resizing behavior.
 
 Do not imply every component needs every state. State what applies and how it behaves.
 
@@ -685,7 +685,7 @@ Where applicable, validate:
 - Form labels, instructions, error association and status announcements.
 - Text, icon, control, focus and meaningful boundary contrast.
 - Target size and spacing; non-drag alternatives.
-- Reflow at 320 CSS pixels and 200% zoom.
+- Responsive reflow at 320 CSS pixels and applicable WCAG text-resizing behavior.
 - Reduced motion and non-animated alternatives.
 - Captions, transcripts, media controls and accessible alternatives.
 - Screen-reader behavior and correct live announcements.
@@ -693,7 +693,7 @@ Where applicable, validate:
 - Authentication and security steps that do not rely on inaccessible cognitive puzzles.
 - Consistent behavior across applicable themes, scripts and input methods.
 
-Automated checks such as axe are useful but do not establish full conformance. Perform manual keyboard, screen-reader, zoom, forced-colors and real-flow validation. Include disabled users in appropriate usability reviews.
+Automated checks such as axe are useful but do not establish full conformance. Perform manual keyboard, screen-reader, responsive-reflow, text-resizing, forced-colors and real-flow validation. Include disabled users in appropriate usability reviews.
 
 ### 11.3 Accessibility evidence
 

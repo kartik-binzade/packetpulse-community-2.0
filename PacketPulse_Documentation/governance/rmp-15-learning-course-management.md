@@ -13,7 +13,7 @@ Define how PacketPulse organises and delivers structured learning through indepe
 
 | ID | Requirement | Current status |
 |---|---|---|
-| D1 | Hybrid model: courses can be accessed independently and grouped into curated learning paths | Selected C; pending explicit confirmation |
+| D1 | Hybrid model: courses can be accessed independently and grouped into curated learning paths | **CONFIRMED — Option C** |
 | D2 | One course may be reused in multiple learning paths | **CONFIRMED** |
 | D3 | Shared course completion across paths | Option A selected; package confirmation pending |
 | D3A | Preserve completed course status in path progress while a new reassessment is pending | Option A selected; package confirmation pending |
@@ -22,9 +22,11 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D2 and D3D are confirmed. D1 and D3/D3A/D3B/D3C remain pending explicit confirmation of the relevant package.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2 and D3D are confirmed. D3/D3A/D3B/D3C remain selected but pending explicit confirmation of the relevant package.
 
-## 3. Confirmed requirement — reusable courses (D2)
+## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
+
+The platform supports both independently accessible courses and curated learning paths. A Member may access a course independently or encounter that same course through one or more learning paths. This confirms the learning model only; enrolment, invitation/restriction rules and free/paid entitlement boundaries remain governed by D4 and RMP-20 and are not determined by D1.
 
 A single course record may be referenced by multiple learning paths. Reuse must not create duplicate course records or duplicate copies of course content.
 

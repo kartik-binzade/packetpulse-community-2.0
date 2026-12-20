@@ -180,7 +180,7 @@ RMP-11 defines how PacketPulse records meaningful recent participation and uses 
 
 **Mandatory publication gates — all must pass**
 
-1. **Community relevance:** The resource must relate to PacketPulse's technical community and provide a useful learning, practical or reference outcome.
+1. **Community relevance:** The resource must fit PacketPulse's approved IT technical subject scope and provide a useful learning, practical or reference outcome.
 2. **Ownership and sharing rights:** The submitter must have created/own the resource or be authorised to share it. Third-party material must retain source/author attribution and relevant licence, permission or other authority-to-share information. The exact source classifications, declarations and evidence requirements are confirmed in the RMP-11 Rights-evidence policy below.
 3. **Technical integrity:** No materially incorrect, misleading or unsupported technical claims, commands, configuration examples or conclusions.
 4. **Security and privacy:** No exposed credentials, secrets, confidential employer/client information or unauthorised personal data.

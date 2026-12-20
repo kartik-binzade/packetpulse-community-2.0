@@ -2,11 +2,11 @@
 
 **Owner:** Product Owner  
 **Status:** Living canonical product specification  
-**Reviewed:** 2026-12-11
+**Reviewed:** 2026-12-21
 
 ## Product identity
 
-PacketPulse 2.0 is a technical community and career-growth platform. It connects learning, hands-on practice, skill evidence, professional identity, community knowledge and opportunity.
+PacketPulse 2.0 is an IT skills-development, technical knowledge-sharing and career platform focused on network engineering and related IT disciplines: network security; systems and infrastructure; cloud and platform infrastructure; DevOps, SRE and IT automation; IT support and service management; and related IT technical operations. Members use it for structured courses, learning paths and technical resources; hands-on labs; assessments and skill evidence; technical Q&A, troubleshooting discussions, articles, groups and events; mentoring, professional profiles and connections; and governed IT career opportunities. RMP-07 recruitment scope is separate: recruitment is limited to the seven approved IT job families, excludes pure software/application-development roles and includes infrastructure-focused DevOps/SRE. This recruitment restriction does not create a blanket exclusion of software topics from learning or knowledge-sharing.
 
 **Tagline:** Connect, Learn & Grow Together.
 
@@ -14,16 +14,16 @@ PacketPulse 2.0 is a technical community and career-growth platform. It connects
 
 **Release direction — CONFIRMED:** PacketPulse is being planned for one full-scale production release, not an MVP, pilot or phased/partial public release. Internal development may proceed iteratively, but the target release scope remains complete and production-ready.
 
-PacketPulse is not merely a job portal. Durable technical knowledge, peer learning and useful contribution are core product value.
+PacketPulse is not simply a recruitment portal or discussion forum: its value comes from connecting structured learning, hands-on practice, skill evidence, technical knowledge exchange, professional development and IT career opportunities.
 
 ## Value by audience
 
 - **Learners and engineers:** build practical capability and present evidence rather than relying only on unverified resume claims.
 - **Recruiters and employers:** discover relevant candidates with reviewable, permissioned evidence.
-- **Community members:** share technical knowledge, resolve questions, mentor and build professional relationships.
-- **Operations and moderators:** manage quality, safety, permissions and traceable review.
+- **Members and knowledge contributors:** share technically useful knowledge, resolve questions, mentor and build professional relationships.
+- **Platform operations:** manage quality, safety, scoped duties, permissions and traceable review.
 
-The documented audience includes networking learners, freshers and early-career NOC/network-support/SD-WAN engineers, working engineers in firewall/cloud/security/automation/troubleshooting, and relevant recruiters or organisations. This is a product audience statement, not proof of market validation.
+The primary Member audience includes CCNA/CCNP learners; Freshers and early-career NOC, Network Support, SD-WAN and network engineers; and working engineers in firewall, cloud, security, automation and troubleshooting. Other participants include knowledge contributors, designated Mentors/Instructors, Volunteers with scoped community duties, authorised platform operators and IT recruiters/employers. This is a product audience statement, not proof of market validation.
 
 ## Product principles
 
@@ -258,7 +258,7 @@ The contribution classification is an internal analytics rule, not a user incent
 
 **Mandatory publication gates — all must pass**
 
-1. **Community relevance:** The resource must relate to PacketPulse's technical community and provide a useful learning, practical or reference outcome.
+1. **Community relevance:** The resource must fit PacketPulse's approved IT technical subject scope and provide a useful learning, practical or reference outcome.
 2. **Ownership and sharing rights:** The submitter must have created/own the resource or be authorised to share it. Third-party material must retain source/author attribution and relevant licence, permission or other authority-to-share information. The exact source classifications, declarations and evidence requirements are confirmed in the RMP-11 Rights-evidence policy below.
 3. **Technical integrity:** No materially incorrect, misleading or unsupported technical claims, commands, configuration examples or conclusions.
 4. **Security and privacy:** No exposed credentials, secrets, confidential employer/client information or unauthorised personal data.

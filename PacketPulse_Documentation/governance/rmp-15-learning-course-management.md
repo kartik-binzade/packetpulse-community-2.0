@@ -2,7 +2,7 @@
 
 **Status:** In Progress — requirements being discussed; not a complete or implementation-ready specification  
 **Owner:** Product Owner  
-**Last updated:** 17 December 2026  
+**Last updated:** 21 December 2026  
 **Scope:** Learning paths, reusable courses, course structure, progression, completion, historical achievement and credential implications.
 
 ## 1. Purpose
@@ -21,8 +21,9 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | **CONFIRMED — Option C** |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | **CONFIRMED — hybrid model** |
+| D5 | Enrolment in a learning path automatically grants path-derived access to its constituent courses, with access provenance retained and existing account, permission, course and payment-entitlement safeguards enforced | **CONFIRMED** |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D and D4 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4 and D5 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -95,7 +96,17 @@ PacketPulse supports three configurable enrolment/access methods. A course or le
 
 All methods must enforce the existing account-state, role/permission, record-scope and access-control requirements. Invitation or assignment must not bypass protected-access rules or grant permissions beyond the actor's authority. Free/paid pricing, payment and entitlement boundaries remain owned by RMP-20 and are not decided by D4.
 
-The following details remain open: whether enrolling in a learning path automatically grants access/enrolment to its constituent courses; how multiple enrolment sources interact; and the rules for invitation expiry, enrolment suspension, withdrawal and revocation.
+### 5.1 Path enrolment and constituent-course access — confirmed D5
+
+When a Member is successfully enrolled in a learning path, the platform automatically grants that Member path-derived access to the courses currently linked to that path. The Member does not need to create a separate course enrolment for each constituent course merely to obtain access through the path.
+
+This is inherited access, not a second independently sourced course enrolment. The platform must retain the access provenance, including the originating path enrolment, so that the source and scope of course access can be evaluated and audited. A course remains one canonical course record even when it is included in several paths.
+
+Path-derived access remains subject to the Member's account state, applicable role/permission and record-scope controls, course/path audience and eligibility restrictions, any prerequisite or sequence rules once defined, and the applicable price/entitlement checks governed separately by RMP-20. D5 does not set prices, make a course or path free or paid, define a subscription or bundle, choose a payment provider, or approve creator compensation or revenue sharing. An access grant must not bypass an applicable paid entitlement.
+
+Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently. Treatment of courses added to or removed from a path after a Member has enrolled remains open and must be addressed with path versioning and enrolment lifecycle rules.
+
+The following details remain open: how access from multiple enrolment sources is combined or prioritised; invitation expiry and acceptance; enrolment suspension, withdrawal and revocation; and how changes to a path's course composition affect Members who are already enrolled. These lifecycle rules do not alter the confirmed D5 inheritance rule. Free/paid pricing and entitlement policy remain with RMP-20.
 
 ## 6. Existing governance and product constraints
 
@@ -115,13 +126,14 @@ The following details remain open: whether enrolling in a learning path automati
 5. Centralised credential eligibility evaluation for credential-dependent uses.
 6. Auditable reassessment decisions and controlled equivalent-evidence exceptions.
 7. Server-side access enforcement and scoped content-management permissions.
-8. Reporting that distinguishes historical completion, current reassessment requirements, course progress and path progress.
+8. Path-derived course access with traceable source provenance, while preserving canonical course identity and independent path progress.
+9. Reporting that distinguishes historical completion, current reassessment requirements, course progress and path progress.
 
 These are design implications and proposed architecture, not implementation claims. Developer feasibility and detailed schema/API design have not yet been reviewed.
 
 ## 8. Open requirements — next discussion sequence
 
-- Detailed enrolment/access lifecycle: path-to-course access inheritance, precedence when multiple enrolment sources exist, invitation expiry, suspension, withdrawal and revocation. Free/paid entitlement boundaries belong with RMP-20.
+- Access precedence when multiple enrolment sources exist; invitation expiry and acceptance; suspension, withdrawal and revocation; and the effect of path composition changes on existing enrolments. Free/paid pricing and entitlement boundaries belong with RMP-20.
 - Prerequisites, sequence enforcement, waivers and skip rules.
 - Course, module, lesson and learning-material hierarchy and content-block types.
 - Lesson/module/course/path completion criteria and required checkpoints.

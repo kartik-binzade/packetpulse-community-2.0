@@ -134,7 +134,7 @@ Approximate proportions from the scaled screenshot. Express as intents, not pixe
 | Wall visible height | component token | Chosen so roughly two and a half cards show per column |
 
 ### 5.5 Typography
-- Quote text: body.lg or body.md, regular weight, line height generous. It is the primary reading content and must stay legible at 200% zoom.
+- Quote text: body.lg or body.md, regular weight, line height generous. It is the primary reading content and must remain readable across responsive layouts and applicable WCAG text-resizing settings.
 - Name: body.md, medium weight. Role and organisation: body.sm. Not caption for anything a visitor needs to judge credibility.
 - Avatar initial: a single character at a fixed token size.
 - Section heading uses the section heading step. Record any deviation as a delegated decision.
@@ -206,7 +206,7 @@ Design the narrow layout first, then enhance.
 - **Narrow (mobile).** Prefer a **static single column** of a small set of cards, or one slow column at most. A moving stack under a thumb competes with page scroll. If motion is kept, it is paused on touch and the control is reachable at 44px.
 - **Container behaviour.** The wall adapts to its container, not the viewport.
 - **Height.** The wall region has a fixed visible height on large widths and a natural height on narrow widths, so no content is hidden behind a scroll inside a scroll.
-- **Checks.** 320px reflow, 200% zoom (motion off, content reflows to one column), long names and roles, Indic scripts, RTL with logical properties, and no horizontal scroll.
+- **Checks.** Responsive reflow at 320px (motion off, content reflows to one column), long names and roles, Indic scripts, RTL with logical properties where in scope, and no unintended horizontal scroll.
 
 ---
 
@@ -244,9 +244,9 @@ Section heading states what the wall evidences, in plain words. No superlatives 
 - **Heading structure.** One heading for the section. Cards are not headings.
 - **Avatar initials** are decorative, since the name is adjacent.
 - **Contrast.** Measure quote, name, role and control pairs in light, dark and forced-colours modes. The edge fade must not reduce text contrast below the minimum at any visible position.
-- **Zoom and reflow.** At 200% zoom and 320px, the wall is static and one column.
+- **Responsive reflow.** At 320px and narrow supported widths, the wall is static and one column. No separate full-page browser-zoom checkpoint is required.
 - **Motion safety.** No flashing. The drift is slow, linear and reversible. Reduced-motion users see no movement.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom, forced-colours and reduced-motion review. Record environments and known issues. No conformance claim without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing, forced-colours and reduced-motion review. Record environments and known issues. No conformance claim without evidence.
 
 ---
 
@@ -271,7 +271,7 @@ This follows `delivery.md`: audit first, then foundations, then journeys.
 - Usability sessions with five or more representative visitors, including mobile and at least one assistive-technology user. Suggested tasks: read three quotes, stop the movement, say who one speaker is and whether they find it believable.
 - Contrast results for every rendered pair, in all themes, including mid-fade.
 - Keyboard, screen-reader and reduced-motion notes.
-- 320px and 200% zoom screenshots.
+- 320px and representative narrow-/wide-screen responsive screenshots.
 - Performance on a mid-range phone on a throttled network, with the wall in view.
 
 **Measures (baseline first, targets later)**

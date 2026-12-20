@@ -37,7 +37,7 @@ Recommended relationship model:
 
 The same course may occupy different positions and have different mandatory/optional settings in different paths. Course-level prerequisites belong to the course; additional path-specific conditions belong to the path-course relationship.
 
-## 4. Confirmed shared-completion policy (D3)
+## 4. Confirmed shared-completion and reassessment policies (D3, D3A–D3C)
 
 An eligible completion of a shared course is recognised across all learning paths containing that course. Each learning path maintains its own independent progress and completion state.
 

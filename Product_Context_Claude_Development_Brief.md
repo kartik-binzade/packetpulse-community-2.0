@@ -4,7 +4,7 @@
 
 ## 1. Product overview
 
-PacketPulse is a technical learning and professional community platform built around:
+PacketPulse is an IT skills-development, technical knowledge-sharing and career platform focused on network engineering and related IT disciplines: network security; systems and infrastructure; cloud and platform infrastructure; DevOps, SRE and IT automation; IT support and service management; and related IT technical operations. Its connected product areas include structured courses and learning paths, technical resources, hands-on labs, assessments and skill evidence, technical Q&A and troubleshooting, articles, groups and events, mentoring, professional identity and connections, and governed IT career opportunities. IT recruitment remains separately bounded by RMP-07's seven approved IT job families.
 
 **Learn → Practice → Prove → Verify → Connect → Get Hired → Grow.**
 

@@ -47,7 +47,7 @@ For design or UX work, read in this order:
 4. Relevant Product Guide and RMP specifications.
 5. Live Notion Design System Laws Audit when checking current findings, evidence or validation status.
 
-The [UX/UI Design Principles Guide](../governance/ux_ui_design_principles_guide.md) is a supporting reference. It does not replace or override the Design System Laws or approved product requirements.
+The [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Composition & Layout Patterns](../governance/uiuxbestpractices-psychology-behavior-visual-layout.md) is a supporting reference for psychology, behavioral concepts, visual composition and layout patterns. Its principles are contextual heuristics; the Design System Laws and approved product requirements remain authoritative.
 
 ## Working and update rules
 

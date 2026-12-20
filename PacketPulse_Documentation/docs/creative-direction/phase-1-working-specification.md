@@ -85,7 +85,7 @@ The existing Phase 3 developer briefing and complete documentation handoff gate 
 - Delivery Plan & Claude Handoff — current Notion page last updated 18 December 2026.
 - [Creative UX, Visual Identity & Content Direction](creative-ux-visual-identity-content-direction.md) — companion working direction for brand, audience communication, visuals and content.
 - [Illustration & Artifact Ideas Review](illustration-artifact-ideas-review.md) — supporting review and prioritisation of visual and interaction concepts across the audience ecosystem.
-- Uploaded `ux_ui_design_principles_guide.md` (Laws of UX and Laws of UI reference guide).
+- Supporting [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Composition & Layout Patterns](../../governance/uiuxbestpractices-psychology-behavior-visual-layout.md) reference, covering psychology, behavioral concepts, visual composition, layout patterns and the Laws of UX/UI; apply as contextual heuristics, not binding product policy.
 
 ### Confirmed constraints that affect these screens
 

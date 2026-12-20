@@ -31,7 +31,7 @@ It is a design direction, not a replacement for the canonical product, governanc
 2. **User journeys and screens:** current Users, Screens & Page Flows document.
 3. **Design authority:** `PacketPulse_Documentation/governance/Design System Laws.md` is the active PacketPulse-adapted standard. `docs/design-system.md` records the current design-system decisions and delegated implementation scope.
 4. **Delivery authority:** the Delivery Plan & Claude Handoff controls when implementation may begin and which decisions are delegated.
-5. **UX/UI study reference:** `governance/ux_ui_design_principles_guide.md` consolidates the Laws of UX/UI reference and the owner-supplied Psychology of Web Design and Layout & UX Best Practices notes. Treat psychological and layout patterns as heuristics to test in context, not rigid laws or proof that a design is usable.
+5. **UI/UX best-practices reference:** `governance/uiuxbestpractices-psychology-behavior-visual-layout.md` organizes the Laws of UX/UI and the owner-supplied Psychology of Web Design and Layout & UX Best Practices notes across psychology, behavioral concepts, visual composition and layout patterns. Treat its principles and patterns as contextual heuristics to test, not binding rules or proof that a design is usable.
 6. **This document and its companions:** working design artefacts. They become canonical only through the project’s normal documentation process.
 
 A written specification describes intended behaviour. It is not evidence that the behaviour exists in code or has passed validation.
@@ -390,7 +390,7 @@ These principles do not override the active PacketPulse Design System Laws. The 
 - Show truthful progress and meaningful completion, preserve pause/exit/recovery, and make the next step optional where appropriate. Do not use false scarcity, pressure, guilt or compulsive engagement patterns.
 - The project remains mobile-first. Data-heavy desktop views may use efficient density, but they must adapt meaningfully across supported screen widths and user text-resizing settings.
 
-For the fuller pattern catalogue, trust/CTA guidance and PacketPulse-specific safeguards, use the supporting [UX/UI Design Principles Guide](../governance/ux_ui_design_principles_guide.md) and the canonical [Design System Specification](../docs/design-system.md). This section is a concise creative-direction summary, not a second source of design-system rules.
+For the fuller psychology and behavioral-concepts reference, visual-composition guidance, layout-pattern catalogue, trust/CTA guidance and PacketPulse-specific safeguards, use the supporting [UI/UX Best Practices reference](../../governance/uiuxbestpractices-psychology-behavior-visual-layout.md) and the canonical [Design System Specification](../docs/design-system.md). This section is a concise creative-direction summary, not a second source of design-system rules.
 
 ---
 

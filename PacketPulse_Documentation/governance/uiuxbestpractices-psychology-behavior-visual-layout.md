@@ -1,8 +1,8 @@
-# UX & UI Design Principles — Reference Guide
+# UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Composition & Layout Patterns
 
-**Compiled:** 2 December 2026  |  **Sources:** Laws of UX and Laws of UI
+**Compiled:** 2 December 2026  |  **Sources:** Laws of UX, Laws of UI, and owner-supplied web-design psychology and layout notes
 
-> This is an organised, paraphrased study guide based on the two linked websites. It is not a verbatim mirror of either site. Each principle links to its source page. Treat these ‘laws’ as design heuristics: context, accessibility, user research, and usability testing should determine how they are applied.
+> This is a structured, paraphrased study and reference guide. It covers **psychology** (cognition, attention, memory and decision-making); **behavioral concepts** (mental models, cognitive biases, motivation, defaults, feedback, social influence and ethical influence); **visual composition** (balance, hierarchy, spacing, colour, typography, consistency, contrast and Gestalt perception); and **layout patterns** (including cards, grids, editorial, split-screen and F-/Z-pattern compositions selected according to task and content). It also retains the 30 Laws of UX, 13 Laws of UI, examples, workflow, review checklist and glossary. The cited sources are linked within the guide; it is not a verbatim mirror. Treat all principles and pattern claims as contextual heuristics, not rigid or binding laws; research, accessibility, product requirements and usability testing determine how to apply them.
 
 ## Contents
 
@@ -14,6 +14,7 @@
 6. Practical design workflow
 7. Design review checklist
 8. Glossary and source notes
+9. Applied web-design psychology and layout patterns for PacketPulse
 
 ## 1. How the two collections fit together
 

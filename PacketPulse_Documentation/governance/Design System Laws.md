@@ -26,7 +26,7 @@ Read it with the following current sources:
 
 The original [Design System Laws-(Origin).md](Design%20System%20Laws-%28Origin%29.md) remains unchanged as a backup and source reference. It is not the active PacketPulse law set where it conflicts with this adapted document or later owner-approved decisions.
 
-The separate [ux_ui_design_principles_guide.md](ux_ui_design_principles_guide.md) remains a supporting UX/UI reference, not a replacement for these Laws or the canonical design-system specification.
+- **Supporting UI/UX best-practices reference:** [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Composition & Layout Patterns](uiuxbestpractices-psychology-behavior-visual-layout.md). It organizes supporting material on psychology, behavioral concepts, visual composition and layout patterns, including the Laws of UX/UI. Treat its principles as contextual heuristics, not additional governing requirements; it does not replace or override these Laws or the canonical applied design specification.
 
 ### 0.2 Source hierarchy and change interpretation
 

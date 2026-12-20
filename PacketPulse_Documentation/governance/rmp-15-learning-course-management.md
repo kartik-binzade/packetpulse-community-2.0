@@ -16,13 +16,13 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D1 | Hybrid model: courses can be accessed independently and grouped into curated learning paths | **CONFIRMED — Option C** |
 | D2 | One course may be reused in multiple learning paths | **CONFIRMED** |
 | D3 | Shared course completion across paths | **CONFIRMED — Option A** |
-| D3A | Preserve completed course status in path progress while a new reassessment is pending | Option A selected; package confirmation pending |
+| D3A | Preserve completed course status in path progress while a new reassessment is pending | **CONFIRMED — Option A** |
 | D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | Option C selected; package confirmation pending |
 | D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | Option C selected; package confirmation pending |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3 and D3D are confirmed. D3A/D3B/D3C remain selected but pending explicit confirmation of the relevant package.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A and D3D are confirmed. D3B/D3C remain selected but pending explicit confirmation of the relevant package.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -51,11 +51,11 @@ The selected policy is conditional reassessment when an approved change material
 
 The exact materiality rubric, approval workflow, transition period and affected population rules remain to be specified. A new assessment for an unrelated skill must not automatically trigger reassessment.
 
-### 4.2 Historical course completion and path progress
+### 4.2 Historical course completion and path progress — confirmed D3A
 
-The selected direction is to preserve the completed status and continue counting the course as completed in learning-path progress while a new reassessment requirement is pending. Historical completion must not be silently erased or overwritten.
+When a new reassessment requirement is pending, preserve the Member's historical completed status and continue counting the course as completed in learning-path progress. Historical completion must not be silently erased or overwritten.
 
-A separate outstanding reassessment state should make clear that the Member's historical course achievement remains complete while newly introduced evidence may still be required for a current competency claim. This must not imply that the Member has satisfied a newly introduced skill-verification standard.
+Track the new reassessment requirement as a separate outstanding state. This must make clear that the Member's historical course achievement remains complete while newly introduced evidence may still be required for a current competency claim. Historical completion must not imply that the Member has satisfied a newly introduced skill-verification standard.
 
 ### 4.3 Certificates and credentials
 

@@ -354,14 +354,14 @@ Design the narrow layout first, then enhance.
 - **Diagrams.** Responsive, with the text alternative and a way to view them larger. Never rely on a diagram alone for essential information.
 - **Platform variants.** Deep-linkable and reachable without tab interaction.
 - **Reading position** is restored after an interruption.
-- **Checks.** 320px reflow, 200% zoom, long words and addresses, Indic scripts, RTL with logical properties, forced-colours mode, print.
+- **Checks.** Responsive reflow at 320px, long words and addresses, forced-colours mode and print. Additional script or RTL checks apply only if they enter the supported product-language scope.
 
 ---
 
 ## 16. Accessibility requirements
 
 - **Landmarks and headings.** Navigation, main and complementary landmarks, a skip link, one h1, strict heading order. Navigation and outline are lists of links with the current item marked.
-- **Reading.** Contrast measured for body, muted and code text in light, dark and forced colours. Line length and spacing support long reading and zoom.
+- **Reading.** Contrast measured for body, muted and code text in light, dark and forced colours. Line length and spacing support long reading and applicable WCAG text-resizing settings.
 - **Code blocks.** Focusable if they scroll, labelled, with a copy button named for what it copies and a polite live-region confirmation.
 - **Diagrams and figures.** A text alternative that conveys the information, a caption, and a long description where needed.
 - **Tables.** Real headers, captions, and a stacked layout on narrow screens.
@@ -371,7 +371,7 @@ Design the narrow layout first, then enhance.
 - **Search and filters.** Result count announced, applied filters announced.
 - **Abbreviations and terms.** Defined on first use. Glossary links are real links, not hover-only tooltips.
 - **Motion.** Reduced-motion alternatives for every transition.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom and forced-colours review on a representative note, a topic page and the hub. Record environments and known issues. No conformance claim without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing and forced-colours review on a representative note, a topic page and the hub. Record environments and known issues. No conformance claim without evidence.
 
 ---
 
@@ -396,7 +396,7 @@ This follows `delivery.md`: audit first, then foundations, then journeys.
 - Usability sessions with five or more representative learners at different levels, including mobile and at least one assistive-technology user. Suggested tasks: find a note on a named protocol, decide whether a note is right for them, follow prerequisites to a starting point, find the next note, report an error.
 - Technical review pass rate and reported-issue rate per note.
 - Search success rate and zero-result queries.
-- Contrast results, keyboard and screen-reader notes, 320px and 200% zoom screenshots.
+- Contrast results, keyboard and screen-reader notes, responsive screenshots at 320px and representative wider screen sizes.
 - Performance on a mid-range phone on a throttled network for a long note with code and diagrams.
 
 **Measures (baseline first, targets later)**

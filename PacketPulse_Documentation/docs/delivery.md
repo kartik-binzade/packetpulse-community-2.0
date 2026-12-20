@@ -35,7 +35,15 @@ Keep the following states distinct:
 - **PARTIALLY RESOLVED:** some decisions are confirmed while material questions remain open.
 - **RESOLVED:** no material decision remains open within the stated scope.
 
-A developer recommendation does not approve product policy. Technical feasibility does not authorize a product change. A documented requirement does not prove implementation. Do not pass unresolved in-scope decisions to implementation as if they were approved.
+A technical recommendation does not approve product policy. Technical feasibility does not authorize a product change. A documented requirement does not prove implementation. Do not pass unresolved in-scope decisions to implementation as if they were approved.
+
+### Delivery ownership
+
+- **Product Owner:** owns product scope, policy and consequential decisions; approves reserved choices, exceptions and release disposition.
+- **ChatGPT:** supports product analysis, requirements, architecture/UX guidance, documentation and handoff. It does not own application implementation or code changes.
+- **Claude:** owns implementation-level technical feasibility and design needed to deliver approved requirements, all application implementation/code changes in the separate application repository, and implementation-side tests and evidence. Claude returns product-policy or other owner-reserved decisions for Product Owner approval rather than deciding them independently.
+- **Developer:** does not own feature implementation. After Claude presents completed implementation, the Developer independently reviews it and validates it against approved requirements, architecture, Design System Laws, security/privacy expectations and acceptance criteria. Review findings go to Claude for correction; Claude makes the implementation changes and the Developer revalidates them.
+- **Evidence boundary:** Claude's test results are implementation evidence, not independent validation. Developer review/validation results must be recorded separately. Neither replaces Product Owner approval where it is required.
 
 ## 4. Delivery phases and gates
 
@@ -60,9 +68,11 @@ A developer recommendation does not approve product policy. Technical feasibilit
 
 **Exit gate:** each release requirement can be traced to its owning specification, user flow, permission/data rule and acceptance evidence.
 
-### Phase 2 — Architecture and technical design
+### Phase 2 — Claude-owned implementation design and technical preparation
 
-Obtain and document the technical design needed to implement the approved scope. Cover:
+Claude owns the implementation-level technical feasibility assessment and design needed to deliver the approved scope. ChatGPT supports product analysis, architecture/UX guidance and documentation, but does not own application code changes. Any proposal that changes product scope, policy, permissions, privacy, security posture, the confirmed technology baseline or another owner-reserved choice must return to the Product Owner for approval.
+
+The implementation design must cover:
 
 - Application boundaries and service responsibilities.
 - Logical data model, relationships, constraints and data lifecycle.
@@ -74,61 +84,63 @@ Obtain and document the technical design needed to implement the approved scope.
 - Performance, scalability, accessibility, security and privacy requirements.
 - Deployment environments, configuration and release/rollback controls.
 
-Use the owner-confirmed technology baseline and current technical decisions in the canonical documentation. Developer proposals for additional services or consequential changes require the appropriate review and approval. Do not invent a provider, integration or policy decision.
+Use the owner-confirmed technology baseline and current technical decisions in the canonical documentation. Claude must identify feasibility limits, risks, costs and integration dependencies for the approved scope. Do not invent a provider, integration or policy decision.
 
-**Exit gate:** the architecture is sufficiently defined for the agreed scope, material risks are addressed, and owner-reserved decisions are approved.
+**Exit gate:** Claude's implementation design is sufficiently defined for the agreed scope, material technical risks are surfaced, and owner-reserved decisions are approved.
 
-### Phase 3 — Developer briefing and complete documentation handoff
+### Phase 3 — Claude briefing and complete documentation handoff
 
-- Hold a structured briefing with the Product Owner and developer.
-- Review product intent, release scope, user journeys, approved requirements, roles and permissions, privacy/security boundaries, design laws, architecture, data/API contracts, dependencies, risks and acceptance criteria.
-- Point the developer to the complete current documentation set and identify the canonical source for every topic.
-- Review OPEN and deferred items and agree how they remain outside the approved scope until resolved.
-- Confirm developer responsibilities, technical review, implementation sequence, test evidence and reporting expectations.
-- Record only current handoff decisions and assigned actions in their owning documents and tracker tasks.
+- Hold a structured implementation briefing with the Product Owner and Claude.
+- Review product intent, release scope, user journeys, approved requirements, roles and permissions, privacy/security boundaries, Design System Laws, architecture guidance, data/API contracts, dependencies, risks and acceptance criteria.
+- Give Claude the complete current documentation set and identify the canonical source for every topic.
+- Review OPEN and deferred items and make sure unresolved items stay outside implementation scope unless the Product Owner explicitly approves a disposition.
+- Confirm Claude's implementation responsibilities, technical design outputs, implementation sequence, test/evidence expectations and escalation route.
+- Define the Developer's post-implementation review and validation expectations, including the evidence Claude must provide. This is a review handoff, not an assignment to implement features.
+- Record current handoff decisions and assigned actions in their owning documents and existing tracker tasks.
 
-**Exit gate:** the Product Owner explicitly confirms that briefing and documentation handoff are complete and authorizes implementation to begin.
+**Exit gate:** the Product Owner explicitly confirms that Claude's briefing and complete documentation handoff are ready and authorizes Claude to begin implementation.
 
-### Phase 4 — Separate application implementation
+### Phase 4 — Claude-owned separate application implementation
 
-Implementation occurs in separately maintained implementation repositories, not in this planning/documentation repository.
+Application implementation occurs in the separately maintained application repository/repositories, not in this planning/documentation repository. Claude is the implementation owner.
 
 After the Phase 3 gate:
 
-- Establish and maintain the implementation baseline according to the separately approved architecture.
-- Deliver coherent vertical slices connecting user interface, business logic, data, authorization and tests.
-- Enforce role, account state, action, consent and record scope on the server.
-- Implement required loading, empty, validation, success, error, denial, interruption and recovery states.
-- Apply the Design System Laws and the approved design-system specification.
-- Keep implementation, tests and relevant as-built documentation aligned.
-- Escalate product-policy, privacy, permission, security, finance/provider and other owner-reserved decisions.
+- Claude establishes and maintains the implementation baseline according to the separately approved architecture.
+- Claude delivers coherent vertical slices connecting user interface, business logic, data, authorization and tests.
+- Claude enforces role, account state, action, consent and record scope on the server.
+- Claude implements required loading, empty, validation, success, error, denial, interruption and recovery states.
+- Claude applies the Design System Laws and the approved design-system specification.
+- Claude creates and runs implementation-side tests and supplies reproducible evidence; this does not count as independent Developer validation.
+- Claude keeps implementation, tests and relevant as-built documentation aligned.
+- Claude escalates product-policy, privacy, permission, security, finance/provider and other owner-reserved decisions for Product Owner disposition.
+- Implementation fixes remain Claude-owned. The Developer's post-implementation review does not transfer code ownership.
 
-**Exit gate:** each delivered slice meets its approved requirements and acceptance criteria, with review and test evidence.
+**Exit gate:** each delivered slice meets its approved requirements to the extent demonstrated by Claude's implementation/test evidence and is ready for independent Developer review. It is not marked independently validated until that review is complete.
 
-### Phase 5 — Quality, release and production readiness
+### Phase 5 — Developer review, independent validation and production readiness
 
-- Validate functional behavior, security, privacy, accessibility, responsive layout, performance and operational recovery.
-- Check environment handling, deployment configuration, data migration, backups, monitoring, rollback and operational ownership.
-- Compare delivered behavior with approved requirements, architecture, design laws and acceptance criteria.
-- Correct material deviations or obtain the required Product Owner approval for an exception.
-- Confirm all release-critical requirements and risks have evidence-backed dispositions.
-- Obtain required developer review and release approval before production deployment.
+After Claude presents the implementation and its evidence:
+
+- The Developer independently reviews the application changes, architecture conformance, implementation quality, tests and as-built documentation.
+- The Developer validates behavior against the approved requirements, acceptance criteria, Design System Laws, security/privacy boundaries, responsive/accessibility expectations and relevant operational controls.
+- The Developer records what was reviewed and tested, observed results, evidence, deviations, unresolved risks and any coverage limitations. Do not infer a pass where a test was not performed.
+- Review findings return to Claude. Claude owns the code changes and corrections; the Developer independently revalidates corrected items.
+- The Product Owner decides product-policy exceptions, scope changes and other reserved decisions. Technical approval does not substitute for those decisions.
+- Confirm all release-critical requirements and risks have evidence-backed dispositions and obtain the required review and release approvals before production deployment.
 - Update the owning specifications to reflect actual shipped behavior without treating implementation notes as product-policy changes.
 
-**Exit gate:** required validation evidence is available, release-critical risks are resolved or explicitly accepted, and production readiness is approved.
+**Exit gate:** independent Developer review/validation evidence is available, material findings are corrected or have an explicitly approved disposition, release-critical risks are resolved or accepted by the appropriate owner, and production readiness is approved.
 
 ## 5. Acceptance and reporting
 
-For each completed work package, report:
+For each work package, keep two distinct reports:
 
-- Owning product/RMP requirements and decisions.
-- Implementation scope and references in the separate implementation workspace.
-- What is complete, partial, missing or unverified.
-- Tests and validation actually performed, with observed results.
-- Security, privacy, accessibility, performance and operational evidence relevant to the scope.
-- Remaining assumptions, dependencies, risks and Product Owner actions.
+- **Claude implementation report:** owning product/RMP requirements, implementation scope and separate-repository references, code/configuration changes, tests actually run, observed results, evidence, remaining limitations and as-built notes.
+- **Developer review/validation report:** code and architecture review performed, acceptance criteria checked, tests independently run or witnessed, observed results, evidence, deviations, risks and validation limitations.
+- **Product Owner disposition:** any reserved policy/scope decision, accepted exception or release approval.
 
-Do not report an item as implemented, validated or production-ready based only on documentation, a design, a pull request description or a developer assertion.
+Do not report an item as implemented based only on documentation or a design, or as independently validated based only on Claude's test results, a pull request description or an unsupported assertion.
 
 ## 6. Current work tracking
 
@@ -142,4 +154,4 @@ Do not duplicate tracker rows in this document. Update the existing task record 
 
 The [Product Context & Developer Handover Brief](../../Product_Context_Claude_Development_Brief.md) is an orientation and reading-order aid, not a replacement for canonical specifications.
 
-The developer must work from the current approved product, governance, workflow, design and engineering documents. If a requirement is unclear or sources conflict, stop the affected scope, identify the owning source and return the issue for resolution rather than inventing a decision.
+Claude must implement from the current approved product, governance, workflow, design and engineering documents. The Developer uses the same approved sources and Claude's implementation evidence for post-implementation review and independent validation. If a requirement is unclear or sources conflict, stop the affected scope, identify the owning source and return the issue for Product Owner resolution rather than inventing a decision.

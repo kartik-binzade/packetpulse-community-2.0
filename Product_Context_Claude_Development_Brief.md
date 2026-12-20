@@ -18,7 +18,15 @@ The PacketPulse Community 2.0 repository containing this brief is for planning a
 
 Do not add application source code, runtime configuration or implementation artifacts to this planning repository. Do not inspect or use excluded repositories or files as product, architecture or implementation sources.
 
-Application implementation must not begin until the Product Owner has confirmed the in-scope requirements, the required architecture and documentation are ready, the developer briefing has been held and the complete documentation handoff has been explicitly authorized. See [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md).
+Application implementation must not begin until the Product Owner has confirmed the in-scope requirements, the required architecture and documentation are ready, Claude's implementation briefing has been held and the complete documentation handoff has been explicitly authorized. See [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md).
+
+### Responsibility split
+
+- **Product Owner:** approves product scope, policy, consequential decisions, exceptions and release disposition.
+- **ChatGPT:** supports product analysis, requirements, architecture/UX guidance, documentation and handoff; it does not own application implementation or code changes.
+- **Claude:** owns implementation-level technical feasibility/design needed to deliver approved scope, all application implementation/code changes in the separate application repository, and implementation-side tests and evidence. Claude returns owner-reserved decisions for Product Owner approval.
+- **Developer:** independently reviews and validates the completed implementation against approved requirements, architecture, Design System Laws and acceptance criteria. The Developer records findings; Claude owns implementation corrections, followed by Developer revalidation.
+- Claude's tests and evidence are not a substitute for independent Developer validation. Product Owner approval remains separate from both.
 
 ## 3. Read the canonical sources
 
@@ -56,8 +64,8 @@ All authorization and privacy boundaries must be enforced server-side. UI visibi
 - **RMP-07:** seven approved IT recruitment job families; free-text designations and optional specialization/seniority; exclude pure software/application development and include infrastructure-focused DevOps/SRE.
 - **RMP-09:** two-stage Member registration/profile flow; separate email and phone OTP verification before review; Stage 2 resume required, parsing optional with Member review; protected access requires approval. The dedicated RMP-09 specification owns exact fields and authentication rules.
 - **RMP-10:** controlled operational exports and CA-approved Member deletion; live-system removal and 90-day purge requirements apply. See the dedicated data-governance source.
-- **RMP-11:** all qualifying activity remains eligible regardless of age; qualifying data must become available in real time after source-record persistence, without batching/deferment. Confirmed weights are Learning 30%, Practical Labs 40%, Assessments 25%, Helpful Technical Contributions 5%. CA controls publication; published leaderboards are for signed-in Members and show only the approved limited display fields. Scoring normalization, event values, upload constraints and measurable freshness validation remain developer work.
-- **RMP-12:** Finance remains OPEN/partially resolved. CA owns Finance; optional Admin dashboard access is read-only and explicitly granted. Provider, routes, reconciliation, tax/invoices, refunds and chargebacks require technical assessment and owner approval.
+- **RMP-11:** all qualifying activity remains eligible regardless of age; qualifying data must become available in real time after source-record persistence, without batching/deferment. Confirmed weights are Learning 30%, Practical Labs 40%, Assessments 25%, Helpful Technical Contributions 5%. CA controls publication; published leaderboards are for signed-in Members and show only the approved limited display fields. Claude must provide implementation-level technical proposals for unresolved scoring normalization, event values, upload constraints and measurable freshness options; Product Owner approval is required for reserved choices. The Developer independently reviews and validates the implemented design and behavior afterwards.
+- **RMP-12:** Finance remains OPEN/partially resolved. CA owns Finance; optional Admin dashboard access is read-only and explicitly granted. Claude's implementation-level provider/route/reconciliation/technical assessment and proposal, followed by Product Owner decisions on provider, routes, tax/invoices, refunds and chargebacks, are required before implementation of those choices. The Developer reviews and validates the resulting implementation afterwards.
 - **RMP-13:** public-safe JDs are readable by visitors and Pending Members without HR contacts; only Approved Members see contacts and apply. Server-side redaction is required.
 - **RMP-24:** Community Operations Centre detailed workflows remain OPEN/recommended pending Product Owner review.
 
@@ -74,7 +82,7 @@ The Product Owner has delegated routine design-system foundation, token, theme, 
 - Treat the current Product Guide, User Flows, permission matrix, RMPs, Design System Laws and Engineering Quality Guide as the requirements baseline.
 - Keep one source of truth per topic; link instead of copying.
 - Distinguish CONFIRMED, RECOMMENDED, OPEN, PENDING DEVELOPER REVIEW, PARTIALLY RESOLVED and RESOLVED.
-- Technical recommendations do not approve product policy. Return owner-reserved decisions to the Product Owner.
+- Claude's technical recommendations do not approve product policy. Return owner-reserved decisions to the Product Owner.
 - Use the existing Notion Documentation Readiness & Decision Tracker; do not create a parallel tracker.
 - Do not modify GitHub or Notion without explicit Product Owner authorization.
 - After authorized documentation changes, update the relevant Git and Notion sources, update the existing tracker and verify readback.

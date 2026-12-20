@@ -2,7 +2,7 @@
 
 **Connect, Learn & Grow Together.**
 
-PacketPulse is a technical community and career-growth platform that connects learning, hands-on practice, skill evidence, professional identity, community knowledge and opportunity.
+PacketPulse is an IT skills-development, technical knowledge-sharing and career platform focused on network engineering and related IT disciplines: network security; systems and infrastructure; cloud and platform infrastructure; DevOps, SRE and IT automation; IT support and service management; and related IT technical operations. It connects structured learning, hands-on practice, assessments and skill evidence, technical knowledge exchange, mentoring, professional development and governed IT career opportunities.
 
 ## Start here
 

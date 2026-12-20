@@ -46,10 +46,13 @@ Implementation is gated on completion of the open in-scope owner decisions and r
 
 ## Current source status
 
-- Governing Laws and current Notion audit were read on **29 November 2026**; subsequent owner-approved governance decisions are recorded in their dedicated specifications.
-- The accessible Git snapshot was pushed **27 November 2026** and is a historical documentation archive, not current product truth.
-- On **4 December 2026**, the canonical RMP-09 registration/profile/authentication specification was added and the Product Guide, user flows, permission matrix and developer discussion brief were reconciled to it.
-- Repository tree inspection found no application source, package manifest, route/model code or runtime instructions in the root snapshot. Do not use this documentation repo to infer app architecture.
+- Use the current `main` branch of this repository for versioned PacketPulse product, governance, workflow, design, engineering-quality and delivery documentation.
+- Use the linked live Notion pages for current owner decisions, collaborative requirements, open questions and audit evidence. GitHub and Notion do not synchronize automatically; reconcile them deliberately when shared requirements change.
+- Use the existing Notion Documentation Readiness & Decision Tracker for task status, priorities, owner approvals and evidence.
+- Use each dedicated RMP as the detailed owner for its requirement. The Product Guide and User Flows summarize and connect requirements; they do not replace field-level or module-specific RMP contracts.
+- Historical exports, dated snapshots and commit-pinned artifacts are preserved for provenance. They are not current requirements unless a current canonical source explicitly adopts them.
+- This repository is documentation/planning only. Application architecture, implementation and runtime readiness must be assessed in the separately designated application repository; do not infer them from this repository.
+
 
 ## Change discipline
 

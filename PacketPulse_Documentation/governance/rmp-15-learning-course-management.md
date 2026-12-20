@@ -17,12 +17,12 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D2 | One course may be reused in multiple learning paths | **CONFIRMED** |
 | D3 | Shared course completion across paths | **CONFIRMED — Option A** |
 | D3A | Preserve completed course status in path progress while a new reassessment is pending | **CONFIRMED — Option A** |
-| D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | Option C selected; package confirmation pending |
+| D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | **CONFIRMED — Option C** |
 | D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | Option C selected; package confirmation pending |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A and D3D are confirmed. D3B/D3C remain selected but pending explicit confirmation of the relevant package.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B and D3D are confirmed. D3C remains selected but pending explicit confirmation. D4 remains open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -57,9 +57,9 @@ When a new reassessment requirement is pending, preserve the Member's historical
 
 Track the new reassessment requirement as a separate outstanding state. This must make clear that the Member's historical course achievement remains complete while newly introduced evidence may still be required for a current competency claim. Historical completion must not imply that the Member has satisfied a newly introduced skill-verification standard.
 
-### 4.3 Certificates and credentials
+### 4.3 Certificates and credentials — confirmed D3B
 
-The selected direction is conditional certificate status:
+Apply conditional certificate status:
 - A course-completion or learning-path-completion certificate remains historical evidence of achievement under the requirements in force when it was issued.
 - A separately defined skill/competency credential may require updated evidence when its competency standard materially changes.
 - Original certificate issuance records must remain immutable and traceable.

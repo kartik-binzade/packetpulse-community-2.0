@@ -54,7 +54,7 @@ Wishing for a component does not make it a requirement. The Laws say a new compo
 3. **Roles.** Which roles may see it, and which may act through it? Is the permission enforced on the server?
 4. **Data.** What data does it display, and is each value backed by an evidence record? What does it disclose, and to whom?
 5. **States.** Loading, empty, error, offline, permission denied, long content, conflict, and interruption recovery.
-6. **Accessibility.** Keyboard, screen reader, zoom and reflow at 320px and 200%, contrast in light, dark and forced colours, reduced motion, and no reliance on colour alone or on hover alone.
+6. **Accessibility.** Keyboard, screen reader, responsive reflow at 320 CSS pixels, applicable WCAG text-resizing behavior, contrast in light, dark and forced colours, reduced motion, and no reliance on colour alone or on hover alone. No separate full-page browser-zoom checkpoint.
 7. **Tokens.** Does it resolve to semantic tokens with no raw values? Which tokens are missing?
 8. **Source.** Adopt an existing component, wrap a library or headless primitive, or build new. If a library such as Flowbite is a candidate: licence, version, accessibility, CSP and bundle cost.
 9. **Responsive behaviour.** How does it behave mobile-first and under container queries?
@@ -84,7 +84,7 @@ Wishing for a component does not make it a requirement. The Laws say a new compo
 5. **Privacy by default.** Anything that shows a person (avatar, name, activity, reactions, documents) respects that person's visibility settings for the viewing role.
 6. **Human accountability for consequential decisions.** Hiring, verification, money and privileged access show who decided, when and why, and offer a recovery route.
 7. **Truthful feedback.** Success appears only after the backend confirms. Failures revert and explain.
-8. **Mobile-first and reflow.** 320px, 200% zoom, long and translated text, Indic scripts, RTL via logical properties.
+8. **Mobile-first and reflow.** 320px responsive reflow and long-content behavior. Additional text/script/RTL cases apply only if they enter the supported product-language scope.
 9. **Tokens only.** Missing tokens are added to the canonical source and not invented in screens.
 10. **Do not hand-roll hard behaviour.** Menus, popovers, dialogs, selects, date pickers, comboboxes and tabs use a proven headless layer.
 11. **The candidate-paid placement fee must not appear anywhere.** It is disabled pending legal review.

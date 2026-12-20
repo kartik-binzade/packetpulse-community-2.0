@@ -31,7 +31,7 @@ It is a design direction, not a replacement for the canonical product, governanc
 2. **User journeys and screens:** current Users, Screens & Page Flows document.
 3. **Design authority:** `PacketPulse_Documentation/governance/Design System Laws.md` is the active PacketPulse-adapted standard. `docs/design-system.md` records the current design-system decisions and delegated implementation scope.
 4. **Delivery authority:** the Delivery Plan & Claude Handoff controls when implementation may begin and which decisions are delegated.
-5. **UX/UI study reference:** the uploaded `ux_ui_design_principles_guide.md` is a paraphrased reference to Laws of UX and Laws of UI. Treat its principles as heuristics to test in context, not rigid laws or proof that a design is usable.
+5. **UX/UI study reference:** `governance/ux_ui_design_principles_guide.md` consolidates the Laws of UX/UI reference and the owner-supplied Psychology of Web Design and Layout & UX Best Practices notes. Treat psychological and layout patterns as heuristics to test in context, not rigid laws or proof that a design is usable.
 6. **This document and its companions:** working design artefacts. They become canonical only through the project’s normal documentation process.
 
 A written specification describes intended behaviour. It is not evidence that the behaviour exists in code or has passed validation.
@@ -380,6 +380,17 @@ The uploaded guide groups behavioural and cognitive UX principles with visual UI
 | Aesthetic-Usability Effect | Treat visual quality as important, but test usability and task completion independently. |
 
 These principles do not override the active PacketPulse Design System Laws. The active Laws require clarity, accessibility, user control, truthful states, evidence-based decisions, useful performance and maintainable implementation.
+
+### Additional applied psychology and layout guidance
+
+- Reduce decision effort through grouping, plain labels, progressive disclosure and visible context; do not impose arbitrary limits or hide consequential information.
+- Prime expectations with an accurate value proposition and genuine product examples. Use social proof only when it is real, permissioned and evidence-backed; never invent testimonials, outcomes, partner marks or security claims.
+- Select card, grid, editorial, split-screen, list/table, F-pattern or Z-pattern compositions from the content and task. F/Z scanning patterns are review heuristics, not mandatory templates.
+- Use whitespace, typography, contrast and alignment to make information relationships clear. Warm/cool color associations are contextual tendencies and do not alter the confirmed PacketPulse palette or module-color boundaries.
+- Show truthful progress and meaningful completion, preserve pause/exit/recovery, and make the next step optional where appropriate. Do not use false scarcity, pressure, guilt or compulsive engagement patterns.
+- The project remains mobile-first. Data-heavy desktop views may use efficient density, but they must adapt meaningfully to narrow widths and zoom.
+
+For the fuller pattern catalogue, trust/CTA guidance and PacketPulse-specific safeguards, use the supporting [UX/UI Design Principles Guide](../governance/ux_ui_design_principles_guide.md) and the canonical [Design System Specification](../docs/design-system.md). This section is a concise creative-direction summary, not a second source of design-system rules.
 
 ---
 

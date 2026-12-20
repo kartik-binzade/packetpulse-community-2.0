@@ -42,6 +42,11 @@ Privileged Community Admin emergency recovery is governed separately by:
 
 The dated file `2026-11-30/Delivery Plan & Claude Handoff.md` is retained as a historical Notion export. It is not the only or latest Claude instruction source. For current development entry instructions, use the repository-root `Product_Context_Claude_Development_Brief.md`, then follow its links to the current canonical Git and Notion specifications.
 
-## Migration status
+## Current export status
 
-The migration and reconciliation of Notion documentation into Git remains in progress. Do not remove or reduce original Notion pages until their complete contents have been reconciled with the Git documentation and no unique decisions, evidence, tables or traceability references would be lost.
+This directory is a provenance archive of selected Notion-origin snapshots. The files under `2026-11-30/` and the other dated export packages retain the content and metadata captured at their stated export dates; they are not live Notion pages and are not a current inventory of the workspace.
+
+Do not interpret these snapshots as a migration queue, current page-status register or synchronization state. Do not edit them to simulate live Notion changes. When current product decisions or specifications change, update the live Notion source and the owning current Git document separately, then verify both. Preserve dated exports and their provenance; do not remove or rewrite them as part of routine reconciliation.
+
+For the current cross-system source map, use the [Notion Documentation Home](https://app.notion.com/p/34f520a4e11383088bfa01aac2ceca12) and the repository [documentation map](../docs/README.md).
+

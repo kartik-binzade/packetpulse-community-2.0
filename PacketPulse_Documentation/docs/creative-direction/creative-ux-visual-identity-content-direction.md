@@ -199,7 +199,7 @@ The owner has finalized the PacketPulse logo and favicon. Use the original suppl
 
 - Use a **4px spacing base** and a coherent tokenised spacing scale.
 - Design **mobile-first**, then expand for larger screens.
-- Support **320 CSS-pixel reflow** and **200% zoom** without loss of content or functionality.
+- Support responsive reflow at **320 CSS pixels** and across supported screen widths, preserving content and functionality. Meet applicable WCAG 2.2 AA text-resizing criteria without requiring a separate full-page browser-zoom checkpoint.
 - Use responsive, content-led widths and density. Avoid forcing wide technical tables or complex multi-column layouts onto narrow screens.
 - WCAG 2.2 AA is a minimum release gate; the actual rendered product must be tested.
 - No Figma workflow. The project is code-first, using written specifications, repository tokens, typed components, browser-rendered screens and test evidence.
@@ -388,7 +388,7 @@ These principles do not override the active PacketPulse Design System Laws. The 
 - Select card, grid, editorial, split-screen, list/table, F-pattern or Z-pattern compositions from the content and task. F/Z scanning patterns are review heuristics, not mandatory templates.
 - Use whitespace, typography, contrast and alignment to make information relationships clear. Warm/cool color associations are contextual tendencies and do not alter the confirmed PacketPulse palette or module-color boundaries.
 - Show truthful progress and meaningful completion, preserve pause/exit/recovery, and make the next step optional where appropriate. Do not use false scarcity, pressure, guilt or compulsive engagement patterns.
-- The project remains mobile-first. Data-heavy desktop views may use efficient density, but they must adapt meaningfully to narrow widths and zoom.
+- The project remains mobile-first. Data-heavy desktop views may use efficient density, but they must adapt meaningfully across supported screen widths and user text-resizing settings.
 
 For the fuller pattern catalogue, trust/CTA guidance and PacketPulse-specific safeguards, use the supporting [UX/UI Design Principles Guide](../governance/ux_ui_design_principles_guide.md) and the canonical [Design System Specification](../docs/design-system.md). This section is a concise creative-direction summary, not a second source of design-system rules.
 
@@ -432,7 +432,7 @@ Claude must preserve:
 - Owner-finalized logo and favicon assets.
 - Confirmed palette family directions and Payments Indigo module boundary.
 - Finalized Poppins + Roboto pairing.
-- 4px spacing base, mobile-first behaviour, 320px reflow, 200% zoom and WCAG 2.2 AA release gate.
+- 4px spacing base, mobile-first behaviour, responsive reflow at 320 CSS pixels and WCAG 2.2 AA release gate; no separate full-page browser-zoom checkpoint.
 - Code-first/no-Figma workflow and primitive → semantic → component token architecture.
 - Product scope, core journeys, identity/authentication, role/permission rules, privacy/consent, retention, security policy, finance/provider choices, material costs, external commitments and production infrastructure.
 
@@ -457,7 +457,7 @@ Developer technical review, accessibility and responsive testing, security/priva
 | Indigo Dusk, Forest Atelier, Studio Black/Graphite, Signal Lime, Light Canvas and Payments Indigo roles | **CONFIRMED directions** | Starter ramps and semantic mappings remain subject to validation. |
 | Poppins + Roboto | **CONFIRMED / FINALIZED** | Exact weights and scale remain implementation work. |
 | Logo and favicon | **OWNER-FINALIZED** | Use supplied assets; integration evidence remains outstanding. |
-| 4px base, mobile-first, 320px, 200% zoom, WCAG 2.2 AA | **CONFIRMED constraints** | Conformance is not claimed without tests. |
+| 4px base, mobile-first, 320px reflow, WCAG 2.2 AA | **CONFIRMED constraints** | Responsive and accessibility conformance is not claimed without tests. |
 | Technical editorialism / network cartography | **RECOMMENDED** | Claude may evolve or replace it. |
 | Route / topology / packet / node / pulse visual grammar | **RECOMMENDED** | Use only where semantically meaningful. |
 | Lucide-style outline icon family | **RECOMMENDED** | Claude selects final icon system and validates it. |

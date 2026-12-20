@@ -15,14 +15,14 @@ Define how PacketPulse organises and delivers structured learning through indepe
 |---|---|---|
 | D1 | Hybrid model: courses can be accessed independently and grouped into curated learning paths | **CONFIRMED — Option C** |
 | D2 | One course may be reused in multiple learning paths | **CONFIRMED** |
-| D3 | Shared course completion across paths | Option A selected; package confirmation pending |
+| D3 | Shared course completion across paths | **CONFIRMED — Option A** |
 | D3A | Preserve completed course status in path progress while a new reassessment is pending | Option A selected; package confirmation pending |
 | D3B | Conditional certificate status: preserve historical course/path certificates; treat separately defined competency credentials according to their applicable standard | Option C selected; package confirmation pending |
 | D3C | Trigger reassessment based on credential usage, not merely historical possession or viewing/downloading | Option C selected; package confirmation pending |
 | D3D | Missing evidence for a credential-dependent use: block by default, with an authorised, evidence-based exception process for equivalent evidence | **CONFIRMED** — owner accepted recommendation |
 | D4 | Course and learning-path enrolment/access model | OPEN; hybrid enrolment was recommended but not selected |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2 and D3D are confirmed. D3/D3A/D3B/D3C remain selected but pending explicit confirmation of the relevant package.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3 and D3D are confirmed. D3A/D3B/D3C remain selected but pending explicit confirmation of the relevant package.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -37,9 +37,9 @@ Recommended relationship model:
 
 The same course may occupy different positions and have different mandatory/optional settings in different paths. Course-level prerequisites belong to the course; additional path-specific conditions belong to the path-course relationship.
 
-## 4. Selected shared-completion policy (D3) — pending package confirmation
+## 4. Confirmed shared-completion policy (D3)
 
-The selected direction is that an eligible completion of a shared course should be recognised across learning paths containing that course. Each learning path still maintains its own independent progress and completion state.
+An eligible completion of a shared course is recognised across all learning paths containing that course. Each learning path maintains its own independent progress and completion state.
 
 The proposed completion identity is Member + Course + eligible Course Version/criteria, rather than Member + Path + Course. A path calculates its own progress from its own mandatory and optional course relationships.
 

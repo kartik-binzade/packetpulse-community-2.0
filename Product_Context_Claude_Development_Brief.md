@@ -65,7 +65,7 @@ Use the existing tracker for current task states. Do not copy task lists or inve
 
 ## 6. Design-system authority and delegated work
 
-The active [Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md) govern design and UX. Apply mobile-first responsive design, WCAG 2.2 AA, the approved 4px spacing base, semantic tokens, 320px reflow and 200% zoom support.
+The active [Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md) govern design and UX. Apply mobile-first responsive design, WCAG 2.2 AA, the approved 4px spacing base, semantic tokens and responsive reflow at 320 CSS pixels. Do not require a separate full-page 200% browser-zoom checkpoint; retain text-resizing support required by WCAG 2.2 AA.
 
 The Product Owner has delegated routine design-system foundation, token, theme, typography-detail, layout and component decisions to Claude after the Phase 3 briefing and complete handoff. Preserve the approved brand direction, Poppins + Roboto pairing, logo/favicon assets, 4px base, accessibility constraints and token architecture. This delegation does not authorize changes to product scope, user journeys, privacy, permissions, security policy, core technology choices, Finance/provider decisions or other consequential owner-reserved matters.
 

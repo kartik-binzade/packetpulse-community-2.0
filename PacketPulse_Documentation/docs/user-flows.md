@@ -2,13 +2,13 @@
 
 **Owner:** Product Owner / Product Design  
 **Status:** Canonical workflow specification; implementation evidence pending  
-**Reviewed:** 2026-12-11
+**Reviewed:** 2026-12-21
 
 ## Authority and scope
 This file owns user contexts, account/product journeys, screens/routes/windows, parent-child navigation, workflow behavior, edge cases and acceptance. Product policy belongs in [product.md](product.md); design-system rules in [design-system.md](design-system.md); delivery gates in [delivery.md](delivery.md); engineering controls in [engineering-quality.md](engineering-quality.md). The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns current findings/evidence. A documented flow is not proof of implementation.
 
 ## 1. User contexts and core journey
-Design for learners/freshers, experienced engineers, contributors/mentors, content owners, recruiters/employers, moderators and administrators according to task and permissions—not assumed dashboard or gamification needs.
+Design for learners and working professionals in network engineering and related IT disciplines—network security, systems and infrastructure, cloud and platform infrastructure, DevOps/SRE and IT automation, IT support and service management, and related IT technical operations—alongside knowledge contributors, designated Mentors/Instructors, scoped Volunteers, authorised IT recruiters/employers, Admins and Community Admin. Public visitors and Pending Members are access states, not RBAC roles. Design each flow around the user's task, account state and explicit permissions—not assumed dashboard or gamification needs.
 Core loop: **Learn → Practice → Prove → Verify → Connect → Get hired → Grow**. Keep status truthful and user control intact.
 
 ## 2. Account journey
@@ -320,7 +320,7 @@ Normal Admins cannot grant or revoke permissions, change any Admin grant or sub-
 
 **Mandatory publication gates — all must pass**
 
-1. **Community relevance:** The resource must relate to PacketPulse's technical community and provide a useful learning, practical or reference outcome.
+1. **Community relevance:** The resource must fit PacketPulse's approved IT technical subject scope and provide a useful learning, practical or reference outcome.
 2. **Ownership and sharing rights:** The submitter must have created/own the resource or be authorised to share it. Third-party material must retain source/author attribution and relevant licence, permission or other authority-to-share information. The exact source classifications, declarations and evidence requirements are confirmed in the RMP-11 Rights-evidence policy below.
 3. **Technical integrity:** No materially incorrect, misleading or unsupported technical claims, commands, configuration examples or conclusions.
 4. **Security and privacy:** No exposed credentials, secrets, confidential employer/client information or unauthorised personal data.

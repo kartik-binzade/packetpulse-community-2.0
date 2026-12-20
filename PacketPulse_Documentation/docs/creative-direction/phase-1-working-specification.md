@@ -91,7 +91,7 @@ The existing Phase 3 developer briefing and complete documentation handoff gate 
 
 1. Current primary direction: Indigo Dusk; Forest Atelier accent; Studio Black / Graphite; selective Signal Lime; white/near-white Light Canvas; preserve Payments Indigo as a module-specific identity.
 2. Poppins is finalized for brand/display typography; Roboto for product/interface typography.
-3. Use the 4px spacing base, mobile-first layouts, 320 CSS-pixel reflow, 200% zoom and WCAG 2.2 AA release gate.
+3. Use the 4px spacing base, mobile-first layouts, responsive reflow at 320 CSS pixels and the WCAG 2.2 AA release gate. Do not require a separate full-page 200% browser-zoom checkpoint; applicable WCAG text-resizing criteria remain in scope.
 4. The workflow must preserve clear loading, empty, success, pending, failure, recovery and disabled states where applicable.
 5. Public HR application route stays isolated and unlinked from the public website.
 6. Public JDs may be read by visitors and Pending Members in a public-safe form; HR contact details are redacted. Only Approved Members can see contacts and apply.
@@ -452,7 +452,7 @@ Use the finalized owner logo. Footer routes only to real pages and approved publ
 6. Only public-approved resources appear to visitors/Pending Members.
 7. Public JD contacts are redacted server-side; application access remains Approved-Member-only.
 8. No fake product screenshots, stats, testimonials, partners or hiring outcomes.
-9. Responsive reflow at 320px, 200% zoom, keyboard, focus, contrast and screen-reader expectations are tested.
+9. Responsive reflow at 320px, keyboard, focus, contrast, screen-reader expectations and applicable WCAG text-resizing behavior are validated.
 10. The official tagline is not replaced without owner selection.
 
 ---
@@ -1131,7 +1131,7 @@ Community Admin accounts are excluded from ordinary non-CA self-service recovery
 ### Accessibility and responsive behaviour
 
 - WCAG 2.2 AA remains the project's minimum release gate.
-- Reflow at 320 CSS pixels; support 200% zoom.
+- Responsive reflow at 320 CSS pixels and applicable WCAG text-resizing behavior; no separate full-page browser-zoom checkpoint.
 - Keyboard operation, logical focus order, visible focus, accessible names/roles/states and focus management for overlays.
 - Field labels are visible; error messages are programmatically associated and announced.
 - Status changes are communicated in text; colour is never the only signal.
@@ -1223,7 +1223,7 @@ The following IDs are proposed working IDs only. They must be reconciled with th
 
 - [ ] Loading, empty, error, pending, success, disabled, offline and recovery states are specified where applicable.
 - [ ] Server-side authorization is enforced for protected content and user actions.
-- [ ] 320px and 200% zoom checks pass.
+- [ ] Responsive reflow at 320px and applicable WCAG text-resizing checks pass.
 - [ ] Keyboard, focus, screen-reader, contrast and reduced-motion checks pass.
 - [ ] Performance is tested on lower-powered devices and variable connections.
 - [ ] Browser-rendered evidence and automated/manual validation are recorded.

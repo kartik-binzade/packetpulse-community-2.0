@@ -25,6 +25,12 @@ PacketPulse helps people **Connect, Learn & Grow Together** through clarity, tru
 - Performance is UX; test mobile, low-powered devices and constrained networks.
 Design-to-development: the approved specification, token definitions, application code and rendered UI align in component names, props, variants, states and token meanings. Audit real usage before extraction; repeated patterns (3+ occurrences) are a signal, not automatic abstraction. Prefer composition to prop-heavy universal components.
 
+### Attention, mental models and responsible influence
+
+Reduce avoidable cognitive load with meaningful grouping, clear labels, familiar interaction patterns, visible context and progressive disclosure. Hick's Law and Miller's Law are heuristics, not permission to hide essential options or impose fixed item counts. Use visual hierarchy to direct attention without concealing secondary choices, requirements or consequences.
+
+Use priming, curiosity, social proof, defaults and progress only to clarify a real user benefit. Testimonials, partner marks, learner outcomes, certifications and security claims must be genuine, approved, permissioned and evidence-backed. Keep calls to action plain and verb-led. Do not use false scarcity, countdown pressure, manufactured urgency, fake proof, guilt, hidden exits or misleading confirmation. Progress, rewards and completion must reflect actual records and preserve user autonomy.
+
 ## 2. Brand and visual identity
 Brand character: confident, technical, distinctive and human. The connected network metaphor should represent real relationships—people, knowledge, evidence and opportunity—not generic circuitry.
 
@@ -120,6 +126,9 @@ Status roles remain independent from the brand and Forest families. Pair each co
 These are recommended light-theme semantic candidates. Dark-theme status mappings and data-visualization palettes still require explicit derivation and validation.
 
 ### Theme, module and application boundaries
+
+- Warm/cool color associations and the 60/30/10 split are optional composition heuristics, not universal psychological rules or token requirements. Do not use them to change the owner-confirmed brand families or module-color boundaries. The alternate Learning, Payments and Recruitment colors proposed in the supplied notes are not adopted.
+- Explore high-contrast presentation as part of the delegated theme work, but do not claim that a high-contrast theme exists or is validated until implementation and rendered testing prove it.
 
 - Light Canvas is the approved direction. The recommended initial composition is canvas #F8FAFC, raised surface #FFFFFF, subtle/recessed surface #F1F5F9, and decorative border #E2E8F0.
 - Studio Black is a scoped dark-neutral family. Its three selected values do not, by themselves, define a complete dark theme. Dark semantic mappings must be separately tested.
@@ -224,6 +233,31 @@ Motion communicates cause/effect, feedback or orientation—not decoration. Pref
 
 ## 7. Layout and responsiveness
 **Mobile-first throughout.** Begin at narrow widths, then enhance. Use content-driven breakpoints/container behavior where practical; support touch, long content, low bandwidth, orientation and zoom. Validate 320 CSS-pixel reflow, 200% zoom, no unintended horizontal scroll, readable text and usable controls. Desktop density is task-led. Breakpoints and responsive values are tokens.
+
+### Pattern selection by task and content
+
+Select a pattern because it solves the content or navigation problem—not because it is a trend. No pattern is universal.
+
+| Pattern | Appropriate use | PacketPulse guardrail |
+| --- | --- | --- |
+| Cards and grids | Browsing distinct items or comparing items of similar importance. | Keep one main idea per card, clear interaction affordances and predictable responsive reflow. Avoid forcing one card anatomy onto unrelated entity types. |
+| Editorial / magazine | Public knowledge, learning stories or frequently updated content across categories. | Establish one genuine feature and a predictable reading order; avoid image-led clutter. |
+| Split screen | Two similarly important choices or a text-and-visual pairing. | Keep navigation unified; avoid it for long or dense workflows. |
+| Container-free | Sparse presentations where typography and whitespace clearly express grouping. | Use only when hierarchy and interactive affordances remain obvious; avoid weakly structured operational data. |
+| F-pattern | Text-heavy resources, lists, results and comparison content. | Front-load useful headings, labels and summaries; treat scanning patterns as heuristics, not rules. |
+| Z-pattern | Sparse public pages with one primary action. | Use only when the page has a single clear goal; not as a dashboard template. |
+| Symmetry / asymmetry | Repeated content may benefit from order; a feature may need restrained emphasis. | Preserve visual balance and reading order; avoid competing focal points. |
+| Asynchronous views | Related in-app tasks may update within one view. | Preserve route/URL, browser history, deep links and return context where applicable; this does not prescribe a single-page-app architecture. |
+
+### Applied composition guidance
+
+- Public/marketing pages should state the real value clearly, use credible product imagery and present a clear primary action. Social proof is allowed only where authentic, approved and supported.
+- Learning, lab, resource, recruitment and operations surfaces should use layouts that fit each data type and access context. Keep dense analytical information scannable without confusing internal evidence with Member-facing content.
+- Use visible labels, distinct required/optional states, meaningful progress and specific recoverable errors in forms. A progress indicator must reflect persisted workflow state.
+- Prefer clear navigation groups, an active-location state, breadcrumbs for deep structures and useful search over novelty navigation that needs extensive tooltips.
+- F-pattern and Z-pattern are useful review prompts, not fixed placement instructions. A five-second comprehension check can be used as a qualitative test, not a substitute for task testing.
+- The PacketPulse baseline remains mobile-first. Data-heavy screens may optimize information density on wide displays, but must adapt to narrow layouts; do not simply shrink the desktop composition.
+
 
 ## 8. Content and vocabulary
 Use plain, respectful, action-oriented English and a consistent product glossary. Microcopy explains what happened and the next action; errors are specific, non-blaming and recoverable. Avoid hype, shame and unsupported certainty. Keep layouts resilient to long English labels. Localisation, Indic-script and RTL behavior are not current product requirements; revisit them if the product-language scope changes. Product terminology/policy belongs in [product.md](product.md); flow-specific copy is documented in [user-flows.md](user-flows.md).

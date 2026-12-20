@@ -94,7 +94,7 @@ Two reference screens were supplied. Both are dark, data-dense admin screens: a 
 | Reference trait | Why it is a problem for us | Our approach |
 |---|---|---|
 | Status as a coloured dot, plan as a coloured square | Never rely on colour alone | Status uses icon plus text. Category uses a text chip. Colour supports, never carries. |
-| Tiny secondary text and low-contrast muted labels on dark | WCAG 2.2 AA: 4.5:1 text, 3:1 UI boundaries. Consequence-bearing text must survive 200% zoom. | Table secondary text uses body.sm. Caption only for non-essential meta. Contrast measured per surface pair in each theme. |
+| Tiny secondary text and low-contrast muted labels on dark | WCAG 2.2 AA: 4.5:1 text, 3:1 UI boundaries. Consequence-bearing text must remain readable across responsive layouts and applicable text-resizing settings. | Table secondary text uses body.sm. Caption only for non-essential meta. Contrast measured per surface pair in each theme. |
 | Dark theme only | Laws require light and dark parity from day one | Design both together. In light mode, borders and header fills do more separating. |
 | Dotted globe and bubble clusters | Decorative, no text equivalent, hard to read precisely, heavy to render | Do not adopt. Use a stacked proportion bar with a text legend, or a plain bar chart, each with a data-table equivalent. |
 | Delta badges coloured green or red | Colour-only meaning, and an unexplained delta can mislead | Arrow icon, sign and text, with the comparison basis stated ("vs previous month"). |
@@ -157,7 +157,7 @@ Approximate proportions from scaled screenshots. Express them as intents, not pi
 Row height, header height, tile gap and sidebar width are **layout and component tokens**. Density is a token mode (comfortable and compact), not a second table component.
 
 ### 5.5 Typography
-- Fixed, predictable sizes in rem, verified at 200% zoom and 320px reflow.
+- Fixed, predictable sizes in rem, checked for responsive reflow at 320px and applicable WCAG text-resizing behavior; no separate full-page browser-zoom checkpoint.
 - Page title: page-title step. Our scale has heading.xl (32/40); the reference looks closer to heading.lg (24/32) in a dense app. Delegated decision, record it.
 - Tile and panel headings: heading.sm.
 - **Metric values** are the largest text on the page. If our scale has no metric or display step, record it as a token gap in the audit rather than inventing a size in a screen. Use tabular numerals.
@@ -259,7 +259,7 @@ Design the narrow layout first, then enhance.
   - Filters open as a full-height sheet or full-screen child route with a clear apply and reset.
   - Row selection with bulk actions remains available through a visible select mode.
 - **Behaviour.** Use container queries for tiles so they adapt to their slot, not the viewport. Touch targets 44px on mobile, never below 24px. A sticky header or bulk bar must never cover a focused control.
-- **Checks.** 320px reflow, 200% zoom, long names and translated labels, Indic scripts, RTL with logical properties, very large and very small numbers.
+- **Checks.** Responsive reflow at 320px, long names and labels, and very large and very small numbers. Additional script or RTL checks apply only if they enter the supported product-language scope.
 
 ---
 
@@ -299,7 +299,7 @@ Labels name the thing. Summary lines state facts, not slogans. Errors say what h
 - **Avatars.** Decorative when a name is adjacent. Otherwise named.
 - **Contrast.** Measure every text, boundary and data-viz pair in light, dark and forced-colours modes.
 - **Motion.** Reduced-motion alternative for every transition and chart.
-- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), zoom and forced-colours review, including a table and chart task. Record environments and known issues. No conformance claim without evidence.
+- **Release gate.** Automated checks plus manual keyboard, screen reader (NVDA, VoiceOver, TalkBack), responsive-reflow, applicable text-resizing and forced-colours review, including a table and chart task. Record environments and known issues. No conformance claim without evidence.
 
 ---
 
@@ -328,7 +328,7 @@ This follows `delivery.md`: audit first, then foundations, then journeys. It sha
 - Usability sessions with five or more representative users, including mobile and at least one assistive-technology user. Suggested tasks: find a specific record using filters, select several and apply an action, explain what a metric and its change mean, identify which items need attention first.
 - Contrast results for every rendered text, boundary and chart pair in all themes.
 - Keyboard and screen-reader notes for table, tabs, filters and charts.
-- 320px and 200% zoom screenshots.
+- Responsive screenshots at 320px and representative wider screen sizes.
 - Performance with realistic and worst-case row counts on a mid-range phone and a throttled network.
 
 **Measures (baseline first, targets later)**

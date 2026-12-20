@@ -107,6 +107,20 @@ Path-derived access remains subject to the Member's account state, applicable ro
 
 Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently. Treatment of courses added to or removed from a path after a Member has enrolled remains open and must be addressed with path versioning and enrolment lifecycle rules.
 
+### 5.2 Multiple access sources and source-specific grants — confirmed D6
+
+A Member may have more than one valid access source for the same canonical course at the same time. The supported sources include direct course self-enrolment, authorised course assignment, invitation/restricted course enrolment and path-derived access under D5. These sources coexist; there is no precedence hierarchy in which a newer or supposedly higher-priority source silently replaces another.
+
+Retain each source as a separately traceable grant or equivalent source record, linked to the Member, canonical course and originating enrolment/assignment/invitation/path record. Do not overwrite or merge source records in a way that loses who or what granted access, the scope of that grant, its applicable conditions or its lifecycle state.
+
+Effective course access is available when at least one applicable source grant is active and valid, and all global access controls and any required RMP-20 commercial entitlement checks pass. A grant from one source must not bypass eligibility, account-state, role/permission, record-scope, course/path audience or applicable paid-entitlement restrictions.
+
+Suspending, expiring, withdrawing or revoking one source grant affects that source only. The Member may continue to access the course when another independent source grant remains active and valid. This does not override a global restriction: account suspension, loss of required permission/eligibility, course withdrawal or another applicable security, legal or policy block may prevent access even when a source grant remains recorded. Historical progress and completion records must not be deleted merely because one access source ends.
+
+Multiple access sources must not create duplicate course identities or duplicate course-progress tracks for the same Member and applicable course/version. Shared completion and independent learning-path progress continue to follow D2 and D3.
+
+D6 does not define course/path prices, paid/free catalogue rules, subscription or bundle models, payment provider, refunds, credits or creator revenue sharing. It also does not decide whether a previous purchase is credited against a later path/package purchase that includes the same course. Those commercial rules belong to RMP-20, with payment execution and financial controls under RMP-12. A technical access grant must not itself create a charge or silently alter a displayed purchase price.
+
 The following details remain open: invitation expiry and acceptance; the operational states and procedures for enrolment suspension, withdrawal and revocation; and how changes to a path's course composition affect Members who are already enrolled. D5 and D6 define the access inheritance and multi-source coexistence rules, but do not complete these lifecycle workflows. Free/paid pricing, purchase overlap/credit policy and entitlement rules remain with RMP-20.
 
 ## 6. Existing governance and product constraints

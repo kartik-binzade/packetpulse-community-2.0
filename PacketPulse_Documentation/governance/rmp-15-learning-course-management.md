@@ -113,7 +113,7 @@ Path-derived access remains subject to the Member's account state, applicable ro
 
 Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently.
 
-### 5.3 Published learning-path versions and existing enrolments — confirmed D8
+### 5.2 Published learning-path versions and existing enrolments — confirmed D8
 
 A published learning path is versioned so that structural changes do not silently alter the requirements or access expectations of Members who are already enrolled.
 
@@ -128,7 +128,7 @@ A published learning path is versioned so that structural changes do not silentl
 
 This decision governs path-structure versioning and existing enrolments. It does not complete the separate course-content versioning, archival/retention, migration progress-mapping or reassessment-materiality policies.
 
-### 5.2 Multiple access sources and source-specific grants — confirmed D6
+### 5.3 Multiple access sources and source-specific grants — confirmed D6
 
 A Member may have more than one valid access source for the same canonical course at the same time. The supported sources include direct course self-enrolment, authorised course assignment, invitation/restricted course enrolment and path-derived access under D5. These sources coexist; there is no precedence hierarchy in which a newer or supposedly higher-priority source silently replaces another.
 
@@ -144,7 +144,7 @@ D6 does not define course/path prices, paid/free catalogue rules, subscription o
 
 The invitation issuance, acceptance, seven-calendar-day expiry, invitation-specific in-app/verified-email notices and reminders, Approved-Member-only eligibility, pre-acceptance revocation, and post-acceptance lifecycle for invitation-created enrolments are confirmed under D7/D7A–D7D. Equivalent lifecycle rules for self-enrolment, assignment and other non-invitation access sources; the effect of path-composition changes on existing enrolments; and broader RMP-23 notification operations remain open. Free/paid pricing, purchase overlap/credit policy and entitlement rules remain with RMP-20.
 
-### 5.3 Invitation issuance, acceptance and expiry — confirmed D7
+### 5.4 Invitation issuance, acceptance and expiry — confirmed D7
 
 An invitation is a controlled, restricted enrolment route for one identified existing **Approved Member** account to one specified course or learning path when open self-enrolment is not available or is not the configured route. It is not an invitation to create an account, a recruitment invitation, a role/permission grant or a standalone credential that bypasses normal access checks. Pre-registration invitations are not supported under D7C.
 

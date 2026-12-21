@@ -28,8 +28,9 @@ Define how PacketPulse organises and delivers structured learning through indepe
 | D7B | Invitation notifications through in-app history and verified email, with reminders 72 hours after issue and 24 hours before expiry | **CONFIRMED** |
 | D7C | Only existing Approved Members may be invited; pre-registration invitations are not supported | **CONFIRMED** |
 | D7D | Invitation-created enrolment/access lifecycle after acceptance: Active, Suspended, Withdrawn or Revoked, with source-specific access effects and preserved learning history | **CONFIRMED** |
+| D8 | Structural changes to a published learning path create a new version; existing enrolments remain pinned to their enrolled version, while new enrolments use the latest published version | **CONFIRMED** |
  
-**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4, D5, D6, D7 and D7A–D7D are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
+**Status discipline:** A selected option is not automatically an approved requirement. D1, D2, D3, D3A, D3B, D3C, D3D, D4, D5, D6, D7, D7A–D7D and D8 are confirmed. Unresolved implementation-level rules and detailed learning requirements remain open.
 
 ## 3. Confirmed requirements — hybrid learning model (D1) and reusable courses (D2)
 
@@ -110,7 +111,22 @@ This is inherited access, not a second independently sourced course enrolment. T
 
 Path-derived access remains subject to the Member's account state, applicable role/permission and record-scope controls, course/path audience and eligibility restrictions, any prerequisite or sequence rules once defined, and the applicable price/entitlement checks governed separately by RMP-20. D5 does not set prices, make a course or path free or paid, define a subscription or bundle, choose a payment provider, or approve creator compensation or revenue sharing. An access grant must not bypass an applicable paid entitlement.
 
-Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently. Treatment of courses added to or removed from a path after a Member has enrolled remains open and must be addressed with path versioning and enrolment lifecycle rules.
+Eligible course completion remains shared under D3, while each path continues to calculate its own progress independently.
+
+### 5.3 Published learning-path versions and existing enrolments — confirmed D8
+
+A published learning path is versioned so that structural changes do not silently alter the requirements or access expectations of Members who are already enrolled.
+
+- **Changes that create a new path version:** adding or removing a course; changing course order/sequence; changing a course from mandatory to optional or optional to mandatory; or changing path-specific prerequisites or progression requirements. These changes must be published as a new path version rather than overwriting the version already used by enrolled Members.
+- **Existing enrolments stay pinned:** each path enrolment references the exact published path version accepted at enrolment. Existing Members continue against that version, with its course composition and path-specific requirements. A new version does not silently migrate existing Members.
+- **New enrolments use the latest version:** once a new path version is approved and published, new enrolments use the latest published version. Superseded versions are not offered for new enrolment, but remain available to Members already enrolled in them.
+- **No automatic course addition/removal for existing Members:** adding a course to a new version does not automatically add it as a requirement or access source to existing enrolments. Removing a course from a new version does not automatically remove that course or its path-derived access from Members pinned to the older version.
+- **Progress and achievement:** path progress is calculated against the composition and requirements of the Member's enrolled path version. Preserve the old version's progress and history. Eligible course-completion records remain shared under D3 where course/version/criteria eligibility permits; path completion remains version-specific. A path-version change must not erase, rewrite or falsely complete prior achievements.
+- **Voluntary migration:** an existing Member may move to a newer path version only through a controlled migration flow after being shown the material changes and explicitly confirming. The platform must retain the original enrolment/version history and record the migration. Migration must not silently discard old progress or certificates. The exact progress mapping, treatment of newly mandatory courses, migration eligibility and certificate implications remain open and require a separate detailed rule.
+- **Global withdrawal exception:** version pinning does not override a global security, legal, safety or policy withdrawal of a course or path. A globally withdrawn item may be blocked for all versions and enrolments; preserve historical evidence and communicate the impact through the applicable approved notification workflow.
+- **Non-structural corrections:** wording, typo, formatting and other non-structural maintenance that does not change learning outcomes, course composition, sequence, prerequisites or completion expectations does not by itself require a new path version. Material course-content changes remain subject to the separate course-versioning and reassessment policy under D3, which is still to be fully specified.
+
+This decision governs path-structure versioning and existing enrolments. It does not complete the separate course-content versioning, archival/retention, migration progress-mapping or reassessment-materiality policies.
 
 ### 5.2 Multiple access sources and source-specific grants — confirmed D6
 
@@ -174,12 +190,14 @@ D7A–D7D settle invitation validity, invitation-specific notifications, recipie
 11. Single-target invitation issuance and authenticated acceptance, expiry/revocation state handling, eligibility revalidation, idempotent acceptance and auditable invitation provenance.
 12. Invitation-specific reminder scheduling and delivery through in-app history and verified email, with suppression after terminal invitation states.
 13. Separate pre-acceptance invitation states from post-acceptance enrolment-source states; make lifecycle actions source-specific and preserve historical learning evidence.
+14. Version published learning-path composition; pin each enrolment to its accepted path version, calculate progress against that version, and keep superseded versions available to existing enrolments unless a global withdrawal applies.
+15. Provide a controlled, Member-confirmed migration flow with before/after impact preview and immutable enrolment/version history; exact progress mapping remains open.
 
 These are design implications and proposed architecture, not implementation claims. Developer feasibility and detailed schema/API design have not yet been reviewed.
 
 ## 8. Open requirements — next discussion sequence
 
-- Equivalent suspension, withdrawal and revocation procedures for self-enrolment, authorised assignment and other non-invitation access sources; the effect of path-composition changes on existing enrolments; and broader RMP-23 event catalogue, provider, delivery SLA, retry, preference and retention decisions. Free/paid pricing, purchase overlap/credit policy and entitlement boundaries belong with RMP-20.
+- Equivalent suspension, withdrawal and revocation procedures for self-enrolment, authorised assignment and other non-invitation access sources; detailed path-version migration eligibility, progress mapping and certificate treatment; separate course-content versioning, archival and reassessment materiality; and broader RMP-23 event catalogue, provider, delivery SLA, retry, preference and retention decisions. Free/paid pricing, purchase overlap/credit policy and entitlement boundaries belong with RMP-20.
 - Prerequisites, sequence enforcement, waivers and skip rules.
 - Course, module, lesson and learning-material hierarchy and content-block types.
 - Lesson/module/course/path completion criteria and required checkpoints.

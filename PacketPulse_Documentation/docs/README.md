@@ -32,7 +32,7 @@ GitHub and Notion are maintained separately. A change to one does not automatica
 | Design-system law and accessibility authority | [governance/Design System Laws.md](../governance/Design%20System%20Laws.md) | [Design System Laws Audit](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) |
 | Applied design system and UX | [docs/design-system.md](design-system.md) | [Design System & UX Guide](https://app.notion.com/p/424520a4e11381d1a6ffd3757d2fb3a2) |
 | Cross-cutting engineering quality | [docs/engineering-quality.md](engineering-quality.md) | [Design & Engineering Quality Guide](https://app.notion.com/p/427520a4e1138148bd6ec42654217593) |
-| Cross-module automation and workflow governance | [governance/rmp-27-automation-workflow-governance.md](../governance/rmp-27-automation-workflow-governance.md) | [RMP-27 — Automation & Workflow Governance](RMP27_NOTION_LINK_PENDING) |
+| Cross-module automation and workflow governance | [governance/rmp-27-automation-workflow-governance.md](../governance/rmp-27-automation-workflow-governance.md) | [RMP-27 — Automation & Workflow Governance](https://app.notion.com/p/43d520a4e11381808181c90e53830f5d) |
 | Delivery phases, readiness and handoff | [docs/delivery.md](delivery.md) | [Delivery Plan & Claude Handoff](https://app.notion.com/p/424520a4e1138188aaf3e5f4c7ecc570) |
 | Current task status and evidence references | Not duplicated in Git | [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) |
 

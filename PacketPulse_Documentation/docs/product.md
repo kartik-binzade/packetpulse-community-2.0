@@ -35,6 +35,8 @@ The primary Member audience includes CCNA/CCNP learners; Freshers and early-care
 6. Accessibility, clarity and emotional consideration are product quality; avoid manipulative engagement.
 7. Reward helpful knowledge contribution, not raw activity.
 
+The shared automation and workflow-governance proposal is maintained in [RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md). It defines a recommended cross-module orchestration model; detailed rules remain OPEN until owner approval and developer assessment. Module-specific RMPs remain authoritative for their own business rules and approval boundaries.
+
 ## Evidence and trust vocabulary
 
 Keep these concepts distinct:
@@ -367,6 +369,10 @@ Community Admin controls access to this workspace and may delegate selected Comm
 
 The detailed, evolving learning and course-management requirements are maintained in [RMP-15 — Learning & Course Management](../governance/rmp-15-learning-course-management.md). RMP-15 is in progress; only explicitly confirmed decisions in that specification are approved. Proposed and selected-but-unconfirmed options remain open.
 
+
+## Cross-cutting automation governance — recommended draft
+
+[RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md) proposes a shared event-driven workflow foundation for repetitive operations across PacketPulse. It preserves module ownership, explicit permission scopes and human approval for consequential actions. RMP-27 is OPEN pending owner approval and developer assessment; it does not change confirmed module requirements or the full-scale production release scope.
 
 ## Critical next RMP sequence — recommended 17 December 2026
 

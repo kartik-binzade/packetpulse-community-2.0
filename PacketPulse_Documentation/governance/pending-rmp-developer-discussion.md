@@ -1,6 +1,6 @@
 # PacketPulse 2.0 — Pending RMP Developer & Internal Team Discussion Brief
 
-**Document status:** RMP-03 owner-approved; RMP-09, RMP-11 and RMP-12 remain open/partially resolved  
+**Document status:** RMP-03 owner-approved; RMP-09, RMP-11 and RMP-12 remain open/partially resolved; RMP-27 governance baseline owner-approved 21 December 2026, with Developer assessment and detailed owner decisions pending  
 **Prepared:** 3 December 2026  
 **Owner for final decisions:** Community Admin / Product Owner  
 **Audience:** Developer, Community Admin, internal operations and relevant reviewers  
@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved:
+The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved. RMP-27 is partially resolved: its cross-module governance baseline was approved on 21 December 2026; the Developer assessment and detailed owner decisions remain outstanding:
 
 | RMP | What it is about | What is already settled | What remains open |
 |---|---|---|---|
@@ -18,6 +18,7 @@ The current permission matrix records RMP-03 as resolved at the requirements lev
 | RMP-09 | Registration, profile, login and account recovery | Owner-confirmed two-stage Member flow; core field labels/identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn and Member resume; qualifying professional-experience rules; separate optional institute-training and official-certification sections; HR, Mentor / Instructor and Volunteer request forms owner-approved; minimal Admin request / nomination policy approved 7 December 2026; email/password login with mandatory role-based MFA; 1-hour inactivity and 48-hour absolute session timeouts for all account categories; non-CA password recovery by email or phone OTP; CA recovery under RMP-03; OTP, password, MFA and session timeout policies owner-confirmed 7 December 2026; Member-assisted recovery for combined loss of both registered contact channels and all MFA authenticators approved 7 December 2026; Member-only MFA-only-loss recovery using an existing registered, verified contact channel approved 8 December 2026 | Developer design/security assessment and acceptance tests for approved Member assisted recovery; implementation/testing of both Member recovery paths and the approved validation/error-message policy; security review and validation |
 | RMP-11 | Meaningful Member activity, weighted Member scoring and community leaderboard | No time-based activity cutoff; real-time qualifying activity data required after source persistence; four categories and 30/40/25/5 weights for full-scale production release; overall plus Fresher/Experienced Professional leaderboards; CA publish/hide; all four qualifying-event rules; Helpful Technical Contribution workflow and non-incentive boundary; four resource types and seven subject categories; quality-review gates/rubric/type-specific checks/outcomes; rights-evidence policy; Approved-Member-only resource audience; Member-facing leaderboard fields/privacy contract all owner-approved 10 December 2026 | Developer assessment: safe file formats/MIME types, size limits and upload handling; source declarations/evidence capture/private storage/access; reviewer workflow, version-linked audit, complaints/re-review and RMP-10 retention/deletion; event schema/source linkage/server timestamps/idempotency/deduplication/retries; score normalization/scale/event values/caps and no/incomplete/unavailable activity, new-Member/profile-change, recalculation and tie handling; dashboard freshness and server-side publication/audience/delegated-scope enforcement; implementation and validation evidence |
 | RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
+| RMP-27 | Automation & workflow governance | Product Owner approved the cross-module baseline on 21 December 2026: persisted server-side triggers, shared/versioned workflow governance, execution-time permission/eligibility checks, idempotent and auditable recovery, four high-level authority classes, human approval boundaries, RMP-23 notification routing and AI-assistance safeguards | Developer assessment of event contracts, consistency, service identity, permission model, rule lifecycle, scheduling/queues, retries/recovery, security/privacy/retention, RMP-23 integration and operating cost; Product Owner decisions on rule-authoring authority, module-specific action mapping/exceptions, SLAs, notification details, AI data policy and operational metrics |
 
 **Recommended order of discussion**
 
@@ -550,7 +551,7 @@ The developer should return:
 
 ## 7. Cross-RMP implementation principles
 
-These principles should apply to all four items:
+These principles apply across RMP-03, RMP-09, RMP-11, RMP-12 and RMP-27:
 
 1. **No implied permissions:** Role names do not automatically grant extra module access or data scope.
 2. **Server-side enforcement:** Hiding a button or field in the UI is not authorization. Enforce role, account state, action, record scope and consent on the server.
@@ -568,6 +569,7 @@ These principles should apply to all four items:
 | RMP-09 | Agree initial Member fields, later profile fields and role-request form fields |
 | RMP-11 | Complete remaining event/evidence decisions and review scoring normalization and freshness target; approved score weights remain 30/40/25/5 |
 | RMP-12 | Assign developer to return provider/architecture comparison; identify owner decisions that must follow |
+| RMP-27 | Assess the approved governance baseline against the current stack and return event, rule, permission, queue/scheduler, retry/recovery, security/privacy, RMP-23 integration and operating-cost findings; identify policy details needing further owner decisions |
 | Documentation | Record accepted decisions, rejected alternatives, owner and date; update canonical documents only after approval |
 
 ## 9. Decision record template
@@ -580,6 +582,7 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 | RMP-09 | Owner-approved baseline dated 4 December 2026; remaining owner questions are listed in the dedicated RMP-09 specification | Community Admin | Implement the canonical field/authentication contract; return remaining role-specific and security-parameter questions | Partially resolved — baseline approved |
 | RMP-11 | Learning, Practical Lab and Assessment events; resource-contribution workflow; seven subject categories; quality gates, six review dimensions, type-specific minimums, three review outcomes and rights-evidence policy approved 10 December 2026; scoring/dashboard decisions remain open | Community Admin | Return resource review and rights-evidence implementation workflow/schema, permissions, private evidence storage/access, safe upload handling, event persistence, idempotency/deduplication, retry handling, score mapping and dashboard/freshness technical assessment | Partially resolved |
 | RMP-12 | To be completed after provider/architecture review | Community Admin | Return provider comparison, architecture, costs, risks and test plan | Open |
+| RMP-27 | Cross-module governance baseline approved 21 December 2026; module-specific automation policies and detailed technical design remain open | Community Admin | Assess feasibility, stack fit, event consistency, rule/permission model, scheduling/queues, retries/recovery, privacy/security/retention, RMP-23 integration, operating cost, risks and acceptance tests; return any policy decisions to the Product Owner | Partially resolved — baseline approved; Developer assessment pending |
 
 ### Required close-out after the meeting
 
@@ -594,9 +597,10 @@ Complete this section during or immediately after the meeting. “Accepted” mu
 - [Role × Module × Permission Matrix](role-module-permission-matrix.md) — current RMP status register and permission requirements.
 - [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — owner-approved requirements and implementation acceptance checks.
 - [RMP-09 — Registration, Profile, Login & Account Recovery](rmp-09-registration-profile-authentication.md) — single source of truth for Member registration, profile fields, login and recovery.
+- [RMP-27 — Automation & Workflow Governance](rmp-27-automation-workflow-governance.md) — owner-approved cross-module baseline and open Developer assessment.
 - [Product Guide](../docs/product.md) — product scope and confirmed policies.
 - [Users, Screens & Page Flows](../docs/user-flows.md) — workflow and screen behaviour.
 - Notion [Product Guide](https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11).
 - Notion [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c).
 
-**Current status:** RMP-03 is resolved at the requirements level (owner-approved 4 December 2026); implementation and security validation remain pending. RMP-05 Decisions 1, 2 and 3 (Approved-status eligibility, resetting recruiter visibility to OFF after any loss of Approved status, and full professional-profile visibility for authorised HR after Member opt-in) were owner-approved on 7 December 2026. RMP-05 application-level enforcement evidence remains outstanding. RMP-09 remains partially resolved for authentication/recovery parameters and implementation validation; RMP-11 remains partially resolved; Learning milestone, Practical Lab and Assessment event rules, plus the Member resource-contribution review/publication workflow and Approved-Member-only audience, were owner-approved on 10 December 2026. Supported file formats/technical upload handling, implementation of the owner-approved source/attribution/licence/permission/authority-to-share policy, review-record implementation and scoring/dashboard details remain open; RMP-12 remains open/partially resolved pending developer review. Recommendations for unresolved items remain recommendations, not owner approvals.
+**Current status:** RMP-03 is resolved at the requirements level (owner-approved 4 December 2026); implementation and security validation remain pending. RMP-05 Decisions 1, 2 and 3 (Approved-status eligibility, resetting recruiter visibility to OFF after any loss of Approved status, and full professional-profile visibility for authorised HR after Member opt-in) were owner-approved on 7 December 2026. RMP-05 application-level enforcement evidence remains outstanding. RMP-09 remains partially resolved for authentication/recovery parameters and implementation validation; RMP-11 remains partially resolved; Learning milestone, Practical Lab and Assessment event rules, plus the Member resource-contribution review/publication workflow and Approved-Member-only audience, were owner-approved on 10 December 2026. Supported file formats/technical upload handling, implementation of the owner-approved source/attribution/licence/permission/authority-to-share policy, review-record implementation and scoring/dashboard details remain open; RMP-12 remains open/partially resolved pending developer review; RMP-27 is partially resolved after the 21 December 2026 governance-baseline approval, with detailed owner decisions and Developer assessment still pending. Recommendations for unresolved items remain recommendations, not owner approvals.

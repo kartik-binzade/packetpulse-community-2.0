@@ -33,6 +33,7 @@ PacketPulse is an IT skills-development, technical knowledge-sharing and career 
 - [`governance/role-module-permission-matrix.md`](governance/role-module-permission-matrix.md) — role, module, action and data-scope boundaries.
 - [`governance/rmp-03-volunteer-community-admin-governance.md`](governance/rmp-03-volunteer-community-admin-governance.md) — owner-approved Volunteer and Community Admin governance, including privileged emergency recovery.
 - [`governance/rmp-09-registration-profile-authentication.md`](governance/rmp-09-registration-profile-authentication.md) — single source of truth for Member registration fields, profile completion, login and password recovery. Do not duplicate its field tables in overview or handoff documents.
+- [`governance/rmp-27-automation-workflow-governance.md`](governance/rmp-27-automation-workflow-governance.md) — proposed cross-module automation, event orchestration, human-approval boundaries, AI safeguards, audit and failure-recovery governance; currently OPEN pending owner approval and developer assessment.
 
 ## Documentation versus application
 

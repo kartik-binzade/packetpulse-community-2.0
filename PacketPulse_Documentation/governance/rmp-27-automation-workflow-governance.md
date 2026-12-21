@@ -383,7 +383,7 @@ The following items remain **OPEN**. This draft does not decide them silently:
 - [Role × Module × Permission Matrix](role-module-permission-matrix.md) — authority and data scope.
 - [RMP-03 — Volunteer & Community Admin Governance](rmp-03-volunteer-community-admin-governance.md) — appointments, scoped Volunteer actions and review reminders.
 - [RMP-09 — Registration, Profile, Login & Account Recovery](rmp-09-registration-profile-authentication.md) — verification, profile completeness and Member approval gates.
-- [RMP-10 — Data Export, Deletion & Retention] — use the current canonical data-governance source referenced in the Product Guide and Pending Developer Brief; do not create parallel deletion rules here.
+- **RMP-10 — Data export, deletion and retention:** follow the current Product Guide and [Pending RMP Developer Brief](pending-rmp-developer-discussion.md) for the authoritative requirements and open developer details; do not create parallel deletion rules here.
 - [RMP-11 — Activity Analytics & Resource Library](https://app.notion.com/p/43b520a4e11381e4a700c614eb2ba09f) — persisted qualifying events, real-time availability and score/privacy contract.
 - [RMP-12 — Finance](../governance/pending-rmp-developer-discussion.md) — finance ownership and open provider/transaction decisions.
 - [RMP-15 — Learning & Course Management](rmp-15-learning-course-management.md) — enrolment, path versions, access sources and progress.

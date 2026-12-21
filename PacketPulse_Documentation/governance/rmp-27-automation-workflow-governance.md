@@ -1,12 +1,12 @@
 # RMP-27 — Automation & Workflow Governance
 
-**Status:** OPEN — recommended cross-cutting draft; detailed automation requirements are not yet owner-approved  
-**Priority:** High (recommended; cross-module foundation)  
+**Status:** PARTIALLY RESOLVED — cross-module governance baseline owner-approved 21 December 2026; detailed module policies remain OPEN and Developer assessment is pending  
+**Priority:** High (owner-approved governance foundation; detailed policy and technical assessment remain open)  
 **Owner:** Product Owner  
 **Reviewed:** 21 December 2026  
 **Scope:** Reusable event-driven workflow orchestration, deterministic automation, work-item routing, scheduling, notifications integration, human approvals, AI-assisted operations, audit, failure recovery and operational monitoring across PacketPulse 2.0.
 
-> **Document boundary:** This is a proposed product and architecture-governance specification. It does not prove implementation. Existing module-specific decisions remain authoritative. Unless a clause explicitly identifies an existing confirmed requirement, the requirements and design recommendations below remain **RECOMMENDED / OPEN** until explicitly approved by the Product Owner and assessed by the Developer.
+> **Document boundary:** This is a product and architecture-governance specification, not implementation evidence. The Product Owner approved the cross-module governance baseline in Section 2.1 on 21 December 2026. The approval does not approve every detailed workflow, module-specific action, exception, provider, service level or technology choice. Those items remain **RECOMMENDED / OPEN** pending further owner decisions and Developer assessment. Existing module-specific RMPs remain authoritative.
 
 ## 1. Purpose
 
@@ -37,6 +37,27 @@ The following requirements already exist and must not be weakened or redefined b
 
 RMP-27 is a cross-cutting orchestration and governance layer, not a second owner for any of these domain rules.
 
+## 2.1 Owner-approved cross-module automation baseline — CONFIRMED 21 December 2026
+
+The Product Owner approved the following cross-module governance baseline:
+
+1. **Operating principle:** automate predictable work, assist with uncertain work, and require an authorised human decision for consequential actions.
+2. **Shared governance direction:** use a reusable cross-module workflow/orchestration foundation for persisted server-side events, versioned rules, scheduled work, human work-item routing, canonical notification integration, audit and failure recovery. Domain rules remain owned by their existing module RMPs.
+3. **Authoritative triggers:** an automation may treat a business action as having occurred only after the authoritative server-side record/event has persisted. Client clicks, page views and optimistic UI state are not proof of a completed business action.
+4. **Execution-time controls:** recheck current account state, explicit permission, record scope, consent, eligibility and applicable entitlement immediately before a protected action.
+5. **Reliability and recovery:** processing must tolerate duplicate/replayed events without duplicate side effects; retries must be bounded; failures and pending work must remain visible; recovery and overrides must be auditable; the interface must not show success before authoritative persistence.
+6. **Authority classification:** retain the four high-level classes in Section 5 — deterministic automation (A), decision support (B), approval-gated action (C) and disallowed by default (D). This classification is approved as the governance taxonomy; assignment of specific module actions, conditions and exceptions to each class remains open.
+7. **Human authority:** preserve each module's approved human decision gates. Queue assignment, automated validation, reminders, timeout or AI output must not imply approval. A role title alone does not confer permission or record scope.
+8. **AI boundary:** AI may assist with labelled suggestions, drafts, extraction, summaries or triage, but is not an authority or source of verified evidence and must not make consequential decisions alone.
+9. **Canonical controls:** route notification requests through RMP-23; do not introduce a new provider or channel through RMP-27. Do not create roles, permission grants, financial authority, payment operations, commercial entitlements or domain rules through the shared automation layer.
+10. **Governance qualities:** automation remains governed, explainable, policy-versioned, appealable and reversible, consistent with the already-confirmed Product Guide principle.
+
+This approval confirms the shared policy direction and guardrails, not a specific technology stack or an instruction to implement every proposed module automation.
+
+### Still open after baseline approval
+
+The Developer must assess the event catalogue/schema and consistency model, rule configuration and permission model, service identity, scheduling/queue architecture, retry and recovery design, security/privacy/retention, RMP-23 integration and operating cost. Further Product Owner decisions remain necessary for rule-authoring/activation authority, per-module automation mappings and exceptions, deadlines/SLAs, notification catalogue/provider details, AI model/data policy, operational metrics and any domain-specific behavior. The open register in Section 14 remains active.
+
 ## 3. Goals and non-goals
 
 ### 3.1 Goals
@@ -64,7 +85,7 @@ RMP-27 does not:
 
 ## 4. Recommended shared automation model
 
-**Status: RECOMMENDED / OPEN.**
+**Status: the high-level shared-workflow direction is CONFIRMED under Section 2.1; detailed event contracts, rule lifecycle, queue/scheduler behavior and technical choices remain RECOMMENDED / OPEN.**
 
 ### 4.1 Shared workflow capabilities
 
@@ -165,7 +186,7 @@ No SMS, WhatsApp, push, external email provider or third-party integration is ap
 
 ## 5. Automation authority and human-approval model
 
-**Status: RECOMMENDED / OPEN.** The following classification is proposed for all modules.
+**Status: the four-class governance taxonomy is CONFIRMED under Section 2.1; the mapping of specific module actions, conditions and exceptions remains RECOMMENDED / OPEN.**
 
 | Class | Purpose | Permitted pattern |
 |---|---|---|
@@ -397,4 +418,4 @@ The following items remain **OPEN**. This draft does not decide them silently:
 
 Do not treat a recommended automation as approved merely because it appears in this document. The Product Owner must explicitly confirm product-facing automation behavior, privacy/consent effects, permissions, consequential actions and business rules. The Developer must separately assess feasibility, security, privacy and operations. Claude's implementation and independent developer validation must be evidenced in the implementation source of truth.
 
-RMP-27 remains OPEN until material owner decisions and developer assessments are resolved. This document is not evidence of implementation or production readiness.
+RMP-27 is **PARTIALLY RESOLVED**: the cross-module governance baseline in Section 2.1 is CONFIRMED; material module-specific owner decisions and Developer assessments remain OPEN. Mark RMP-27 RESOLVED only after those material items are closed. This document is not evidence of implementation or production readiness.

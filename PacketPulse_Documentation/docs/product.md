@@ -35,7 +35,7 @@ The primary Member audience includes CCNA/CCNP learners; Freshers and early-care
 6. Accessibility, clarity and emotional consideration are product quality; avoid manipulative engagement.
 7. Reward helpful knowledge contribution, not raw activity.
 
-The shared automation and workflow-governance proposal is maintained in [RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md). It defines a recommended cross-module orchestration model; detailed rules remain OPEN until owner approval and developer assessment. Module-specific RMPs remain authoritative for their own business rules and approval boundaries.
+The shared automation and workflow-governance specification is maintained in [RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md). **RMP-27 is PARTIALLY RESOLVED:** the Product Owner approved the cross-module governance baseline on 21 December 2026; detailed module-specific rules, exceptions and technical design remain OPEN pending Developer assessment and further owner decisions. This approval does not authorise unapproved automations or prove implementation. Module-specific RMPs remain authoritative for their own business rules and approval boundaries.
 
 ## Evidence and trust vocabulary
 

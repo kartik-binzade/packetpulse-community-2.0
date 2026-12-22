@@ -39,6 +39,7 @@ Read current content from GitHub `main` and the corresponding live Notion pages 
 | Roles, permissions and data scope | [Role × Module × Permission Matrix](PacketPulse_Documentation/governance/role-module-permission-matrix.md) |
 | Volunteer and CA governance | [RMP-03](PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md) |
 | Registration, profile and authentication | [RMP-09](PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md) |
+| Automation and workflow governance, technical implementation and seamless end-user behavior | [RMP-27](PacketPulse_Documentation/governance/rmp-27-automation-workflow-governance.md) |
 | Analytics and Resource Library technical review | [Pending RMP Developer Discussion](PacketPulse_Documentation/governance/pending-rmp-developer-discussion.md) and live [RMP-11](https://app.notion.com/p/43b520a4e11381e4a700c614eb2ba09f) |
 | Data governance and privacy | [RMP-26](PacketPulse_Documentation/governance/rmp-26-community-policies-privacy-trust.md) and live Notion data-governance requirements |
 | Design and accessibility authority | [Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md) |

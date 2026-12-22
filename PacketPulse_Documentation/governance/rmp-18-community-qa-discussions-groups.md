@@ -1,9 +1,9 @@
 # RMP-18 — Community Q&A, Discussions & Groups
 
-**Status:** OPEN — recommended draft; no detailed requirements owner-confirmed  
+**Status:** PARTIALLY RESOLVED — community participation and moderation baseline owner-approved 23 December 2026; detailed group/safety rules, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Questions, answers, discussions, groups/spaces, participation, moderation, content lifecycle and knowledge reuse.
 
 ## 1. Purpose and product fit
@@ -83,3 +83,19 @@ Developers should assess permission model, search/index leakage, abuse controls,
 ## 7. Change control
 
 All requirements are recommendations and remain OPEN. Confirm visibility, group governance and moderation edge cases before implementation. This document does not establish that community features exist in production.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approves the following community participation baseline, subject to the existing role, content and privacy governance:
+
+1. **Participation and audience:** Only Approved Members may create questions, answers, discussions, react or participate in protected community spaces. Visitors and Pending Members may read only content explicitly designated and published as Public. Public visibility is an explicit content-level choice, not the default for every question or group.
+2. **Audience enforcement:** Every question, discussion and group must declare its audience. Restricted-group membership is checked on every read/action. Private content, group identity, reporter details and moderation notes must not leak through direct URLs, public APIs, search indexes, notifications or previews.
+3. **Accepted answers and edits:** The question owner may mark an answer as accepted. This is a community-selected resolution, not a platform guarantee of technical correctness. Preserve edit history and updated timestamps. A resolved/closed question may be reopened when material new information changes the issue or resolution.
+4. **Reactions and reputation:** Use at most a simple helpful reaction for ordinary community feedback. Do not create a public popularity score, raw-post-volume reward or unapproved reputation/leaderboard system. RMP-11 remains the separate, approved qualifying-contribution model.
+5. **Groups:** Group creation and administrative actions belong to Community Admin or an Admin with the exact active delegated grant. A group must state its purpose, audience and membership rule. It may be configured for eligible Approved-Member discovery/joining or for restricted invitation/approval. Joining a group never grants wider platform permissions.
+6. **Moderation:** Apply the existing RMP-03/RMP-06 scope: Volunteers may hide/restore or lock/unlock only for individually granted actions in assigned spaces. Volunteers do not gain permanent deletion or account-sanction authority. Escalation and global authority remain with Community Admin. Appeals/reconsideration must be available; no moderation response-time SLA is promised by this decision.
+7. **Attachments and external previews:** Do not enable arbitrary file/media attachments. Any future attachment feature requires a developer-validated safe allowlist, scanning, storage/access, size controls and RMP-10 retention design. Disable external link previews until their privacy/security leakage is assessed and approved.
+8. **Direct messaging:** Member-to-Member direct messages and group chat are not included in this RMP baseline. RMP-23 continues to govern the Member-to-Community-Admin message route and notifications.
+9. **Safety and lifecycle:** Preserve authorship and moderation traceability. Reporting routes must cover exposed secrets, unauthorised personal data, unsafe/inaccurate technical advice, harassment and rights complaints. Detailed retention follows RMP-10; safeguarding/emergency policy follows RMP-26.
+
+**Remaining OPEN / technical work:** precise group membership/defaults and discovery behaviour; allowed threaded-comment details; block/mute policy; appeal review steps and escalation; emergency procedures; content export/retention implementation; safe attachment formats if later enabled; search/index authorization; report evidence access; and moderation audit/performance testing. Claude owns technical design and implementation; Developer validation follows handoff.

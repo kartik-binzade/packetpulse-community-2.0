@@ -1,9 +1,9 @@
 # RMP-19 — Mentoring, Sessions & Events
 
-**Status:** OPEN — recommended draft; no detailed requirements owner-confirmed  
+**Status:** PARTIALLY RESOLVED — mentoring/session/event baseline owner-approved 23 December 2026; detailed operational safeguards, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Mentor assignment, learner scope, availability, scheduling, sessions, events, attendance, feedback and lifecycle.
 
 ## 1. Purpose and product fit
@@ -85,3 +85,20 @@ Developers should assess calendar/timezone handling, concurrent bookings, invita
 ## 7. Change control
 
 All requirements are recommendations and remain OPEN. Existing CA appointment and scope rules remain binding; new booking and session defaults need explicit owner approval and developer assessment.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approves this mentoring/session/event workflow baseline within the existing role and permission model:
+
+1. **Appointment and matching:** Community Admin appoints each Mentor / Instructor and assigns learner or group scope. There is no automatic mentor-matching system in the initial release. A Member may request a session and select only from Mentors already assigned to that Member or group; no unassigned Mentor profile or learner data is exposed by this flow.
+2. **Session types:** Support one-to-one mentoring sessions and group sessions/workshops/events with an explicitly stated capacity. No universal numeric group-size cap is set; the host must set a capacity appropriate to the individual event/session.
+3. **Availability and booking:** Use an in-product availability/booking record with explicit timezone. Prevent overlapping confirmed bookings where PacketPulse controls the schedule. A booking is not confirmed until the schedule is persisted and conflict checks pass.
+4. **Meeting delivery:** Integrated video-conferencing and third-party calendar providers are not selected or required. A confirmed session may store a secure externally hosted meeting link, visible only to authorised participants. Do not expose links through public pages, broad notifications or unauthorised exports.
+5. **Changes and cancellations:** Every session/event must disclose its cancellation/rescheduling rule before booking. Do not impose a single universal cancellation window; the configured rule must be clear to participants. Record cancellations, rescheduling, no-shows and technical failures. No automatic penalty, reputation deduction or account consequence is approved.
+6. **Attendance:** Attendance is recorded separately from booking and session completion. A booking, joining link click or scheduled time alone does not prove attendance.
+7. **Notes and feedback:** Members may see their own relevant session summary and feedback. Private Mentor notes are limited to the assigned Mentor and authorised Community Admin; Admin access otherwise requires explicit scope. HR has no access to mentoring notes or attendance through ordinary recruiter permissions.
+8. **Events and attendee privacy:** Each event declares its audience, visibility, registration window and capacity. Public listings, where used, must be public-safe. Attendee lists and participant contact details remain private by default.
+9. **Paid sessions:** Do not enable paid mentoring, workshops or event access until the applicable RMP-20 pricing/entitlement policy and RMP-12 finance rules are approved.
+10. **Authority boundary:** Mentoring/session completion does not create an assessment grade, verified skill, course completion or credential. Those outcomes remain within RMP-15/RMP-17.
+
+**Remaining OPEN / technical work:** exact booking eligibility/transition permissions; timezone and concurrency implementation; schedule integrations if ever proposed; cancellation details for each configurable session; attendance verification and exception handling; note/feedback retention under RMP-10; accessibility accommodations; safeguarding/escalation procedures under RMP-26; notification contracts under RMP-23; and implementation validation. No conferencing, calendar or payment provider is selected.

@@ -1,9 +1,9 @@
 # RMP-17 — Assessments, Skill Verification & Certificates
 
-**Status:** OPEN — recommended draft; no detailed requirements owner-confirmed  
+**Status:** PARTIALLY RESOLVED — assessment and credential policy baseline owner-approved 23 December 2026; detailed standards, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Assessment design, attempts, scoring, evidence, verification, certificates, retakes, appeals and controlled reviewer access.
 
 ## 1. Purpose and product fit
@@ -106,3 +106,22 @@ Developers should assess versioning, question security, attempt concurrency, sco
 ## 7. Change control
 
 All requirements are recommendations and remain OPEN pending explicit owner approval and developer review. This document is not an implementation or credential-validation claim.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approves this assessment and credential policy baseline for PacketPulse 2.0:
+
+1. **Assessment types:** Support knowledge checks, scenario-based troubleshooting/decision tasks, practical tasks linked to RMP-16 labs and reviewer-evaluated submissions where objective automation is unsuitable. Each assessment must map to an identified learning outcome or competency and state what its result does and does not prove.
+2. **Authoring and publication:** Community Admin may act globally. A normal Admin may author, change, review or publish only where the exact active RMP-08 grant includes the RMP-17 action and record scope. Mentor / Instructor status alone grants no assessment authoring, grading, override or publication permission.
+3. **Assessment-specific rules:** Every published assessment must define and disclose its own rubric, passing criteria, allowed attempts/retakes, any cooldown, time limit and result-disclosure policy before the Member begins. There is no universal score threshold or attempt limit across unrelated assessments.
+4. **Submission and failure:** Persist each attempt against an immutable assessment version. Submission/evaluation must be idempotent. A verified platform/technical failure must not silently become a failed result or consume an attempt. Preserve original attempts and outcomes; corrections and invalidations create traceable subsequent records.
+5. **Review and appeal:** Members may request review of an outcome. A reviewer must have explicit scope and must not receive authority to alter unrelated results or evidence. Record reason, evidence considered, reviewer and decision. Detailed appeal deadlines, reviewer assignment and separation-of-duties controls remain to be specified.
+6. **Integrity and proctoring:** Apply proportionate integrity safeguards appropriate to the assessment risk. No blanket webcam, biometric or invasive proctoring requirement is approved. Any individual proctoring/identity-check feature requires separate Product Owner approval and privacy/security review before use.
+7. **Skill verification:** A self-declared skill remains self-declared until its defined competency criteria and supporting evidence are met. Course completion, path completion, lab completion, an assessment attempt and a verified-skill decision are distinct records. Only the approved criteria may create a verified-skill record.
+8. **Credential types:** Keep course-completion certificates, learning-path-completion certificates, PacketPulse skill/competency credentials and Member-entered external certifications as distinct record types. External certifications entered by a Member are not represented as PacketPulse-issued credentials.
+9. **Credential validity:** Do not impose a universal expiry on historical course/path completion certificates. A competency credential may have validity, review, expiry or renewal only where its own published competency standard justifies it. Preserve immutable historical issuance and status changes.
+10. **Public verification:** A public verification view may disclose only the minimum information needed to confirm credential authenticity and current status. Do not expose private evidence, answer keys, reviewer notes, personal identifiers or another learner's records.
+11. **HR visibility:** HR access remains limited to the approved evidence fields and purposes for a currently Approved Member who has enabled Open to recruiters, within the recruiter's active permission and organisation/data scope. No broader evidence disclosure is approved.
+12. **Evidence and retention:** Apply RMP-10 to evidence storage, retention, exports and deletion. Members may access only their own permitted attempts/results/certificates.
+
+**Remaining OPEN / technical work:** detailed competency taxonomy and levels; item formats and item-bank security; manual-review rubric and workflow; assessment time limits and accommodations; score calculation for each assessment; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. No external proctoring vendor, credential standard or universal scoring policy is selected. Claude owns technical design and implementation; Developer validation follows completed handoff.

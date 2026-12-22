@@ -1,8 +1,8 @@
 # RMP-15 — Learning & Course Management
 
-**Status:** In Progress — requirements being discussed; not a complete or implementation-ready specification  
+**Status:** PARTIALLY RESOLVED — core learning model D1–D8 / D7A–D7D and additional 23 December 2026 owner decisions are confirmed; detailed requirements and implementation validation remain open  
 **Owner:** Product Owner  
-**Last updated:** 21 December 2026  
+**Last updated:** 23 December 2026  
 **Scope:** Learning paths, reusable courses, course structure, progression, completion, historical achievement and credential implications.
 
 ## 1. Purpose
@@ -221,3 +221,17 @@ The Product Guide confirms one full-scale production release. This criticality r
 ## 10. Change control
 
 Do not treat this document as implementation evidence. Keep confirmed decisions distinct from selected/pending options and recommendations. Update this specification only after explicit owner decisions; preserve rationale and unresolved items.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approved the following additional learning-policy baseline. These decisions extend, and do not replace, the previously confirmed D1–D8 and D7A–D7D rules.
+
+1. **Path migration:** Migration to a newer published path version is voluntary. Before migration, show a before/after impact preview and require explicit Member confirmation. Never migrate existing enrolments silently.
+2. **Progress and evidence mapping:** Preserve the original enrolment, path-version history, progress and achievements. Carry a completed course into the migrated path only when its completion evidence remains valid for the applicable course/version criteria. Newly mandatory or otherwise unmet requirements remain outstanding; migration must not falsely complete the new path. Exact field-level mapping and exceptional cases remain to be specified.
+3. **Course-content versioning:** A material change to learning outcomes, competency expectations, prerequisites, assessment standards or completion requirements creates a new course version. Cosmetic, typo and formatting corrections that do not change these requirements do not create a new version. Preserve prior completion and certificate records against the version/criteria under which they were earned.
+4. **Archival and withdrawal:** Archiving prevents new enrolments by default. Existing enrolments may continue against their applicable version unless a global security, legal, safety or policy withdrawal requires access to be blocked. Preserve historical learning evidence and communicate material access changes through the approved notification flow.
+5. **Prerequisites:** State prerequisites explicitly at course or path level and enforce them at the relevant enrolment/progression point. Any exception must be authorised within an explicit permission and record scope, justified and auditable; the exact exception workflow remains to be specified.
+6. **Completion evidence:** Course, path, lab and assessment completion must be based on persisted, relevant evidence. Page opens, views or time spent do not establish completion. RMP-16 supplies practical evidence and RMP-17 owns assessment outcomes and verified-skill decisions.
+7. **Commercial boundary:** RMP-15 does not define prices, payment routes or paid entitlements. Apply only a separately approved RMP-20 entitlement policy and RMP-12 finance controls. Do not infer a paid gate from course/path enrolment alone.
+
+**Remaining OPEN / technical work:** detailed progress mapping for every migration edge case; reassessment materiality and transition policy; exact course-version schema and content lifecycle; prerequisite and exception details; non-invitation enrolment-source lifecycle; certificate implications for each migration case; content hierarchy and completion criteria; and implementation/validation. Claude owns the technical design and implementation within these approved boundaries. The Developer independently validates after Claude's completed handoff.

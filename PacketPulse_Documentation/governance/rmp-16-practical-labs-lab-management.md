@@ -1,9 +1,9 @@
 # RMP-16 — Practical Labs & Lab Management
 
-**Status:** OPEN — product scope is partly confirmed; detailed technical requirements and implementation validation remain open  
+**Status:** PARTIALLY RESOLVED — logical-lab product boundaries and the 23 December 2026 practice/evidence/import policy are confirmed; exact support matrix, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Lab catalogue, logical topology, simulated CLI, logical device state and behaviour, lab authoring/import, tasks, validation, evidence, access, lifecycle and operations.
 
 > This is a product-requirements document. It does not demonstrate that any lab engine, importer, simulator or application workflow has been implemented.
@@ -718,3 +718,19 @@ External format/licensing references reviewed 17 December 2026:
 - [EVE-NG official website](https://www.eve-ng.net/) — feature list identifies XML lab-file format and lab/configuration import/export; version and support claims must be checked at implementation time.
 - [EVE-NG Professional Cookbook 7.10 (October 2026)](https://lv.eve-ng.net/files/CookBook.pdf) — sections 7.2.2.5–7.2.2.6 document lab ZIP export/import; sections 10.3.11–10.3.14 document configuration-set ZIP and individual `.txt` startup-configuration import/export. These references establish the source workflow, not PacketPulse parser compatibility.
 - [Cisco Packet Tracer Software — Offer Description](https://www.cisco.com/c/dam/en_us/about/doing_business/legal/seula/cisco-packet-tracer-software.pdf) — clause 4.1 contains the limited-use terms relevant to .pkt, .pkz and .pka files.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approved the following product-policy baseline. It complements the confirmed logical-only architecture, IT taxonomy, Admin-only shared authoring/import boundary, result/evidence separation and conversion-only import boundary already recorded above.
+
+1. **Practice and attempts:** Members may repeat practice. Do not impose an arbitrary product-level attempt cap. Any technical abuse, concurrency or resource limits must be evidence-based, disclosed where they affect the Member and must not erase historical attempts.
+2. **Reset and history:** A reset may return the Member's current practice state to the lab's defined initial/checkpoint state, but must not erase prior attempts, persisted checkpoints, submitted evidence or recorded results. A subsequent run remains separately traceable.
+3. **Checkpoints and resume:** Explicitly saved checkpoints are the durable resume points for the Member's own lab work. A temporary session expiry or interruption must not delete a saved checkpoint, submitted evidence or historical attempt. Exact session TTL, checkpoint frequency, autosave, resume mechanics and retention periods remain technical/policy details to be completed without weakening this preservation rule.
+4. **Validation and review:** Deterministic automated validation is the normal path for objective lab tasks. Human review is reserved for disputed, exceptional or non-deterministic submissions where automation cannot reliably decide. Reviewer authority and evidence access remain explicitly scoped and auditable.
+5. **Scoring and verification:** Do not create a hidden general lab score or imply that lab completion itself awards a verified skill, badge, assessment grade or certificate. RMP-11 qualifying lab events remain the already-approved persisted checkpoint, validated task result and completed practical exercise. RMP-17 owns assessment and verified-skill decisions.
+6. **Entitlements:** RMP-16 does not create lab prices or paid-access rules. Do not introduce a paid lab gate until the applicable RMP-20 entitlement and RMP-12 finance policy is approved.
+7. **Rights and imported assets:** Authors/operators must have the right to submit, convert, host or publish the source material. Preserve provenance, attribution and required licence/permission evidence. Raw source packages remain restricted and follow RMP-10 retention/deletion requirements. No uploaded executable, binary, virtual appliance or vendor OS image may be run.
+8. **External import:** EVE-NG remains a candidate conversion source, not a compatibility guarantee. Claude must validate representative exports, versions, XML/ZIP handling, mappings, secrets redaction, parser safety and measured limits before any supported-version claim. Native Cisco Packet Tracer import remains disabled unless written Cisco approval and legal clearance are obtained. This decision does not commit PacketPulse to seek that approval.
+9. **Device/feature coverage:** The logical-only product boundary is confirmed, but the exact first-release device, CLI command and protocol-feature matrix is not approved yet. Claude must return a compatibility-tested recommendation before the Product Owner decides the supported matrix.
+
+**Remaining OPEN / technical work:** supported P1 vendor/device/feature matrix; exact CLI/parser and protocol behaviour; logical graph/state schema; asset and neutral interchange schema; exact session TTL/checkpoint frequency/attempt mechanics; evidence formats; EVE-NG compatibility and importer safety; numeric resource/concurrency/performance limits; service entitlements; and any future Cisco approval decision. Claude owns the technical assessment and implementation. The Developer independently validates the completed implementation; no preliminary Developer gate is required.

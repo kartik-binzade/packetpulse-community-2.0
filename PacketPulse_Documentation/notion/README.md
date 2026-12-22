@@ -38,6 +38,24 @@ Claude has Git access only and cannot read the live Notion workspace. The dated 
 - This snapshot does not replace canonical current Git documentation under `docs/` and `governance/`. Claude must reconcile both source sets and report material conflicts or missing context.
 - New Notion decisions require a new dated snapshot; never overwrite an existing dated export. Preserve `2026-11-30/` and legacy exports unchanged.
 
+## How Claude must use canonical Git files and Notion exports
+
+Claude has Git access only. Claude must not attempt to open live Notion pages or query the Notion workspace. For Claude, this repository's dated Notion exports are the available point-in-time Notion source material.
+
+**Use current Git files for the working specification.** The active canonical files under `../docs/` and `../governance/` define the current version-controlled product scope, confirmed requirements, journeys, roles/permissions/data scope, detailed module rules, design/accessibility authority, engineering constraints and acceptance criteria. Read the full relevant files from `main`; follow their explicit requirement status. Documentation is not evidence that code exists or has passed validation.
+
+**Use dated Notion page exports for decision provenance and reconciliation.** The Markdown exports preserve the content returned for each Notion page at the recorded snapshot time, including page ID/URL, properties, ancestor metadata, page last-edited time and content structure. Use them to verify captured owner-decision wording/status/rationale, identify differences between Notion and canonical Git, and detect potentially newer decisions or missing requirements. They are not live pages and are not automatically refreshed. A dated snapshot does not automatically override canonical Git merely because its folder date is later.
+
+**Use the database exports for their distinct administrative purposes.**
+
+- `07-registers-and-trackers/Document Hub Registry.json` is a point-in-time inventory of Notion document records, lifecycle status and categories. Use it to identify and cross-check the Notion document set; it is not a product requirement source.
+- `07-registers-and-trackers/Documentation Readiness & Decision Tracker.json` is a point-in-time work/status register: tasks, workstreams, approval-required flags, priority, source links and recorded evidence. Use it to understand readiness and open work; it is not the full RMP specification, an approval by itself, or proof of implementation/validation.
+- `07-registers-and-trackers/Notion Database Schemas.md` explains the live database properties and types at export time. Use it to interpret the JSON; do not infer missing policy from the schema.
+
+**Reconcile, do not silently merge.** An explicit owner-approved decision in a Notion export must not be disregarded because a Git file has not yet caught up. Record its page ID, page edit time, snapshot date and the conflicting Git path/blob SHA. A newer edit timestamp, a RECOMMENDED proposal, or a tracker status alone is not proof of owner approval. If wording, approval, freshness, source identity or precedence is ambiguous, return the exact conflict to the Product Owner and block only the affected workflow. Do not independently modify the planning repository or Notion unless expressly authorised.
+
+The Product Owner/documentation operator with live Notion access prepares any refreshed export in a new dated folder. Never rewrite an earlier snapshot. Claude records the exact snapshot manifest and Git HEAD used in its context-intake ledger.
+
 ## Source and update rules
 
 - These files are Notion-origin exports and should retain their source date and provenance.
@@ -50,7 +68,7 @@ Claude has Git access only and cannot read the live Notion workspace. The dated 
 
 ## Claude handoff and historical exports
 
-The dated file `2026-11-30/Delivery Plan & Claude Handoff.md` is retained as a historical Notion export. It is not the only or latest Claude instruction source. For current development entry instructions, use the repository-root `Product_Context_Claude_Development_Brief.md`, then follow its links to the current canonical Git and Notion specifications.
+The dated file `2026-11-30/Delivery Plan & Claude Handoff.md` is retained as a historical Notion export and must not be treated as current instructions. For current development entry instructions, use the repository-root `Product_Context_Claude_Development_Brief.md`, then read the canonical current Git specifications and the latest available dated Notion snapshot. Start with `2026-12-22/00-index/EXPORT-MANIFEST.md` unless a later dated snapshot has been committed.
 
 ## Current export status
 

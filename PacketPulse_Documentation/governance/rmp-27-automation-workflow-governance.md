@@ -1,9 +1,9 @@
 # RMP-27 — Automation & Workflow Governance
 
-**Status:** PARTIALLY RESOLVED — cross-module governance baseline owner-approved 21 December 2026; detailed module policies remain OPEN and Developer assessment is pending  
+**Status:** PARTIALLY RESOLVED — cross-module governance baseline owner-approved 21 December 2026; Claude owns complete technical design and implementation; final independent Developer validation and remaining owner decisions are pending  
 **Priority:** High (owner-approved governance foundation; detailed policy and technical assessment remain open)  
 **Owner:** Product Owner  
-**Reviewed:** 21 December 2026  
+**Reviewed:** 22 December 2026  
 **Scope:** Reusable event-driven workflow orchestration, deterministic automation, work-item routing, scheduling, notifications integration, human approvals, AI-assisted operations, audit, failure recovery and operational monitoring across PacketPulse 2.0.
 
 > **Document boundary:** This is a product and architecture-governance specification, not implementation evidence. The Product Owner approved the cross-module governance baseline in Section 2.1 on 21 December 2026. The approval does not approve every detailed workflow, module-specific action, exception, provider, service level or technology choice. Those items remain **RECOMMENDED / OPEN** pending further owner decisions and Developer assessment. Existing module-specific RMPs remain authoritative.
@@ -56,7 +56,21 @@ This approval confirms the shared policy direction and guardrails, not a specifi
 
 ### Still open after baseline approval
 
-The Developer must assess the event catalogue/schema and consistency model, rule configuration and permission model, service identity, scheduling/queue architecture, retry and recovery design, security/privacy/retention, RMP-23 integration and operating cost. Further Product Owner decisions remain necessary for rule-authoring/activation authority, per-module automation mappings and exceptions, deadlines/SLAs, notification catalogue/provider details, AI model/data policy, operational metrics and any domain-specific behavior. The open register in Section 14 remains active.
+Claude owns the full technical solution and implementation for the approved baseline: event catalogue/schema and consistency model, rule configuration and permission model, service identity, scheduling/queue architecture, retry and recovery design, security/privacy/retention, RMP-23 integration, observability, testing and operating-cost analysis. Claude must make and document technical choices within the confirmed stack and approved product constraints. Product Owner decisions remain necessary only where a choice changes or creates product policy, permissions, user-visible behavior, privacy/consent, external provider commitments, material cost, or another reserved boundary. The Developer does not perform a preliminary architecture-design gate; the Developer independently reviews and validates the completed implementation at the end. The open owner-decision register in Section 14 remains active.
+
+## 2.2 Delivery ownership and automation visibility — CONFIRMED 22 December 2026
+
+**Claude owns the end-to-end technical solution and implementation.** Claude must determine how the approved RMP-27 requirements are achieved, including architecture, component/service boundaries, data models, event schemas, APIs, rule execution, scheduling, queues, permissions, reliability, security, privacy, observability, integration, testing and deployment details. Claude must document material technical decisions and evidence, and may choose supporting technologies within the confirmed technology baseline and approved constraints.
+
+The Developer's role is **final independent review and validation after Claude has completed the technical design and implementation**. The Developer checks the finished work against approved requirements, permissions, Design System Laws, security/privacy expectations, reliability, acceptance criteria and test evidence. Findings return to Claude for correction; the Developer revalidates the corrections. No preliminary Developer architecture/feasibility approval is a prerequisite to Claude proceeding within already-approved scope.
+
+Claude must return only reserved Product Owner decisions: changes to confirmed product policy, roles/permissions, consent/privacy behavior, consequential user-facing behavior, the confirmed core technology baseline, new external provider commitments or channels, material cost commitments, or other requirements that existing RMPs reserve to the Product Owner. Claude may prepare evidence-based recommendations, but must not decide those reserved matters independently.
+
+**Ordinary-user experience — automation is invisible, outcomes are clear.** Members, HR/Recruiters, Mentors/Instructors and other ordinary users must not be exposed to internal automation rules, rule versions, event buses, background jobs, schedulers, worker queues, retries, dead-letter handling, system actors, technical diagnostics or internal execution traces. The product should feel like one coherent application in which expected tasks happen seamlessly.
+
+Users still receive truthful, plain-language business states and actions when they matter — for example, Submitted, Under review, Completed, Requires your action or Unsuccessful — without revealing the internal automation mechanism. Do not show success until the authoritative action has persisted. If a delay, failure or human decision affects access, a deadline, a record, consent or an opportunity, communicate the necessary status and next step without exposing internal diagnostics or private operational data. Do not misrepresent a pending action as complete or imply that a human personally performed an automated task.
+
+Internal operational visibility is limited to authorised operators through the Community Operations Centre or another approved operational surface, with current explicit module/action/record-scope permissions. Those views may expose necessary queue state, failure/retry information, audit trails and recovery controls to support operations; the existence of those views grants no extra permission. Legal, privacy, consent and other mandatory disclosures remain binding. Any user-facing AI-generated content or recommendation must follow the applicable AI transparency and review policy; hiding automation mechanics does not permit misleading provenance.
 
 ## 3. Goals and non-goals
 
@@ -339,28 +353,34 @@ RMP-11's activity and Member-facing scoring rules are independent and must not b
 
 ## 11. User experience requirements
 
-- Show the difference between queued, processing, completed, failed, waiting for approval, expired and suppressed.
-- Do not show success until the authoritative action has persisted.
-- Explain why a workflow is waiting for human review and what the user can do next, without exposing internal or private data.
-- Provide safe retry/recovery actions where supported; avoid duplicate submissions.
-- For AI-assisted suggestions, clearly identify them as suggestions and provide review, edit, accept and reject paths as appropriate.
+**CONFIRMED UX principle: automation is invisible to ordinary users; outcomes are clear and reliable.** Treat automation as internal platform infrastructure, not as a user-facing product feature.
+
+- Do not expose internal automation rules, rule IDs/versions, event buses, job names, workers, schedulers, queues, retry counters, dead-letter queues, system actors or execution diagnostics to ordinary users.
+- Use normal product-language outcomes and states, such as Submitted, Under review, Completed, Requires your action or Unsuccessful. Do not label a user-facing status with internal technical states such as queued-for-worker or retrying.
+- Do not show success until the authoritative action has persisted. Where the workflow is pending, delayed, unsuccessful or needs user input, show only the truthful business status and the next useful action.
+- If a delay or failure materially affects access, a deadline, a record, consent or an opportunity, communicate the necessary status and recovery path without exposing internal execution detail or private operational data.
+- Keep operational queues, retry/recovery controls, detailed audit traces and diagnostics on authorised internal surfaces only. Access remains limited by current explicit module/action/record-scope permissions; role labels or queue assignment alone do not grant it.
+- Notifications should be ordinary product notifications tied to real persisted business events, not announcements that automation ran. Never imply a human performed an action when it was automated.
+- AI-assisted suggestions must follow the applicable AI transparency and review policy. Hiding automation mechanics does not permit misleading AI provenance or bypass legal, privacy or consent disclosures.
+- Provide safe recovery actions where a user genuinely needs them and avoid duplicate submissions.
 - Provide clear notices before an action changes access, requirements, visibility or another material user state.
 - Follow mobile-first Design System Laws, WCAG 2.2 AA, responsive/reflow, keyboard, focus, semantic status, accessible errors and truthful loading/failure states.
-- Do not make automation invisible where it materially affects a user's access, record, deadline or opportunity.
 
-## 12. Recommended implementation and validation sequence
+## 12. Claude-owned technical design, implementation and handoff
 
-This sequence is for internal engineering work only. It does not create an MVP/pilot or change the full production release scope.
+This sequence governs internal engineering work only. It does not create an MVP/pilot or change the full production release scope. Claude must work toward the complete production-ready release and may implement internally in coherent increments.
 
-1. **Foundation assessment:** Developer maps existing event sources, permission APIs, data lifecycle, scheduling, queue and notification capabilities; identifies overlap and missing controls.
-2. **Shared contracts:** agree event envelope, rule/version lifecycle, idempotency, execution audit, work-item contract and failure/recovery model.
-3. **Governance mapping:** map every proposed automated action to its owning RMP, permission/action/scope, approval gate, retention rule and notification contract.
-4. **Deterministic workflows:** implement approved validation, reminders, queue routing, access evaluation and persisted-record calculations before introducing AI-assisted automation.
-5. **Cross-module workflows:** connect registration, roles, learning, labs, assessments, analytics, content and COC only after each module's rules and contracts are defined.
-6. **AI assistance:** implement only separately approved assistive use cases after privacy, security, quality, correction and evaluation requirements are satisfied.
-7. **End-to-end validation:** test retries, duplicate/replayed events, concurrency, stale permissions, account-state change, expired consent, partial failure, provider outage, manual override, appeal, audit and deletion/restore behavior.
+1. **Read and map the current system:** inspect the current application repository, confirmed stack, existing architecture, data ownership, APIs, authentication/authorization, RMP-specific requirements, Design System Laws and deployment configuration. Preserve working confirmed infrastructure; do not rebuild it without a justified need.
+2. **Produce the complete technical design:** define service/module boundaries, event catalogue and schemas, data models, API contracts, state machines, rule configuration/versioning, service identities, permission enforcement, audit model, notification adapters, scheduling, queues, idempotency, ordering/consistency, concurrency/race handling, retries, expiry, replay/backfill controls, failure recovery, observability, scaling, backup/restore, retention and cost.
+3. **Resolve engineering details autonomously within approved boundaries:** compare options, select the maintainable solution that fits the confirmed stack, document key decisions/ADRs, dependencies, threat model, data-flow/privacy analysis and operational runbooks. Do not block on Developer input for routine technical choices.
+4. **Trace every automation to its authority:** map each trigger/action to its source RMP, approved policy, current permission and record scope, consent, user impact, approval gate, notification rule, audit evidence and failure behavior. Where a domain rule is not approved, do not invent it; isolate the undecided branch and return a concise Product Owner decision request with a recommendation.
+5. **Implement reusable foundations and module integrations:** implement persisted-event handling, versioned policy execution, work-item routing, scheduler, notifications through RMP-23, audit, monitoring and controlled recovery, then connect the approved module workflows. Maintain domain ownership and do not duplicate module policy.
+6. **Implement the seamless UX:** keep internal execution mechanics off ordinary user surfaces. Show only truthful business outcomes and necessary user actions. Keep detailed operational queues and recovery information on explicitly permissioned internal surfaces.
+7. **Security, privacy and reliability hardening:** implement least privilege, execution-time authorization, data minimisation, secret isolation, safe logging, rate limits, abuse resistance, retention/deletion integration and disaster recovery. Test duplicates, replay, concurrency, stale permissions, account-state changes, expired consent, partial failure, dependency outage, override, appeal and restore behavior.
+8. **Claude's own verification and evidence:** complete unit, integration, contract, end-to-end, accessibility, security and performance tests appropriate to the changes; document requirement-to-code-to-test traceability, known limitations, deployment/rollback steps, monitoring and recovery instructions. Claude's test evidence is implementation evidence, not independent validation.
+9. **Final Developer review:** only after Claude has completed and handed over the implementation, the Developer independently reviews and validates the finished work against the approved requirements and acceptance criteria. Findings return to Claude for correction; the Developer revalidates. Do not claim final validation before this gate passes.
 
-The Developer must return an implementation design, security/privacy threat assessment, data-flow map, event catalogue, service-identity/permission model, dependency analysis, failure-mode analysis, acceptance tests and operating/monitoring plan. Claude owns implementation and code changes; the Developer independently reviews and validates. Documentation is not implementation evidence.
+Claude's delivery package must include the technical architecture and diagrams, ADRs, event/API/schema catalogue, permission and service-identity mapping, data-flow and threat assessments, test results, requirement traceability, operational runbooks, cost/dependency analysis, known limitations and rollback/recovery plan.
 
 ## 13. Proposed acceptance criteria
 
@@ -380,23 +400,54 @@ These criteria are recommended starting points and require developer assessment 
 12. Accessibility, responsive behavior, user explanations and safe recovery are validated in rendered application behavior.
 13. Existing RMP-03/06/08/09/10/11/12/15/16/17/23/24 requirements continue to pass their own acceptance criteria.
 
-## 14. Open Product Owner decisions and Developer assessments
+## 14. Remaining owner decisions and delegated technical work
 
-The following items remain **OPEN**. This draft does not decide them silently:
+The cross-module governance baseline and four-class authority taxonomy are CONFIRMED. The following distinctions control the remaining work.
 
-- Which roles may create, edit, approve, activate, pause and retire automation rules at global or module scope.
-- Whether rule approval is CA-only, delegated under explicit grants, or split by risk class.
-- The final automation-class taxonomy and which actions are eligible for automatic execution in each module.
-- The canonical event catalogue, payload schemas, ordering/consistency model and replay/backfill authority.
-- Workflow configuration UI, COC work-item ownership, reassignment/escalation and overdue policies.
-- Retry/backoff/expiry limits, service-level targets, outage handling and operator response expectations.
-- Scheduling timezone and deadline conventions where not already defined by a module.
-- RMP-23 notification event priorities, delivery channels, email provider, templates, preference defaults, retention, retry targets and delivery SLAs.
-- AI model/provider selection, hosting/data location, retention, permitted use cases, cost, evaluation thresholds and external-data restrictions.
-- Automation performance/quality metrics and reporting access.
-- RMP-10 treatment of derived events, workflow records, backups and deletion.
-- RMP-12 restrictions and the extent of any future financial-operation automation.
-- Developer feasibility, stack fit, service identity, transactional event publishing, queue/scheduler design, scaling and operating cost.
+### 14.1 Product Owner decisions — remain OPEN until explicitly approved
+
+Claude must prepare evidence-based recommendations and return a decision request only when a technical choice requires a reserved product decision:
+
+- Who may create, edit, approve, activate, pause and retire global or module-scoped automation rules, and the exact grants/record scopes required.
+- Which module-specific actions may run automatically, which require a human approval, and what exceptions or appeals are permitted where not already decided by the source RMP.
+- Any new product deadline, user-facing commitment, service target or escalation policy not already defined by an approved RMP.
+- Any change to notification channels, providers, recipient policy, preference defaults or external communications beyond current RMP-23/RMP-15 approvals.
+- AI model/provider, hosting/data location, external-data use, retention or cost where the choice materially changes privacy, consent, contractual or financial obligations.
+- Any proposed change to RMP-10 retention/deletion/backup policy, RMP-12 finance/payment authority, RMP-20 commercial entitlements, role/permission boundaries or confirmed core technologies.
+- Who can view operational metrics and reports, beyond current explicit module/action/record-scope grants.
+
+Do not assume approval for an item merely because Claude recommends it. Claude must keep work within confirmed policy while awaiting only the specific reserved decision.
+
+### 14.2 Claude-owned engineering decisions — delegated within the confirmed baseline
+
+Claude is responsible for deciding, documenting and implementing the technical details, including:
+
+- architecture and module/service boundaries; data models, migrations and API contracts;
+- event catalogue, schemas, persistence/outbox or equivalent, transactional consistency, ordering, correlation, deduplication and replay controls;
+- workflow/rule engine design, immutable rule versions, lifecycle/state machines and policy evaluation mechanisms;
+- system/service identities, least-privilege authorization, execution-time checks and mapping to the existing permission matrix;
+- scheduler, delayed jobs, queues, worker strategy, concurrency, locks, retries/backoff, expiry, dead-letter handling and recovery;
+- RMP-23 adapters, notification templates and event mapping within already-approved provider/channel policy;
+- audit architecture, safe logging, observability, metrics, alerting and operator diagnostics;
+- encryption, secret management, data minimisation, retention/deletion integration, backup/restore and threat mitigation;
+- performance, scaling, availability, deployment, rollback, operating cost and maintenance;
+- automated test strategy, test data, contract/integration/E2E/accessibility/security/performance coverage and requirement traceability.
+
+These choices do not need preliminary Developer approval. Claude must use the confirmed core technology baseline and current production constraints; changes to reserved product decisions return to the Product Owner.
+
+### 14.3 Developer — final independent review and validation
+
+After Claude completes the technical design and implementation, the Developer independently reviews and validates:
+
+- requirement-to-code-to-test traceability and adherence to the confirmed RMPs;
+- architecture quality, maintainability, compatibility and migration safety;
+- server-side permission, role, record-scope, consent and privacy enforcement;
+- security, secret handling, audit integrity, data lifecycle and deletion/restore behavior;
+- correctness under duplicate/replayed events, races, retries, partial failures, outages and recovery;
+- notification behavior, truthful user-facing states, seamless UX, accessibility and performance;
+- operational monitoring, runbooks, rollback, recovery and production-readiness evidence.
+
+Developer findings must be recorded and returned to Claude. Claude corrects the implementation; the Developer revalidates before the work is treated as passed. Developer validation remains independent of Claude's implementation tests.
 
 ## 15. Related canonical requirements
 
@@ -416,6 +467,6 @@ The following items remain **OPEN**. This draft does not decide them silently:
 
 ## 16. Change control
 
-Do not treat a recommended automation as approved merely because it appears in this document. The Product Owner must explicitly confirm product-facing automation behavior, privacy/consent effects, permissions, consequential actions and business rules. The Developer must separately assess feasibility, security, privacy and operations. Claude's implementation and independent developer validation must be evidenced in the implementation source of truth.
+Do not treat a recommended automation as approved merely because it appears in this document. The Product Owner explicitly confirms reserved product-facing behavior, privacy/consent effects, permissions, consequential actions and business rules. Claude owns technical design, engineering decisions and full implementation within those approved boundaries. The Developer independently reviews and validates the completed implementation at the end; findings return to Claude for correction and Developer revalidation.
 
 RMP-27 is **PARTIALLY RESOLVED**: the cross-module governance baseline in Section 2.1 is CONFIRMED; material module-specific owner decisions and Developer assessments remain OPEN. Mark RMP-27 RESOLVED only after those material items are closed. This document is not evidence of implementation or production readiness.

@@ -68,11 +68,26 @@ A technical recommendation does not approve product policy. Technical feasibilit
 
 **Exit gate:** each release requirement can be traced to its owning specification, user flow, permission/data rule and acceptance evidence.
 
-### Phase 2 — Claude-owned implementation design and technical preparation
+### Phase 2 — Claude's mandatory file-by-file product-context intake
 
-Claude owns the implementation-level technical feasibility assessment and design needed to deliver the approved scope. ChatGPT supports product analysis, architecture/UX guidance and documentation, but does not own application code changes. Any proposal that changes product scope, policy, permissions, privacy, security posture, the confirmed technology baseline or another owner-reserved choice must return to the Product Owner for approval.
+Claude owns this phase. It is the required first activity in the application handoff, before application code changes or feature implementation.
 
-The implementation design must cover:
+- Capture the current planning/documentation repository, main branch and exact HEAD commit SHA as the Git source snapshot.
+- Start with the root Product Context & Developer Handover Brief and the Documentation README. Use the documentation map to inventory every active/current product, flow, governance, RMP, permission, design, engineering-quality, privacy/security/data, delivery, acceptance and developer-assessment file under PacketPulse_Documentation.
+- Read the complete content of every inventoried active file individually, one file at a time. Do not substitute handover summaries, excerpts, search results, prior conversation memory or selected lines for the full file. Track each file's path, blob SHA, topic/RMP IDs, full-read status/date and exceptions.
+- Retrieve and read the corresponding live Notion sources separately, including relevant current specifications and the existing Documentation Readiness & Decision Tracker. GitHub and Notion are independent sources; record last-edited/retrieved dates and material differences.
+- Exclude superseded or archived requirements from current policy. Do not use any retired or unrelated application repository as an implementation source.
+- Reconcile all source requirements into CONFIRMED, RECOMMENDED, OPEN, PENDING DEVELOPER REVIEW, PARTIALLY RESOLVED and RESOLVED categories. Record contradictions, dependencies, missing details and owner decisions with links to the owning source. Never silently resolve a conflict or upgrade a recommendation to an approval.
+- Inspect the currently designated application repository read-only: repository instructions, README, structure, framework/runtime, architecture, modules, data model, APIs, authentication/authorization, tests, design system, integrations and deployment/operations. Identify existing behavior and reusable infrastructure before making code changes.
+- Create or update a maintained, version-controlled product-context package inside the application repository, following its existing documentation conventions. If there is no suitable location, use a clear project-context directory such as docs/project-context/.
+
+The application-repository context package must include a context index, file-by-file intake ledger, product/domain map, requirement-to-source and requirement-to-module traceability, user-flow/permission/UX map, observed application architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. Link to canonical requirements rather than copying full specifications. Record source paths, page IDs, commit/blob SHAs and read timestamps; do not store secrets or unnecessary personal data.
+
+**Exit gate:** all active source files have a full-read record or a documented exception whose impact is assessed; live Notion and tracker sources are checked; the application repository has been inspected; material conflicts and owner decisions are recorded; the context package is committed and internally consistent. No application feature code is changed during this intake phase.
+
+### Phase 3 — Context reconciliation, technical design and implementation start gate
+
+After the file-by-file intake, Claude must complete the implementation design for the first confirmed work packages. It must cover:
 
 - Application boundaries and service responsibilities.
 - Logical data model, relationships, constraints and data lifecycle.
@@ -84,22 +99,23 @@ The implementation design must cover:
 - Performance, scalability, accessibility, security and privacy requirements.
 - Deployment environments, configuration and release/rollback controls.
 
-Use the owner-confirmed technology baseline and current technical decisions in the canonical documentation. Claude must identify feasibility limits, risks, costs and integration dependencies for the approved scope. Do not invent a provider, integration or policy decision.
+Claude resolves routine engineering details autonomously within the confirmed technology baseline and owner-approved constraints. It records material decisions/ADRs, dependencies, threat model, data-flow/privacy analysis, test strategy and operating runbooks. It must return only product-policy, permission, privacy/consent, provider/channel, material-cost, core-stack or other owner-reserved decisions to the Product Owner. Routine technical design does not require preliminary Developer approval.
 
-**Exit gate:** Claude's implementation design is sufficiently defined for the agreed scope, material technical risks are surfaced, and owner-reserved decisions are approved.
+The context-complete implementation gate requires:
 
-### Phase 3 — Claude briefing and complete documentation handoff
+- full-read intake coverage for the active/current product-documentation inventory, with any exception and its impact explicitly recorded;
+- current Notion specifications and tracker reconciled separately from GitHub;
+- every confirmed first-work-package requirement mapped to its canonical source, user flow, permission/data rule, application module and acceptance evidence;
+- open decisions, assumptions, conflicts and dependency blockers recorded with owner and affected scope;
+- the application repository's as-is architecture documented;
+- the application-repository context package committed and ready for ongoing maintenance;
+- technical design and implementation sequence sufficiently defined for the first confirmed work packages.
 
-- Hold a structured implementation briefing with the Product Owner and Claude.
-- Review product intent, release scope, user journeys, approved requirements, roles and permissions, privacy/security boundaries, Design System Laws, architecture guidance, data/API contracts, dependencies, risks and acceptance criteria.
-- Give Claude the complete current documentation set and identify the canonical source for every topic.
-- Review OPEN and deferred items and make sure unresolved items stay outside implementation scope unless the Product Owner explicitly approves a disposition.
-- Confirm Claude's implementation responsibilities, technical design outputs, implementation sequence, test/evidence expectations and escalation route.
-- Define the Developer's post-implementation review and validation expectations, including the evidence Claude must provide. This is a review handoff, not an assignment to implement features.
-- Record current handoff decisions and assigned actions in their owning documents and existing tracker tasks.
+**The Product Owner has directed Claude to begin building after this gate. No second kickoff or preliminary Developer architecture/feasibility approval is required for already-authorised scope.** Claude starts with confirmed, implementation-ready work. An unresolved owner decision blocks only the affected feature, workflow or data use; unrelated confirmed work may proceed where dependencies permit. This does not waive Phase 0 owner decisions, authorize policy by implication, or permit an unresolved feature to be implemented using an assumed policy.
 
-**Exit gate:** the Product Owner explicitly confirms that Claude's briefing and complete documentation handoff are ready and authorizes Claude to begin implementation.
+The handoff briefing must establish this context snapshot, where the maintained application-repository context lives, the completed intake ledger, the first implementation work packages, open decisions and escalation route, test/evidence expectations, and the Developer's later independent review responsibilities. The briefing records readiness and handoff; it is not a new preliminary Developer design gate.
 
+**Exit gate:** the application context-complete checklist is satisfied, the first implementation work packages are mapped to approved requirements and acceptance evidence, and Claude can proceed directly to Phase 4 for confirmed scope.
 ### Phase 4 — Claude-owned separate application implementation
 
 Application implementation occurs in the separately maintained application repository/repositories, not in this planning/documentation repository. Claude is the implementation owner.

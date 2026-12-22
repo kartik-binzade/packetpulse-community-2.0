@@ -81,7 +81,7 @@ Claude owns this phase. It is the required first activity in the application han
 - Inspect the currently designated application repository read-only: repository instructions, README, structure, framework/runtime, architecture, modules, data model, APIs, authentication/authorization, tests, design system, integrations and deployment/operations. Identify existing behavior and reusable infrastructure before making code changes.
 - Create or update a maintained, version-controlled product-context package inside the application repository, following its existing documentation conventions. If there is no suitable location, use a clear project-context directory such as docs/project-context/.
 
-The application-repository context package must include a context index, file-by-file intake ledger, product/domain map, requirement-to-source and requirement-to-module traceability, user-flow/permission/UX map, observed application architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. Link to canonical requirements rather than copying full specifications. Record source paths, page IDs, commit/blob SHAs and read timestamps; do not store secrets or unnecessary personal data.
+The application-repository context package must include a context index, file-by-file intake ledger, product/domain map, requirement-to-source and requirement-to-module traceability, user-flow/permission/UX map, implementation-specific screen/route inventory and navigation hierarchy, observed application architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. The navigation map must trace screens/routes to canonical journeys and owning RMPs, include stable IDs, route paths, parent-child relations, approved audience/account-state presentation, protected-route permissions, responsive desktop/mobile patterns, breadcrumbs/back/history/deep links, nested surfaces and context preservation. Link to canonical requirements rather than copying full specifications. Record source paths, page IDs, commit/blob SHAs and read timestamps; do not store secrets or unnecessary personal data.
 
 **Exit gate:** all active source files have a full-read record or a documented exception whose impact is assessed; live Notion and tracker sources are checked; the application repository has been inspected; material conflicts and owner decisions are recorded; the context package is committed and internally consistent. No application feature code is changed during this intake phase.
 
@@ -98,6 +98,7 @@ After the file-by-file intake, Claude must complete the implementation design fo
 - Observability, audit events, backup, recovery and operational controls.
 - Performance, scalability, accessibility, security and privacy requirements.
 - Deployment environments, configuration and release/rollback controls.
+- Implementation-specific information architecture: screen/route inventory, route hierarchy, role/account-state navigation presentation, responsive navigation, deep linking, back/history, nested page behavior and traceability to approved journeys.
 
 Claude resolves routine engineering details autonomously within the confirmed technology baseline and owner-approved constraints. It records material decisions/ADRs, dependencies, threat model, data-flow/privacy analysis, test strategy and operating runbooks. It must return only product-policy, permission, privacy/consent, provider/channel, material-cost, core-stack or other owner-reserved decisions to the Product Owner. Routine technical design does not require preliminary Developer approval.
 
@@ -127,6 +128,7 @@ After the Phase 3 gate:
 - Claude enforces role, account state, action, consent and record scope on the server.
 - Claude implements required loading, empty, validation, success, error, denial, interruption and recovery states.
 - Claude applies the Design System Laws and the approved design-system specification.
+- Claude translates the canonical User Flows and approved RMP requirements into the complete application navigation architecture and screen/route map. Claude owns route naming, screen IDs, navigation hierarchy, menus, breadcrumbs, responsive navigation, parent-child behavior, deep links, URL/history preservation and implementation tests within the approved journeys. Any proposed material change to a user journey, capability, access rule, privacy boundary or consequential user-facing behavior returns to the Product Owner; routine technical/layout choices do not.
 - Claude creates and runs implementation-side tests and supplies reproducible evidence; this does not count as independent Developer validation.
 - Claude keeps implementation, tests and relevant as-built documentation aligned.
 - Claude escalates product-policy, privacy, permission, security, finance/provider and other owner-reserved decisions for Product Owner disposition.

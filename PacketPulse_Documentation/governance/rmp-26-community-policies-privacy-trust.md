@@ -1,9 +1,9 @@
 # RMP-26 — Community Policies, Privacy Notices & Trust
 
-**Status:** OPEN — recommended draft; legal wording and policy decisions pending review  
+**Status:** PARTIALLY RESOLVED — initial product-policy baseline owner-approved 23 December 2026; legal review, OPEN-20 and implementation validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Community standards, privacy and data-use notices, consent records, policy lifecycle, user rights, moderation review and trust communications.
 
 ## 1. Purpose and production importance
@@ -99,3 +99,21 @@ Legal counsel should determine applicable legal obligations and review binding w
 ## 10. Change control
 
 All proposed policy structures and workflow defaults remain OPEN. OPEN-20 legal sign-off remains an explicit production blocker until resolved through the proper review. This document does not approve final legal terms, privacy wording or implementation.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approves the following initial product-policy baseline. It is not a legal opinion, final legal terms or a compliance certification.
+
+1. **Initial age eligibility:** The initial production-release product boundary is 18+ registration. Do not build an under-18 registration, guardian or parental-consent journey into this release. This is a product-scope decision pending legal counsel's review of the actual legal entity, activities, launch jurisdictions and release date; it must not be represented as a universal legal requirement or as completed legal sign-off.
+2. **OPEN-20 blocker:** Age eligibility and related legal/privacy review remain a production blocker until qualified legal counsel provides a written assessment and the Product Owner records the final disposition. If counsel identifies a different obligation or required control, return it to the Product Owner; do not silently alter eligibility or collect more identity data.
+3. **Policy separation:** Maintain distinct, versioned Terms of Use, Privacy Notice and Community Guidelines/Acceptable Use. Rights/attribution, consent, retention/deletion and optional communication settings must be explained in their relevant policy/workflow rather than bundled into one vague acceptance checkbox.
+4. **Consent separation:** Keep mandatory account acceptance separate from optional Open to Recruiters consent, optional communication preferences and content-owner/authority-to-share declarations. Do not treat one consent as permission for an unrelated purpose. Record the exact version, user/account, action, timestamp and collection context.
+5. **Data transparency:** Maintain a data inventory for each material data category covering purpose, source, sensitivity, required/optional status, audience/role scope, retention, disclosure/export, deletion and third-party recipients. The published notice must match observed product behaviour.
+6. **Age assurance minimisation:** Use the least intrusive age-assurance mechanism that legal counsel approves. Do not collect or retain full identity documents or exact date of birth solely because an age gate exists without a documented, approved need and retention basis.
+7. **Content rights:** A submitter must declare ownership or authority to share original, collaborative, employer/client-created or third-party material and provide relevant attribution/licence/permission evidence where applicable. PacketPulse receives only the limited hosting/display permission expressly described in counsel-reviewed terms; Member ownership is not transferred by default.
+8. **Safety and appeals:** Provide reporting and appropriate appeal/reconsideration routes. Keep reports, review, moderation decisions, appeals and emergency escalation distinct and auditable. Authority follows RMP-03 and active RMP-06 grants. Do not promise an operational response SLA until approved and staffed.
+9. **Data rights and incidents:** Design access/correction/deletion requests, retention evidence, incidents and breach communications against counsel-confirmed jurisdictional duties and RMP-10. Do not publish unsupported legal/security guarantees or commit to unverified timelines.
+10. **Analytics and cookies:** Do not introduce non-essential tracking, behavioural profiling or targeted advertising without prior privacy/legal assessment, an approved purpose and required user controls.
+11. **Accessibility and language:** Policy and consent flows must be mobile-usable, accessible and understandable. Localisation follows approved launch jurisdictions/languages.
+
+**Remaining OPEN / legal and technical work:** legal entity/controller/contact details; confirmed launch jurisdictions; written age-eligibility/legal review and OPEN-20 closure; final notice/terms wording and data/legal bases; applicable cookie/analytics rules; exact retention/acceptance evidence and data-subject request handling; content licence wording; report/appeal/emergency escalation details; breach/incident process; localisation and accessibility validation; and developer mapping of actual data collection, processors, APIs, logs, backups, exports and deletion behaviour. No compliance conclusion or implementation validation is recorded by this addendum.

@@ -1,9 +1,9 @@
 # RMP-23 — Messaging & Notification Centre
 
-**Status:** OPEN — recommended draft; no detailed requirements owner-confirmed  
+**Status:** PARTIALLY RESOLVED — notification/messaging baseline owner-approved 23 December 2026; provider, event catalogue, delivery design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** System notifications, in-app notification centre, operational inbox, delivery channels, preferences, templates, retries and anti-abuse.
 
 ## 1. Purpose and product fit
@@ -86,3 +86,20 @@ Developers should compare provider options only after defining volume, reliabili
 ## 7. Change control
 
 All requirements are recommendations and remain OPEN. RMP-04's verified-account-to-CA messaging rule is existing policy and must be preserved. This draft does not authorise a general chat product or external notification integration.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner approves the following notification and messaging baseline:
+
+1. **Canonical history:** The in-app Notification Centre is the canonical user-visible notification history.
+2. **Email boundary:** Verified email may be used for essential account/security, approval and necessary workflow notices. This does not select an email provider or approve any provider-specific SLA.
+3. **Other channels:** SMS, WhatsApp, push and other external channels remain disabled until provider, consent, cost, data handling, delivery evidence and recovery implications receive explicit Product Owner approval.
+4. **Source of truth:** Create notifications only from successfully persisted server-side business events. Client clicks, optimistic UI states or uncommitted actions do not create a successful notification event.
+5. **Truthful delivery:** Distinguish queued/sending, provider accepted/sent, delivered where independently evidenced, failed, retrying and suppressed states. A queued or provider-accepted message must not be presented as delivered. Use idempotency/deduplication and bounded retry/recovery; exact intervals and SLAs remain for technical recommendation.
+6. **Preferences:** Users may control optional notification categories and frequency. Essential security/account notices cannot be silently disabled. Optional digest is opt-in and off by default.
+7. **Privacy:** No confidential HR/candidate data, private profile fields, finance details, private session notes, internal COC notes, moderation evidence or restricted-group content in external subjects/previews. Every notification link rechecks current authentication, permission, consent and record scope.
+8. **Existing Member-to-CA contact:** Preserve the RMP-04 signed-in/verified-account-to-Community-Admin message workflow and its anti-abuse safeguards.
+9. **Direct messages and attachments:** Member-to-Member DMs, group chat, read receipts and general message attachments are not included in this baseline. Do not introduce them through the Notification Centre.
+10. **Broadcasts:** Community Admin may issue global operational broadcasts. Admin broadcasts require an exact active grant covering the broadcast action, audience and records. Broadcasts must not bypass consent, privacy or notification preference rules.
+
+**Remaining OPEN / technical work:** exact event catalogue and priority matrix; which events require email; email provider and delivery evidence; delivery SLAs; retry/backoff/expiry and bounce handling; notification retention under RMP-10; default preferences per category; templates/localisation; CA inbox assignment/closure; anti-abuse escalation; implementation of idempotency, delivery states and failure recovery; and independent validation. No external provider/channel is approved.

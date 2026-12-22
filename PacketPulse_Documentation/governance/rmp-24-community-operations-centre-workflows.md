@@ -1,9 +1,9 @@
 # RMP-24 — Community Operations Centre Workflows
 
-**Status:** OPEN — recommended draft; no detailed requirements owner-confirmed  
+**Status:** PARTIALLY RESOLVED — COC functional scope and permission/Finance boundaries owner-approved 23 December 2026; detailed workflows, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 17 December 2026  
+**Reviewed:** 23 December 2026  
 **Scope:** Community Admin operational workspace, scoped Admin work queues, team coordination, content operations, moderation, scheduling, resources, tasks, internal notes and audit.
 
 ## 1. Purpose and product fit
@@ -82,3 +82,18 @@ Developers should map all COC actions to the role-module-permission matrix and i
 ## 9. Change control
 
 All detailed requirements are recommendations and remain OPEN. Existing RMP-03, RMP-06, RMP-08, RMP-10, RMP-11 and RMP-12 controls remain in force. This document is not evidence that the COC has been implemented.
+
+## Product Owner decisions approved — 23 December 2026
+
+The Product Owner confirms the Community Operations Centre (COC) as one central Community Admin workspace, with permission-filtered operational areas. This confirms functional scope; it does not prescribe a fixed route tree or visual menu.
+
+1. **Functional areas:** The COC covers users/account operations; team and governance; content operations; community moderation; resources/knowledge; sessions and events; tasks/schedules/internal records; and analytics/reporting. Finance remains a linked but separately governed RMP-12 area.
+2. **Role and grant enforcement:** Community Admin retains global authority. Normal Admins see and act only within active CA-issued module/action/record grants. Admins cannot create or change grants or sub-delegate. Volunteer moderation stays within assigned actions/spaces under RMP-03. COC access creates no new role and no blanket permission.
+3. **Central work records:** An operational work item should identify its type/source record, requested action, owner/assignee, status, priority, due date where meaningful, decision/reason, related evidence and audit history. Exact state names and module-specific transitions remain implementation/design work; do not force one misleading universal workflow.
+4. **Internal notes and sensitive records:** Internal notes are CA-only by default. An Admin requires explicit note/record scope. HR, Member, Mentor and unrelated operational users do not inherit access through a COC route. Search, exports, notifications and logs must enforce the same boundary.
+5. **Content/resource operations:** Preserve the distinction between submission, review, approval and publication. Apply RMP-08/RMP-06 publication authority and RMP-11 resource quality/rights-evidence rules.
+6. **Analytics:** Apply the RMP-11 real-time persisted-event and Member-facing leaderboard display/privacy rules. CA analytics remain global; Admin analytics remain limited to explicit grant scope.
+7. **Finance boundary:** COC may provide a Finance entry point only under RMP-12. Community Admin owns finance. An Admin may receive only an explicitly delegated read-only dashboard or another specifically approved finance scope. No COC role/grant implies provider, transaction, tax, refund or settlement authority.
+8. **Navigation ownership:** Claude owns the implementation-level screen/route inventory and COC navigation map within approved journeys and permissions. Product Owner approval is required only for material changes to capability, journey, audience, privacy, permission or consequential user behaviour.
+
+**Remaining OPEN / technical work:** exact screen/route hierarchy and responsive presentation; implementation module sequencing; work-queue ownership/escalation and state transitions; task, schedule and meeting record models; internal note taxonomy/retention; delegated Admin work views; export boundaries and audit search/retention; operational alerts; RMP-12 Finance integration; API-level enforcement and tests. Claude owns design/implementation; Developer validation follows completed handoff.

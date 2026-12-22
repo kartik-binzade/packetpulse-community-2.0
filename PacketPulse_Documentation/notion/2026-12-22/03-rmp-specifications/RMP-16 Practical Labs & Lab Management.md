@@ -1,0 +1,727 @@
+<!-- Notion snapshot | source_id: 439520a4-e113-8136-adb0-f777fdfc05b9 | source_url: https://app.notion.com/p/439520a4e1138136adb0f777fdfc05b9?pvs=204 | last_edited: 2026-12-17T15:51:32.931Z | retrieved: 2026-12-22 | verification: unverified -->
+
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/439520a4e1138136adb0f777fdfc05b9 as of 2026-12-17T15:51:32.931Z:
+<page url="https://app.notion.com/p/439520a4e1138136adb0f777fdfc05b9">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"RMP-16 — Practical Labs & Lab Management"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+# RMP-16 — Practical Labs & Lab Management
+
+<b>Status:</b> OPEN — product scope is partly confirmed; detailed technical requirements and implementation validation remain open<br /><b>Priority:</b> Critical (recommended)<br /><b>Owner:</b> Product Owner<br /><b>Reviewed:</b> 17 December 2026<br /><b>Scope:</b> Lab catalogue, logical topology, simulated CLI, logical device state and behaviour, lab authoring/import, tasks, validation, evidence, access, lifecycle and operations.
+
+> This is a product-requirements document. It does not demonstrate that any lab engine, importer, simulator or application workflow has been implemented.
+
+## 1. Purpose and product fit
+
+Define a useful, low-resource practical-learning capability for the journey <b>Learn → Practice → Prove → Verify → Connect → Get hired → Grow</b>.
+
+Approved Members should be able to inspect a network topology, interact with logical devices through a controlled vendor-style CLI and graphical controls, complete technical tasks, and receive evidence-based feedback. A lab attempt is practice evidence; it is not, by itself, an assessment result or verified skill.
+
+The approved product direction is a <b>logical network practice environment</b>, not a network emulation or virtual-device hosting platform.
+
+## 2. Existing product and governance constraints
+
+- <b>Access:</b> Protected labs are available only to Approved Members who satisfy the relevant lab, account, prerequisite and entitlement checks. Pending Members may read only explicitly public content; registration alone does not grant protected lab access.
+- <b>RMP-15:</b> RMP-15 owns courses, learning paths, enrolment, prerequisites and course progression. RMP-16 owns practical labs, lab attempts and lab evidence. A course-to-lab relationship must be explicit.
+- <b>RMP-11:</b> Owner-approved practical-lab activity events are a saved lab checkpoint, a validated task result and a completed practical exercise. Count only persisted events linked to the Member and lab/task, with a server-recorded timestamp and supporting evidence where required. Lab launches, reconnects, ordinary autosaves and reopening an existing task do not qualify.
+- <b>RMP-06 / RMP-08 — lab-management boundary:</b> Only Community Admin or a normal Admin with an active, explicit RMP-08 grant for the relevant RMP-16 module, action and lab/asset record scope may import, create, add, edit, configure, test, review, approve, publish, unpublish, archive or remove shared lab content. Each normal-Admin action and scope must be explicitly granted; Admin status alone is not sufficient. Once delegated, an Admin acts within the grant without per-action Community Admin approval. Only Community Admin may create, change or revoke Admin grants. HR, Mentor / Instructor, Volunteer and Member roles have no lab-authoring/import rights by default.
+- <b>RMP-17:</b> Assessment authoring, grading, assessment outcomes and verified-skill decisions remain separate. Lab completion must not automatically award a verified skill or badge.
+- <b>RMP-10:</b> Apply the approved export, deletion, retention and backup rules to lab records, evidence and imported source material.
+
+## 3. Confirmed product scope and architecture direction
+
+### 3.1 Logical-only environment — CONFIRMED
+
+The lab experience is logical and interactive for learning purposes. The current scope does <b>not</b> include:
+
+- Physical network hardware or access to a user's real network.
+- Per-device VMs, containers, hypervisors or virtual appliances.
+- Vendor operating-system images, firmware images or appliance licensing.
+- Genuine Cisco, Juniper, Fortinet or other vendor operating-system runtimes.
+- Real SSH, Telnet, console, vendor API or shell execution.
+- Actual packet transmission, packet capture or packet-level performance measurement.
+- Arbitrary scripts, shell commands, process execution or access to the host filesystem/network.
+
+A device shown on the canvas is a logical node. A link represents a logical relationship. Neither creates or starts a real or virtual network device.
+
+### 3.2 Logical topology and shared state — CONFIRMED direction
+
+A lab topology is represented as a graph:
+
+- A topology contains logical nodes and links.
+- A node has a device family, visual asset, vendor/CLI profile, supported features and interfaces.
+- A link joins defined interface endpoints on two nodes or connects an interface to a supported logical network object.
+- Each node has a normalized logical state, independent of how a vendor CLI expresses its configuration.
+- GUI controls, simulated CLI commands, protocol/traffic demonstrations and validation cases read and update the same logical state.
+
+The topology is not runnable in EVE-NG, Packet Tracer or another emulator from within PacketPulse. Logical behaviour is calculated by PacketPulse rules.
+
+### 3.3 Simulated vendor CLI — CONFIRMED direction
+
+The CLI is a controlled parser and response generator. It provides a supported subset of vendor-style commands and modes. Accepted commands are translated into operations on the normalized logical state.
+
+The product must label this experience as simulated. It must not claim complete vendor OS compatibility, exact release parity, real packet forwarding or genuine device output. Unsupported syntax must return a clear, helpful error. A failed command must not partially modify device state.
+
+### 3.4 Visual assets versus topology data — CONFIRMED
+
+Topology images and vendor icons are visual assets. An uploaded diagram does not automatically become a structured network graph. An authorised author must create or confirm the logical nodes, interfaces and links, either in the topology builder or through a supported import-and-mapping workflow.
+
+### 3.5 Technical taxonomy — CONFIRMED
+
+Use one primary lab category, aligned with the approved IT recruitment families:
+
+1. Network Engineering, Network Operations & Support
+2. Network Security & Security Operations
+3. Systems & Infrastructure
+4. Cloud & Platform Infrastructure
+5. DevOps, SRE & IT Automation
+6. IT Support & Service Management
+7. Other Related IT Technical Operations
+
+Allow multiple technical-area, technology, vendor, product and version tags. A lab has one primary category. Pure software/application development is outside the intended scope; infrastructure-focused DevOps/SRE and IT operations remain in scope.
+
+## 4. Lab definition and logical data model
+
+A published lab definition must be separate from each Member's lab run/attempt. Historical attempts must remain associated with the exact lab and validation versions used.
+
+### 4.1 Lab metadata
+
+A lab definition should include:
+
+- Stable lab ID, title, summary and learning outcome.
+- Primary category, technical tags, vendor and technology tags.
+- Difficulty/level, prerequisites and estimated effort.
+- Intended audience and access conditions.
+- Topology reference and structured topology version.
+- Ordered instructions, tasks, hints and resources.
+- Validation cases and completion rules.
+- Version, publication state, author, reviewer and timestamps.
+- Source and rights/provenance information for imported or uploaded assets.
+
+### 4.2 Topology graph
+
+The logical topology model should support:
+
+- Topology ID and version.
+- Node IDs, node type/family, display name, profile reference and canvas position.
+- Interface IDs, interface labels, interface type and administrative state.
+- Link IDs and the two interface endpoints, or an explicitly supported logical network endpoint.
+- Link type and supported logical properties.
+- Labels, annotations and optional visual background assets.
+
+The system must validate that referenced nodes/interfaces exist and that the selected device profile supports the configured interfaces and features.
+
+### 4.3 Device profile and logical state
+
+A device profile should declare its family, vendor-style CLI dialect, applicable OS/version label, supported command catalogue and supported feature set. The OS/version label identifies a syntax profile; it does not identify an installed or running OS image.
+
+The normalized logical state may include, where supported:
+
+- Hostname and basic device settings.
+- Interfaces, administrative/link state and interface descriptions.
+- MAC learning and logical Ethernet switching state.
+- IPv4 addresses, subnet masks and connected networks.
+- VLANs, access/trunk properties and SVIs.
+- Static/default routes and supported routing-protocol configuration/state.
+- ACL and basic firewall policy rules.
+- Source NAT/PAT logical mappings.
+- DHCP pools, exclusions, leases and endpoint configuration.
+- Controlled DNS records and service settings.
+- Supported wireless, WAN or cloud-network constructs only when those feature families are added.
+
+Only state fields declared by the device profile and feature matrix may be configured or validated.
+
+### 4.4 Task and validation model
+
+Each task should define its objective, starting context, Member instructions, permitted interactions, expected outcome, hints and completion rule.
+
+A reusable validation case should include:
+
+- Stable case ID and version.
+- Applicable device/profile/feature conditions.
+- Type: command, configuration, functional-behaviour or best-practice check.
+- Prerequisites and applicability conditions.
+- Expected logical state or behaviour.
+- Validation rule and accepted variants, where applicable.
+- Mandatory, advisory or conditional severity.
+- Expected result and Member-facing feedback.
+- Status, author, reviewer and test history.
+
+Validation rules should be declarative and controlled. Do not execute arbitrary author-supplied code.
+
+## 5. Device families, vendor profiles and feature rollout
+
+### 5.1 Device-family direction
+
+The initial priority should favour logical routers, Layer 2/Layer 3 switches, firewalls, endpoints and simple DHCP/DNS/NTP service logic. Wireless, WAN/SD-WAN and cloud networking are later feature groups. Specialist appliances, IDS/IPS and load balancers are lower-priority extensions.
+
+### 5.2 Proposed rollout
+
+The following is a recommended scope sequence, not a promise that every feature or vendor will be available at first release.
+
+| Priority | Device/profile direction | Candidate capability |
+| --- | --- | --- |
+| P1 | Routers, L2/L3 switches, firewalls, endpoints and basic service objects | Core IPv4, VLAN, static routing, basic security policy, DHCP/DNS and logical connectivity |
+| P2 | Wireless, WAN/SD-WAN and cloud-network objects | Basic wireless mapping, path selection, site-to-site VPN concepts and VPC/VNet constructs |
+| P3 | Specialist appliances, IDS/IPS and load balancers | Advanced inspection and specialist networking concepts |
+
+P1 CLI-style profiles proposed for developer assessment:
+
+- Cisco IOS/IOS-XE-style router and L2/L3 switch subset.
+- FortiOS-style logical firewall subset.
+- Linux networking endpoint subset.
+- Windows PowerShell networking endpoint subset.
+
+Additional vendor profiles may include Junos, EOS, PAN-OS, AOS-CX, VRP, Gaia and NX-OS. Their placement and exact support scope require product prioritisation and developer feasibility review.
+
+### 5.3 Proposed feature catalogue
+
+<b>P1 candidate features:</b> hostname/basic device settings; interfaces; IPv4 addressing; VLAN/access/trunk; SVIs and inter-VLAN routing; static/default routes; ARP/MAC inspection; logical ping/traceroute; basic DHCP/DNS; standard/extended ACL; basic firewall zones/rules; source NAT/PAT; single-area OSPF.
+
+<b>P2 candidates:</b> RSTP/STP; EtherChannel/LACP; multi-area OSPF; basic eBGP; basic IPsec site-to-site; wireless SSID/VLAN mapping; SD-WAN path selection; cloud VPC/VNet constructs.
+
+<b>P3 candidates:</b> advanced BGP; MPLS/EVPN/VXLAN; advanced inspection/IDS/IPS; advanced wireless.
+
+Exact vendor/feature compatibility, command support and rollout order remain subject to developer review and explicit product prioritisation.
+
+## 6. P1 simulated CLI catalogue and command safety
+
+The P1 command catalogue should be implemented as an allowlisted parser, not as a shell or vendor terminal process.
+
+Candidate command groups:
+
+- <b>Cisco-style:</b> navigation/modes; show/inspection commands; VLAN creation; access/trunk interface configuration; SVI/IP configuration; static routes; basic single-area OSPF; basic ACL; basic DHCP; save/verify.
+- <b>FortiOS-style:</b> system/interface inspection; interface configuration; static routes; address objects; ordered firewall policies; basic source NAT/PAT.
+- <b>Linux endpoint:</b> controlled forms of <b>ip link</b>, <b>ip addr</b>, <b>ip route</b>, <b>ip neigh</b>, <b>getent hosts</b>, simulated <b>ping</b> and <b>traceroute</b>.
+- <b>Windows PowerShell endpoint:</b> controlled forms of <b>Get-NetIPConfiguration</b>, <b>Get-NetIPAddress</b>, <b>Get-NetIPInterface</b>, <b>Get-NetRoute</b>, <b>Get-NetNeighbor</b>, DNS cmdlets, <b>Test-NetConnection</b>, <b>New-NetIPAddress</b> and <b>New-NetRoute</b>.
+
+For every supported command, define syntax and variants, valid modes, prerequisites, read-only or state-changing classification, normalized state operation, response template, negative tests, boundary tests and consistency tests.
+
+<b>Prohibited execution paths:</b> shell/PowerShell process execution, scripts, arbitrary exec/eval, host filesystem or network access, SSH/Telnet, vendor API calls, external device connections and unreviewed destructive commands. A failed or unsupported command must not mutate state.
+
+## 7. Logical protocol and traffic-behaviour model
+
+The following is a recommended deterministic logical model for the supported feature subset. It demonstrates concepts; it is not a real packet simulator. Vendor-specific differences may be modelled when explicitly supported rather than assuming one universal forwarding pipeline.
+
+### 7.1 Logical flow representation
+
+A logical flow may carry source/destination MAC and IPv4 addresses, VLAN, protocol, ports, TTL, ingress interface, selected route and next-hop information. It is an internal data object, not a packet transmitted over a network.
+
+### 7.2 Ethernet, VLAN and ARP
+
+- Model access/trunk membership and VLAN boundaries.
+- Model MAC learning and known-unicast forwarding.
+- Model unknown-unicast/broadcast flooding only within the applicable logical VLAN.
+- Disabled or invalid interfaces do not forward.
+- Resolve same-subnet destinations or remote next-hop MACs through logical ARP state.
+- Do not claim STP/RSTP loop convergence in P1. Reject or clearly flag unsupported Layer 2 loops.
+
+### 7.3 IPv4 routing and OSPF
+
+- Validate IPv4 addressing and subnet membership.
+- Derive connected routes from eligible interfaces.
+- Support static/default routes and longest-prefix match.
+- Define deterministic tie-breaking for equal-prefix/equal-preference candidates.
+- An unresolved next hop or unusable egress interface prevents forwarding.
+- P1 OSPF is a simplified, single-area Area 0 logical model: router IDs, interface participation/eligibility, basic neighbour state, route advertisement/selection and configured cost.
+- Do not claim genuine OSPF packet exchange, complete link-state databases or full convergence fidelity.
+
+### 7.4 ACL, firewall and NAT
+
+- ACLs use ordered rules with source/destination, protocol/port, permit/deny, interface and direction as applicable.
+- Basic firewall rules use interface/zone, address, protocol/service, first-match order and accept/deny.
+- Basic stateful sessions and source NAT/PAT may be modelled logically.
+- Use a documented and testable logical evaluation sequence; do not present it as a universal real-vendor packet pipeline.
+- Advanced inspection, complex DNAT and complex policy routing are outside P1.
+
+### 7.5 DHCP, DNS, ping and traceroute
+
+- DHCP may model a simplified Discover/Offer/Request/Ack exchange, pool/exclusions, gateway/DNS options and endpoint lease. P1 is limited to the same logical broadcast domain; DHCP relay is deferred.
+- DNS uses controlled logical records and a configured logical DNS service; no public DNS lookup is performed.
+- Ping evaluates the source, addressing, ARP, VLAN/switching, ACL, routes, firewall/NAT, destination and return path. A successful result requires a valid logical return path.
+- Traceroute uses the same logical route model and TTL progression; it must not display a hard-coded route.
+
+### 7.6 Dependency recalculation and failure reasons
+
+Changes to interfaces, VLANs, IP addresses, routes, OSPF, ACL, firewall, NAT, DHCP or DNS must invalidate/recalculate dependent logical state consistently.
+
+Candidate standard failure codes:
+
+- IF\_DOWN
+- VLAN\_MISMATCH
+- ARP\_UNRESOLVED
+- NO\_ROUTE
+- ACL\_DENIED
+- FIREWALL\_DENIED
+- NAT\_INVALID
+- DNS\_NOT\_FOUND
+- DHCP\_NO\_ADDRESS
+- TTL\_EXPIRED
+- DESTINATION\_UNREACHABLE
+- RETURN\_PATH\_FAILED
+
+The same unchanged topology and state must produce deterministic results across CLI inspection, GUI inspection, logical ping/traceroute and validation cases.
+
+<b>P1 exclusions:</b> IPv6; STP/RSTP loop convergence; advanced switching; multi-area OSPF; advanced BGP; complex policy routing; advanced IDS/IPS; complex DNAT; DHCP relay; advanced DNS; packet capture; and real latency, throughput or packet-loss measurements.
+
+## 8. Application-level resource management
+
+There is no per-device CPU/RAM allocation because there are no per-device VMs or executable appliances.
+
+The application should instead control:
+
+- Maximum logical nodes and links per topology.
+- Maximum configuration/state size per node and per lab.
+- Maximum commands per request and command-processing time.
+- Maximum validation cases, steps and evaluation time per submission.
+- Concurrent Member sessions and per-account request rates.
+- Session expiry and checkpoint/persistence limits.
+- Upload file size, archive expansion, file count and storage quotas.
+- Background job concurrency and platform-wide application capacity.
+- Abuse controls for repeated resets, imports or validation requests.
+
+Use bounded parsers, deterministic rule evaluation and bounded state transitions. Do not allow arbitrary code, unbounded loops or user-controlled background jobs. Exact numerical limits and performance targets are <b>OPEN — developer review</b>. This section does not authorise per-device compute or a real emulation service.
+
+## 9. Lab Authoring Studio and topology-builder workflow
+
+### 9.1 Authoring areas
+
+The Community Operations Centre should provide a Lab Authoring Studio with these functional areas:
+
+1. <b>Lab overview:</b> identity, category, learning outcomes, prerequisites, level, estimated effort, owner, version and status.
+2. <b>Topology builder:</b> device palette, vendor visual assets, canvas, node placement, interface connection, link editing, labels, zoom/pan and topology validation.
+3. <b>Device configuration:</b> device profile, supported features, interfaces and initial logical state.
+4. <b>CLI profile/command coverage:</b> supported syntax profile, command allowlist, modes, response preview and unsupported-command feedback.
+5. <b>Task editor:</b> instructions, expected outcomes, hints, task sequence and completion requirements.
+6. <b>Validation editor:</b> structured mandatory/advisory/conditional cases, prerequisites, expected logical state and Member feedback.
+7. <b>Test sandbox:</b> isolated authoring data, command and state tests, positive/negative cases, validation report and reset to the draft's initial state.
+8. <b>Review/publication:</b> completeness report, version diff, reviewer notes, approval decision, publication and archive controls.
+
+These are functional areas, not a commitment to a particular screen layout or component implementation.
+
+### 9.2 Topology-builder actions
+
+- Adding a palette item creates a logical node only.
+- Selecting a vendor icon changes its visual asset; selecting a device profile defines CLI/feature compatibility.
+- A profile must be selected before profile-specific configuration is accepted.
+- Connecting two interfaces creates a logical link between explicit endpoints.
+- Duplicating a node creates a new node with independent state and a new ID.
+- Deleting a node warns about dependent links and state.
+- Uploaded topology diagrams remain reference/background assets unless an author maps them to structured nodes and links.
+- Saving creates a versioned topology definition.
+
+### 9.3 Validation before publication
+
+The authoring system should flag at least:
+
+- Missing or duplicate node/interface identifiers.
+- Links that reference missing interfaces.
+- Unsupported interface/link combinations.
+- Invalid IP/subnet configuration.
+- Trunk VLANs that do not exist.
+- Features unavailable in the selected profile.
+- Missing task outcomes or mandatory validation cases.
+- Unrecognised imported commands or configuration lines.
+- Missing asset provenance or required rights evidence.
+
+### 9.4 Authoring lifecycle and delegated authority
+
+Recommended lifecycle: <b>Draft → Testing → Review (where required by the content policy) → Published → New draft/version or Archived</b>.
+
+Community Admin may act globally. An Admin may perform only actions included in their active RMP-08 grant, including publishing or archiving only when those exact actions are granted. A delegated Admin does not need case-by-case Community Admin approval for actions already covered by the grant. Mentor / Instructor may submit technical suggestions or source material but receives no implied authoring, approval or publication rights.
+
+Published lab versions and their validation definitions are immutable. Changes create a new draft/version. Historical Member attempts remain tied to the version originally attempted. Unpublishing/archiving prevents new starts as defined by policy but must not erase historical evidence.
+
+### 9.5 RMP-16 authoring, import and shared-content permission boundary
+
+<b>CONFIRMED — Admin-only shared lab management.</b> All actions that create or change a shared lab definition or any reusable lab asset are restricted to Community Admin and normal Admins with the relevant active RMP-08 grant.
+
+The restricted actions include, individually as applicable:
+
+- Importing EVE-NG or other supported source files, uploading source assets, and accepting or mapping an import.
+- Creating labs, topologies, nodes, links, device profiles, interface definitions and shared initial configurations.
+- Adding, replacing or editing vendor icons, visual assets, CLI profiles, command catalogues and supported-feature definitions.
+- Creating or changing instructions, tasks, hints, validation cases, completion rules and scoring/result presentation rules.
+- Testing or changing shared drafts, reviewing, approving, publishing, unpublishing, archiving, withdrawing or deleting a lab/version/asset.
+- Exporting or downloading private source files and authoring materials where the active grant explicitly includes that action.
+
+Community Admin has global authority. A normal Admin must have each relevant RMP-16 module/action and lab, content-type or asset scope explicitly included in the active grant. A broad Admin role, a different content grant, HR access, Mentor / Instructor status or Volunteer duties do not imply RMP-16 authoring/import rights. Only Community Admin may create, change or revoke the grants.
+
+<b>Member runtime interaction is separate from lab authoring.</b> An Approved Member may issue supported simulated CLI commands, use permitted GUI controls, change logical state within their own lab attempt, save their own checkpoints and submit their own task results. Those actions must affect only that Member's attempt/session state. They must never modify the published lab definition, shared topology, initial device state, device profiles, command catalogue, tasks, validation rules, shared assets or another Member's attempt.
+
+Members and other non-authoring roles may report an issue or submit a suggestion through an approved feedback route. A report or suggestion is not a write to lab content and must enter an Admin-controlled review workflow. No Member, HR user, Mentor / Instructor or Volunteer may directly import, add, edit, configure, test or publish shared lab content.
+
+Every authoring/import mutation must be server-authorized, scoped to the active grant, versioned and auditable with actor, action, target/version, scope, timestamp and outcome. UI hiding alone is not an authorization control.
+
+## 10. External lab import and conversion
+
+<b>Product direction: CONFIRMED — conversion-only import; no source emulator execution.</b> The objective is to reuse supported topology and configuration information by translating it into PacketPulse's logical model. Exact source formats, parser coverage, supported versions, rights checks and production implementation remain subject to legal/security and developer review.
+
+### 10.1 Import principle — CONFIRMED
+
+External lab import is a <b>conversion into PacketPulse's logical data model</b>, not execution of an EVE-NG, Packet Tracer or other source environment. PacketPulse may parse supported topology metadata and supported text configuration, map the understood parts to logical nodes/links/device profiles and normalized state, and create an unpublished draft after explicit Admin acceptance. PacketPulse must not install, host, boot or operate the source emulator, virtual appliances, vendor OS images or external lab infrastructure.
+
+Only Community Admin or a normal Admin whose active RMP-08 grant explicitly covers the relevant RMP-16 import action and target lab/asset scope may upload, import, map, correct, accept or discard an import. Other roles may not upload source packages into the authoring/import pipeline. Imported content remains a private draft until an authorised Admin completes the review and publication steps.
+
+An imported lab must never automatically publish. Import success must not imply that every device, command, feature, scoring rule or protocol behaviour was preserved.
+
+### 10.2 EVE-NG — candidate first importer
+
+EVE-NG's official feature list identifies an XML lab-file format and import/export capabilities. The current official Professional Cookbook is version 7.10 (October 2026); it documents EVE lab export/import as ZIP and separately documents configuration-set ZIPs and single-node startup configurations as <code>.txt</code> files. EVE-NG's release-notes page lists Professional platform release 7.4.0-2 dated 1 November 2026; cookbook version 7.10 and platform release 7.4.0-2 are separate version identifiers. See the [EVE-NG feature list](https://www.eve-ng.net/index.php/features/), [Professional Cookbook 7.10 (October 2026)](https://lv.eve-ng.net/files/CookBook.pdf), and [EVE-NG Professional release notes](https://www.eve-ng.net/index.php/documentation/release-notes/).
+
+Recommended import scope, subject to parser validation:
+
+- <b>P1 topology input:</b> accept one EVE-NG exported lab <code>.zip</code> package. Inspect only supported XML lab-definition files (commonly <code>.unl</code>) and verified topology metadata inside that archive. EVE-NG documents that the exported lab is saved as ZIP and that the ZIP is the importable lab package. Do not accept a standalone <code>.unl</code> file in P1 until separately validated against representative exports.
+- <b>Optional P1 configuration input:</b> an authorised Admin may attach supported plain-text startup configuration <code>.txt</code> files separately to the same conversion job and map each file to a node. Do not assume these files are embedded in the lab ZIP. Do not accept a separate EVE configuration-set ZIP in P1; it remains a future input candidate until independently tested.
+- Parse supported topology metadata into candidate logical nodes, links, interface endpoints, labels and canvas positions where available.
+- Read supported text startup configurations only as input to a controlled vendor-configuration parser.
+- Map each recognised node to a PacketPulse device family and supported CLI profile.
+- Convert recognised configuration lines into normalized logical state.
+- Report unknown node templates, missing mappings, unsupported commands, unsupported feature dependencies and missing configuration.
+- Let the author correct mappings and confirm the resulting topology/state before saving the draft.
+
+Do <b>not</b> import, host or execute EVE QEMU/KVM images, vendor OS images, virtual appliances, Docker images, firmware, binaries, scripts or external device connections. Do not attempt to boot the original lab. EVE-NG's own workflow uses node images and resource settings for emulation; PacketPulse's conversion path intentionally does not.
+
+A ZIP importer must defend against path traversal, archive bombs, excessive file counts/sizes, malformed input and malicious content. Inspect entries without executing them, enforce allowlists and reject executable or image payloads.
+
+### 10.3 Cisco Packet Tracer — native import gated
+
+Direct .pkt / .pka import is <b>not approved for the current baseline</b>. Cisco's Packet Tracer Offer Description, modified 10 September 2025, states that the offer and related documentation may be used to create, display or run simulations with .pkt, .pkz and .pka files in connection with Cisco Networking Academy or for other purposes approved by Cisco in writing; it excludes other uses, including courseware, without prior written approval. See [Cisco Packet Tracer Software — Offer Description, clause 4.1](https://www.cisco.com/c/dam/en_us/about/doing_business/legal/seula/cisco-packet-tracer-software.pdf).
+
+Therefore:
+
+- Do not build or deploy a native .pkt / .pka parser, converter or redistribution workflow until the Product Owner obtains appropriate written Cisco approval and legal review confirms the intended PacketPulse use.
+- Do not assume that a user uploading a file proves the user has rights to convert, host, reproduce or publish its contents.
+- Pending that clearance, an author may manually recreate a topology using material they are authorised to use, such as their own diagram/reference image and configuration text, or use a future vendor-neutral PacketPulse interchange format.
+- Do not extract or reproduce Packet Tracer activity scoring/answer data as a workaround for this restriction.
+
+### 10.4 Vendor-neutral interchange format
+
+Recommend a documented PacketPulse JSON interchange schema for supported topology graphs, device profiles, interfaces, links, initial logical state, tasks and validation cases. It should be the preferred long-term import/export boundary because it describes PacketPulse's logical model directly and avoids coupling the product to third-party emulator internals.
+
+The schema, versioning, validation rules and sample package remain OPEN for developer specification.
+
+### 10.5 Import preview and conversion report
+
+Before an import is accepted, show:
+
+- Source type and file/version metadata.
+- Recognised and unrecognised nodes and links.
+- Proposed PacketPulse device/profile mappings.
+- Configuration lines parsed, converted, rejected or requiring manual review.
+- Unsupported features/commands and fidelity limitations.
+- Required author corrections and rights/provenance declaration.
+
+Keep the uploaded package in a restricted, encrypted quarantine only for the conversion job and configured expiry period; it is not part of the published lab. By default, delete the raw package and raw configuration text after conversion or expiry. Retain the source hash, uploader, timestamp, source/package metadata, parser version, mapping decisions and conversion report. Never retain or log unredacted credential values as part of the import report. Any longer source-file retention requires an explicit, reviewed retention policy under RMP-10. Imported material must follow RMP-08 content governance and RMP-10 retention/deletion controls.
+
+### 10.6 EVE-NG importer — detailed technical requirements
+
+<b>Status: RECOMMENDED; PENDING DEVELOPER REVIEW.</b> This section defines a conversion workflow, not a connection to an EVE-NG server or a promise of compatibility with every EVE-NG release.
+
+#### 10.6.1 Supported input boundary for P1
+
+- Accept one EVE-NG exported <b>ZIP package</b> per import job. The author uploads the exported ZIP as-is; they are not asked to unzip it first.
+- Inspect the lab ZIP for supported EVE XML lab-definition files (commonly <code>.unl</code>) and metadata entries verified by the supported sample set. Treat separately attached startup-config <code>.txt</code> files as optional companion inputs to the import job; do not assume they exist inside the lab ZIP.
+- The official EVE-NG Professional Cookbook 7.10 documents lab export and import as ZIP and separately documents startup-configuration import from <code>.txt</code>. Its configuration-set ZIP is a distinct workflow and is excluded from P1. The exact lab ZIP layout, XML field structure, file relationships and supported topology metadata must still be verified against representative real exports before compatibility is declared.
+- Do not accept a standalone <code>.unl</code> file in P1. Consider it only after separate sample-based compatibility tests.
+- Do not connect to an EVE-NG instance, invoke an EVE-NG API, launch a console, or request credentials to an EVE server. This is offline file conversion only.
+- Do not support nested archives, config-set ZIPs inside the main ZIP, arbitrary scripts, vendor appliance images, virtual disks, firmware, ISO files, Docker images, executables, certificates/private-key bundles or other binary runtime assets in P1. Unsupported entries must be reported; suspicious or prohibited payloads must cause the package to be rejected.
+- Do not import EVE custom topology pictures or vendor logo files automatically in P1. Use PacketPulse's approved visual-asset library; unresolved visual references fall back to a neutral PacketPulse device icon after Admin review.
+
+The P1 importer must not claim full EVE-NG format compatibility. Maintain explicit tested parser versions/package variants. Unknown, malformed or untested schema variants fail safely with a clear report; do not guess at fields or silently generate a potentially incorrect topology.
+
+#### 10.6.2 Admin-only permission checks and import job lifecycle
+
+Only Community Admin or a normal Admin with an active RMP-08 grant that explicitly includes the relevant RMP-16 import and target lab/asset scope may upload or process an EVE-NG package.
+
+Recommended action names for the RMP-08 grant catalogue (names are proposed implementation identifiers, not additional roles):
+
+- <code>rmp16.import.eve_zip</code> — upload and start an EVE-NG ZIP import.
+- <code>rmp16.import.review</code> — inspect the import report, resolve node/config mappings and accept or reject conversion.
+- <code>rmp16.lab.create</code> — create a new lab draft from the conversion.
+- <code>rmp16.lab.update</code> — create/update a draft version of an existing lab within the granted record scope.
+- <code>rmp16.lab.test</code> — run the authoring sandbox and validation tests.
+- <code>rmp16.lab.publish</code> — publish a reviewed lab version.
+- <code>rmp16.lab.archive</code> — archive or withdraw a lab within the applicable scope.
+
+Community Admin has global authority. A normal Admin needs each relevant action and the relevant lab/asset scope explicitly granted. A grant for generic content editing, a different content type or another lab does not imply EVE import permission. Only Community Admin can create, change or revoke these grants. An Admin with an existing grant acts independently within it; do not add an unapproved per-import CA approval gate.
+
+Server-side authorization must run before upload, before parsing, when accepting mappings, when creating/updating a draft, when testing and when publishing. Revoked or expired grants stop subsequent actions. A client-side hidden button is not an access control.
+
+Recommended job states:
+
+1. <code>RECEIVED</code> — authorised upload received and hashed.
+2. <code>INSPECTING</code> — archive and file safety checks are running.
+3. <code>MAPPING_REQUIRED</code> — source elements require Admin mapping or confirmation.
+4. <code>READY_FOR_REVIEW</code> — conversion preview and warnings are available.
+5. <code>DRAFT_CREATED</code> — Admin explicitly accepted conversion and a new PacketPulse draft/version was created.
+6. <code>REJECTED</code> or <code>FAILED</code> — input was rejected or processing failed; no partial lab draft is published.
+
+Import never auto-publishes. It must not overwrite a published lab or silently merge into an existing draft. An Admin may choose to create a new lab draft or create a new draft version of a specific existing lab, but the target and scope must be explicitly confirmed before writing.
+
+#### 10.6.3 Secure ZIP and XML processing
+
+- Stream the uploaded ZIP to a restricted quarantine area while calculating a cryptographic source hash. Do not extract it to a public or web-served folder.
+- Validate the archive directory and every entry before processing. Reject absolute paths, path traversal, duplicate/conflicting paths, symbolic links, encrypted entries, nested archives, malformed ZIP structures and prohibited executable/runtime payloads.
+- Enforce developer-defined maximum compressed size, total expanded size, compression ratio, number of entries, per-entry size, XML depth/element count, text/config size, node/link count and processing time. Exact numeric limits remain OPEN pending developer benchmarking.
+- Parse XML with external entities and DTD processing disabled. No external network resolution, XInclude, stylesheets, script execution or filesystem references are permitted. Apply bounded parser depth, size and time limits.
+- Treat every filename, XML attribute, label, node name, link name, comment and configuration line as untrusted data. Escape it for display and reject malformed encoding or control characters that are outside the supported format.
+- Do not execute, boot, mount, inspect with vendor tools or otherwise run any file from the package.
+- If a package contains a prohibited VM image, executable, firmware or other runtime payload, reject the package rather than retaining the payload and continuing as if the input were clean. The report may identify the rejected file name/type, but must not expose file contents.
+
+#### 10.6.4 Topology conversion and mapping
+
+The conversion pipeline should use staged, versioned adapters:
+
+1. <b>Package inventory:</b> identify supported lab-definition files, text configuration files and unsupported/unknown entries.
+2. <b>Lab-definition parse:</b> parse only schema fields verified by the supported EVE sample set. Extract candidate lab name/description, logical node records, network objects, links, interface endpoints, labels and canvas positions only where the source schema actually provides them.
+3. <b>Node mapping:</b> map source node template/type identifiers to PacketPulse device families and supported CLI profiles through a versioned mapping registry. Exact matches may be suggested automatically, but the Admin must confirm the resulting mapping. Unrecognised templates remain unresolved; never map them to a guessed vendor/device.
+4. <b>Interface/link mapping:</b> resolve source interface identifiers to PacketPulse interface definitions and logical link endpoints. If source port numbering or interface types cannot be mapped confidently to the selected profile, require correction. Do not create a link with a guessed endpoint.
+5. <b>Network-object mapping:</b> convert a source network/cloud/bridge object only when an explicit PacketPulse logical network-object mapping exists. It becomes an internal logical segment, never an external network connection, NAT gateway to the public Internet or bridge to real hardware. Unknown network-object types remain unresolved.
+6. <b>Layout mapping:</b> preserve node coordinates, labels and supported text annotations when they are understood and validated. Unsupported shapes, custom pictures, overlays and visual assets are listed in the report and are not silently recreated.
+7. <b>Candidate topology preview:</b> render the proposed PacketPulse logical graph and show all unresolved, dropped or changed elements before acceptance.
+
+The imported node/template identity is metadata for mapping; it does not cause an EVE appliance, OS image, boot image, CPU/RAM setting or virtual hardware configuration to be imported.
+
+#### 10.6.5 Startup-configuration conversion
+
+- Accept only Admin-selected plain-text startup-configuration <code>.txt</code> files attached as optional companion inputs to the authorised import job. P1 does not parse a separate configuration-set ZIP. Validate file encoding, size and line count before parsing.
+- Show candidate configuration-to-node matches using verified EVE metadata or exact filename/node-name matches. Similar names or partial matches may be suggested but must never be silently assigned. The Admin confirms every mapping.
+- Parse each configuration using the same allowlisted, vendor-style command/configuration parser and normalized state operations defined in RMP-16/D12. Do not create a separate command interpreter for imports.
+- Parse only supported configuration commands and supported features for the selected PacketPulse device profile. Convert recognised commands into candidate normalized logical state.
+- Report unsupported, ambiguous, malformed, contradictory or order-dependent lines for Admin review. Do not silently discard such lines or claim a complete import.
+- Configuration lines must never be executed in a shell, PowerShell process, vendor runtime, EVE device or external network.
+- Detect and redact credential-bearing or sensitive configuration, including passwords/hashes, enable secrets, local-user secrets, SNMP communities, shared/pre-shared keys, private keys, certificates, API tokens and AAA/RADIUS/TACACS secrets. These values must not enter logical state, Member-visible output, ordinary logs or conversion reports. The report may state that a secret-bearing line was excluded, without showing the value.
+- If redaction or parsing cannot safely distinguish a secret from usable configuration, exclude the line and require Admin review rather than risking disclosure.
+- Imported configs may establish initial logical state only. They do not establish that the source vendor OS version or complete runtime behaviour is supported by PacketPulse.
+
+#### 10.6.6 Conversion report and explicit acceptance
+
+Before creating the PacketPulse draft, show an Admin-only report containing:
+
+- Source package hash, detected package type/version markers and parser-adapter version.
+- Supported lab-definition files and text configuration files found.
+- Recognised, unresolved and rejected nodes, network objects, interfaces and links.
+- Candidate PacketPulse device/profile mappings and every Admin-confirmed correction.
+- Count of configuration commands converted, excluded as secrets, unsupported, ambiguous or requiring manual review.
+- Unsupported source features, assets, custom shapes and fidelity limitations.
+- Security checks and rejected package entries.
+- Rights/provenance declaration and the identity of the authorised uploader/reviewer.
+- The intended target: create a new draft or create a new draft version of a named existing lab.
+
+The Admin must explicitly accept the conversion before PacketPulse creates the draft. The created draft must display an import-origin marker and retain the conversion report, mappings, source hash, parser version and audit reference. It must remain unpublished until the separately authorised test/review/publication steps are completed.
+
+#### 10.6.7 Low-resource execution model
+
+The importer performs bounded file parsing and graph/configuration conversion only:
+
+- No EVE-NG server or EVE management VM is installed or started by PacketPulse.
+- No device VM, container, emulator, hypervisor, guest OS or appliance image is launched.
+- No device-specific CPU/RAM allocation exists.
+- Do not run virtual boot, device startup, packet capture, terminal console, traffic generation or external connectivity.
+- Process the ZIP and configuration text with streaming/bounded parsers and a bounded import-job queue. Avoid expanding an entire package into persistent storage.
+- Enforce limits on upload size, expanded archive size, file count, parser depth, number of nodes/links, configuration lines, mapped commands, validation work and job duration.
+- Exact limits, concurrency and acceptable processing time are OPEN pending developer benchmarks. The developer must measure import CPU, memory, temporary storage and processing time using representative small, medium and near-limit packages.
+
+#### 10.6.8 Import audit, retention and idempotency
+
+Record the acting Admin, active grant/scope, import time, source hash, source type/version marker, parser version, conversion report, mapping decisions, target draft/version and job outcome. Do not store raw credentials or secret-bearing configuration values in audit logs.
+
+A repeated upload of the same source hash must be detected and shown to the Admin. Do not silently create duplicate published labs. The Admin may explicitly start a new conversion when duplication is intentional; each attempt has its own audit record.
+
+The raw source package remains in restricted quarantine only for the conversion job and configured expiry period. Delete the raw package and raw configuration text after completion or expiry by default; retain only the source hash, safe metadata, mapping record and redacted conversion report under the approved retention policy. Exact quarantine TTL and any exceptional source-retention policy remain OPEN under RMP-10.
+
+#### 10.6.9 Developer test requirements
+
+Before declaring EVE-NG import supported, test representative exported ZIPs from the EVE-NG versions proposed for support, including:
+
+- A minimal lab with two nodes and one link.
+- Multiple nodes, multiple interfaces and several links.
+- Several network-object types, including an unsupported object.
+- Nodes with and without startup configurations.
+- Multiple vendor-style configuration samples and unsupported command lines.
+- Duplicate/ambiguous node names or configuration filenames.
+- Unknown node templates, missing interface mappings and missing links.
+- Unsupported node properties, custom topology pictures and visual overlays.
+- Malformed ZIP/XML, invalid encoding and truncated files.
+- ZIP path traversal, duplicate paths, symlink, encrypted archive, high expansion ratio and oversized entries.
+- XML DTD/external-entity attempts, deep nesting and oversized text.
+- Credential-bearing configuration and private-key material.
+- Duplicate source hash and interrupted/failed conversion.
+- Grant revocation during import and attempts by non-authorised roles to upload, inspect, accept or publish.
+
+A failed, unsupported or interrupted conversion must not leave a partial published lab. Re-running the same valid input against the same parser version and mapping registry should produce the same candidate topology and normalized initial state.
+
+## 11. Member lab experience, results and evidence
+
+### 11.1 Access and run flow
+
+Before creating a run, enforce server-side checks for account status, lab publication state, prerequisites, applicable RMP-15 enrolment/path rules and any approved service entitlement.
+
+A Member should be able to review the topology and instructions, interact through supported GUI/CLI controls, submit tasks for validation, save checkpoints where supported, review outcomes and end/restart a run according to policy.
+
+The interface must show truthful states. Do not show a command as accepted, a checkpoint as saved or a task as validated until the server confirms it.
+
+### 11.2 Result model
+
+Keep distinct records for:
+
+- Task opened/attempted.
+- Checkpoint saved.
+- Task result validated.
+- Practical exercise completed.
+- Lab run completed.
+- Skill verified under a separate approved RMP-17 process.
+
+Each validation case has one of three roles:
+
+- <b>Mandatory:</b> required for task/lab completion.
+- <b>Advisory:</b> reported to the Member but does not block completion.
+- <b>Conditional:</b> evaluated only when its declared applicability condition is met; otherwise marked Not Applicable.
+
+Show mandatory progress transparently, such as passed/required checks. Do not introduce hidden weighting, an unapproved composite score or a public leaderboard through RMP-16. Error or inconclusive validation must not be presented as a Member failure. Every attempt is separate and tied to the exact lab/topology/test-case version.
+
+### 11.3 Evidence and RMP-11 events
+
+Persist evidence with Member, lab/version, attempt, task/case, server timestamp, outcome, validation source and evidence reference as applicable. Enforce idempotency so replayed or client-generated events cannot inflate analytics.
+
+Only the owner-approved RMP-11 qualifying events count: saved lab checkpoint, validated task result and completed practical exercise. Launches, reconnects, ordinary autosaves and reopening an existing task do not count.
+
+A lab result is not a verified skill, assessment grade or employment credential.
+
+## 12. Access, privacy and security
+
+- Enforce authoring grants, Member run access and record-level privacy server-side on every relevant route/API.
+- Deny all shared lab authoring/import mutations to Members, HR, Mentors / Instructors and Volunteers. For normal Admins, enforce each RMP-16 action and target scope from the active RMP-08 grant; Community Admin retains global authority.
+- Keep Member CLI/GUI mutations confined to the Member's own attempt/session state; never persist them into a shared published lab definition or another user's records.
+- Members may view their own lab history and evidence only. Changing an ID or URL must not expose another Member's run or evidence.
+- Mentor / Instructor access is limited to assigned learners/sessions and only the lab records required by that assignment, where explicitly granted.
+- HR visibility is not automatic. It follows approved candidate visibility, Member consent, purpose and the relevant HR scope.
+- Admin access to drafts, imported source files, validation definitions and Member evidence requires the relevant explicit grant.
+- Do not store real production credentials, customer data or unauthorised employer/client information in labs.
+- Restrict uploads by file type, size, count and content validation. Sanitize visual assets; never render active content or execute uploaded files.
+- Separate public/Member-visible published assets from drafts, private import sources and rights evidence.
+- Log sensitive authoring, publication, import, access and administrative actions.
+- Apply RMP-10 export/deletion/retention requirements. Authentication secrets remain non-exportable.
+
+## 13. Session, checkpoint and reset lifecycle
+
+The lab has a logical session/state lifecycle, not an environment-provisioning lifecycle.
+
+Recommended concepts:
+
+- A temporary session records the current interaction and logical state for a defined period.
+- A resumable attempt may restore only a server-confirmed checkpoint and the associated lab version.
+- Inactivity may expire a session; expiry must not silently erase evidence that the retention policy requires.
+- Reset/restart must explain which current logical state and unsaved work will be discarded before confirmation.
+- Checkpoints and validated task evidence are stored separately from transient session state.
+
+Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt limits, retention and deletion behaviour remain OPEN pending product decisions and developer review. Do not apply VM suspend/restore, device boot, image cleanup or per-device compute-reclamation concepts.
+
+## 14. Recommended acceptance criteria
+
+1. A Pending Member cannot start a protected lab through either the UI or a direct API request.
+2. A published lab shows accurate learning outcomes, prerequisites, supported profile/features and version.
+3. Every topology node and link is a logical object; no device VM, container, hypervisor or vendor OS image is started.
+4. CLI commands are allowlisted and map only to declared logical state operations.
+5. Unsupported, malformed or failed commands return safe feedback and do not partially mutate state.
+6. GUI, CLI, logical behaviour checks and validators read the same normalized state.
+7. Identical supported inputs against unchanged state produce deterministic results.
+8. Positive, negative, boundary and dependency-recalculation tests pass for each published validation case.
+9. Mandatory/advisory/conditional checks are represented and reported correctly.
+10. Historical attempts preserve the exact lab, topology and test-case versions used.
+11. Checkpoints and validated results are persisted with server-side timestamps and evidence references where required.
+12. Duplicate/replayed/client-generated events cannot inflate RMP-11 analytics.
+13. Members cannot read another Member's private lab history or evidence.
+14. An Admin cannot exceed or alter their active RMP-08 grant; delegated actions do not depend on per-action CA approval.
+15. Imported files are staged as drafts, safely parsed, rights/provenance recorded and unsupported content reported; no imported binaries or device images execute.
+16. EVE-NG import is tested against representative .unl, exported ZIP and text configuration samples before being declared supported.
+17. Packet Tracer native import remains disabled unless written Cisco approval and legal review are recorded.
+18. Session, upload, topology, command and validation limits are enforced and load-tested against agreed targets.
+19. Lab completion is never presented as verified skill unless a separate approved RMP-17 criterion is met.
+20. Only Community Admin or a normal Admin with the exact active RMP-08 grant can import or mutate shared lab definitions, topology, profiles, CLI catalogues, validation, assets or publication state; direct API attempts by all other roles are denied.
+21. Member CLI/GUI actions can change only that Member's own attempt/session state and cannot modify shared content or another Member's records.
+22. Every accepted authoring/import mutation records actor, action, target/version, scope, timestamp and outcome.
+23. P1 EVE-NG import accepts only a supported EVE exported ZIP package; raw .unl and nested archives are not accepted in P1.
+24. The importer processes only verified XML lab-definition data and supported plain-text startup configurations; unknown schemas, nodes, interfaces and links are reported for correction or rejected without guessing.
+25. No VM/appliance image, firmware, executable, container, guest OS, external connection or real network activity is imported or run.
+26. Credential-bearing configuration is excluded and redacted before persistence, display or logging; raw credentials never enter normalized lab state or Member-facing output.
+27. ZIP/XML safety limits, parser resource bounds, source quarantine expiry, duplicate detection and non-authorised role denial are tested.
+28. An import creates only a private draft after explicit Admin acceptance; it cannot overwrite a published lab or auto-publish.
+29. Representative source packages, supported EVE version markers, positive/negative cases and low-resource measurements pass developer acceptance tests before the importer is described as supported.
+
+## 15. Decision and status register
+
+| Item | Status | Requirement boundary |
+| --- | --- | --- |
+| D1 — Logical-only practice environment | CONFIRMED | No per-device VM/container, hypervisor, real OS image, genuine vendor runtime or real packet exchange |
+| D2 — Session/state lifecycle | RECOMMENDED; detailed policy OPEN | Logical sessions/checkpoints only; exact TTL, resume, reset and retention rules remain open |
+| D3 — IT lab taxonomy | CONFIRMED | Seven vendor-neutral families aligned with RMP-07; one primary category plus multiple tags |
+| D4 — Lab content model | CONFIRMED direction | Topology assets/graph, device context, CLI tasks and predefined validation; exact schema remains for developer specification |
+| D5 — Logical architecture modules | RECOMMENDED | Topology presentation, CLI/profile handling, logical state, validation, evidence/results |
+| D6 — Reusable CLI validation cases | CONFIRMED direction | Profile applicability, prerequisites, variants, expected result, severity, version and sandbox testing |
+| D7 — Logical evaluation engine | RECOMMENDED | Normalized state and deterministic logical rules; no vendor OS runtime or external device adapter |
+| D8 — Vendor/profile registry | RECOMMENDED | CLI dialect, supported command/feature subset and compatibility metadata; no OS image registry |
+| D9 — Results and evidence separation | CONFIRMED direction | Separate attempts, checks, checkpoints, practical completion and verified-skill status; no hidden lab score |
+| D10 — Resource management | CONFIRMED scope boundary; limits OPEN | Application-level quotas and limits only; no per-device CPU/RAM allocation |
+| D11 — Device/feature support matrix | CONFIRMED direction; exact matrix RECOMMENDED | Phased logical device-family and feature rollout, with exact compatibility subject to review |
+| D12 — P1 CLI catalogue | CONFIRMED direction; command details RECOMMENDED | Four candidate CLI-style profiles; allowlisted parser and safe state mutation |
+| D13 — Protocol/traffic-behaviour model | CONFIRMED direction; detailed rules RECOMMENDED | Logical, deterministic L2/L3 and service behaviour; no real packet simulation |
+| D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
+| D15 — External lab import/conversion | RECOMMENDED; legal/developer review OPEN | EVE-NG logical conversion candidate; Packet Tracer native import gated by written Cisco approval; prefer neutral interchange schema |
+| D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
+| D17 — EVE-NG conversion-only importer direction | CONFIRMED product direction; PENDING DEVELOPER REVIEW | Convert supported offline source data into PacketPulse logical graph/state only; never execute source emulators or devices. P1 lab ZIP plus optional separately attached <code>.txt</code> configurations is the recommended input design; exact versions, schemas, parser and limits require validation |
+
+## 16. Open decisions and developer assessment
+
+<b>Product decisions still OPEN:</b>
+
+- Exact initial P1 vendor/device/feature commitment and any feature deferrals.
+- Exact session TTL, checkpoint, resume, reset and attempt-limit policy.
+- Evidence formats, manual-review scenarios and support/incident ownership.
+- Service entitlement and paid-access dependency on RMP-20/RMP-12.
+- Whether PacketPulse will seek written Cisco approval for Packet Tracer native import.
+- Exact topology and interchange schema, asset policy and import-source retention period.
+
+<b>Developer review required:</b>
+
+- Logical graph, normalized state and schema design.
+- CLI parser implementation, supported syntax, deterministic state transitions and safe failure behaviour.
+- Protocol-rule feasibility, dependency recalculation and test strategy.
+- Vendor-profile compatibility and command/feature coverage.
+- Topology builder, authoring workflow and versioning model.
+- EVE-NG lab ZIP/XML conversion feasibility, representative package layouts, tested platform/cookbook versions, optional separately attached <code>.txt</code> configuration mapping, parser coverage and secure archive handling.
+- Confirm EVE-NG lab ZIP structure and XML lab-definition parser adapters against representative exports from the platform/cookbook versions proposed for support; verify exact <code>.unl</code> fields rather than assumptions.
+- Validate optional separate <code>.txt</code> startup-configuration inputs and node-mapping workflow. Treat EVE configuration-set ZIP as a separate future candidate, not as P1 support.
+- EVE node-template, interface, link and network-object mapping registry; confirm manual mapping/confirmation UX and unresolved-item handling.
+- Reuse of the RMP-16 allowlisted CLI/configuration parser for startup-config conversion, including credential detection/redaction and secret-safe diagnostics.
+- ZIP/XML threat model, quarantine lifecycle, idempotency, audit fields, import queue and measured CPU/RAM/temp-storage/processing-time limits.
+- Representative EVE-NG package test corpus and acceptance evidence for every claimed supported version.
+- PacketPulse-neutral import/export schema design.
+- Numerical quotas, concurrency, latency, storage and performance targets.
+- Threat model, file-upload security, authorization and privacy tests.
+
+Developers should return a written feasibility/security assessment, proposed limits, supported-source test results, known fidelity gaps and implementation estimates. Technical feasibility does not itself approve a change in product scope, external integration or vendor licensing.
+
+## 17. Change control and source references
+
+Owner-confirmed requirements and approved directions are distinguished from recommendations and developer-review items in the decision register. Do not treat this specification as evidence of implementation. Do not mark RMP-16 resolved while material product decisions or required technical/security reviews remain open.
+
+Relevant project sources:
+
+- [Role × Module × Permission Matrix — RMP-06/RMP-08 delegation and content authority](../governance/role-module-permission-matrix.md)
+- [Product Guide — RMP-06/RMP-08/RMP-11 product rules](../docs/product.md)
+- [Users, Screens & Page Flows — access and member workflows](../docs/user-flows.md)
+- [RMP-15 — Learning & Course Management](https://rmp-15-learning-course-management.md)
+- [RMP-17 — Assessments, Skill Verification & Certificates](https://rmp-17-assessments-skill-verification-certificates.md)
+
+External format/licensing references reviewed 17 December 2026:
+
+- [EVE-NG official website](https://www.eve-ng.net/) — feature list identifies XML lab-file format and lab/configuration import/export; version and support claims must be checked at implementation time.
+- [EVE-NG Professional Cookbook 7.10 (October 2026)](https://lv.eve-ng.net/files/CookBook.pdf) — sections 7.2.2.5–7.2.2.6 document lab ZIP export/import; sections 10.3.11–10.3.14 document configuration-set ZIP and individual <code>.txt</code> startup-configuration import/export. These references establish the source workflow, not PacketPulse parser compatibility.
+- [Cisco Packet Tracer Software — Offer Description](https://www.cisco.com/c/dam/en_us/about/doing_business/legal/seula/cisco-packet-tracer-software.pdf) — clause 4.1 contains the limited-use terms relevant to .pkt, .pkz and .pka files.
+</content>
+</page>

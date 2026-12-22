@@ -18,7 +18,7 @@ The PacketPulse Community 2.0 repository containing this brief is for planning a
 
 Do not add application source code, runtime configuration or implementation artifacts to this planning repository. Do not inspect or use excluded repositories or files as product, architecture or implementation sources.
 
-Application code changes must not begin until Claude has completed the mandatory file-by-file intake of the complete active product-documentation set and live Notion sources, inspected the designated application repository read-only, and committed a maintained product-context package there. Claude then starts implementation for confirmed, ready scope under the start gate in [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md). This Product Owner direction authorizes Claude to proceed after that gate without requesting a second kickoff approval or preliminary Developer architecture review. Any owner-reserved decision still requires explicit Product Owner disposition; it blocks only the affected feature or workflow, not unrelated confirmed work.
+Application code changes must not begin until Claude has completed the mandatory file-by-file intake of the complete active canonical Git documentation set and the latest available dated Notion page/database snapshots stored in Git, inspected the designated application repository read-only, assessed snapshot freshness and known exceptions, and committed a maintained product-context package there. Claude then starts implementation for confirmed, ready scope under the start gate in [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md). This Product Owner direction authorizes Claude to proceed after that gate without requesting a second kickoff approval or preliminary Developer architecture review. Any owner-reserved decision still requires explicit Product Owner disposition; it blocks only the affected feature or workflow, not unrelated confirmed work.
 
 ### Responsibility split
 
@@ -142,7 +142,7 @@ The Product Owner has delegated routine design-system foundation, token, theme, 
 - Claude's technical recommendations do not approve product policy. Return owner-reserved decisions to the Product Owner.
 - Use the existing Notion Documentation Readiness & Decision Tracker; do not create a parallel tracker.
 - Do not modify GitHub or Notion without explicit Product Owner authorization.
-- After authorized documentation changes, update the relevant Git and Notion sources, update the existing tracker and verify readback.
+- Claude has no live Notion access: after an owner-authorized planning-document change, Claude may update only the authorized Git source and must provide the exact proposed Notion delta and tracker impact to the Product Owner/documentation operator. That operator updates live Notion and the existing tracker, prepares a new dated snapshot, and verifies both systems. Do not assume synchronization or edit a dated snapshot to simulate it.
 - Keep active documents limited to current requirements and specifications. Replace superseded text; do not append decision histories, changelogs or outdated alternatives.
 - Keep requirements, technical design, implementation and validation separate.
 - Maintain the file-by-file product-context package inside the separate application repository; keep its source snapshot, intake ledger, requirement traceability, decision register and as-built architecture current as implementation proceeds.

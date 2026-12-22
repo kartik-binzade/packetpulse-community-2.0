@@ -18,6 +18,29 @@ It does **not** contain application implementation. Application code, runtime co
 
 GitHub and Notion are maintained separately. A change to one does not automatically update the other. Reconcile both when a change affects their shared content and read back each updated source.
 
+## How Git documentation and Notion exports are used
+
+The authority order above describes the project-wide source relationship. Claude's handoff is Git-only, so the latest dated Notion export in this repository is the available record of Notion content; it is not live access.
+
+| Repository material | Use it for | Do not use it for |
+| --- | --- | --- |
+| Current files in `docs/` and `governance/` on `main` | Primary, version-controlled working requirements: product scope, confirmed rules, journeys, permissions, module specifications, design/engineering constraints and acceptance criteria. | Assuming a requirement is implemented or validated merely because it is documented. |
+| `notion/YYYY-MM-DD/` Markdown exports | Point-in-time evidence of Notion page content, owner-decision wording/status/rationale, page identity/edit metadata and detecting drift against Git. | Treating the snapshot as live/current beyond its retrieval time, editing it as a canonical specification, or assuming the newest dated folder automatically overrides Git. |
+| `notion/YYYY-MM-DD/07-registers-and-trackers/Document Hub Registry.json` | Snapshot of the Notion document inventory and lifecycle/category metadata. | Requirements, feature behavior or implementation status. |
+| `notion/YYYY-MM-DD/07-registers-and-trackers/Documentation Readiness & Decision Tracker.json` | Snapshot of task/workstream status, owner-approval flags, priority, source pointers and recorded evidence. | Full RMP requirements, owner approval by status label alone, or proof of code/test/validation. |
+| `Notion Database Schemas.md` in the same folder | Interpret property names and data types in the exported JSON. | Inferring product policy from tracker/database design. |
+
+### Conflict and freshness rules
+
+- Live Notion remains the Product Owner's decision workspace. A dated Git export records only what was retrieved at its recorded time.
+- An explicit owner-approved decision captured in a Notion export must not be silently ignored just because the current Git specification has not yet been reconciled. Record the exact page ID, edit date, export date and conflicting Git source; do not independently rewrite either system.
+- A newer edit timestamp, RECOMMENDED proposal, task status or tracker field does not by itself establish owner approval. Check the actual decision wording and status.
+- If approval, freshness, source identity or precedence is unclear, keep the issue OPEN, return it to the Product Owner and block only the affected work. Continue unrelated confirmed work where dependencies permit.
+- Claude must not attempt to fetch live Notion. The Product Owner/documentation operator with live access prepares a refreshed export in a new dated folder; old snapshots are never overwritten.
+- Read each snapshot's `00-index/EXPORT-MANIFEST.md` before relying on it. Assess recorded missing attachments and connector limitations for the work package.
+
+The 22 December 2026 snapshot is currently the available Claude handoff snapshot and is explicitly PARTIAL. Its export manifest identifies one unexported attachment and limits on connector completeness metadata. See [Notion snapshot README](../notion/README.md) and [22 December export manifest](../notion/2026-12-22/00-index/EXPORT-MANIFEST.md).
+
 ## One-topic ownership
 
 | Topic | Canonical Git source | Related Notion source |
@@ -52,7 +75,7 @@ The [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Compositio
 
 ## Working and update rules
 
-- Before a task, inspect the relevant current Git files, live Notion pages and existing tracker record.
+- Before a task, inspect the relevant current Git files and owning RMPs. For a Claude handoff, inspect the latest dated Notion exports and tracker JSON in Git, not live Notion. The Product Owner/documentation operator separately checks the live Notion workspace.
 - Identify the canonical owner of each affected fact before editing.
 - Keep active documentation limited to current requirements, decisions, specifications and necessary implementation/validation criteria.
 - Replace superseded statements instead of appending decision histories, changelogs or obsolete alternatives.
@@ -60,11 +83,11 @@ The [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Compositio
 - Do not create a new tracker, index, specification or handoff file when an appropriate current document or tracker already exists.
 - Update the existing tracker when task status or evidence changes.
 - Obtain explicit Product Owner authorization before modifying GitHub or Notion.
-- After an authorized change, read back the affected Git and Notion sources and verify their consistency.
+- After an authorized change, read back the affected Git and live Notion sources where live access is available; if Claude is performing implementation work, record the Git snapshot/page IDs used and return any source mismatch for Product Owner reconciliation. Do not modify a Notion snapshot to simulate live synchronization.
 - Keep requirements, recommendations, developer assessment, implementation and validation as separate states. Documentation alone does not establish implementation.
 
 ## Delivery and handoff
 
 The existing [Delivery & Handoff](delivery.md) document owns the delivery sequence, phase gates and handoff requirements. Use the existing Notion [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) for current work status. Do not create a second roadmap or task tracker.
 
-Claude's implementation start is governed by the file-by-file product-context intake gate in Delivery & Handoff: read the full active documentation set and live Notion sources separately, inspect the designated application repository read-only, and maintain a source-linked context package inside that application repository before changing code. The package must remain current throughout implementation.
+Claude's implementation start is governed by the file-by-file product-context intake gate in Delivery & Handoff: read the full active canonical Git documentation set and the latest dated Notion page/database snapshots separately, inspect the designated application repository read-only, assess snapshot freshness/exceptions, and maintain a source-linked context package inside that application repository before changing code. Claude has no live Notion access. The package must remain current throughout implementation.

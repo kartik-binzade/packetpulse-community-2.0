@@ -1,0 +1,571 @@
+<!-- Notion snapshot | source_id: 42b520a4-e113-81c6-9873-cb1697cfdf26 | source_url: https://app.notion.com/p/42b520a4e11381c69873cb1697cfdf26?pvs=204 | last_edited: 2026-12-22T05:49:54.128Z | retrieved: 2026-12-22 | verification: unverified -->
+
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/42b520a4e11381c69873cb1697cfdf26 as of 2026-12-22T05:49:54.128Z:
+<page url="https://app.notion.com/p/42b520a4e11381c69873cb1697cfdf26">
+<ancestor-path>
+<parent-page url="https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11" title="PacketPulse 2.0 — Product Guide"/>
+<ancestor-2-data-source url="collection://2a8520a4-e113-804a-81a5-000b62b417c0" name="PacketPulse — Document Hub"/>
+<ancestor-3-database url="https://app.notion.com/p/2a8520a4e11380309eccd38905227b7a" title=""/>
+</ancestor-path>
+<properties>
+{"title":"PacketPulse 2.0 — Pending RMP Developer & Internal Team Discussion Brief"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+## 1. Executive summary
+
+The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved. RMP-27 is partially resolved: its cross-module governance baseline was approved on 21 December 2026 and delivery/UX ownership was confirmed on 22 December 2026. Claude owns technical design and implementation; the Developer validates the completed work at the end. Only reserved Product Owner decisions remain open:
+
+| RMP | What it is about | What is already settled | What remains open |
+| --- | --- | --- | --- |
+| RMP-03 | Mentor / Instructor, Volunteer and Community Admin governance | Owner-approved 4 December 2026; Mentor / Instructor clarification approved 6 December 2026: flexible request form, CA final appointment decision and discretionary designation of any personally known Member with an approved profile; Volunteer lifecycle and CA governance | Developer implementation and security validation only; no RMP-03 owner-policy decision remains open |
+| RMP-09 | Registration, profile, login and account recovery | Owner-confirmed two-stage Member flow; core field labels/identifiers; Fresher and Experienced Professional categories; mandatory LinkedIn and Member resume; qualifying professional-experience rules; separate optional institute-training and official-certification sections; HR, Mentor / Instructor and Volunteer request forms owner-approved; minimal Admin request / nomination policy approved 7 December 2026; email/password login with mandatory role-based MFA; 1-hour inactivity and 48-hour absolute session timeouts for all account categories; non-CA password recovery by email or phone OTP; CA recovery under RMP-03; OTP, password, MFA and session timeout policies owner-confirmed 7 December 2026; Member-assisted recovery for combined loss of both registered contact channels and all MFA authenticators approved 7 December 2026; Member-only MFA-only-loss recovery using an existing registered, verified contact channel approved 8 December 2026 | Developer design/security assessment and acceptance tests for approved Member assisted recovery; implementation/testing of both Member recovery paths and the approved validation/error-message policy; security review and validation |
+| RMP-11 | Meaningful Member activity, weighted Member scoring and community leaderboard | Real-time availability of qualifying activity data required after source persistence; no time-based cutoff; four categories and 30/40/25/5 weights for the full-scale production release; overall plus Fresher/Experienced Professional leaderboards; CA publish/hide; all four qualifying-event rules; Helpful Technical Contribution workflow and non-incentive boundary; four resource types and seven subject categories; quality-review gates/rubric/type-specific checks/outcomes; rights-evidence policy; Approved-Member-only resource audience; Member-facing leaderboard fields/privacy contract confirmed | Developer assessment: safe file formats/MIME types, size limits and upload handling; source declarations/evidence capture/private storage/access; reviewer workflow, version-linked audit, complaints/re-review and RMP-10 retention/deletion; event schema/source linkage/server timestamps/idempotency/deduplication/retries; score normalization/scale/event values/caps and no/incomplete/unavailable activity, new-Member/profile-change, recalculation and tie handling; end-to-end real-time latency measurement and evidence; server-side publication/audience/delegated-scope enforcement; implementation and validation evidence |
+| RMP-12 | Finance, payment collection, transaction ledger and records | Community Admin owns Finance; optional read-only Admin dashboard grant; gateway-based automated payment verification; external transaction entry; invoice/document email requirements | Provider, payment methods, integration and reconciliation design, invoice/tax implementation, exception/refund handling and other finance operations |
+| RMP-27 | Automation & workflow governance | Product Owner approved the cross-module baseline and delivery/UX ownership. Claude owns the complete technical solution and implementation; ordinary users see truthful business outcomes, not automation mechanics. Before code changes, Claude must read every active/current product-documentation file individually and completely, reconcile live Notion records separately, inspect the designated application repository read-only, and commit a maintained product-context package inside that repository. The context-complete gate precedes building. | Claude maintains the file-read ledger, source SHAs, product/domain and requirements maps, application architecture map, open/decision register and build/acceptance plan, then implements the complete production product. Reserved Product Owner decisions remain with the Product Owner and block only affected features. Developer independently validates the completed implementation at the end; no preliminary Developer design gate or second kickoff approval for already-authorised scope. |
+
+<b>Recommended order of discussion</b>
+
+1. Validate implementation feasibility and acceptance evidence for owner-approved RMP-03; do not reopen its approved policy without returning a proposed change to Community Admin.
+2. Implement and test the owner-confirmed RMP-09 baseline, including the approved six-digit OTP controls, from its dedicated specification; return developer recommendations only for the remaining password/session, validation-copy and both-channel-loss decisions.
+3. Agree the evidence-based event catalogue and developer scoring proposal for RMP-11, implementing the already approved weighted score and overall/experience-group leaderboard.
+4. Ask the developer for a payment-provider and architecture comparison for RMP-12; Community Admin then makes the owner decisions.
+
+## 2. How to read this brief
+
+- <b>Confirmed:</b> Already present in the current permission matrix or product decisions. Do not reopen it accidentally.
+- <b>Recommendation:</b> A proposed default to reduce ambiguity and implementation rework. It is not approved yet.
+- <b>Developer assessment:</b> Feasibility, architecture, effort, cost, risks and limitations the developer should investigate.
+- <b>Owner decision:</b> A product, operational or financial choice that must return to Community Admin for explicit approval.
+
+The developer may recommend a technical solution, but must not independently choose a business policy, grant a role, approve a payment provider, or decide financial/tax treatment on behalf of Community Admin.
+
+---
+
+## 3. RMP-03 — Owner-approved Mentor / Instructor, Volunteer and Community Admin governance
+
+<b>Status:</b> Resolved at the requirements level — owner-approved 4 December 2026. Implementation and security validation remain pending.
+
+The complete approved policy is in <mention url="https://app.notion.com/p/42c520a4e113814b8906dcbd1b0d9d64">PacketPulse 2.0 — RMP-03 Volunteer & Community Admin Governance</mention> and the canonical GitHub governance specification.
+
+### Approved requirements summary
+
+- Mentor / Instructor remains one combined role and is not available at initial registration. More than two years of relevant professional experience is the normal guideline for a Member-initiated request. The flexible request form reuses approved Member-profile data and asks for mentoring/instruction areas and proposed contribution/motivation, with optional supporting prompts. The CA may proactively designate any Member whose profile has successfully completed review and approval and whom the CA personally knows; this CA-initiated route is not restricted by the two-year guideline. The CA makes the final appointment decision and assigns explicit learner/session scope.
+- Volunteer is the sole community-support/moderation role name; there is no separate Moderator role. Only Approved Members with at least 24 hours elapsed since Member profile approval (not account creation) are eligible; both Member-initiated requests and CA nominations are allowed. The owner-approved flexible request form requires <b>Areas Where I Can Help</b> (multiple selections, free text and custom values; examples are non-exhaustive) and <b>Motivation and Proposed Contribution</b> (short free text). Optional prompts may cover previous volunteering/community-support experience, preferred spaces or activities, moderation experience, availability or preferred time commitment, languages and additional notes. Existing approved Member-profile and resume information is reused; identity, contact, LinkedIn and resume details are not duplicated. A CA nomination may use the same intake details where helpful but does not require a Member self-request. A request or nomination grants no Volunteer status or moderation access; the CA makes the final appointment decision. Existing onboarding, confidentiality acknowledgement, orientation and explicit action/community-space grants remain mandatory before moderation access.
+- Required onboarding and confidentiality acknowledgement precede moderation access. The CA individually assigns actions and assigned community spaces.
+- Where granted, Volunteers may review reports, hide/restore recoverable content and lock/unlock discussions. Permanent deletion and Member-account sanctions are not Volunteer permissions.
+- There is no hierarchy between Volunteers. A Volunteer must notify the CA and obtain CA approval before reversing or modifying another Volunteer's moderation action.
+- Initial Volunteer review is after 15 days, then every 90 days, with automatic reminders. Appointments have no fixed expiry; resignation is notified to the CA by WhatsApp or email; the CA controls suspension/revocation.
+- Maximum five active CAs; initially one, [kartikbinzade@gmail.com](mailto:kartikbinzade@gmail.com). The three founder identities are [kartikbinzade@gmail.com](mailto:kartikbinzade@gmail.com), [packetpulse25@gmail.com](mailto:packetpulse25@gmail.com) and [packetpulse@outlook.com](mailto:packetpulse@outlook.com), controlled by three different people.
+- Additional CAs must be Approved Members who already hold Volunteer status and have completed onboarding. CA appointment/removal requires another CA's authorization, with the initial single-CA bootstrap exception for appointment of the second CA.
+- At least one active CA must remain. Emergency recovery, when an actual issue occurs, requires two distinct founder identities to authorize independently using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator. Recovery attempts and actions must be logged; ordinary Admins, Volunteers and developers cannot independently authorize recovery.
+
+### Developer implementation and acceptance checks
+
+The developer must validate:
+
+1. No separate Moderator role exists in role or permission models.
+2. Volunteer onboarding gates moderation access; assigned actions and spaces are enforced server-side.
+3. Volunteer conflicts cannot change another Volunteer's action without a recorded CA approval.
+4. Permanent deletion and Member-account sanctions are denied to Volunteers.
+5. 15-day/90-day reviews and automatic reminders work and show upcoming/due/overdue items.
+6. Resignation, suspension and revocation remove Volunteer access as required, without automatically changing Member approval state.
+7. The five-CA limit is race-safe and initial provisioning creates only one CA account.
+8. Additional CA eligibility, approval/removal safeguards, one-CA bootstrap and continuity are enforced.
+9. Emergency recovery requires two distinct founder identities, each independently authenticated using authenticator-app MFA (Google Authenticator or Microsoft Authenticator) or email OTP; attempts and actions are audit logged.
+10. Ordinary Admins, Volunteers and developers cannot bypass CA governance.
+
+RMP-03 is approved as a requirements decision, not evidence of implementation. Do not mark it implemented or security-validated without runtime and test evidence.
+
+## 4. RMP-09 — Registration, profile, login and account recovery
+
+<b>Status:</b> Partially resolved — the core Member onboarding and authentication requirements were owner-confirmed on 4 December 2026. Remaining role-specific field groups and implementation parameters are listed in the canonical specification.
+
+The complete field-level contract is maintained in the single-source <mention url="https://app.notion.com/p/42c520a4e11381d6b3b2d11c45ecd381">PacketPulse 2.0 — RMP-09 Registration, Profile, Login & Account Recovery</mention> specification and its [versioned GitHub source](https://github.com/kartik-binzade/packetpulse-community-2.0/blob/main/PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md). This page is the only source for exact UI labels, stable field identifiers, input types, required/optional/conditional rules, workflow stages and authentication behavior. Do not copy its detailed field tables into this discussion brief or other documentation.
+
+### Owner-confirmed requirements
+
+- Two-stage Member flow: <b>Stage 1 — Initial Account Registration</b> followed by <b>Stage 2 — Professional Profile Completion</b>.
+- Stage 1 includes first name, last name, email, primary contact number, LinkedIn Profile URL, password and confirmation. LinkedIn Profile URL is mandatory for both Member categories. Separate email and phone OTP checks are required.
+- Stage 2 requires Professional Category (exactly <b>Fresher</b> or <b>Experienced Professional</b>), qualifying total professional work experience, education/qualifications, technical skills, areas of interest, current location and a resume/CV upload. Experienced Professionals additionally provide their current/most recent designation and organization. Work preferences, Courses & Institute Training and Official Professional Certifications are optional repeatable profile sections. Details of internships and academic projects are not collected in separate fields; HR may assess them from the resume.
+- Qualifying professional work experience includes genuine full-time, part-time, fixed-term, contract and freelance/client engagements with work responsibilities or deliverables. Internships, academic projects, personal labs, self-learning, training courses, professional certifications and volunteer technical contributions do not add to the professional-experience total. A Member with only these forms of exposure remains a Fresher.
+- Resume/CV is mandatory for Member Stage 2 submission; parsing remains optional and requires Member review/correction. The upload and parse result do not independently verify the claims. HR applications do not require a resume; Admin profiles may provide one optionally. Mentor / Instructor and Volunteer role requests use the shared Member resume. Admin reviews submitted profile details and cross-checks professional claims against LinkedIn where visible; information not visible there remains Member-provided unless independently corroborated.
+- Protected Member access remains unavailable until required Stage 2 information is submitted and the Member is approved.
+- <b>HR application fields — owner-approved 6 December 2026:</b> Organisation / Employer Name, Organisation Website, Applicant's Designation, Relationship to Organisation and Authority to Recruit, IT Recruitment Scope, and Job Family and Designation are required. Organisation LinkedIn URL, Supporting Organisation-Verification Document and Additional Verification Notes are optional. The field contract is maintained in [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c); common identity/contact/LinkedIn fields remain part of shared registration.
+- Login uses registered email address and password followed by mandatory MFA for every Member, HR, Admin and Community Admin sign-in. Members may use a passkey (preferred) or authenticator-app TOTP. HR, Admin and Community Admin must use phishing-resistant passkey/WebAuthn with server-side user-verification validation or a compatible FIDO2/WebAuthn hardware security key; TOTP-only, email OTP and SMS OTP are not acceptable as their sole second factor. Where an account has multiple roles, enforce the strongest applicable requirement. Remembered-device status must not bypass MFA on a new sign-in. This owner decision does not change the separate RMP-03 two-founder emergency Community Admin recovery procedure.
+- Every non-Community-Admin account can recover its password using OTP sent to either its registered, verified email address or registered, verified primary phone number. The owner-confirmed OTP policy (7 December 2026) applies to registration and recovery: 6 numeric digits; 10-minute validity; 5 incorrect attempts per code; 60-second resend cooldown; send caps of 3 per 15 minutes, 5 per hour and 10 per 24 hours per account/destination/purpose; 10 cumulative failures in a rolling 30-minute window trigger a 15-minute verification pause. Resends invalidate the previous code and do not reset cumulative failures. The owner-approved password policy is 8–16 characters, with at least one uppercase letter, one lowercase letter, one digit and one special character, plus common/compromised-password blocklisting; use Argon2id with unique salts, do not force periodic changes, and require changes on suspected compromise. The owner has accepted this as a deliberate deviation from current NIST/OWASP guidance; see the canonical RMP-09 specification.
+- <b>Member assisted recovery — owner-confirmed 7 December 2026:</b> when a Member loses access to both registered, verified contact channels and all registered MFA authenticators, self-service recovery is unavailable. The Member must use assisted recovery with independent identity verification and Community Admin approval before any recovery contact, credential or MFA change. An alternative reachable contact is for case communications only until verified; each replacement recovery channel must pass its own OTP verification. Revoke inaccessible/suspected-compromised factors and existing sessions, then require fresh role-appropriate MFA before restoring protected access. The approval is Member-specific; exact evidence standards, verification/reviewer method, fraud controls, secure evidence handling, audit design and acceptance tests remain for developer assessment. This does not change RMP-03 or approve an HR/Admin extension.
+- <b>Member MFA-only-loss recovery — owner-confirmed 8 December 2026:</b> if a Member loses all registered MFA authenticators but can still access at least one existing registered, verified email or phone channel, require registered email/password authentication plus a fresh six-digit OTP sent to that existing channel. Apply the owner-approved OTP controls; do not use an arbitrary new contact or OTP alone, and do not change the password. After both checks succeed, revoke all registered MFA authenticators and all existing sessions, notify the Member through existing registered channel(s) where available, and require fresh MFA enrollment appropriate to all active roles before protected access. Keep any recovery handoff restricted to MFA enrollment only and audit without logging secrets. This policy does not extend to HR/Admin or alter RMP-03. If the Member cannot authenticate with the registered password, this path is unavailable and OTP-only recovery is prohibited; any alternative requires separate owner approval.
+- Community Admin accounts are excluded from ordinary self-service recovery. The separate RMP-03 emergency recovery rule requires two distinct founder identities to authorize independently using authenticator-app MFA or email OTP. Authenticator-app MFA must support Google Authenticator and Microsoft Authenticator; it does not replace the two-founder approval requirement.
+
+### Developer work and remaining items
+
+1. Implement the exact UI labels and stable field identifiers in the canonical RMP-09 field tables. Do not rename fields or create aliases without owner approval.
+2. Implement the owner-approved HR, flexible Mentor / Instructor and flexible Volunteer and minimal Admin request / nomination form contracts from [Users, Screens & Page Flows](https://app.notion.com/p/424520a4e11381828deae2b0206e838c) and the RMP-03 governance specification. Keep all role-request fields in their respective workflows, not in public Member signup. Mentor / Instructor and Volunteer requests must reuse approved Member-profile data and the shared resume, support optional/free-text details, and preserve the CA's final appointment and scope decision. CA-initiated Mentor / Instructor designation must support the approved-profile/personal-knowledge route. Volunteer nomination must preserve Approved Member eligibility after at least 24 hours have elapsed from the Member profile approval timestamp (not account creation), CA final appointment and the existing onboarding/confidentiality/orientation and explicit action/space gates before moderation access. Admin request and nomination routes are limited to Approved Members. The minimal Member request captures only Requested Responsibility Group(s) and Reason / Proposed Contribution; a CA nomination records the same details internally. Both routes remain pending until CA action. Only the CA approves or rejects and creates the exact scoped Admin grant. A selected group is not a permission grant. Enforce the maximum of 10 active normal Admin appointments server-side.
+3. Implement RMP-05 recruiter profile visibility without duplicating recruiter-only data in public signup. The owner-approved scope is that, when the Member is currently <b>Approved</b> and has enabled <b>Open to recruiters</b>, authorised HR / Recruiter users with the relevant approved candidate-search permission and organisation/data scope may view all professional details across every defined recruiter-profile field group: professional identity; experience/employment; skills/qualifications; compensation; availability; location/work preferences; and candidate contact. One profile-level opt-in covers these routine professional details; do not require separate field-by-field consent prompts. Exact residential address, date of birth, government identity numbers/documents and alternate personal contacts remain excluded by default. Enforce the eligibility, consent, HR permission and organisation/data-scope gates server-side for search and direct profile access. Whenever Approved status is lost, including suspension, reset the persisted <b>Open to recruiters</b> preference to <b>OFF</b>; if Approved status is restored, keep it OFF until the Member explicitly opts in again.
+4. Implement the approved Courses & Institute Training and Official Professional Certifications entry fields and keep the two record types separate.
+5. Enforce the resume/CV requirement by workflow: mandatory for Member profiles (shared by Mentor / Instructor and Volunteer role requests), not required for HR applications, and optional for Admin profiles.
+6. Implement and test the owner-confirmed OTP and password policies in the canonical RMP-09 specification. For OTP, test expiry, single-use/replay protection, resend invalidation, per-code and cumulative attempt limits, layered rate controls and cooldowns. For passwords, test inclusive 8–16 character boundaries, each mandatory character class, blocklist rejection, no silent truncation, secure Argon2id storage and reset behaviour. Do not silently change approved values or rules.
+7. Implement mandatory ordinary sign-in MFA according to the owner-approved role policy: Member passkey or authenticator-app TOTP; HR/Admin/Community Admin phishing-resistant passkey/WebAuthn with user verification or FIDO2/WebAuthn security key. Test role enforcement (including multi-role accounts), absence of email/SMS OTP as the sign-in second factor, no remembered-device bypass, secure enrollment, authenticator revocation and failure handling. Preserve the separate RMP-03 two-founder CA emergency recovery rule.
+8. Assess and document the residual differences between the owner-approved 8–16 character/four-class password policy and current NIST/OWASP guidance. NIST permits an eight-character minimum when a password is part of MFA, but the mandatory composition rules and 16-character maximum remain deviations. Do not change the owner-approved password rules without approval.
+9. Implement and test the owner-approved session timeout rules for every account category: terminate each session after 1 hour of inactivity or 48 hours from session creation, whichever occurs first. Activity resets only the inactivity timer; it does not extend the absolute lifetime. Successful full reauthentication using email/password and required MFA resets both clocks. Enforce expiry and invalidation server-side; test inactivity expiry, absolute expiry during active use, reauthentication renewal and session revocation.
+10. Implement and test both owner-confirmed Member recovery paths: (a) assisted recovery for combined loss of both registered, verified contact channels and all registered MFA authenticators, and (b) MFA-only-loss self-service recovery when at least one existing registered, verified contact channel remains accessible. For (a), return the proposed independent identity-evidence standard, verification/reviewer workflow, anti-fraud safeguards, secure evidence handling, audit events and acceptance tests before finalising technical details. For (b), require registered email/password plus a purpose-specific six-digit OTP to an existing registered, verified channel; do not accept OTP alone or arbitrary new contacts; preserve the password; revoke all registered MFA factors and all existing sessions after verification; require fresh role-appropriate MFA before protected access; notify and audit without logging secrets; and keep any handoff restricted to factor enrollment. This path does not cover a Member unable to authenticate with the registered password and does not extend to HR/Admin or alter RMP-03. Implement the owner-approved validation/error-message policy (10 December 2026), maintain a shared message catalogue, and test corrective field-level feedback, generic/non-enumerating authentication and recovery responses, OTP state messages, secret clearing and accessible error handling. Email/phone OTP password recovery must not silently disable or bypass mandatory MFA.
+11. Demonstrate server-side approval gates, safe authentication/recovery responses, OTP abuse controls, secure password handling, MFA enforcement, session timeout enforcement and the separate founder-controlled CA recovery path with test evidence.
+
+RMP-09 remains <b>Partially resolved</b>. OTP, password-strength, mandatory role-based sign-in MFA and session timeout policies are owner-confirmed; developer implementation, feasibility review and security validation remain pending. The session rules are 1 hour inactivity and 48 hours absolute lifetime for every account category. The Member assisted-recovery policy for combined loss of both registered, verified contact channels and all registered MFA authenticators was owner-confirmed on 7 December 2026; developer design of the evidence standard, review/fraud controls, audit and acceptance tests remains pending. The Member-only MFA-only-loss recovery path using registered email/password plus an OTP to an existing registered, verified contact channel was owner-confirmed on 8 December 2026; implementation, secure enrollment handoff and acceptance testing remain pending. The validation/error-message policy was owner-approved on 10 December 2026; implementation and accessibility/security testing remain pending. Neither Member recovery policy extends to HR/Admin or changes Community Admin recovery under RMP-03. The profile-category and experience-classification decisions recorded above are owner-confirmed. The Recruiter-Ready Profile field scope is confirmed under RMP-05. Requirements approval is not evidence of implementation or security validation.
+
+---
+
+## 5. RMP-11 — Meaningful Member activity, real-time data and scoring
+
+### What this RMP means
+
+RMP-11 defines how PacketPulse records meaningful recent participation and uses that evidence for Member scoring and community leaderboards. It is intended to show whether Members are learning, practising, demonstrating skills and helping the community—not merely whether they logged in or spent time on the platform. Scores and ranks must remain explainable, evidence-backed and tied to the approved activity categories; they are not a measure of a person's worth or professional value.
+
+### Confirmed requirements already documented
+
+- There is no time-based activity cutoff. All qualifying events remain eligible irrespective of age. Make qualifying events available in real time after successful source persistence; do not batch or defer activity visibility.
+- <b>Real-time availability of qualifying activity data is required.</b> Capture qualifying events after their source records are successfully persisted and reflect them in the Community Admin activity view and applicable Member-facing leaderboard as they are recorded. The measurable freshness/latency target remains subject to developer assessment and owner approval.
+- The four scoring categories and approved full-scale production-release weights are:
+  1. <b>Learning milestones — 30%.</b>
+  2. <b>Practical lab progress/completion — 40%.</b>
+  3. <b>Assessment activity — 25%.</b>
+  4. <b>Helpful technical contributions — 5%.</b>
+- Calculate an overall weighted Member score and provide one overall leaderboard across the PacketPulse Member community.
+- Also provide separate experience-group leaderboards for Members classified under the existing profile categories <b>Fresher</b> and <b>Experienced Professional</b>. The same score formula and weights apply to all views; the experience classification determines group placement only and does not itself add or subtract score.
+- Community Admin controls Member-facing publication through a publish/hide setting and may switch it on or off at any time. When hidden, Members cannot view the leaderboard; Community Admin retains the internal platform-wide activity view. When published, the leaderboard is visible to signed-in PacketPulse Members, not unauthenticated internet visitors.
+- Do not use logins, raw clicks, time spent or raw post volume as meaningful activity measures or score inputs.
+- Normal Admin analytics, if delegated, remain within the exact delegated scope and do not inherit Community Admin's global view or publication control.
+- <b>Learning milestone event rules are owner-approved — 10 December 2026:</b> count completion of a defined learning module, a defined lesson milestone/checkpoint, or a structured learning path, only after completion is persisted in the platform source record linked to the Member and relevant learning item with a server-recorded timestamp. Exclude lesson openings, repeated lesson views, page refreshes and time spent. No per-event points or normalization were approved.
+- <b>Practical Lab event rules are owner-approved — 10 December 2026:</b> count a saved lab checkpoint, validated task result or completed practical exercise only when the meaningful milestone is successfully persisted in the lab record linked to the Member and relevant lab/task, with a server-recorded timestamp. A validated result or completed exercise must have supporting evidence in the lab record. Exclude lab launches, reconnects, ordinary autosave activity and reopening an existing task. No per-event points or normalization were approved.
+- <b>Assessment event rules are owner-approved — 10 December 2026:</b> count a submitted assessment attempt with a recorded outcome, or completion of a required assessment step, only after successful recording with a saved outcome or completion record linked to the Member and relevant assessment. Exclude opening an assessment page, abandoned attempts and repeated client-side events. No per-event points or score normalization are approved.<br />Member-facing leaderboard display/privacy is confirmed: rank, configured Member display name, overall weighted score and leaderboard-data last-refreshed date/time (not a Member activity timestamp) only; category summaries, event/evidence details, individual learning/lab/assessment activity and private profile data remain excluded.
+- <b>Owner-approved Resource Library subject taxonomy — 10 December 2026:</b> the initial top-level technical subject categories are Network Engineering, Operations & Support; Network Security & Security Operations; Systems & Infrastructure; Cloud & Platform Infrastructure; DevOps, SRE & IT Automation; IT Support & Service Management; and Other Related IT Technical Operations. This subject taxonomy is separate from the four approved resource types and does not alter the RMP-07 IT recruitment job-family taxonomy. The Resource Library quality-review standard and source/rights-evidence policy are owner-approved; supported upload formats and constraints await developer recommendation.
+
+### Resource Library quality-review standard — RMP-11
+
+<b>CONFIRMED — owner-approved 10 December 2026.</b> The initial Resource Library uses mandatory publication gates, six qualitative review dimensions, resource-type-specific minimum expectations and three standard review outcomes. This is a checklist and documented judgement process, not a numeric quality score or public rating system.
+
+<b>Mandatory publication gates — all must pass</b>
+
+1. <b>Community relevance:</b> The resource must fit PacketPulse's approved IT technical subject scope and provide a useful learning, practical or reference outcome.
+2. <b>Ownership and sharing rights:</b> The submitter must have created/own the resource or be authorised to share it. Third-party material must retain source/author attribution and relevant licence, permission or other authority-to-share information. The exact source classifications, declarations and evidence requirements are confirmed in the owner-approved RMP-11 Rights-evidence policy.
+3. <b>Technical integrity:</b> No materially incorrect, misleading or unsupported technical claims, commands, configuration examples or conclusions.
+4. <b>Security and privacy:</b> No exposed credentials, secrets, confidential employer/client information or unauthorised personal data.
+5. <b>Scope and content safety:</b> The resource must fit one of the four approved resource types and the Resource Library's approved technical subject taxonomy. Executable files, binaries and unreviewed software packages remain excluded from the initial submission scope.
+
+<b>Six quality dimensions</b>
+
+- <b>Technical accuracy:</b> Correct commands, configurations, terminology, explanations and technical conclusions.
+- <b>Practical usefulness:</b> Helps someone learn, implement, troubleshoot or understand a real technical problem.
+- <b>Completeness and context:</b> Supplies enough context and information for the stated purpose.
+- <b>Reproducibility and evidence:</b> Steps, outputs, examples or references sufficiently support the claims and allow a reader to verify or follow the work where applicable.
+- <b>Clarity and organisation:</b> Logical structure, readable language, useful headings, diagrams and examples.
+- <b>Currency and maintainability:</b> Identifies relevant product/software versions and does not present known-outdated instructions as current.
+
+<b>Resource-type-specific minimum expectations</b>
+
+- <b>Technical notes and study guides:</b> Clear topic and learning objective; correct concept explanations; useful examples, diagrams or configurations where relevant; prerequisites where needed; references for externally sourced technical information.
+- <b>Lab guides and practical exercises:</b> Required environment and prerequisites; clear step-by-step instructions; expected results or outputs; verification procedure; cleanup or rollback instructions where applicable.
+- <b>Troubleshooting write-ups:</b> Symptoms and environment/context; diagnostic process; root cause; resolution; verification; prevention or recurrence guidance where relevant.
+- <b>Technical tutorials and case studies:</b> Realistic scenario/problem; objective and constraints; technical approach; implementation or analysis; results; lessons learned.
+- <b>Curated external technical references and documentation links:</b> Relevant, working source link; original author/publisher identified; attribution and applicable licence/permission or sharing authority; concise explanation of why the reference is useful. Prefer authoritative vendor, standards-body or recognised technical sources.
+
+The rubric is applied proportionately to the resource type and intended audience. A resource is not rejected merely because its author is a beginner or its presentation is visually simple; technical value and the applicable criteria matter more than design polish.
+
+<b>Review outcomes</b>
+
+- <b>Approve and publish:</b> All mandatory gates pass and the resource meets the applicable minimum quality expectations.
+- <b>Needs revision:</b> Deficiencies are correctable; the reviewer provides specific, actionable feedback.
+- <b>Reject:</b> The resource is outside scope, materially inaccurate, unsafe, unauthorised or otherwise unsuitable for publication.
+
+Record the reviewer, decision date, outcome, reason and relevant feedback. A published resource may be reviewed again when reported as inaccurate, outdated or unsafe. Any resulting unpublish, withdrawal or content action remains subject to RMP-08/RMP-06 authority and the active grant scope.
+
+Only Community Admin, or a normal Admin with an active explicit content-management grant for the relevant resource type and review/approval/publication actions, may review and publish. Submission remains distinct from approval and publication. Only an approved and published resource qualifies for internal RMP-11 analytics. Member-facing messaging must continue to omit points, rewards, badges, activity credit and leaderboard advantage.
+
+The RMP-11 source/attribution/licence/permission/authority-to-share policy is owner-approved. Supported file extensions/MIME types, file-size limits and upload handling remain open pending developer recommendation.
+
+### What is still open
+
+1. Which file extensions/MIME types and upload constraints should be supported for the already-approved resource categories? The initial resource categories and the exclusion of executable files, binaries and unreviewed software packages are approved; the file-format allowlist is not. The source/rights-evidence policy is owner-approved; its technical implementation is a developer assessment.
+2. How should repeated attempts, duplicate events, retries and automated actions be handled?
+3. How should the developer implement the owner-approved quality gates, six review dimensions, resource-type-specific minimums and three review outcomes, and what persisted review evidence should be retained? The criteria and review authority are owner-approved; the technical workflow, evidence/audit model and enforcement remain for developer assessment.
+4. How should each category's raw activity be normalized into a comparable category score before the approved weights are applied?
+5. What score scale, per-event values, caps, recalculation behavior and minimum-evidence rules should be used?
+6. How should no activity, incomplete evidence, unavailable categories, ties, newly joined Members and profile-category changes be handled?
+7. How will the developer enforce the already-approved CA publish/hide authority, record its audit history, and enforce signed-in Member-only access server-side?
+8. What does “real-time” mean in measurable technical terms, and what dashboard/event freshness target is achievable?
+9. How will the developer enforce delegated Admin analytics access against each active module/action/data-record grant while preserving Community Admin's platform-wide internal view?
+
+### Recommendation — use an evidence-based event catalogue
+
+Start with a small set of events that can be objectively recorded. Map each event to one approved category and define its evidence and score contribution. The developer must return a transparent, reproducible scoring proposal for owner review; do not invent event values or normalization rules in implementation.
+
+| Category | Candidate qualifying events | Do not count as meaningful activity by themselves |
+| --- | --- | --- |
+| Learning milestones | <b>CONFIRMED — 10 December 2026:</b> completion of a defined learning module; completion of a defined lesson milestone/checkpoint; completion of a structured learning path. Count only after completion is persisted in the platform source record linked to the Member and relevant learning item, with a server-recorded timestamp. No per-event points or normalization are approved. | Opening a lesson, repeated lesson views, page refreshes or time spent |
+| Practical lab progress/completion | <b>CONFIRMED — 10 December 2026:</b> a saved lab checkpoint, validated task result, or completed practical exercise. Count only when the meaningful milestone is successfully persisted in the lab record linked to the Member and relevant lab/task, with a server-recorded timestamp. A validated result or completed exercise requires supporting evidence in the lab record. | Lab launches, reconnects, ordinary autosave activity or reopening an existing task |
+| Assessment activity | <b>CONFIRMED — 10 December 2026:</b> a submitted assessment attempt with a recorded outcome, or completion of a required assessment step, only after successful recording with a saved outcome or completion record linked to the Member and relevant assessment. | Opening an assessment page, an abandoned attempt or repeated client-side events |
+| Helpful technical contributions | <b>CONFIRMED — 10 December 2026:</b> an Approved Member's submitted resource request counts internally only after Community Admin, or a normal Admin with an active explicit content-management grant for the relevant resource type and review/approval/publication actions, approves and publishes it. The initial eligible resource types are technical notes and study guides; lab guides, practical exercises and troubleshooting write-ups; technical tutorials and case studies; and curated external technical references and documentation links. Executable files, binaries and unreviewed software packages are excluded from the initial scope. Published resources are visible only to signed-in Approved Members. Do not expose or promote the internal contribution-credit/score mapping to Members or promise points, rewards, badges or leaderboard advantage. The quality-review standard and rights-evidence policy are owner-approved. Supported file formats and technical upload constraints remain open pending developer recommendation; rights-evidence implementation remains a developer assessment. | Unreviewed submissions, raw post/reply volume, views, reactions alone, executable files, binaries, unreviewed software packages or unpublished/rejected resources |
+
+The event catalogue should define qualifying evidence in each module. An assessment event must be tied to a successfully recorded submission with a saved outcome or a required-step completion record linked to the Member and relevant assessment; a lab event must be tied to a persisted checkpoint or completion; a Helpful Technical Contribution must be tied to an Approved Member's resource request, source/attribution and permission information where relevant, a recorded review decision by the CA or appropriately delegated Admin, and a published resource record. These records support internal analytics only; do not expose the event-to-score mapping or market the contribution as a reward. Developer assessment must define event-record fields, server timestamps, rights/source evidence handling, deduplication and retry handling.
+
+### Approved full-scale production scoring and leaderboard direction
+
+The Product Owner approved a weighted Member score and a community leaderboard for the full-scale production release. The weights are fixed for this release scope:
+
+| Category | Weight |
+| --- | --- |
+| Learning milestones | 30% |
+| Practical lab progress/completion | 40% |
+| Assessment activity | 25% |
+| Helpful technical contributions | 5% |
+| <b>Total</b> | <b>100%</b> |
+
+The full-scale production release must include:
+
+- One overall leaderboard covering the PacketPulse Member community.
+- Separate <b>Fresher</b> and <b>Experienced Professional</b> leaderboards, using the existing Member experience classification. The classification determines which group view a Member appears in; it is not a score multiplier or bonus.
+- The same weighted score model across the overall and group views.
+- A Community Admin publish/hide control that can be switched at any time. When disabled, the leaderboard is hidden from Members; the CA's internal activity view remains available. When enabled, it is visible to signed-in PacketPulse Members and not exposed to unauthenticated internet visitors.
+- Community Admin's internal analytics view must include category breakdowns and qualifying-event/source evidence sufficient to explain how scores were produced, subject to the applicable privacy rules and delegated Admin access scope. This detail is internal and is not part of the Member-facing leaderboard display.
+
+The developer must propose—not silently decide—the score scale, category normalization, event values, caps, no-activity/incomplete-evidence treatment, recalculation behavior, ties and minimum evidence. The proposal must address fairness between Freshers and Experienced Professionals and avoid using years of experience as an unapproved score multiplier. Any material alteration to the approved 30/40/25/5 weights requires further owner approval.
+
+Leaderboard scores are progress/participation indicators only. They must not automatically determine role grants, recruitment eligibility, moderation actions, account sanctions or other consequential decisions. Do not interpret inactivity during any period as proof of poor performance; working professionals have different schedules, and the reporting/scoring period has not yet been selected.
+
+### Recommended event record
+
+For each qualifying event, the developer should propose a record containing:
+
+- Unique event ID and a deduplication key.
+- Member/account ID.
+- Category and event type.
+- Server-recorded event timestamp.
+- Source module and source-record reference.
+- Completion/result state.
+- Evidence reference or quality-review state where applicable.
+- Scope/organisation/community-space information needed for delegated visibility.
+
+Do not copy unnecessary content into the analytics event. Link to the source record and enforce the same access rules as the source module.
+
+### Recommended dashboard behaviour
+
+Community Admin internal view:
+
+- Show the real-time platform-wide activity view and reflect every qualifying event after its source record is successfully persisted. No time-based cutoff applies; do not batch or defer activity updates.
+- Show four category indicators, the overall weighted score model and its underlying qualifying events/evidence.
+- Provide the overall leaderboard and the two experience-group views (Fresher and Experienced Professional).
+- Include the publication control and current publication state. The CA can publish or hide the Member-facing leaderboard at any time; record who changed the setting, when, and the prior/new state.
+- Allow filtering by date, category and relevant platform area. Provide source-record links only where access is authorised.
+- Hiding the Member-facing leaderboard must not remove the CA's internal analytics access.
+
+Member-facing leaderboard:
+
+- Show no leaderboard while CA publication is off.
+- When published, show the overall Member leaderboard and the separate experience-group views to signed-in PacketPulse Members only.
+- Do not expose the leaderboard through unauthenticated pages, public APIs, search indexing, metadata or caches.
+- <b>CONFIRMED Member-facing display (20 December 2026):</b> Show only rank, the platform-configured Member display name, overall weighted score and leaderboard-data last-refreshed date/time (not a Member activity timestamp). Do not show category-level score summaries, event-level point values/details, individual learning/lab/assessment activity, source/evidence links, or private learner/profile data (including contact, compensation, employer/client or recruiter-only information). Keep category breakdowns and qualifying-event evidence in the CA's internal analytics view. Do not expose the internal event-to-score mapping or imply contribution rewards, points, badges or leaderboard advantage.
+
+Delegated Admin analytics:
+
+- Show only the specific teams, spaces, records or categories included in the grant.
+- Do not inherit the platform-wide Community Admin view or gain the ability to publish/hide the Member leaderboard.
+
+<b>Proposed technical interpretation of “real-time”:</b> event-driven updates, with a measurable freshness target agreed by the developer. A reasonable starting target to evaluate is a dashboard update within 60 seconds for 95% of qualifying events. This is a proposal for technical review, not a confirmed product SLA.
+
+### Developer assessment and acceptance checks
+
+The developer should confirm that the system can:
+
+1. Emit scoring events only after the corresponding action and source record are persisted successfully.
+2. Maintain an explicit event catalogue, evidence rule and mapping to one of the four approved score categories.
+3. Prevent duplicate counting from retries, repeated webhooks, replay or client resubmission.
+4. Preserve all qualifying activity irrespective of age. Make qualifying events available in real time after source persistence and measure end-to-end latency with acceptance evidence. Return the persistence, retention/performance and recalculation design, including measurable acceptance criteria.
+5. Produce deterministic, explainable category scores and the weighted overall score using the approved 30/40/25/5 weights; return the proposed normalization, caps, no/incomplete-activity treatment and tie rules for owner approval.
+6. Populate the overall leaderboard and the Fresher / Experienced Professional group leaderboards using the existing profile classification, without experience-based score multipliers.
+7. Enforce the CA publish/hide setting server-side, make the Member-facing leaderboard unavailable whenever publication is off, and preserve CA internal activity visibility.
+8. Restrict published leaderboard access to signed-in PacketPulse Members; prevent exposure through unauthenticated routes, APIs, search indexing, metadata and caches.
+9. Record an auditable history for CA publication changes, including actor, timestamp and previous/new state.
+10. Enforce delegated Admin analytics scope; no global visibility or leaderboard publication authority is inherited.
+11. Measure dashboard freshness and report actual latency; the proposed 60-second/95th-percentile target remains a technical proposal, not an approved SLA.
+12. Exclude logins, raw clicks, time-spent and raw post volume from activity scoring.
+13. Enforce the approved Member-facing display contract (rank, configured Member display name, overall weighted score and leaderboard-data last-refreshed date/time (not a Member activity timestamp) only); do not expose category summaries, event/evidence details, individual learning/lab/assessment activity or private learner/contact/compensation/employer/recruitment-only data.
+14. Confirm that leaderboard position/score does not automatically trigger role, recruitment, moderation or account decisions.
+15. Ensure the internal dashboard and Member-facing leaderboard follow the project's mobile-first responsive/accessibility requirements, including responsive behavior at 320 CSS pixels; controls must be keyboard-operable with visible focus, readable contrast and appropriate semantic labels. Applicable WCAG 2.2 AA text-resizing remains in scope; a separate full-page 200% browser-zoom checkpoint is not required.
+
+<b>RMP-11 remaining owner decisions — handled directly by Community Admin, category by category</b>
+
+- The source/rights-evidence policy for Helpful Technical Contributions is now owner-approved. Have the developer assess its submission fields, evidence capture, private storage/access, reviewer/audit workflow, resource-version linkage and RMP-10 retention/deletion handling. Also have the developer recommend a safe supported file-format allowlist and technical upload constraints; the initial resource categories and the exclusion of executable files, binaries and unreviewed software packages are already owner-approved. The submission/review/publication workflow, reviewer authority under RMP-08/RMP-06 and Approved-Member-only audience are also owner-approved.
+- Apply the approved quality-review checklist to determine publication suitability; only Community Admin or a normal Admin with the relevant active explicit content-management grant may review and publish. Do not add a numeric quality score or Member-facing reward.
+- Review and approve the developer's score normalization, category point values, caps, no/incomplete-activity treatment, recalculation and tie proposals. The 30/40/25/5 weights and overall/experience-group leaderboard structure are already approved.
+- Confirm the detailed publication/access acceptance criteria if developer review identifies a material issue. CA's publish/hide authority and Member-only publication scope are already approved.
+- Accept or change the proposed 60-second/95th-percentile freshness target after technical assessment.
+
+---
+
+## 6. RMP-12 — Finance, payments, invoices and reconciliation
+
+### What this RMP means
+
+RMP-12 defines how PacketPulse records income and expenses, collects fees for platform services, verifies payments, issues receipts/invoices, retains supporting documents and controls access to financial information.
+
+This item needs both <b>owner decisions</b> and <b>developer assessment</b>. The developer should recommend viable providers and architecture; Community Admin must select and approve the business rules and provider before implementation.
+
+### Confirmed requirements already documented
+
+<b>Ownership and access</b>
+
+- Community Admin owns the Finance area and has full finance-management access.
+- Community Admin may grant a named normal Admin the explicitly scoped, read-only permission <b>finance.dashboard.view</b>.
+- No Admin sees finance by default.
+- Dashboard-only access does not permit transaction creation, editing, deletion, verification, reconciliation, refunding, exporting or payment-configuration changes.
+- Finance grants and access must be revocable and auditable.
+
+<b>Platform-collected fees</b>
+
+- Fees collected from Members for PacketPulse services must be reflected accurately in the Finance ledger.
+- Each fee must be linked to the relevant Member and service/purpose and recorded at the actual amount and status.
+- Do not create a second manual ledger entry for the same platform-collected fee.
+- An approved payment gateway must execute payment processing and settlement. PacketPulse does not hold funds or operate a wallet.
+- Gateway-routed payments must be verified by an authenticated server-to-server notification/webhook or server-side status check.
+- The server must validate authenticity and match the transaction/order ID, amount, currency, Member and service before marking a payment successful.
+- Processing must be idempotent. Browser redirects, client-side success messages, screenshots and Member-submitted references alone are not proof of payment.
+- Failed, cancelled, expired, pending and refunded states must remain distinguishable.
+
+<b>External transactions and documents</b>
+
+- Community Admin manually records income and expenses made outside PacketPulse unless a separate supported integration is approved.
+- The actual transaction date/time must be distinct from the time the record is entered into PacketPulse.
+- Transaction records should capture amount/currency, direction, purpose, counterparty/Member where relevant, payment method/reference, status and supporting document where available.
+- Applicable income invoices/receipts go to the payer's registered email and a copy to [<b>packetpulse@outlook.com</b>](mailto:packetpulse@outlook.com).
+- Every income and expense invoice/document must also be sent or forwarded to the official email for central recordkeeping.
+- Supplier expense invoices should be retained and associated with the relevant expense record.
+- Budgets, reimbursements, refunds/chargebacks, exact invoice numbering/tax fields and accounting/tax reporting remain separate decisions.
+
+### What is still open
+
+1. Which payment provider should PacketPulse use, and why?
+2. What are the provider's fees, settlement process, supported methods and technical limits?
+3. Which payment methods should be enabled at launch?
+4. Should static UPI IDs or direct bank transfers be supported at all? If yes, how will they be reconciled and confirmed?
+5. What webhook/API verification architecture will be used?
+6. How will payment status, ledger entries, settlement and gateway fees be represented?
+7. What invoice/receipt numbering and tax/business fields are required?
+8. How will email delivery, retries, failures and duplicate receipts be handled?
+9. What is the process for refunds, partial refunds, chargebacks and disputed payments?
+10. Which reports, reconciliation tools, budgets or reimbursements are in the initial scope?
+
+### Recommendation A — ask the developer for a provider comparison, not an immediate selection
+
+Ask the developer to compare a small shortlist of providers against these requirements:
+
+| Evaluation area | What the developer should verify |
+| --- | --- |
+| Payment methods | Required options for PacketPulse's intended users, including UPI and any other methods the owner wants to support |
+| API and payment creation | Server-side order/payment creation, payment links and unique provider transaction references |
+| Payment verification | Signed/authenticated webhooks plus server-side status lookup; documented retry behaviour |
+| Settlement | Settlement timing, settlement reports, payout references, deductions and reconciliation support |
+| Refunds and disputes | API and dashboard support for full/partial refunds, disputes and chargebacks; costs and limitations |
+| Testing | Sandbox/test mode, test credentials and documented failure scenarios |
+| Security and operations | Signature verification guidance, API-key handling, logs, support process and production controls |
+| Commercial terms | Setup/maintenance costs, transaction fees, taxes on provider charges, settlement-related fees and other applicable costs |
+| Integration effort | SDK/API quality, webhook reliability, documentation, expected development and maintenance effort |
+
+Do not select a provider based only on brand familiarity or the headline transaction fee. The recommendation should show total cost, technical fit, operational risk and any unsupported requirements.
+
+### Recommendation B — keep payment attempts, ledger transactions and settlements distinct
+
+The developer should propose a data model that distinguishes:
+
+1. <b>Payment attempt/order:</b> What a Member tried to pay for, the amount requested, the service/purpose and the internal/provider order IDs.
+2. <b>Verified payment:</b> The provider-confirmed result, actual paid amount, currency, provider reference and verification time.
+3. <b>Finance ledger entry:</b> The financial record linked to the Member/service and the verified payment or manually recorded external transaction.
+4. <b>Settlement/reconciliation record:</b> What the provider actually settled, when it settled and what fees/deductions were applied.
+
+This avoids treating a browser return page as proof, or confusing a successful payment with the later settlement into the Community Admin's merchant account.
+
+The developer should also explain whether the ledger is append-only or uses reversal/adjustment entries for corrections. Silent overwriting of financial history should not be the default.
+
+### Recommendation C — use an explicit payment state model
+
+Proposed minimum payment states:
+
+- Created / initiated.
+- Pending confirmation.
+- Successful / verified.
+- Failed.
+- Cancelled.
+- Expired.
+- Refund pending.
+- Partially refunded.
+- Refunded.
+- Disputed / chargeback, if supported by the chosen provider.
+
+The developer should map the provider's actual statuses to these internal states and preserve the provider's raw reference/status for troubleshooting. Do not collapse all unsuccessful outcomes into one generic status.
+
+For reliable verification, the server should:
+
+1. Create the order using a unique internal payment-attempt ID.
+2. Store the expected Member, service, amount and currency before sending the Member to the provider.
+3. Receive the provider notification and verify its signature/authenticity.
+4. Match the provider order/transaction ID, expected amount, currency, Member and service.
+5. Query the provider server-side when required by the provider's documented flow.
+6. Update the payment state and ledger in an idempotent operation.
+7. Record the event, verification timestamp and provider reference.
+8. Reconcile the payment against settlement reports.
+
+A repeated webhook or retry must not create a second ledger entry or duplicate receipt.
+
+### Recommendation D — do not treat unsupported direct transfers as automatically verified
+
+A static UPI ID or bank transfer outside a supported integration cannot provide the same automated confirmation as a provider-verified transaction.
+
+<b>Recommended safe default:</b> do not mark such a payment as automatically successful. Either keep that payment route disabled initially, or record it as awaiting manual reconciliation until Community Admin checks an authoritative bank/provider record and explicitly records the outcome. The chosen route and manual-control procedure require owner approval.
+
+### Recommendation E — make invoice and document handling traceable
+
+For applicable income transactions, design the platform to create or attach the required invoice/receipt and send:
+
+- The payer/Member copy to the registered email address.
+- A central copy to [<b>packetpulse@outlook.com</b>](mailto:packetpulse@outlook.com).
+
+For every income or expense document, retain the transaction link, document/invoice reference, recipient or supplier, sent/received time and delivery status. For supplier expenses, support upload/association when the invoice was received outside the platform.
+
+Before implementation, Community Admin and the appropriate finance/accounting reviewer should decide:
+
+- Required invoice/receipt fields.
+- Numbering convention.
+- Whether documents are invoices, receipts or both for different transaction types.
+- Tax/business details that must be shown.
+- Whether generation is automated or an existing external invoice is attached.
+- Document retention and correction/cancellation process.
+
+Do not invent tax fields or tax treatment in the code. Obtain the required fields and rules from the responsible finance/accounting reviewer and have Community Admin approve the product requirement.
+
+Email delivery should use a queue with retry and failure tracking. A failed email must not erase or reverse the verified payment. Store the document and delivery status so an authorised operator can investigate and resend without issuing accidental duplicates.
+
+### Recommendation F — define the first release boundary
+
+A sensible initial release for discussion is:
+
+<b>Initial release</b>
+
+- Community Admin Finance access and the optional read-only dashboard grant.
+- One owner-approved gateway.
+- Server-side payment initiation and authenticated verification.
+- Payment status history and idempotent ledger recording.
+- Payer receipt/invoice delivery and central official-email copy, once the required fields are approved.
+- Manual recording of external income/expenses with supporting-document association.
+- Basic reconciliation view and audit history.
+
+<b>Defer until separately decided</b>
+
+- Budgets and budget approvals.
+- Reimbursements.
+- Advanced accounting/tax reports.
+- Automated bank-feed integrations for non-gateway payments.
+- Any automated refund or chargeback action until its approval, authorization and accounting rules are defined.
+
+Refund and chargeback <b>status visibility</b> may still be required for payment accuracy even if the actual refund workflow is not in the first release.
+
+### Developer assessment and acceptance checks
+
+The developer should return:
+
+1. A provider comparison with documented methods, API/webhook capabilities, fees, settlement and refund support.
+2. A proposed payment, ledger, invoice/document and settlement data model.
+3. An end-to-end sequence diagram for order creation, webhook verification, status check, ledger update, receipt generation and email delivery.
+4. A list of security controls for webhook authenticity, secret storage, idempotency, permissions and audit logs.
+5. A reconciliation method for provider settlement reports and unmatched transactions.
+6. A direct-transfer recommendation explaining whether reliable confirmation is technically available.
+7. A failure-mode list: delayed/missing webhook, duplicate webhook, wrong amount/currency, payment succeeded but browser closed, email failure, settlement mismatch, refund, partial refund and chargeback.
+8. A delivery estimate, maintenance estimate, provider fees and known constraints.
+9. A sandbox test plan and evidence that no client-side signal alone can mark a payment successful.
+10. Confirmation that the developer's proposal does not make PacketPulse a wallet or a holder of Member funds.
+
+<b>RMP-12 owner decisions for the meeting</b>
+
+- Select the provider only after reviewing the developer comparison.
+- Approve which payment methods are enabled at launch.
+- Decide whether non-gateway UPI/bank transfers are disabled or manually reconciled.
+- Approve the initial invoice/receipt fields and numbering approach after finance/accounting review.
+- Decide the refund/partial-refund/chargeback process.
+- Decide whether budgets and reimbursements are in scope now or deferred.
+- Approve the exact read-only dashboard information available to any delegated Admin.
+
+---
+
+## 7. Cross-RMP implementation principles
+
+These principles apply across RMP-03, RMP-09, RMP-11, RMP-12 and RMP-27:
+
+1. <b>No implied permissions:</b> Role names do not automatically grant extra module access or data scope.
+2. <b>Server-side enforcement:</b> Hiding a button or field in the UI is not authorization. Enforce role, account state, action, record scope and consent on the server.
+3. <b>Least privilege:</b> Start with the smallest useful permission and add scope only after an explicit approval.
+4. <b>Auditability:</b> Record approvals, reviews, permission changes, financial status changes and revocations with actor and timestamp.
+5. <b>Separate policy from implementation:</b> The developer may propose how to implement a requirement, but Community Admin approves the product and business rule.
+6. <b>No silent closure:</b> Keep the relevant RMP marked open/partially resolved until the owner decision is recorded and the canonical matrix/product/flow documentation is updated.
+7. <b>Requirements are not implementation evidence:</b> A written rule is not proof that the application enforces it. Test the actual routes, APIs, database policies, storage and runtime behaviour.
+
+## 8. Suggested meeting agenda
+
+| Agenda item | Desired outcome |
+| --- | --- |
+| RMP-03 | Agree volunteer lifecycle, first review point, moderation progression and reserved actions |
+| RMP-09 | Agree initial Member fields, later profile fields and role-request form fields |
+| RMP-11 | Meaningful Member activity, weighted Member scoring and community leaderboard |
+| RMP-12 | Assign developer to return provider/architecture comparison; identify owner decisions that must follow |
+| RMP-27 | Claude delivers the full technical design and implementation within approved constraints; return only reserved product-policy decisions to the Product Owner. The Developer independently reviews and validates the completed handoff at the end |
+| Documentation | Record accepted decisions, rejected alternatives, owner and date; update canonical documents only after approval |
+
+## 9. Decision record template
+
+Complete this section during or immediately after the meeting. “Accepted” must mean explicitly approved by Community Admin, not merely technically feasible.
+
+| RMP | Decision / agreed default | Owner | Developer action | Status |
+| --- | --- | --- | --- | --- |
+| RMP-03 | Approved specification dated 4 December 2026 | Community Admin | Implement and validate approved Volunteer/CA governance, access control, reminders, audit trail and recovery | Resolved — implementation validation pending |
+| RMP-09 | Owner-approved baseline dated 4 December 2026; remaining owner questions are listed in the dedicated RMP-09 specification | Community Admin | Implement the canonical field/authentication contract; return remaining role-specific and security-parameter questions | Partially resolved — baseline approved |
+| RMP-11 | Meaningful Member activity, weighted Member scoring and community leaderboard | Real-time availability of qualifying activity data required after source persistence; no time-based cutoff; four categories and 30/40/25/5 weights for the full-scale production release; overall plus Fresher/Experienced Professional leaderboards; CA publish/hide; all four qualifying-event rules; Helpful Technical Contribution workflow and non-incentive boundary; four resource types and seven subject categories; quality-review gates/rubric/type-specific checks/outcomes; rights-evidence policy; Approved-Member-only resource audience; Member-facing leaderboard fields/privacy contract confirmed | Developer assessment: safe file formats/MIME types, size limits and upload handling; source declarations/evidence capture/private storage/access; reviewer workflow, version-linked audit, complaints/re-review and RMP-10 retention/deletion; event schema/source linkage/server timestamps/idempotency/deduplication/retries; score normalization/scale/event values/caps and no/incomplete/unavailable activity, new-Member/profile-change, recalculation and tie handling; end-to-end real-time latency measurement and evidence; server-side publication/audience/delegated-scope enforcement; implementation and validation evidence |  |
+| RMP-12 | To be completed after provider/architecture review | Community Admin | Return provider comparison, architecture, costs, risks and test plan | Open |
+| RMP-27 | Cross-module governance baseline approved 21 December 2026; delivery and UX rule approved 22 December 2026. Claude owns the technical solution and implementation; ordinary users must not see internal automation mechanics | Community Admin | Claude: complete technical design, implementation, tests, traceability, security/privacy evidence and operational handoff. Developer: independently review and validate the completed implementation, return findings to Claude and revalidate fixes. Product Owner: decide reserved policy/privacy/permission/provider/cost questions only | Partially resolved — baseline approved; Claude delivery and final Developer validation pending |
+
+### Required close-out after the meeting
+
+- Record the decision, rationale, alternatives considered, owner and decision date for each RMP.
+- Mark each item resolved only when its outstanding owner decisions are explicitly accepted.
+- Update the Role × Module × Permission Matrix and any affected Product Guide/User Flows sections.
+- Convert accepted decisions into developer tickets with acceptance criteria and test cases.
+- Keep implementation/validation status separate from the requirements decision status.
+
+## 10. Canonical references
+
+- [Role × Module × Permission Matrix](https://github.com/kartik-binzade/packetpulse-community-2.0/blob/main/PacketPulse_Documentation/governance/role-module-permission-matrix.md) — current RMP status register and permission requirements.
+- [Product Guide](https://github.com/kartik-binzade/packetpulse-community-2.0/blob/main/PacketPulse_Documentation/docs/product.md) — product scope and confirmed policies.
+- [Users, Screens & Page Flows](https://github.com/kartik-binzade/packetpulse-community-2.0/blob/main/PacketPulse_Documentation/docs/user-flows.md) — workflow and screen behaviour.
+- [RMP-27 — Automation & Workflow Governance](https://github.com/kartik-binzade/packetpulse-community-2.0/blob/main/PacketPulse_Documentation/governance/rmp-27-automation-workflow-governance.md) — owner-approved cross-module baseline, Claude technical/implementation ownership, seamless end-user UX and final Developer validation.
+- Notion <mention url="https://app.notion.com/p/424520a4e11381298e1bc37f1430bb11">PacketPulse 2.0 — Product Guide</mention>.
+- Notion <mention url="https://app.notion.com/p/424520a4e11381828deae2b0206e838c">PacketPulse 2.0 — Users, Screens & Page Flows</mention>.
+
+<b>Current status:</b> RMP-03 is resolved at the requirements level (owner-approved 4 December 2026); implementation and security validation remain pending. RMP-05 Decisions 1, 2 and 3 (Approved-status eligibility, resetting recruiter visibility to OFF after any loss of Approved status, and full professional-profile visibility for authorised HR after Member opt-in) were owner-approved on 7 December 2026. RMP-05 application-level enforcement evidence remains outstanding. RMP-09 remains partially resolved for authentication/recovery parameters and implementation validation; RMP-11 remains partially resolved; Learning milestone, Practical Lab and Assessment event rules, plus the Member resource-contribution review/publication workflow and Approved-Member-only audience, were owner-approved on 10 December 2026. Supported file formats/technical upload handling, implementation of the owner-approved source/attribution/licence/permission/authority-to-share policy, review-record implementation and scoring/dashboard details remain open. RMP-12 remains open/partially resolved pending developer review. RMP-27 is partially resolved after the 21 December 2026 governance-baseline approval and 22 December 2026 delivery/UX clarification. Claude owns technical design and implementation; the Developer's independent validation follows at the end. Reserved Product Owner decisions remain open. Recommendations for unresolved items remain recommendations, not owner approvals.
+
+<file source="notion-file-block://42b520a4-e113-81e1-b0f5-d2059e825e06/2b650a16-b699-44b5-aaed-94779a8df1cd?space_id=e96520a4-e113-817a-bb13-000328a9e7b1&name=packetpulse-pending-rmp-developer-discussion.md" />
+
+### Owner-approved Resource Library rights-evidence policy — implementation input (10 December 2026)
+
+Implement the confirmed source classifications and evidence requirements in the Product Guide and User Flows. The source classification values are: original/self-created; original/collaborative; employer/client-created; third-party licensed; third-party permission/public domain; and link-only external reference.
+
+Return a technical proposal covering:
+
+- Submission fields and validation for each source classification, including the Member declaration and limited, non-exclusive PacketPulse hosting/display permission.
+- Evidence capture for collaborative contributors; employer/client rights-holder permission; third-party licence name/version, URL and restrictions; permission scope/expiry; and the basis for public-domain claims.
+- The link-only path for external references, including canonical source metadata and clear prevention of treating the link as permission to copy or upload the underlying content.
+- Private storage and access controls for declarations and permission documents, restricted to Community Admin and reviewers with an active explicit content-management grant for the relevant resource type and review/approval/publication actions.
+- A version-linked audit record for source classification, declarations, attribution/source, licence/permission references, evidence location, reviewer, decision, date and reason.
+- Handling of missing/unclear rights, rights-holder complaints, withdrawal/re-review, and evidence retention/deletion under RMP-10.
+- Separation of Member declarations from independently verified evidence. Do not imply that a declaration alone proves legal ownership or authority.
+- How required attribution is shown with the published resource while private permission documents and unnecessary personal information remain hidden.
+
+Final Member-facing legal wording requires review before use as binding submission terms. Do not choose or infer a file-extension/MIME allowlist, file-size limit or upload policy from this decision; return a separate safe-upload recommendation for owner review.
+</content>
+</page>

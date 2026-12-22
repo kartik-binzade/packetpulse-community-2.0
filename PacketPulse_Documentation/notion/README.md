@@ -28,6 +28,16 @@ Privileged Community Admin emergency recovery is governed separately by:
 - Notion: [RMP-03 — Volunteer & Community Admin Governance](https://app.notion.com/p/42c520a4e113814b8906dcbd1b0d9d64)
 - Git: [rmp-03-volunteer-community-admin-governance.md](../governance/rmp-03-volunteer-community-admin-governance.md)
 
+## Git-only Claude Notion snapshot handoff
+
+Claude has Git access only and cannot read the live Notion workspace. The dated folder `2026-12-22/` is the point-in-time Notion export prepared for that handoff.
+
+- Start with [the snapshot manifest](2026-12-22/00-index/EXPORT-MANIFEST.md).
+- Read the dated Notion pages in their category folders and the JSON database exports under `2026-12-22/07-registers-and-trackers/`.
+- The snapshot is marked **PARTIAL**: the manifest records an uploaded attachment that could not be committed in this export run, as well as the limits of the connector's truncation/verification metadata.
+- This snapshot does not replace canonical current Git documentation under `docs/` and `governance/`. Claude must reconcile both source sets and report material conflicts or missing context.
+- New Notion decisions require a new dated snapshot; never overwrite an existing dated export. Preserve `2026-11-30/` and legacy exports unchanged.
+
 ## Source and update rules
 
 - These files are Notion-origin exports and should retain their source date and provenance.

@@ -34,8 +34,9 @@ The primary Member audience includes CCNA/CCNP learners; Freshers and early-care
 5. Shared identity, skills, permissions and reusable system contracts should remain coherent.
 6. Accessibility, clarity and emotional consideration are product quality; avoid manipulative engagement.
 7. Reward helpful knowledge contribution, not raw activity.
+8. Keep internal automation invisible to ordinary users: show normal product outcomes and necessary actions, not the background mechanisms that produced them.
 
-The shared automation and workflow-governance specification is maintained in [RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md). **RMP-27 is PARTIALLY RESOLVED:** the Product Owner approved the cross-module governance baseline on 21 December 2026; detailed module-specific rules, exceptions and technical design remain OPEN pending Developer assessment and further owner decisions. This approval does not authorise unapproved automations or prove implementation. Module-specific RMPs remain authoritative for their own business rules and approval boundaries.
+The shared automation and workflow-governance specification is maintained in [RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md). **RMP-27 is PARTIALLY RESOLVED:** the Product Owner approved the cross-module governance baseline on 21 December 2026 and the delivery/UX rules on 22 December 2026. Claude owns the complete technical design and implementation; the Developer independently reviews and validates the completed work at the end. Remaining module-specific policy decisions stay OPEN and return to the Product Owner. Ordinary users see seamless product outcomes, not internal automation mechanics. This approval does not prove implementation. Module-specific RMPs remain authoritative for their own business rules and approval boundaries.
 
 ## Evidence and trust vocabulary
 

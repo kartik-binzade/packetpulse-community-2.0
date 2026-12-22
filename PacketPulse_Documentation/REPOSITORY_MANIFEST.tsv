@@ -6,7 +6,7 @@ path	bytes
 docs/creative-direction/creative-ux-visual-identity-content-direction.md	43660
 docs/creative-direction/illustration-artifact-ideas-review.md	60257
 docs/creative-direction/phase-1-working-specification.md	73836
-docs/delivery.md	14162
+docs/delivery.md	22826
 docs/design-system.md	35886
 docs/engineering-quality.md	7180
 docs/logo-sample1/inspiration-logo-i-like-but-open-explore.jpeg	40573
@@ -23,17 +23,17 @@ docs/logo-sample1/packetpulse-f-blockfiber-vertical-dark.svg	17083
 docs/logo-sample2/A-exact-lockup.svg	6384
 docs/logo-sample2/A-exact-symbol.svg	1706
 docs/PacketPulse-Notion-Document-Hub.csv	1264
-docs/product.md	63199
-docs/README.md	6709
-docs/user-flows.md	72496
+docs/product.md	66547
+docs/README.md	11164
+docs/user-flows.md	73663
 GITHUB_SETUP.md	1942
 governance/critical-rmp-prioritisation.md	5463
 governance/Design System Laws-(Origin).md	86659
 governance/Design System Laws.md	68165
-governance/pending-rmp-developer-discussion.md	78783
+governance/pending-rmp-developer-discussion.md	81982
 governance/rmp-03-volunteer-community-admin-governance.md	18004
 governance/rmp-09-registration-profile-authentication.md	47076
-governance/rmp-15-learning-course-management.md	10967
+governance/rmp-15-learning-course-management.md	31020
 governance/rmp-16-practical-labs-lab-management.md	62571
 governance/rmp-17-assessments-skill-verification-certificates.md	9424
 governance/rmp-18-community-qa-discussions-groups.md	7555
@@ -41,6 +41,7 @@ governance/rmp-19-mentoring-sessions-events.md	7151
 governance/rmp-23-messaging-notification-centre.md	7329
 governance/rmp-24-community-operations-centre-workflows.md	7514
 governance/rmp-26-community-policies-privacy-trust.md	8150
+governance/rmp-27-automation-workflow-governance.md	74218
 governance/role-module-permission-matrix.md	74689
 governance/uiuxbestpractices-psychology-behavior-visual-layout.md	56032
 HISTORICAL_FILES.sha256	26708
@@ -52,8 +53,49 @@ notion/2026-11-30/Documentation Home.md	8691
 notion/2026-11-30/PacketPulse — Document Hub.csv	1213
 notion/2026-11-30/PacketPulse 2 0 — Product Guide.md	11297
 notion/2026-11-30/Users, Screens & Page Flows.md	11628
+notion/2026-12-22/00-index/.gitkeep	162
+notion/2026-12-22/00-index/Documentation Home.md	7536
+notion/2026-12-22/00-index/EXPORT-MANIFEST.md	6486
+notion/2026-12-22/01-product-and-journeys/.gitkeep	177
+notion/2026-12-22/01-product-and-journeys/Product Guide.md	74746
+notion/2026-12-22/01-product-and-journeys/Users, Screens & Page Flows.md	85740
+notion/2026-12-22/02-governance/.gitkeep	167
+notion/2026-12-22/02-governance/Activity Analytics & Resource Library.md	12108
+notion/2026-12-22/02-governance/Data Governance, Privacy & Trust.md	5477
+notion/2026-12-22/02-governance/Platform Governance & Admin Permissions.md	6036
+notion/2026-12-22/02-governance/RMP-03 Volunteer & Community Admin Governance.md	19402
+notion/2026-12-22/02-governance/RMP-09 Registration & Authentication.md	50769
+notion/2026-12-22/02-governance/RMP-27 Automation & Workflow Governance.md	7390
+notion/2026-12-22/03-rmp-specifications/.gitkeep	175
+notion/2026-12-22/03-rmp-specifications/Critical RMP Prioritisation.md	6086
+notion/2026-12-22/03-rmp-specifications/Pending RMP Developer & Internal Team Discussion Brief.md	78306
+notion/2026-12-22/03-rmp-specifications/RMP-15 Learning & Course Management.md	31801
+notion/2026-12-22/03-rmp-specifications/RMP-16 Practical Labs & Lab Management.md	63790
+notion/2026-12-22/03-rmp-specifications/RMP-17 Assessments, Skill Verification & Certificates.md	10052
+notion/2026-12-22/03-rmp-specifications/RMP-18 Community Q&A, Discussions & Groups.md	8172
+notion/2026-12-22/03-rmp-specifications/RMP-19 Mentoring, Sessions & Events.md	7768
+notion/2026-12-22/03-rmp-specifications/RMP-23 Messaging & Notification Centre.md	7974
+notion/2026-12-22/03-rmp-specifications/RMP-24 Community Operations Centre.md	8173
+notion/2026-12-22/03-rmp-specifications/RMP-26 Community Policies, Privacy & Trust.md	8773
+notion/2026-12-22/04-design-and-ux/.gitkeep	170
+notion/2026-12-22/04-design-and-ux/Design System & UX Guide.md	61819
+notion/2026-12-22/04-design-and-ux/Design System Laws Adoption & Full Audit.md	46159
+notion/2026-12-22/05-engineering-quality/.gitkeep	176
+notion/2026-12-22/05-engineering-quality/Design & Engineering Quality Guide.md	60605
+notion/2026-12-22/06-delivery-and-handoff/.gitkeep	177
+notion/2026-12-22/06-delivery-and-handoff/Delivery Plan & Claude Handoff.md	9875
+notion/2026-12-22/07-registers-and-trackers/.gitkeep	179
+notion/2026-12-22/07-registers-and-trackers/Document Hub Registry.json	3022
+notion/2026-12-22/07-registers-and-trackers/Documentation Readiness & Decision Tracker.json	92822
+notion/2026-12-22/07-registers-and-trackers/Notion Database Schemas.md	7423
+notion/2026-12-22/08-supporting-strategy/.gitkeep	176
+notion/2026-12-22/08-supporting-strategy/Creative UX, Visual Identity & Content Direction.md	3084
+notion/2026-12-22/08-supporting-strategy/Illustration & Artifact Ideas Review.md	2927
+notion/2026-12-22/08-supporting-strategy/Phase 1 Working Specification.md	2944
+notion/2026-12-22/attachments/.gitkeep	165
+notion/2026-12-22/attachments/Pending RMP Developer Brief attachment — export pending.md	463
 notion/product/Product Guide Vision, Requirements & Decisions v5.0.md	34671
-notion/README.md	4124
+notion/README.md	8345
 PACKAGE_SHA256SUMS.txt	796
 proposals/reference-layouts/analytical-workspace-layout-brief.md	31892
 proposals/reference-layouts/component-screen-evaluation-register.md	33423
@@ -62,5 +104,5 @@ proposals/reference-layouts/learning-technical-notes-brief.md	35178
 proposals/reference-layouts/osi-layer-explorer-brief.md	30773
 proposals/reference-layouts/settings-layout-brief.md	33684
 proposals/reference-layouts/testimonial-wall-brief.md	24131
-README.md	7401
+README.md	8053
 SOURCE_CHECKSUMS.sha256	858

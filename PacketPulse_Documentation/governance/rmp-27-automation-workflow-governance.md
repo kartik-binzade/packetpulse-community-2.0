@@ -72,6 +72,16 @@ Users still receive truthful, plain-language business states and actions when th
 
 Internal operational visibility is limited to authorised operators through the Community Operations Centre or another approved operational surface, with current explicit module/action/record-scope permissions. Those views may expose necessary queue state, failure/retry information, audit trails and recovery controls to support operations; the existence of those views grants no extra permission. Legal, privacy, consent and other mandatory disclosures remain binding. Any user-facing AI-generated content or recommendation must follow the applicable AI transparency and review policy; hiding automation mechanics does not permit misleading provenance.
 
+## 2.3 Git and Notion source use for Claude's Git-only delivery — CONFIRMED
+
+Claude reads the current canonical Git specifications under `docs/` and `governance/` as the implementation working set. Those files define approved product constraints, domain rules, role/action/record permissions, event boundaries, workflow acceptance and engineering/UX requirements. This RMP governs cross-module automation; the owning module RMP remains authoritative for each domain action.
+
+The dated exports under `notion/YYYY-MM-DD/` are point-in-time evidence from the live Notion workspace. Claude uses those page exports to check captured owner decisions/status/rationale, source identity and edit dates, and to reconcile drift against Git. The Document Hub JSON is a document inventory; the Documentation Readiness & Decision Tracker JSON is a point-in-time work/status/approval/evidence register. Neither export creates new automation authority, replaces a module RMP, or proves implementation. Read the schema notes and snapshot manifest before relying on either database export.
+
+Claude has Git access only and must not be instructed to fetch live Notion content. The 22 December 2026 snapshot is marked PARTIAL; assess its listed attachment and connector-metadata limitations. If a possibly newer owner decision is required, the Product Owner/documentation operator must prepare a new dated export. Do not overwrite earlier snapshots.
+
+An explicit owner-approved decision captured in the snapshot must not be disregarded because a canonical Git specification has not yet caught up. Record the evidence and affected requirements; do not independently update planning Git/Notion or turn a recommendation into approval. If approval, freshness or precedence is unclear, return the conflict to the Product Owner and block only the affected workflow. The cross-module automation baseline in Section 2.1 remains the confirmed authority; snapshot metadata alone does not expand that baseline.
+
 ## 3. Goals and non-goals
 
 ### 3.1 Goals

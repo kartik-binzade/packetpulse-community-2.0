@@ -61,7 +61,7 @@ The Product Owner/documentation operator with live Notion access prepares any re
 - These files are Notion-origin exports and should retain their source date and provenance.
 - Update an export only when the corresponding Notion source is intentionally exported again and the new snapshot is explicitly committed.
 - Do not edit an exported document in Git and assume the change has synchronized back to Notion.
-- Do not rewrite a dated export to make it appear current. Preserve its historical state; point developers to the active canonical Notion page and current Git specification instead.
+- Do not rewrite a dated export to make it appear current. Preserve its historical state; point developers to the current canonical Git specification and the latest dated snapshot for available Notion evidence. Live Notion URLs in exports identify provenance and are for the Product Owner/documentation operator to open; Claude cannot access them.
 - Preserve original document content and relevant attachments.
 - Do not treat an old export as proof of current implementation or compliance.
 - Where a document conflicts with the Design System Laws, the Laws take precedence; current owner-approved product decisions remain in their designated canonical specifications.
@@ -76,5 +76,5 @@ This directory is a provenance archive of selected Notion-origin snapshots. The 
 
 Do not interpret these snapshots as a migration queue, current page-status register or synchronization state. Do not edit them to simulate live Notion changes. When current product decisions or specifications change, update the live Notion source and the owning current Git document separately, then verify both. Preserve dated exports and their provenance; do not remove or rewrite them as part of routine reconciliation.
 
-For the current cross-system source map, use the [Notion Documentation Home](https://app.notion.com/p/34f520a4e11383088bfa01aac2ceca12) and the repository [documentation map](../docs/README.md).
+For Claude's Git-only source map, use the exported [Notion Documentation Home](2026-12-22/00-index/Documentation%20Home.md), the [snapshot manifest](2026-12-22/00-index/EXPORT-MANIFEST.md) and the repository [documentation map](../docs/README.md). The linked live Notion Documentation Home remains available to the Product Owner/documentation operator for direct workspace checks.
 

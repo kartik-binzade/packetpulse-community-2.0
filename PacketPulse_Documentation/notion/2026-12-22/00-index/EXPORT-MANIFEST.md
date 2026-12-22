@@ -56,7 +56,7 @@
 - `07-registers-and-trackers/Notion Database Schemas.md`: both live schemas.
 
 ## Exceptions and exclusions
-1. The Pending RMP Developer Brief contains a Notion file reference: `notion-file-block://42b520a4-e113-81e1-b0f5-d2059e825e06/2b650a16-b699-44b5-aaed-94779a8df1cd?space_id=e96520a4-e113-817a-bb13-000328a9e7b1&name=packetpulse-pending-rmp-developer-discussion.md`. The file-content connector returned an empty result. See `attachments/Pending RMP Developer Brief attachment — export pending.md`. The live page's full Markdown is exported, but this attachment is not.
+1. The Pending RMP Developer Brief contains a Notion file reference: `notion-file-block://42b520a4-e113-81e1-b0f5-d2059e825e06/2b650a16-b699-44b5-aaed-94779a8df1cd?space_id=e96520a4-e113-817a-bb13-000328a9e7b1&name=packetpulse-pending-rmp-developer-discussion.md`. The file-content connector returned an empty result. A local runtime copy was inspected but not committed to Git. The attachment identifies itself as a 3 December 2026 discussion draft and contains superseded RMP-03 Volunteer/Moderator wording and a 21-day RMP-11 activity window; treat it as historical only, not current policy. See `attachments/Pending RMP Developer Brief attachment — export pending.md`. The live page's full Markdown is exported, but this attachment is not.
 2. RMP-20, RMP-21, RMP-22 and RMP-25 were not exported as standalone specs because they were deferred as standalone specifications. Do not create empty files.
 3. The ChatGPT Project Continuity Log is excluded because it is a ChatGPT-only handover aid, not a product/developer authority.
 4. Existing `2026-11-30/` and legacy `product/` exports were not changed.

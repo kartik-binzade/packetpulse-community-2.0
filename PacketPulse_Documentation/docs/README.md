@@ -66,3 +66,5 @@ The [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Compositio
 ## Delivery and handoff
 
 The existing [Delivery & Handoff](delivery.md) document owns the delivery sequence, phase gates and handoff requirements. Use the existing Notion [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) for current work status. Do not create a second roadmap or task tracker.
+
+Claude's implementation start is governed by the file-by-file product-context intake gate in Delivery & Handoff: read the full active documentation set and live Notion sources separately, inspect the designated application repository read-only, and maintain a source-linked context package inside that application repository before changing code. The package must remain current throughout implementation.

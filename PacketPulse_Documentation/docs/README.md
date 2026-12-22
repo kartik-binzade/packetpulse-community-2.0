@@ -69,7 +69,7 @@ For design or UX work, read in this order:
 2. [Applied Design System Specification](design-system.md).
 3. [Users, Screens & Page Flows](user-flows.md).
 4. Relevant Product Guide and RMP specifications.
-5. Live Notion Design System Laws Audit when checking current findings, evidence or validation status.
+5. The latest dated Git export of the Notion Design System Laws Audit when checking the findings, evidence or validation status available at that snapshot date. The Product Owner/documentation operator checks the live page separately.
 
 The [UI/UX Best Practices — Psychology, Behavioral Concepts, Visual Composition & Layout Patterns](../governance/uiuxbestpractices-psychology-behavior-visual-layout.md) is a supporting reference for psychology, behavioral concepts, visual composition and layout patterns. Its principles are contextual heuristics; the Design System Laws and approved product requirements remain authoritative.
 

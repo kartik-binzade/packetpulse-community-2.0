@@ -22,7 +22,16 @@ Use the owning source for each topic:
 - [Pending RMP Developer Discussion](../governance/pending-rmp-developer-discussion.md) — technical assessments and remaining Product Owner decisions.
 - [Critical RMP Prioritisation](../governance/critical-rmp-prioritisation.md) — recommended sequencing; recommendations remain unapproved until the Product Owner confirms them.
 
-The existing [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) is the single project tracker. Use its current tasks, views, statuses, priorities and evidence fields. Do not create another roadmap or task database.
+The existing [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) remains the single live project tracker for the Product Owner/documentation operator. Claude has Git access only and must use the latest dated JSON export under [the Notion snapshot folder](../notion/2026-12-22/07-registers-and-trackers/) for point-in-time task status, priority, owner-approval flags and evidence references. The tracker is not a requirements specification or proof of implementation. Do not create another roadmap or task database.
+
+### 2.1 Source-use contract for the Git-only Claude handoff
+
+- **Canonical current Git documentation** under `docs/` and `governance/` is Claude's primary working specification for product scope, confirmed requirements, journeys, role/action/record permissions, design laws, engineering constraints and acceptance criteria. Claude must read the complete relevant files from `main`.
+- **Dated Notion exports at `notion/YYYY-MM-DD/`** are point-in-time snapshots of the live Notion workspace. Claude uses them to verify captured Product Owner decisions and their explicit status/rationale, source page identity and last-edited metadata, detect drift against Git, and identify missing or newer owner decisions that need reconciliation. They are not live Notion access and do not auto-update.
+- **Document Hub JSON** is a snapshot of Notion's document inventory and lifecycle metadata. **Documentation Readiness & Decision Tracker JSON** is a snapshot of tasks, workstream status, owner-approval requirements, priorities and evidence references. Neither database export replaces the owning RMP or proves implementation/validation. The schema export explains the database properties.
+- Read [Notion README](../notion/README.md) and the latest [snapshot manifest](../notion/2026-12-22/00-index/EXPORT-MANIFEST.md) before reading page exports. The 22 December 2026 snapshot is marked PARTIAL and contains one known attachment exception. Assess its impact for the affected work; do not claim full Notion export coverage.
+- The Product Owner/live Notion workspace remains the current decision workspace. A dated snapshot proves only what the connector returned at its recorded retrieval time. An explicitly owner-approved Notion decision captured in the snapshot must not be ignored merely because Git has not caught up. Record the mismatch and source evidence; do not independently rewrite planning docs or upgrade recommendations to approval. A newer page timestamp, tracker status or RECOMMENDED text alone does not establish approval.
+- Where approval, freshness or precedence is unclear, record the exact sources and return the issue to the Product Owner. Block only the affected feature/workflow; unrelated confirmed work may proceed. Claude must not attempt to access live Notion. A refreshed export must be prepared by the Product Owner/documentation operator with live access and committed into a new dated folder.
 
 ## 3. Decision and readiness rules
 
@@ -49,8 +58,8 @@ A technical recommendation does not approve product policy. Technical feasibilit
 
 ### Phase 0 — Confirm release scope and owner decisions
 
-- Read the current Product Guide, User Flows, permission matrix, applicable RMP specifications and Design System Laws.
-- Review the existing tracker for OPEN, Waiting for Owner and Waiting for Developer work affecting the agreed release scope.
+- Read the current canonical Git Product Guide, User Flows, permission matrix, applicable RMP specifications and Design System Laws.
+- Review the latest available Notion snapshot manifest, relevant page exports and tracker JSON for owner decisions, OPEN/Waiting for Owner/Waiting for Developer work and source freshness. The live Notion workspace is not accessible to Claude.
 - Obtain Product Owner decisions for policy, workflow, privacy, permissions, security and consequential user-facing behavior.
 - Where a requirement is intentionally deferred, record the approved scope boundary in its owning specification and update the existing tracker.
 - Keep recommended priorities separate from approved release scope.
@@ -59,8 +68,8 @@ A technical recommendation does not approve product policy. Technical feasibilit
 
 ### Phase 1 — Complete and reconcile requirements documentation
 
-- Ensure each topic has one canonical Git document and one identified live Notion source where applicable.
-- Reconcile current Notion decisions with the versioned Git specification. Update both when the same requirement is represented in both places.
+- Ensure each topic has one canonical Git document and an identified live Notion source/page ID where applicable; record its export in the dated Notion snapshot.
+- Reconcile the latest available dated Notion page export with the versioned canonical Git specification. The Product Owner/documentation operator maintains live Notion and prepares refreshed snapshots; Claude reads snapshots only. Do not edit or rewrite dated exports. Any required planning-document or Notion change still follows explicit Product Owner authorization.
 - Complete the product, role/permission, user-flow, design-system, accessibility, security/privacy, data-lifecycle, quality, delivery and acceptance requirements for the agreed release scope.
 - Replace superseded wording and remove duplicated or obsolete active guidance.
 - Link developer-facing summaries to detailed specifications instead of reproducing their content.
@@ -75,7 +84,7 @@ Claude owns this phase. It is the required first activity in the application han
 - Capture the current planning/documentation repository, main branch and exact HEAD commit SHA as the Git source snapshot.
 - Start with the root Product Context & Developer Handover Brief and the Documentation README. Use the documentation map to inventory every active/current product, flow, governance, RMP, permission, design, engineering-quality, privacy/security/data, delivery, acceptance and developer-assessment file under PacketPulse_Documentation.
 - Read the complete content of every inventoried active file individually, one file at a time. Do not substitute handover summaries, excerpts, search results, prior conversation memory or selected lines for the full file. Track each file's path, blob SHA, topic/RMP IDs, full-read status/date and exceptions.
-- Retrieve and read the corresponding live Notion sources separately, including relevant current specifications and the existing Documentation Readiness & Decision Tracker. GitHub and Notion are independent sources; record last-edited/retrieved dates and material differences.
+- Read the corresponding Notion page exports in the latest dated Git snapshot separately from the canonical Git specifications, including the Document Hub and tracker JSON exports and schema notes. Record page IDs, source URLs, page last-edited timestamps, snapshot/retrieval dates and material differences. Claude cannot retrieve live Notion. Check the export manifest for truncation/attachment/coverage limitations; where the snapshot may be stale or incomplete for the affected work, record the limitation and request a refreshed export through the Product Owner/documentation operator.
 - Exclude superseded or archived requirements from current policy. Do not use any retired or unrelated application repository as an implementation source.
 - Reconcile all source requirements into CONFIRMED, RECOMMENDED, OPEN, PENDING DEVELOPER REVIEW, PARTIALLY RESOLVED and RESOLVED categories. Record contradictions, dependencies, missing details and owner decisions with links to the owning source. Never silently resolve a conflict or upgrade a recommendation to an approval.
 - Inspect the currently designated application repository read-only: repository instructions, README, structure, framework/runtime, architecture, modules, data model, APIs, authentication/authorization, tests, design system, integrations and deployment/operations. Identify existing behavior and reusable infrastructure before making code changes.
@@ -83,7 +92,7 @@ Claude owns this phase. It is the required first activity in the application han
 
 The application-repository context package must include a context index, file-by-file intake ledger, product/domain map, requirement-to-source and requirement-to-module traceability, user-flow/permission/UX map, implementation-specific screen/route inventory and navigation hierarchy, observed application architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. The navigation map must trace screens/routes to canonical journeys and owning RMPs, include stable IDs, route paths, parent-child relations, approved audience/account-state presentation, protected-route permissions, responsive desktop/mobile patterns, breadcrumbs/back/history/deep links, nested surfaces and context preservation. Link to canonical requirements rather than copying full specifications. Record source paths, page IDs, commit/blob SHAs and read timestamps; do not store secrets or unnecessary personal data.
 
-**Exit gate:** all active source files have a full-read record or a documented exception whose impact is assessed; live Notion and tracker sources are checked; the application repository has been inspected; material conflicts and owner decisions are recorded; the context package is committed and internally consistent. No application feature code is changed during this intake phase.
+**Exit gate:** all active canonical Git files have a full-read record or a documented exception whose impact is assessed; the latest available dated Notion page exports and both database exports are checked; the snapshot manifest's coverage/attachment limitations are assessed for the intended work packages; the application repository has been inspected; material conflicts and owner decisions are recorded; the context package is committed and internally consistent. No application feature code is changed during this intake phase.
 
 ### Phase 3 — Context reconciliation, technical design and implementation start gate
 
@@ -105,7 +114,7 @@ Claude resolves routine engineering details autonomously within the confirmed te
 The context-complete implementation gate requires:
 
 - full-read intake coverage for the active/current product-documentation inventory, with any exception and its impact explicitly recorded;
-- current Notion specifications and tracker reconciled separately from GitHub;
+- latest available Notion page snapshots and tracker JSON reconciled separately from canonical Git, with freshness and manifest exceptions assessed;
 - every confirmed first-work-package requirement mapped to its canonical source, user flow, permission/data rule, application module and acceptance evidence;
 - open decisions, assumptions, conflicts and dependency blockers recorded with owner and affected scope;
 - the application repository's as-is architecture documented;
@@ -114,7 +123,7 @@ The context-complete implementation gate requires:
 
 **The Product Owner has directed Claude to begin building after this gate. No second kickoff or preliminary Developer architecture/feasibility approval is required for already-authorised scope.** Claude starts with confirmed, implementation-ready work. An unresolved owner decision blocks only the affected feature, workflow or data use; unrelated confirmed work may proceed where dependencies permit. This does not waive Phase 0 owner decisions, authorize policy by implication, or permit an unresolved feature to be implemented using an assumed policy.
 
-The handoff briefing must establish this context snapshot, where the maintained application-repository context lives, the completed intake ledger, the first implementation work packages, open decisions and escalation route, test/evidence expectations, and the Developer's later independent review responsibilities. The briefing records readiness and handoff; it is not a new preliminary Developer design gate.
+The handoff briefing must establish the planning Git HEAD and latest Notion snapshot used (including its date/manifest and known exceptions), where the maintained application-repository context lives, the completed intake ledger, the first implementation work packages, open decisions and escalation route, test/evidence expectations, and the Developer's later independent review responsibilities. The briefing records readiness and handoff; it is not a new preliminary Developer design gate.
 
 **Exit gate:** the application context-complete checklist is satisfied, the first implementation work packages are mapped to approved requirements and acceptance evidence, and Claude can proceed directly to Phase 4 for confirmed scope.
 ### Phase 4 — Claude-owned separate application implementation

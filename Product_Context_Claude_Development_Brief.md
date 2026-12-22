@@ -28,37 +28,83 @@ Application code changes must not begin until Claude has completed the mandatory
 - **Developer:** independently reviews and validates the completed implementation against approved requirements, architecture, Design System Laws and acceptance criteria. The Developer records findings; Claude owns implementation corrections, followed by Developer revalidation.
 - Claude's tests and evidence are not a substitute for independent Developer validation. Product Owner approval remains separate from both.
 
-## 3. Read the canonical sources
+## 3. Canonical sources and how to use Git and Notion snapshots
 
-Read current content from GitHub `main` and the corresponding live Notion pages before starting work.
+Claude has Git access only. Do not instruct Claude to retrieve or inspect live Notion pages; that access is not available to Claude. The dated Notion snapshot under `PacketPulse_Documentation/notion/` is the Notion material available to the Git-only handoff.
 
-| Concern | Canonical source |
+Read current content from GitHub `main` and the latest available dated Notion snapshot as two separate source sets. They serve different purposes and must be reconciled, not merged into an assumed single authority.
+
+| Concern | Canonical working Git source |
 | --- | --- |
 | Product vision, scope and decisions | [Product Guide](PacketPulse_Documentation/docs/product.md) |
 | Users, journeys, screens and behavior | [Users, Screens & Page Flows](PacketPulse_Documentation/docs/user-flows.md) |
 | Roles, permissions and data scope | [Role × Module × Permission Matrix](PacketPulse_Documentation/governance/role-module-permission-matrix.md) |
 | Volunteer and CA governance | [RMP-03](PacketPulse_Documentation/governance/rmp-03-volunteer-community-admin-governance.md) |
 | Registration, profile and authentication | [RMP-09](PacketPulse_Documentation/governance/rmp-09-registration-profile-authentication.md) |
-| Automation and workflow governance, technical implementation and seamless end-user behavior | [RMP-27](PacketPulse_Documentation/governance/rmp-27-automation-workflow-governance.md) |
-| Analytics and Resource Library technical review | [Pending RMP Developer Discussion](PacketPulse_Documentation/governance/pending-rmp-developer-discussion.md) and live [RMP-11](https://app.notion.com/p/43b520a4e11381e4a700c614eb2ba09f) |
-| Data governance and privacy | [RMP-26](PacketPulse_Documentation/governance/rmp-26-community-policies-privacy-trust.md) and live Notion data-governance requirements |
+| Learning and courses | [RMP-15](PacketPulse_Documentation/governance/rmp-15-learning-course-management.md) |
+| Practical labs | [RMP-16](PacketPulse_Documentation/governance/rmp-16-practical-labs-lab-management.md) |
+| Assessments and skill verification | [RMP-17](PacketPulse_Documentation/governance/rmp-17-assessments-skill-verification-certificates.md) |
+| Community Q&A and groups | [RMP-18](PacketPulse_Documentation/governance/rmp-18-community-qa-discussions-groups.md) |
+| Mentoring, sessions and events | [RMP-19](PacketPulse_Documentation/governance/rmp-19-mentoring-sessions-events.md) |
+| Messaging and notifications | [RMP-23](PacketPulse_Documentation/governance/rmp-23-messaging-notification-centre.md) |
+| Community Operations Centre | [RMP-24](PacketPulse_Documentation/governance/rmp-24-community-operations-centre-workflows.md) |
+| Automation and workflow governance | [RMP-27](PacketPulse_Documentation/governance/rmp-27-automation-workflow-governance.md) |
+| Analytics, Resource Library and Finance technical discussions | [Pending RMP Developer Discussion](PacketPulse_Documentation/governance/pending-rmp-developer-discussion.md) and the RMP-11 Notion snapshot |
+| Data governance and privacy | [RMP-26](PacketPulse_Documentation/governance/rmp-26-community-policies-privacy-trust.md) |
 | Design and accessibility authority | [Design System Laws](PacketPulse_Documentation/governance/Design%20System%20Laws.md) |
 | Applied design specification | [Design System](PacketPulse_Documentation/docs/design-system.md) |
 | Engineering quality | [Engineering Quality Guide](PacketPulse_Documentation/docs/engineering-quality.md) |
 | Delivery phases and handoff | [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md) |
-| Current task status and evidence | [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) |
 
-Use the [Documentation README](PacketPulse_Documentation/docs/README.md) to identify the owner of any additional topic. Detailed field tables, event definitions, scoring rules and module contracts remain in their dedicated specifications.
+Use the [Documentation README](PacketPulse_Documentation/docs/README.md) to identify the owning Git source for other topics. Detailed field tables, event definitions, scoring rules, module contracts and acceptance criteria remain in their dedicated current Git specifications.
 
-### 3.1 Mandatory file-by-file intake and application-repository context
+### 3.1 Source-use contract: current Git documentation
 
-Claude must read the complete active/current product documentation file by file before changing application code. Begin with this handover brief and the Documentation README; then inventory and read every active/current file under PacketPulse_Documentation individually, including all current RMPs and supporting product, flow, governance, permission, design, engineering-quality, security/privacy/data, delivery and assessment documents. Read corresponding live Notion sources and the existing tracker separately because GitHub and Notion do not sync. Do not rely on summaries, excerpts, previous chat context or a small curated subset instead of the full documents. Record the planning repository main-branch snapshot SHA, each file path/blob SHA/read status/date and every exception, conflict or unresolved item.
+Treat current Git files under `PacketPulse_Documentation/docs/` and `PacketPulse_Documentation/governance/` on `main` as the primary implementation working set. They define the consolidated, version-controlled requirements, constraints, role/action/record permissions, approved journeys, design authority, engineering expectations and acceptance criteria. Read each complete relevant file individually. Follow each document's status labels: CONFIRMED, RECOMMENDED, OPEN, PENDING DEVELOPER REVIEW, PARTIALLY RESOLVED or RESOLVED. A recommendation is not an approval, and a documented requirement is not proof of implementation.
 
-Claude must then inspect the currently designated application repository read-only before coding and create or update a version-controlled product-context package inside that application repository, using its existing documentation conventions (for example, docs/project-context/ if no suitable location exists). The package must include a context index, complete source-intake ledger, product/domain map, requirements and module traceability, user-flow/permission/UX map, as-is architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. Link to canonical sources rather than copying whole specifications; keep the context updated as requirements, decisions, architecture and implementation change.
+### 3.2 Source-use contract: Notion exports stored in Git
+
+The files under `PacketPulse_Documentation/notion/YYYY-MM-DD/` are immutable point-in-time exports from the live Notion workspace. Use them to:
+
+- verify what a Notion page contained at the recorded export time;
+- inspect explicit Product Owner decisions, approval wording, decision rationale and unresolved questions captured in that page;
+- compare Notion page last-edited metadata and source IDs with the canonical Git specification;
+- identify drift, omitted decisions, stale Git wording, missing pages and documentation gaps;
+- inspect the Document Hub registry for the Notion document inventory/lifecycle and the tracker export for task status, owner-approval requirements, priorities and evidence references.
+
+Do not use the dated snapshots as live Notion access, do not assume they auto-update, and do not edit an old snapshot to make it appear current. Read the snapshot's `00-index/EXPORT-MANIFEST.md` first. It records the source date, page inventory, database exports, known omissions and connector limitations. The current `2026-12-22` export is marked PARTIAL; assess the recorded attachment and retrieval exceptions for relevance to the work package rather than claiming full source coverage.
+
+The JSON Document Hub export is a source inventory, not a requirements specification. The JSON Documentation Readiness & Decision Tracker export is a point-in-time work/status/evidence register, not the full requirements source, not an approval by itself, and not evidence that implementation or validation has occurred. Read the linked canonical requirement page for actual requirements. Use the schema export to interpret tracker property meanings; do not infer missing business rules from database fields.
+
+### 3.3 Conflict, freshness and authority handling
+
+The live Notion workspace remains the Product Owner's current decision workspace, but Claude cannot query it directly. The dated export is evidence of what was retrieved at that time, not proof that no later Notion change exists. Record the snapshot date, its Git commit/HEAD, page ID, page last-edited time and retrieval metadata in the context intake ledger.
+
+When the snapshot captures an explicit owner-approved decision that is not yet reflected in the canonical Git specification, do not disregard it merely because Git is behind. Record the mismatch and decision evidence, map the impact, and request the authorised documentation reconciliation where needed. Do not independently rewrite the planning repository or Notion. A newer page edit, a RECOMMENDED proposal, a tracker task status or an unverified page does not by itself establish owner approval.
+
+If approval wording, source freshness, page identity, attachment coverage or precedence is ambiguous, record the exact conflict and source links and return it to the Product Owner. Block only the affected requirement/workflow; continue unrelated confirmed work where dependencies permit. Never silently choose a side, convert a recommendation to CONFIRMED, or invent a missing decision.
+
+A refreshed Notion export must be prepared by the Product Owner/documentation operator with live Notion access and committed into a new dated folder. Claude must not attempt to bypass this boundary by searching for live Notion access. Until a refreshed snapshot is supplied, flag any suspected post-snapshot decision as a freshness limitation.
+
+### 3.4 Mandatory source files for Claude intake
+
+1. Current canonical Git sources under `docs/` and `governance/`, inventoried from the [Documentation README](PacketPulse_Documentation/docs/README.md).
+2. [Notion export rules](PacketPulse_Documentation/notion/README.md).
+3. The latest dated Notion [export manifest](PacketPulse_Documentation/notion/2026-12-22/00-index/EXPORT-MANIFEST.md), followed by the relevant page exports in that snapshot.
+4. The Document Hub and Documentation Readiness & Decision Tracker JSON exports and their schema notes under `PacketPulse_Documentation/notion/2026-12-22/07-registers-and-trackers/`.
+5. The current delivery gate in [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md).
+
+If a later dated snapshot exists, use the latest one and still inspect its completeness/exception notes. Preserve and do not modify earlier snapshots.
+
+### 3.5 Mandatory file-by-file intake and application-repository context
+
+Claude must read the complete active/current product documentation file by file before changing application code. Begin with this handover brief, the Documentation README and the Notion README/manifest; then inventory and read every active/current canonical Git file under `PacketPulse_Documentation/` individually, including all current RMPs and supporting product, flow, governance, permission, design, engineering-quality, privacy/security/data, delivery and developer-assessment documents. Read the relevant dated Notion page exports separately, not in place of their canonical Git specifications. Read the tracker JSON separately for status/evidence context, not as requirements. Do not substitute summaries, excerpts, search results or previous chat context for the full documents. Record each file's path/blob SHA/topic/RMP/read status/date and each Notion page ID/URL/source last-edited time/snapshot folder/retrieval metadata. Record every exception, conflict or unresolved item.
+
+Claude must then inspect the currently designated application repository read-only before coding and create or update a version-controlled product-context package inside that application repository, using its existing documentation conventions (for example, docs/project-context/ if no suitable location exists). The package must include a context index, complete source-intake ledger, product/domain map, requirements and module traceability, user-flow/permission/UX map, as-is architecture map, open/decision register and implementation/acceptance plan. Link to canonical sources rather than copying whole specifications; keep the context updated as requirements, decisions, architecture and implementation change.
 
 **Navigation ownership:** Claude owns the implementation-level information architecture and complete screen/route map derived from the approved [Users, Screens & Page Flows](PacketPulse_Documentation/docs/user-flows.md), Product Guide, permission matrix and applicable RMPs. The application-repository context package must include stable screen IDs, route paths, screen/parent-child hierarchy, audience/account-state navigation presentation, protected-route permission mapping, responsive desktop/mobile navigation, breadcrumbs/back/history/deep links, nested drawers/sheets/dialogs, context preservation and route-to-requirement/test traceability. The current user-flow specification is the source requirement, but it is not yet a complete implementation route catalogue. Claude must fill that implementation map during context intake and design; do not ask the Product Owner to draw every page or menu.
 
-**Build-start rule:** when the full active-source intake is complete (or documented exceptions have assessed impact), Notion and the tracker are reconciled, the application repository baseline is documented, the context package is committed, and the first work packages are mapped to confirmed requirements and acceptance evidence, Claude begins building the confirmed scope. This Product Owner direction does not approve any unresolved policy, permission, privacy/consent, provider, cost or consequential user-facing decision. Isolate only the affected work while continuing unrelated confirmed work where dependencies permit.
+**Build-start rule:** when the full active-source intake is complete (or documented exceptions have assessed impact), the latest available Notion snapshot and tracker exports have been reconciled with canonical Git, the application repository baseline is documented, the context package is committed, and the first work packages are mapped to confirmed requirements and acceptance evidence, Claude begins building the confirmed scope. This Product Owner direction authorizes Claude to proceed after that gate without a second kickoff approval or preliminary Developer architecture review. Any owner-reserved decision still requires explicit Product Owner disposition; it blocks only the affected feature or workflow, not unrelated confirmed work.
 
 ## 4. Product governance and security baseline
 

@@ -18,7 +18,7 @@ The PacketPulse Community 2.0 repository containing this brief is for planning a
 
 Do not add application source code, runtime configuration or implementation artifacts to this planning repository. Do not inspect or use excluded repositories or files as product, architecture or implementation sources.
 
-Application implementation must not begin until the Product Owner has confirmed the in-scope requirements, the required architecture and documentation are ready, Claude's implementation briefing has been held and the complete documentation handoff has been explicitly authorized. See [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md).
+Application code changes must not begin until Claude has completed the mandatory file-by-file intake of the complete active product-documentation set and live Notion sources, inspected the designated application repository read-only, and committed a maintained product-context package there. Claude then starts implementation for confirmed, ready scope under the start gate in [Delivery & Handoff](PacketPulse_Documentation/docs/delivery.md). This Product Owner direction authorizes Claude to proceed after that gate without requesting a second kickoff approval or preliminary Developer architecture review. Any owner-reserved decision still requires explicit Product Owner disposition; it blocks only the affected feature or workflow, not unrelated confirmed work.
 
 ### Responsibility split
 
@@ -49,6 +49,14 @@ Read current content from GitHub `main` and the corresponding live Notion pages 
 | Current task status and evidence | [Documentation Readiness & Decision Tracker](https://app.notion.com/p/42d520a4e11381b3a967e8cbb88a60d5) |
 
 Use the [Documentation README](PacketPulse_Documentation/docs/README.md) to identify the owner of any additional topic. Detailed field tables, event definitions, scoring rules and module contracts remain in their dedicated specifications.
+
+### 3.1 Mandatory file-by-file intake and application-repository context
+
+Claude must read the complete active/current product documentation file by file before changing application code. Begin with this handover brief and the Documentation README; then inventory and read every active/current file under PacketPulse_Documentation individually, including all current RMPs and supporting product, flow, governance, permission, design, engineering-quality, security/privacy/data, delivery and assessment documents. Read corresponding live Notion sources and the existing tracker separately because GitHub and Notion do not sync. Do not rely on summaries, excerpts, previous chat context or a small curated subset instead of the full documents. Record the planning repository main-branch snapshot SHA, each file path/blob SHA/read status/date and every exception, conflict or unresolved item.
+
+Claude must then inspect the currently designated application repository read-only before coding and create or update a version-controlled product-context package inside that application repository, using its existing documentation conventions (for example, docs/project-context/ if no suitable location exists). The package must include a context index, complete source-intake ledger, product/domain map, requirements and module traceability, user-flow/permission/UX map, as-is architecture map, confirmed/open/conflicting decision register and implementation/acceptance plan. Link to canonical sources rather than copying whole specifications; keep the context updated as requirements, decisions, architecture and implementation change.
+
+**Build-start rule:** when the full active-source intake is complete (or documented exceptions have assessed impact), Notion and the tracker are reconciled, the application repository baseline is documented, the context package is committed, and the first work packages are mapped to confirmed requirements and acceptance evidence, Claude begins building the confirmed scope. This Product Owner direction does not approve any unresolved policy, permission, privacy/consent, provider, cost or consequential user-facing decision. Isolate only the affected work while continuing unrelated confirmed work where dependencies permit.
 
 ## 4. Product governance and security baseline
 
@@ -89,4 +97,6 @@ The Product Owner has delegated routine design-system foundation, token, theme, 
 - After authorized documentation changes, update the relevant Git and Notion sources, update the existing tracker and verify readback.
 - Keep active documents limited to current requirements and specifications. Replace superseded text; do not append decision histories, changelogs or outdated alternatives.
 - Keep requirements, technical design, implementation and validation separate.
+- Maintain the file-by-file product-context package inside the separate application repository; keep its source snapshot, intake ledger, requirement traceability, decision register and as-built architecture current as implementation proceeds.
+- Begin code changes only after the context-complete gate in Delivery & Handoff is satisfied. Claude owns implementation; Developer independent validation remains after completion.
 - Report only implementation and test results supported by direct evidence.

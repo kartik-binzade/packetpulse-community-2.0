@@ -371,9 +371,11 @@ Community Admin controls access to this workspace and may delegate selected Comm
 The detailed, evolving learning and course-management requirements are maintained in [RMP-15 — Learning & Course Management](../governance/rmp-15-learning-course-management.md). RMP-15 is in progress; only explicitly confirmed decisions in that specification are approved. Proposed and selected-but-unconfirmed options remain open.
 
 
-## Cross-cutting automation governance — recommended draft
+## Cross-cutting automation and workflow governance
 
-[RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md) proposes a shared event-driven workflow foundation for repetitive operations across PacketPulse. It preserves module ownership, explicit permission scopes and human approval for consequential actions. RMP-27 is OPEN pending owner approval and developer assessment; it does not change confirmed module requirements or the full-scale production release scope.
+[RMP-27 — Automation & Workflow Governance](../governance/rmp-27-automation-workflow-governance.md) defines the shared automation and workflow-governance foundation for PacketPulse. The Product Owner confirmed the cross-module governance baseline on 21 December 2026 and delivery ownership plus seamless automation UX on 22 December 2026. **RMP-27 is PARTIALLY RESOLVED:** Claude owns the complete technical design and implementation; the Developer independently reviews and validates the completed implementation at the end. Existing module RMPs remain authoritative for domain rules, permissions, privacy and human approvals.
+
+RMP-27 Section 6 now records the recommended automation patterns, module opportunity register and internal engineering sequence. These module-level opportunities remain **RECOMMENDED / OPEN** wherever the exact domain rule, exception or authority has not already been confirmed. The register is not blanket approval to activate every workflow and does not prove implementation. Ordinary users see truthful product outcomes and necessary actions, not internal automation mechanics. The recommended engineering sequence is an internal delivery approach, not an MVP/pilot or a reduction of the complete production-release scope.
 
 ## Critical next RMP sequence — recommended 17 December 2026
 

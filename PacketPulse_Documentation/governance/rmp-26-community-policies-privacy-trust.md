@@ -19,6 +19,47 @@ This RMP is a product-governance and requirements draft, not legal advice, a leg
 - The current Users, Screens & Page Flows document records an OPEN-20 legal sign-off production blocker for the age-related registration rule. Its current flow specifies an 18+ prototype gate and blocks under-18 users, while production legal sign-off remains outstanding. Do not present the prototype rule as a final legal determination.
 - Resource rights/attribution and restricted permission evidence are already addressed by the owner-approved RMP-11 Resource Library rules. RMP-26 must link to and preserve those rules rather than replace them.
 
+### Recommended 20-country jurisdiction review shortlist — RECOMMENDED
+
+The following is a prioritised country-level legal-review pool for potential service availability and future market entry. It is not a claim that these jurisdictions are risk-free, legally equivalent, or approved for launch. This is a curated shortlist, not a numeric ranking.
+
+**Core markets already identified by the Product Owner**
+1. **India** — primary legal-review market, based on the Product Owner's estimate that approximately 90% of expected users are in India and that the community organisers are based in India.
+2. **United States** — additional known market; assess applicable federal requirements and state-by-state privacy, consumer, age-assurance and online-safety requirements.
+3. **Brazil** — additional known market; specifically assess the ECA Digital, its territorial/likely-access scope, child and adolescent safety duties, and age-assurance requirements. The approved 18+ product boundary must not be treated as a substitute for this legal assessment.
+
+**Recommended additional candidate markets**
+4. Denmark  
+5. Norway  
+6. Finland  
+7. Sweden  
+8. Iceland  
+9. Luxembourg  
+10. Netherlands  
+11. Germany  
+12. Ireland  
+13. Estonia  
+14. Switzerland  
+15. United Kingdom  
+16. Canada  
+17. Australia  
+18. New Zealand  
+19. Japan  
+20. Republic of Korea (South Korea)
+
+**Selection basis:** The shortlist uses several separate indicators rather than a single "trusted country" rating: the World Justice Project Rule of Law Index 2026; Freedom House Freedom on the Net 2025; the International Telecommunication Union Global Cybersecurity Index 2024; the EU/EEA GDPR framework; and the European Commission's current adequacy decisions for specified international personal-data transfers. The WJP's 2026 top five are Denmark, Norway, Finland, Sweden and Luxembourg. GDPR applies throughout the European Economic Area. The Commission's adequacy list includes Japan, New Zealand, the Republic of Korea, Switzerland and the United Kingdom; Canada's decision is limited to commercial organisations, and the United States decision is limited to organisations participating in the EU-US Data Privacy Framework. An adequacy decision is a data-transfer determination for its defined scope, not a general country-safety certificate or approval for PacketPulse.
+
+Reference indicators:
+- [World Justice Project — Rule of Law Index 2026](https://worldjusticeproject.org/news/wjp-rule-law-index-2026-global-press-release)
+- [Freedom House — Freedom on the Net 2025](https://freedomhouse.org/report/freedom-net/2025)
+- [ITU — Global Cybersecurity Index 2024](https://www.itu.int/epublications/publication/global-cybersecurity-index-2024/)
+- [European Commission — EU data-protection legal framework](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en)
+- [European Commission — Adequacy decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
+
+**Mandatory release gate:** Keep every listed jurisdiction at RECOMMENDED / legal review required. Before enabling registration, marketing, recruitment, payments or other locally relevant services in a country, qualified counsel must assess the actual legal entity and controller, territorial scope, privacy and data-subject rights, cross-border transfers and localisation, age/child-safety rules, intermediary/platform and content duties, consumer and marketing rules, recruitment/employment obligations where applicable, intellectual property, taxes/payments where applicable, required local contact/representation, language/accessibility and incident-response duties. The Product Owner must separately approve the country for launch after receiving the written assessment. The shortlist itself does not authorise market entry.
+
+This is a jurisdictional market-entry control, not a nationality-based trust rating. Do not approve, reject, rank or restrict an individual Member solely because of nationality or residence in one of these countries. The product's approved 18+ initial scope remains a product decision and does not remove the need to assess local child-safety or age-assurance law.
+
 ## 3. Recommended policy inventory
 
 Maintain separate, versioned policy documents or policy sections for:

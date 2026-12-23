@@ -1,6 +1,6 @@
 # RMP-26 — Community Policies, Privacy Notices & Trust
 
-**Status:** PARTIALLY RESOLVED — initial product-policy baseline owner-approved 23 December 2026; legal review, OPEN-20 and implementation validation remain open  
+**Status:** PARTIALLY RESOLVED — remains OPEN / NOT FINAL; legal review, OPEN-20 and implementation validation remain open. Do not mark RMP-26 RESOLVED until the required legal review and explicit Product Owner disposition are recorded.  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 23 December 2026  
@@ -169,37 +169,13 @@ The Community Admin retains global governance authority. Routine wording/layout 
 
 ## 9. Open decisions and legal/developer review
 
-OPEN: exact legal entity/controller and contact details; applicable jurisdictions; age eligibility and under-18 handling; privacy notice content and data/legal basis; cookie/analytics controls; policy retention and acceptance evidence; content licence/permission terms; moderation appeal and emergency escalation; report retention; data-subject request process; breach/incident communication; legal review owner and sign-off evidence; language/localisation; accessibility of policy/consent flows.
+OPEN: counsel-confirmed responsible legal entity/controller and contact details; applicable jurisdictions; age eligibility and under-18 handling; privacy notice content and data/legal basis; cookie/analytics controls; policy retention and acceptance evidence; content licence/permission terms; moderation appeal and emergency escalation; report retention; data-subject request process; breach/incident communication; legal review owner and sign-off evidence; language/localisation; accessibility of policy/consent flows.
 
 Legal counsel should determine applicable legal obligations and review binding wording. Developers should map actual collection, processing, access, exports, logs, backups, third-party processors and deletion behaviour against the notice. Do not declare compliance from this document alone.
 
 ### OPEN-20 — Draft legal counsel briefing scope (RECOMMENDED; not legal advice)
 
 **Purpose:** obtain a written, jurisdiction-by-jurisdiction opinion for PacketPulse's proposed initial and future market availability. This briefing scope is a planning deliverable only. It is not a legal opinion, launch authorisation or proof of compliance. Counsel must confirm the law and its commencement position again at the date of engagement and immediately before each relevant launch.
-
-#### Entity formation status and preferred legal-structure route — 23 December 2026
-
-**Product Owner-provided facts**
-- PacketPulse is **not registered as a legal entity** at this time.
-- The current planning target is to register an Indian non-profit entity **by the end of 2027**. This is a planning target, not an incorporated status or legal deadline.
-- The exact legal name, legal form, registration number, registered office, governing document, directors/trustees/members and contracting/controller entity are not yet established.
-- The previously stated organisational direction is **non-profit only**. The particular legal vehicle remains OPEN.
-
-**Preferred option for counsel to assess first — RECOMMENDED, not approved:** a Section 8 company under the Companies Act, 2013. The fit is based on PacketPulse's planned national technical-learning/community operations, formal role and delegation model, audit needs, and need for a clear legal body to contract, employ staff and hold assets. Section 8 covers objects including education, research, social welfare and charity; income and property must be applied to the objects and dividends to members are prohibited. A Section 8 company brings Companies Act governance and recurring MCA financial-statement and annual-return filings, so its compliance cost and administrative workload must be planned rather than underestimated.
-
-**Alternatives to compare before selection**
-- **Public charitable trust:** potentially suitable for a trustee-governed charitable institution with a defined charitable purpose and asset base. In Maharashtra, public trusts are subject to the Maharashtra Public Trusts Act, 1950; registration and Charity Commissioner oversight/audit requirements must be assessed for the actual location and structure.
-- **Registered society:** potentially suitable where a wider member body and elected governing committee are central to the organisation's identity. In Maharashtra, a society formed for charitable purposes and registered under the Societies Registration Act is also treated within the public-trust framework after the prescribed inquiry/procedure; counsel must map both applicable registrations and continuing filings.
-
-**Core-member remuneration — OPEN legal-structure requirement, not a pay approval:** The Product Owner has raised the possibility of paying core members for genuine services. This must be designed as compensation for documented work, not distribution of surplus or a founder benefit. For a Section 8 candidate, the prescribed INC-13 memorandum permits good-faith, prudent remuneration to a member for services actually rendered that are **not services required to be rendered by that person as a member**. It does not permit dividends, profit shares or unrestricted remuneration. Applicable income-tax provisions also restrict excessive payments to specified persons. Counsel/CA must confirm the proposed person's legal capacity (member, director, officer, employee or contractor), the precise service, governing-document wording, independent approval, conflict disclosure, market-rate evidence, accounting/TDS/payroll treatment and tax-exemption impact before any payment policy is approved.
-
-**Governance separation:** Do not automatically equate PacketPulse's product role of Community Admin (CA) with a legal company's director, member, trustee or authorised signatory. The legal entity's board/members/trustees and the platform's CA/Admin/Volunteer role model are separate governance layers. Define their lawful authority, delegation, conflict handling, appointment/removal and financial signing limits in the entity's own governing documents and policies.
-
-**Other legal/tax gates:** Section 8 incorporation does not itself grant income-tax exemption or donor tax-deduction approval; counsel/CA must separately assess the applicable charitable registration and tax approvals (including 12AB/80G where eligible) and whether PacketPulse's education, general-public-utility, recruitment or any future fee-based activities qualify. Do not solicit/accept foreign contribution or issue tax-deductible donation receipts on the assumption that non-profit status or a Section 8 application is sufficient; obtain the required tax/FCRA approvals first. FCRA foreign-contribution registration or prior permission must be assessed before any relevant overseas funding is accepted.
-
-**Name:** Keep “PacketPulse” as the working product/community brand for now. If Section 8 remains preferred, a name such as “PacketPulse Foundation” may be explored because MCA's current guidance specifies eligible descriptive terms for Section 8 names; this is only a candidate. Do not represent it as available, reserved, trademark-cleared or approved until MCA name checks and trademark/legal clearance are completed.
-
-**Recommendation:** ask Indian counsel and a practising CA/CS to compare Section 8 (including limited by guarantee versus limited by shares), public charitable trust and society against the actual planned objects, member governance, core-member service remuneration, funding, assets, nationwide operation, compliance budget and future overseas contribution plans. Return a written recommendation and draft governing-document clauses to the Product Owner. The Product Owner must explicitly approve the legal form, governance model, name and remuneration framework before registration documents are filed.
 
 #### A. Jurisdiction scope and review order
 
@@ -278,7 +254,7 @@ Also provide:
 
 The following facts are not confirmed by the current product specifications and must be supplied or expressly marked unknown; do not invent them:
 
-1. **Current known position (Product Owner, 23 December 2026):** no legal entity is registered yet; the target is Indian non-profit registration by the end of 2027; the exact legal name, chosen legal form, registration number, registered/principal address, governing documents and contracting party remain OPEN. Non-profit-only is the previously stated organisational direction. Section 8 company is RECOMMENDED for counsel's first assessment only; it is not selected or approved. Counsel must recommend the legal form, members/directors/trustees structure and contracting/controller entity.
+1. Counsel must identify and assess the actual operating and contracting entity, its legal form and jurisdiction, registration status, governing documents, responsible officers/directors/trustees, registered/principal address and the entity that will act as contracting party and data controller. The Product Owner must provide the relevant formation and governance records directly to counsel through a restricted channel.
 2. Actual operating locations, locations of founders/team/volunteers/mentors and who makes data-processing and product decisions.
 3. Intended first-release launch date, initial country availability, web/mobile distribution and whether the 20-country list is an ambition or an actual launch plan.
 4. Hosting regions, databases, backups, logs, email/SMS/OTP vendors, analytics, authentication, support and other processors/subprocessors; include contracts and data-flow diagrams when available.

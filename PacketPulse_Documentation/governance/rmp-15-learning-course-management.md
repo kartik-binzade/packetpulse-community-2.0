@@ -235,3 +235,32 @@ The Product Owner approved the following additional learning-policy baseline. Th
 7. **Commercial boundary:** RMP-15 does not define prices, payment routes or paid entitlements. Apply only a separately approved RMP-20 entitlement policy and RMP-12 finance controls. Do not infer a paid gate from course/path enrolment alone.
 
 **Remaining OPEN / technical work:** detailed progress mapping for every migration edge case; reassessment materiality and transition policy; exact course-version schema and content lifecycle; prerequisite and exception details; non-invitation enrolment-source lifecycle; certificate implications for each migration case; content hierarchy and completion criteria; and implementation/validation. Claude owns the technical design and implementation within these approved boundaries. The Developer independently validates after Claude's completed handoff.
+
+
+## Product Owner decisions approved — 23 December 2026 (seven recommendations)
+
+On 23 December 2026, the Product Owner approved all seven recommendations below as written. These are **CONFIRMED product-policy defaults**. They extend, and do not replace, D1–D8, D7A–D7D or the additional Product Owner decisions approved earlier on 23 December 2026.
+
+| Area | Confirmed product-policy decision | Boundary / ownership |
+|---|---|---|
+| Course content hierarchy | Use one consistent hierarchy: **Course Version → ordered Modules → ordered Lessons → typed content blocks and linked activities**. A short course may use one default module rather than a separate flat-course model. | Labs and assessments remain linked activities owned by RMP-16/RMP-17; do not duplicate their records. |
+| Completion contract | Each published course version explicitly lists mandatory lessons and the evidence/action that completes each one. A lesson may require a saved checkpoint, a completed linked lab/assessment, or a persisted learner acknowledgement only where the course version explicitly defines that action. Course completion occurs only when every mandatory requirement for that version is satisfied. Optional resources do not block completion. | Page opens, views and time spent never count. RMP-16 owns lab evidence; RMP-17 owns assessment outcomes and verified-skill decisions. |
+| Prerequisite model | Distinguish **enrolment prerequisites** (must be met before access starts) from **progression prerequisites** (must be met before a specified module/lesson or completion step). Use progression prerequisites by default; use enrolment prerequisites only when early access would be inappropriate. Apply course-wide prerequisites to all access sources and path-specific prerequisites only within the relevant path version. | Exceptions require an authorised, scoped and auditable decision. The detailed exception workflow remains technical work. |
+| Non-invitation access lifecycle | Keep self-enrolment, authorised assignment and path-derived access as separate source grants. Direct self-enrolment becomes Active only after eligibility/prerequisite checks. Member withdrawal ends only that source and preserves progress; later re-enrolment creates a new source record. Assignment suspension/revocation affects only the assigned source. Path-derived access follows its originating path enrolment. Use an expiry only when an explicit expiry was disclosed/configured; do not invent automatic expiry. | Any other valid source may continue to provide access, subject to global account/security/policy controls and RMP-20 entitlements. |
+| Path migration and course-version mapping | Carry a previously completed course into a migrated path only when the saved completion evidence satisfies the applicable course version/criteria. Keep old achievements and course completion history even when they do not satisfy a new requirement. Newly mandatory or unmet requirements remain outstanding. If equivalence cannot be established safely, do not mark the new path complete; show the specific outstanding requirement in the impact preview. | Implements the 23 December evidence-preservation decision. Migration remains voluntary and requires explicit confirmation. |
+| Certificates and credentials | Course/path completion certificates are immutable historical evidence tied to the course/path version and criteria at issue. They do not automatically expire or become invalid merely because content later changes. Keep verified skill/competency credentials separate under RMP-17; only those credentials may have a separate expiry/renewal rule where their approved standard requires it. | Certificate format, verification fields and any skill-credential expiry remain under RMP-17. |
+| Authoring and publication | Use **Draft → Review (where configured) → Published → Archived/Withdrawn**. Published versions are not edited in place; material changes create a new course version. | Only CA or an Admin with the exact active RMP-08 content grant may perform the corresponding management/publication action. This workflow creates no new reviewer permissions. |
+
+### Technical design and implementation details still open
+
+The seven product-policy decisions above are confirmed. The following technical details remain open for Claude's design and the Developer's later independent validation:
+
+- Field-level migration mapping and exceptional cases.
+- Course/version and content-block schema; authoring workflow implementation.
+- Prerequisite and exception data models and enforcement points.
+- Source-grant state transitions, idempotency, audit records and access evaluation.
+- API contracts, permission enforcement and testable acceptance criteria.
+
+Claude owns technical design and implementation after the mandatory application-repository context-complete gate. The Developer independently validates after handoff. Technical choices must implement, not reinterpret or override, the confirmed product-policy decisions.
+
+**Status:** The seven recommendations are **CONFIRMED** by Product Owner approval on 23 December 2026. RMP-15 remains **PARTIALLY RESOLVED** because technical design, implementation and validation remain open. Existing D1–D8, D7A–D7D and earlier confirmed decisions are preserved. No RMP-20 entitlement, RMP-16 lab rule, RMP-17 assessment/credential rule or permission boundary is changed by this approval.

@@ -137,6 +137,110 @@ OPEN: exact legal entity/controller and contact details; applicable jurisdiction
 
 Legal counsel should determine applicable legal obligations and review binding wording. Developers should map actual collection, processing, access, exports, logs, backups, third-party processors and deletion behaviour against the notice. Do not declare compliance from this document alone.
 
+### OPEN-20 — Draft legal counsel briefing scope (RECOMMENDED; not legal advice)
+
+**Purpose:** obtain a written, jurisdiction-by-jurisdiction opinion for PacketPulse's proposed initial and future market availability. This briefing scope is a planning deliverable only. It is not a legal opinion, launch authorisation or proof of compliance. Counsel must confirm the law and its commencement position again at the date of engagement and immediately before each relevant launch.
+
+#### A. Jurisdiction scope and review order
+
+Use the 20-country jurisdiction shortlist recorded above. Review in this order:
+
+1. **Primary review — India:** the Product Owner estimates approximately 90% of expected users are in India and has stated that the community organisers are based in India. Confirm the actual operating and contracting entity, its legal form, registration status, principal establishment, place of management and actual controller(s); do not infer incorporation or non-profit status from the organisers' location.
+2. **Priority additional markets — United States and Brazil:** assess federal/state and national requirements respectively. For the United States, identify the states whose laws may apply based on expected users, targeting, processing and product activity; do not treat the country as one uniform privacy/online-safety regime. For Brazil, specifically examine ECA Digital scope, likely access, age assurance and child/adolescent protection.
+3. **Candidate expansion markets — Denmark, Norway, Finland, Sweden, Iceland, Luxembourg, Netherlands, Germany, Ireland, Estonia, Switzerland, United Kingdom, Canada, Australia, New Zealand, Japan and Republic of Korea:** perform a separate jurisdictional applicability and readiness assessment for each before enabling local registration, promotion or regulated activity. EU/EEA GDPR analysis may be grouped where legally appropriate, but national variations and local obligations must still be identified. Treat the United Kingdom and Switzerland separately from the EU/EEA analysis.
+
+The country list is a legal-review pool, not a country trust rating, whitelist, adequacy decision or approval to serve users. Do not infer anything about an individual Member from nationality or residence.
+
+#### B. Product and activity facts counsel must assess
+
+PacketPulse is planned as an IT skills-development, technical knowledge-sharing and professional community with a career/recruitment component. Its product journey is Learn → Practice → Prove → Verify → Connect → Get Hired → Grow. The canonical scope includes:
+
+- Member registration, account/profile data, separate email and phone OTP verification, LinkedIn details and resume submission; resume parsing is optional and the Member reviews parsed information.
+- Learning courses and paths; practical labs; assessments, skill evidence and certificates/credentials.
+- Technical Q&A, discussions, groups and community resources; mentoring, sessions and events.
+- In-app notifications and Member-to-Community-Admin operational contact; no general Member-to-Member direct messaging is approved.
+- Professional profiles and recruiter visibility by explicit Member opt-in; a separate, non-public HR route with Community Admin approval; IT-only recruitment; public-safe job descriptions, with recruiter contact details and applications restricted to Approved Members.
+- Community Admin operations, scoped Admin/Volunteer permissions, analytics and audit records.
+
+The initial product policy is 18+ registration, with no under-18 registration, guardian or parental-consent journey in this release. This is a Product Owner-approved product boundary, not a conclusion that age-related laws or child-safety duties do not apply. Counsel must assess the actual product functionality and likely audience, not only its declared target age.
+
+Paid services, monetisation, pricing, entitlements, payment processing, refunds and payment-provider selection remain open under RMP-20 and RMP-12. Assess these as conditional future activities and identify the legal changes that would be required before activation; do not describe them as approved current capabilities.
+
+#### C. Priority legal issue docket
+
+**India — privacy, retention and cyber incident duties**
+
+- Determine the applicability and commencement of the Digital Personal Data Protection Act, 2023 and Digital Personal Data Protection Rules, 2025 to the actual entity, processing activities and launch date. The Gazette notifications dated 13 November 2025 schedule the main DPDP Act provisions and Rules 3, 5–16, 22 and 23 to commence 18 months after publication (13 May 2027); verify the current notifications and any later amendments/corrigenda before relying on that date.
+- Specifically assess Rule 6's one-year retention of logs and personal data for its stated security-safeguard purposes, and Rule 8(3)'s one-year retention of personal data, associated traffic data and processing logs only for the purposes in the Seventh Schedule. These are not a blanket one-year retention rule for every platform record. Classify each relevant record type, purpose and exception.
+- Determine whether PacketPulse falls within the covered categories in the CERT-In Directions under section 70B. The Directions require covered service providers, intermediaries, data centres and body corporates to maintain ICT-system logs for a rolling 180 days within India and report specified cyber incidents within six hours of noticing them or being brought to notice. Confirm precise applicability, reporting categories, point-of-contact requirements and third-party-hosted system responsibilities.
+- Reconcile those requirements with RMP-10's currently approved 90-day purge rule for deletion-related audit/security records and rolling 90-day backup lifecycle. Do not silently change RMP-10 or extend all personal-data retention. Counsel must identify the minimum records and exceptions that must be retained, lawful basis, access restrictions, location, start/end event and deletion method; the Product Owner must approve any policy change.
+
+**Brazil — ECA Digital, privacy and age assurance**
+
+- Assess Law 15.211/2025 (ECA Digital), its implementing decree and the ANPD's current provider-scope and age-assurance guidance against PacketPulse's real features, including social interaction, community groups, user-generated content, mentoring and public access.
+- Determine whether the service is directed to or likely accessible by children/adolescents, applying the relevant statutory and ANPD criteria. An adult-only statement or an 18+ checkbox alone must not be assumed to exclude the service from scope.
+- The ANPD's December 2026 guidance states an adaptation period through 17 March 2027 and that enforcement assessments using the guidance begin on 18 March 2027. Assess whether the guidance applies to PacketPulse and specify a proportionate, accurate, robust, reliable, privacy-preserving, inclusive, transparent and auditable age-assurance approach if required. Avoid assuming that identity verification or collection of full identity documents is necessary.
+
+**United States — federal and state analysis**
+
+- Assess COPPA applicability based on whether PacketPulse is directed to children under 13 or has actual knowledge of collecting personal information from children under 13; do not describe COPPA as a general under-18 law.
+- Separately identify applicable state privacy, consumer-protection, children/teen online-safety, age-assurance, biometric, breach-notification and data-broker rules, including relevant coverage thresholds and effective dates. Explain how the product's 18+ policy affects, but does not settle, each analysis.
+- Identify any platform/app-store/provider obligations that are allocated to another actor rather than PacketPulse itself.
+
+**EU/EEA, United Kingdom and other candidate markets**
+
+- Assess GDPR territorial scope where PacketPulse has an EU/EEA establishment or offers services to, or monitors, individuals in the EU/EEA. Separately assess UK GDPR and applicable UK legislation. Identify representative/DPO/lead supervisory authority and transfer mechanisms only if legally required.
+- Treat European Commission adequacy decisions solely as defined international-transfer determinations, not a general compliance approval or replacement for controller/processor duties. Confirm the country, entity and transfer are within the decision's actual scope.
+- For Canada, Australia, New Zealand, Japan, Switzerland, South Korea and every other candidate, provide the country-specific privacy, online-safety/child-protection, security, consumer, content, recruitment and cross-border-transfer analysis applicable to PacketPulse's activities.
+
+**Cross-market issues**
+
+- Identify the responsible controller(s), processor(s), joint-controller relationships, third-party recipients, data-protection contacts/representatives, registration or notification duties and any local establishment requirements.
+- Assess lawful bases, notices, consent, rights requests, retention, international transfers, localisation, security safeguards, breach reporting, cookies/analytics, direct marketing and communications.
+- Classify PacketPulse's role under intermediary, hosting, social/community platform, user-generated-content, online service, recruitment/employment, education/training and consumer laws where relevant. Identify takedown, grievance, reporting, appeal, recordkeeping and law-enforcement response duties.
+- Review Member content licences, third-party material, employer/client information, intellectual property, terms of service, disclaimers and liability boundaries.
+- Review recruitment and candidate-data handling, HR access, employer obligations and any employment-agency restrictions.
+- Assess payments, tax, fundraising/donations and nonprofit-specific restrictions only to the extent the actual entity or later-approved paid/fundraising functions make them relevant.
+
+#### D. Required written counsel deliverables
+
+For every one of the 20 countries, provide a written matrix with: (1) laws and territorial trigger; (2) PacketPulse classification and why; (3) responsible entity/person; (4) applicable regulator and local representative/contact; (5) mandatory product, policy, operational and technical controls; (6) data collection, lawful basis, notices and user rights; (7) child/age-assurance position; (8) retention, deletion, backup and security-log requirements by record category; (9) data-location and cross-border-transfer conditions; (10) content, moderation, grievance and incident duties; (11) recruitment/consumer/payment implications where relevant; (12) required local language/accessibility; (13) implementation evidence required; (14) statutory deadlines and launch dependencies; and (15) a clear **Go / Go with conditions / Do not launch** recommendation.
+
+Also provide:
+- A consolidated launch-blocker register with a named responsible party and the evidence required to close each blocker.
+- A record-category retention/deletion matrix that explicitly reconciles Indian DPDP Rules, CERT-In directions and RMP-10 without blanket retention.
+- A written age-eligibility and age-assurance opinion that addresses India, Brazil, the United States, EU/EEA, UK and other candidate markets.
+- Draft/reviewed Terms of Use, Privacy Notice, Community Guidelines and consent/rights wording, mapped to actual approved product behaviour.
+- A processor/subprocessor and international-transfer schedule, including required contracts and safeguards.
+- A dated, signed scope/conclusions statement that the Product Owner can use to approve, conditionally approve or reject each launch jurisdiction separately.
+
+#### E. Information PacketPulse must supply before counsel finalises its opinion
+
+The following facts are not confirmed by the current product specifications and must be supplied or expressly marked unknown; do not invent them:
+
+1. Exact legal entity name, legal form, incorporation/registration country and status, registration number, registered/principal address, governing documents and intended contracting party.
+2. Actual operating locations, locations of founders/team/volunteers/mentors and who makes data-processing and product decisions.
+3. Intended first-release launch date, initial country availability, web/mobile distribution and whether the 20-country list is an ambition or an actual launch plan.
+4. Hosting regions, databases, backups, logs, email/SMS/OTP vendors, analytics, authentication, support and other processors/subprocessors; include contracts and data-flow diagrams when available.
+5. Current data inventory and retention schedule, including resume/CV files, profile/contact data, identity/age evidence if any, recruiter visibility, learning/lab/assessment events, messages, reports, moderation records, access/security logs and backups.
+6. Actual marketing, cookies, analytics, advertising and communication channels planned for release.
+7. Whether any donations, grants, membership fees, paid courses/labs, sponsorships, recruitment fees or other financial activity are intended at launch. These are not assumed approved.
+8. Whether PacketPulse will directly contract with recruiters/employers, mentors/instructors, content contributors or third-party service providers, and which entity will do so.
+
+**Counsel is asked to identify any further information needed and distinguish (a) legal requirements, (b) conservative recommendations, (c) optional controls and (d) unresolved factual assumptions.** No binding wording or launch approval should be inferred from the preparation of this brief.
+
+#### F. Primary-source reference set for counsel
+
+- [India — DPDP Act commencement notification, Gazette of India, 13 November 2025](https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf)
+- [India — Digital Personal Data Protection Rules, 2025, Gazette of India, 13 November 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+- [India — CERT-In Directions under section 70B, 28 April 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) and [CERT-In FAQs](https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf)
+- [Brazil — ANPD provider scope and ECA Digital responsibilities guidance, 28 October 2026](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-que-esclarece-quem-deve-cumprir-e-quais-sao-as-responsabilidades-das-plataformas-na-protecao-de-criancas-e-adolescentes)
+- [Brazil — ANPD age-assurance guidance and adaptation timetable, updated 16 December 2026](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes/anpd-publishs-guidelines-age-assurance-mechanisms-extends-deadline)
+- [United States — FTC COPPA FAQs, revised Rule noted 22 April 2025](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions)
+- [EU/EEA — European Commission GDPR legal framework](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en), [GDPR territorial applicability](https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en), and [EU adequacy decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en)
+
+The current law, effective dates, amendments, local implementing rules and regulator guidance must be checked again when counsel is engaged. This reference list is an initial primary-source starting point, not an exhaustive legal survey.
+
 ## 10. Change control
 
 All proposed policy structures and workflow defaults remain OPEN. OPEN-20 legal sign-off remains an explicit production blocker until resolved through the proper review. This document does not approve final legal terms, privacy wording or implementation.

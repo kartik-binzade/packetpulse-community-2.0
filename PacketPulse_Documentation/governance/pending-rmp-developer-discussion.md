@@ -549,6 +549,39 @@ The developer should return:
 
 ---
 
+## 6A. RMP-15 — Recorded course-session media and MEGA S4
+
+### Owner-confirmed product capability
+
+RMP-15 now confirms Admin-managed recorded sessions as lesson media. Authorised course-content managers must be able to (1) upload a video file for PacketPulse-managed playback or (2) add a supported external video/embed URL. The workflow inherits course/module/lesson/major section-topic context, asks for minimal necessary inputs, prefills reliable metadata and requires the relevant rights/recording-use confirmation. Existing RMP-08 content-type/action/record-scope permissions apply; Admin status alone is insufficient. The course/lesson audience and course-version rules remain authoritative.
+
+### Product Owner conditional architecture decision — 23 December 2026
+
+- MEGA S4 is the **preferred conditional object-storage integration direction** for recorded-session media. The developer-proposed MEGA Pro Lite offer is quoted as 750 GB storage and 12 TB transfer; it has **not** been purchased or activated.
+- The quoted 12 TB Cloud Drive transfer allowance is not S4 API streaming egress. MEGA distinguishes Cloud Drive transfer from S4 object-storage egress. S4 is subject to its separate 5× stored-data monthly fair-use threshold; confirm whether the Pro Lite allocation is shared, how average S4 stored data is measured, its measurement window and actual included S4 quota with MEGA in writing. Do not size streaming capacity using 12 TB.
+- MEGA's S4 Additional Terms include a Service Provider Exception for customers using S4 to provide services to their own end users. PacketPulse must obtain written MEGA approval explicitly covering its Member-facing recorded-course-media use and the associated takedown/abuse/compliance responsibilities **before production use**. Confirm whether Pro Lite is suitable or Business/Pro Flexi/another plan is required. S4 access being enabled is not proof that the service-provider use is authorised.
+- S4 is not MEGA consumer Drive's zero-knowledge/UCE model. Include provider-managed encryption, key/credential custody, data location, access logging, takedown operations, end-user terms and indemnity in the security/contract assessment.
+
+### Claude-owned technical assessment and implementation
+
+Claude must:
+
+1. Obtain the written Service Provider Exception approval and account/plan suitability confirmation from MEGA. Record exact scope, conditions, user-facing service allowance, takedown/abuse process, notice handling and liabilities.
+2. Confirm plan quotas in writing: Cloud Drive versus S4, shared versus separate storage allocation, S4 egress formula/measurement period, fair use/overage/limits, API/request constraints, regional availability, price/tax/renewal/support/account recovery.
+3. Implement a provider-neutral media-storage adapter. MEGA S4 is the first candidate, not a hard-coded permanent dependency. PacketPulse owns canonical media metadata and access decisions.
+4. Prove private-bucket/IAM design, server-side credential storage, single/multipart uploads, interruption/retry/abort/cleanup, checksum validation, browser CORS and the chosen backend-mediated or presigned PUT/multipart upload path. S4 does not support presigned POST; do not use it.
+5. Design around documented S4 multipart deviations: non-final parts at least 5 MB, consistent preceding part sizes, no re-upload of an uploaded part, and supported checksum headers. Do not assume full AWS S3 compatibility.
+6. Prove byte-range/206 playback and seeking, short-lived signed GET expiry/renewal, authorization revocation, cache/CORS behaviour and concurrent playback. S4 GetObject does not support normal S3 versionId reads; use immutable application-level object keys and media revision records.
+7. Define original preservation, probing/transcoding/packaging, rendition/thumbnail generation, caption/transcript association, player delivery and whether a separate CDN/gateway is needed. MEGA S4 is storage, not PacketPulse's media-processing or authorization layer.
+8. Test security/privacy implications of non-UCE encryption, recording rights/participant-consent handling, India and expected Member-region latency, realistic concurrency, storage/egress headroom, monitoring/alerts and quota exhaustion recovery.
+9. Define separate backup/restore and RMP-10 deletion controls, and demonstrate provider export/exit without changing course/lesson records.
+10. Return a costed suitability comparison if MEGA's written approval, Pro Lite terms, S4 quota, performance or security controls do not meet requirements. Do not buy or create a production dependency by assumption.
+
+The Developer independently validates the completed implementation after Claude's handoff. Product Owner approval is required for any alternative provider/plan commitment, material cost, change to privacy/consent/permission, or consequential user-facing change.
+
+**Status:** Product capability and conditional provider direction are confirmed. MEGA purchase, written Service Provider Exception approval, S4 proof of concept, implementation and independent validation remain outstanding. See the canonical [RMP-15 specification](rmp-15-learning-course-management.md) for the full decision and source references.
+
+---
 ## 7. Cross-RMP implementation principles
 
 These principles apply across RMP-03, RMP-09, RMP-11, RMP-12 and RMP-27:

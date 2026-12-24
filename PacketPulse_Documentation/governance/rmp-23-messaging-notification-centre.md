@@ -103,3 +103,18 @@ The Product Owner approves the following notification and messaging baseline:
 10. **Broadcasts:** Community Admin may issue global operational broadcasts. Admin broadcasts require an exact active grant covering the broadcast action, audience and records. Broadcasts must not bypass consent, privacy or notification preference rules.
 
 **Remaining OPEN / technical work:** exact event catalogue and priority matrix; which events require email; email provider and delivery evidence; delivery SLAs; retry/backoff/expiry and bounce handling; notification retention under RMP-10; default preferences per category; templates/localisation; CA inbox assignment/closure; anti-abuse escalation; implementation of idempotency, delivery states and failure recovery; and independent validation. No external provider/channel is approved.
+
+
+## Product Owner decision approved — 24 December 2026: 10-minute session-expiry warning
+
+**Status: CONFIRMED.** The Notification Centre must support the RMP-09 absolute-session-expiry warning as an essential, session-scoped in-app notification:
+
+- Create the `session.expiry_warning` event once, at 10 minutes before the authenticated session's server-recorded 48-hour `expires_at`. The event is generated from server-side session state, not client clicks or a client-only timer.
+- Show a contemporaneous in-app warning/banner with an accurate countdown in the matching active session context and record it in the canonical in-app Notification Centre. The warning is essential and cannot be disabled through optional category/frequency preferences.
+- Scope the event and deduplication key to the exact authenticated session. Do not broadcast a warning for one session as an account-wide sign-out event to other devices/sessions. Same-session tabs may synchronise the warning without creating duplicates.
+- The notification content may say that the current session will expire and that the user should save/review work or reauthenticate. Do not include sensitive page content, private profile data, candidate information, session notes or security credentials.
+- If full reauthentication renews the session early, mark the old warning resolved/superseded and suppress stale countdown/actions. If the user returns from a suspended/offline tab, reconcile with the server and show only the true remaining time; an already-expired session must route to sign-in rather than surface a stale warning.
+- Keep this warning in-app only. This decision does not select an email provider or authorise email, push, SMS, WhatsApp or browser-push delivery.
+- Opening/acting on the warning rechecks current session validity and permission. Saving work or dismissing the warning never extends the current session. Apply RMP-09's 48-hour absolute expiry and save-confirmation rules.
+
+**Claude-owned technical design:** persisted event schema and delivery state; scheduler/realtime trigger; per-session idempotency; multi-tab/device behaviour; expiry/renewal race handling; Notification Centre visibility/resolution; accessible banner/countdown; offline/foreground recovery; and acceptance tests. Developer independently validates after handoff. RMP-23 remains PARTIALLY RESOLVED; the broader event catalogue, external email/provider decisions, delivery SLAs and other open notification requirements are unchanged.

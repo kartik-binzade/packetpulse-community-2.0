@@ -181,3 +181,81 @@ The level names are common labels only. Each canonical skill must define its own
 Claude must propose the initial skill catalogue and domain/discipline coverage based on PacketPulse's approved learning scope, map relevant skills to the seven RMP-07 job families without conflating recruitment and learning scope, draft observable criteria and evidence rubrics for L1–L4, identify cross-RMP mappings to courses/labs/assessments, recommend taxonomy versioning/alias/merge/retirement mechanics, and return gaps/overlaps for Product Owner review. The Product Owner approves the initial catalogue and any external-framework adoption. The Developer independently validates the implemented taxonomy, mapping, evidence and permission behaviour after Claude's handoff.
 
 **RMP-17 remains PARTIALLY RESOLVED.** The taxonomy structure and four-level framework are CONFIRMED; initial catalogue contents, per-skill criteria, evidence standards, assessment details, credential templates and technical implementation remain OPEN. This decision does not claim implementation or validation.
+
+
+## RECOMMENDED working draft — initial PacketPulse technical skill catalogue (v0.1, 24 December 2026)
+
+<b>Status: RECOMMENDED — not approved as the initial production catalogue.</b> This draft translates the confirmed taxonomy hierarchy and four-level framework into a proposed learning-scope catalogue for Product Owner review. It is a working starting point for Claude's technical assessment, not an exhaustive inventory, a launch commitment, a verified-skill list or a requirement that every candidate skill has a lab/assessment at launch.
+
+### A. Proposed learning domains and candidate disciplines
+
+| Proposed technical domain | Candidate disciplines / subject areas |
+|---|---|
+| **1. Network Engineering & Connectivity** | Network foundations and addressing; Ethernet and switching; routing; WAN/SD-WAN; wireless networking; network services; traffic analysis and troubleshooting. |
+| **2. Network Security & Secure Access** | Access-control lists and policy; firewalls; NAT/PAT; segmentation; VPN and secure connectivity; AAA/network access control; secure network-device operations. |
+| **3. Systems & Compute Infrastructure** | Linux administration; Windows Server administration; directory and identity services; server operating and infrastructure services; system hardening/patching; system diagnostics and performance. |
+| **4. Virtualisation, Storage & Data-Centre Operations** | Hypervisor and virtual-machine operations; virtual networking; block/file storage; SAN/NAS; backup and recovery; compute infrastructure lifecycle and data-centre technical operations. |
+| **5. Cloud & Platform Infrastructure** | Cloud foundations/shared responsibility; cloud compute and storage; cloud networking; cloud identity and access; cloud security controls; cloud monitoring/logging; infrastructure-oriented container/platform operations. |
+| **6. Infrastructure Automation, DevOps & SRE** | Scripting for IT operations; API-based infrastructure automation; infrastructure as code; configuration management; infrastructure delivery pipelines; observability; reliability/capacity engineering; incident diagnosis and response. |
+| **7. IT Support, Endpoint & Service Operations** | Endpoint provisioning and management; desktop operating-system support; endpoint security; service desk and request fulfilment; incident/problem/change practices; remote support; IT asset and configuration management. |
+
+These seven domains are proposed learning taxonomy groupings, not a copy of the RMP-07 recruitment job-family list. They are intentionally more granular in some areas (for example, Virtualisation/Storage/Data Centre) and combine technical disciplines differently from recruitment classification. New related IT technical domains can be added through controlled taxonomy change rather than being placed indefinitely in a vague 'Other' bucket.
+
+### B. Candidate canonical skills (examples for review, not approved records)
+
+| Domain | Candidate canonical skills |
+|---|---|
+| Network Engineering & Connectivity | IPv4 addressing and subnetting; IPv6 addressing and subnetting; Ethernet switching and VLANs; spanning-tree operation; link aggregation; static/default routing; OSPF; BGP fundamentals; WAN/SD-WAN operations; wireless LAN operations; DHCP/DNS/NTP service operation; packet capture and network traffic analysis. |
+| Network Security & Secure Access | ACL design and verification; firewall policy administration; NAT/PAT configuration and troubleshooting; network segmentation; IPsec and remote-access VPN operation; AAA and network access control; secure network-device management and hardening. |
+| Systems & Compute Infrastructure | Linux system administration; Windows Server administration; directory and identity service administration; server/service configuration; operating-system patching and hardening; system troubleshooting and performance diagnosis. |
+| Virtualisation, Storage & Data-Centre Operations | Hypervisor and virtual-machine lifecycle management; virtual network configuration; block/file storage administration; SAN/NAS operations; backup, restore and recovery; data-centre compute infrastructure operations. |
+| Cloud & Platform Infrastructure | Cloud foundations and shared-responsibility controls; cloud compute/storage administration; VPC/VNet network configuration; cloud IAM and policy administration; cloud security configuration; cloud logging and monitoring; container-platform infrastructure operations. |
+| Infrastructure Automation, DevOps & SRE | Bash/PowerShell/Python scripting for infrastructure tasks; API-driven infrastructure automation; infrastructure-as-code practices; configuration management; CI/CD for infrastructure changes; infrastructure observability; reliability and capacity engineering; infrastructure incident diagnosis and response. |
+| IT Support, Endpoint & Service Operations | Endpoint provisioning and lifecycle management; endpoint configuration/management; desktop OS troubleshooting; service-desk request fulfilment; IT incident/problem/change handling; remote end-user support; IT asset and configuration management. |
+
+Candidate skill names must be refined to avoid duplicates and overly broad records. Language, protocol, vendor, product and version names should normally be applicability tags or variants attached to a canonical skill where the underlying competency is substantially the same. Where the required behaviours or evidence differ materially, Claude should propose separate canonical skills with a clear boundary.
+
+### C. Reusable cross-domain capabilities — proposed
+
+Some capabilities may be mapped across several technical domains rather than forced into one domain:
+
+- Structured technical troubleshooting and root-cause analysis.
+- Change-impact analysis, rollback planning and operational risk control.
+- Technical documentation, diagrams, runbooks and handover records.
+- Monitoring/alert interpretation and evidence-based escalation.
+- Incident coordination, technical communication and post-incident learning.
+- Security hygiene, least-privilege reasoning and safe handling of credentials/configuration.
+
+Treat these as candidate cross-domain competency groups. Create separate canonical skill records only where scope, observable criteria and evidence can be defined independently; do not award a generic 'professionalism' or soft-skill badge through a technical assessment without a separately approved standard.
+
+### D. Suggested RMP-07 recruitment crosswalk (many-to-many; for discovery only)
+
+| RMP-07 recruitment family | Likely skill-domain mapping | Boundary |
+|---|---|---|
+| Network Engineering, Network Operations & Support | Network Engineering & Connectivity; selected IT Support/Service Operations skills | Job family remains recruitment classification; it does not determine a Member's complete learning catalogue. |
+| Network Security & Security Operations | Network Security & Secure Access; relevant Network Engineering and Systems skills | Security skills may be reused across network, system and cloud contexts. |
+| Systems & Infrastructure | Systems & Compute Infrastructure; Virtualisation, Storage & Data-Centre Operations | One recruitment family can map to several learning domains. |
+| Cloud & Platform Infrastructure | Cloud & Platform Infrastructure; relevant Network, Systems and Automation skills | Cloud networking and operations can share canonical skills with other domains where competency is genuinely the same. |
+| DevOps, Site Reliability & IT Automation | Infrastructure Automation, DevOps & SRE; selected Cloud/Platform and Systems skills | Infrastructure/platform/reliability focus; recruitment remains outside pure application feature development. |
+| IT Support & Service Management | IT Support, Endpoint & Service Operations; selected Systems and Network troubleshooting skills | Support skills may be relevant to several technical job families. |
+| Other Related IT Technical Operations | Map only to a specifically defined relevant skill/domain | Do not create an unrestricted catch-all verified skill or infer equivalence from a custom job title. |
+
+### E. Catalogue inclusion and quality gates — recommended
+
+Before a candidate skill becomes a published canonical skill, require:
+
+1. A clear stable identity, display name, concise definition, scope and explicit exclusions.
+2. Observable competency statements and skill-specific L1–L4 criteria for the levels the skill actually supports.
+3. Evidence requirements and assessment methods that can reliably distinguish the claimed level; distinguish knowledge, configuration/practical performance, troubleshooting and operational judgement where relevant.
+4. Explicit mappings, where applicable, to RMP-15 course/path outcomes, RMP-16 lab tasks/evidence and RMP-17 assessment versions/rubrics. A mapping alone is not evidence of proficiency.
+5. Controlled aliases, vendor/platform/version applicability, related/prerequisite skills and duplicate checks.
+6. A named content/technical owner, review/version history and a maintenance/retirement path.
+7. A statement of what the skill verification does and does not prove, including any limitations of simulated labs or non-vendor-certified PacketPulse assessments.
+
+Do not publish a verified level until the skill's criteria and supporting assessment/review process are approved and available. A course, lab, attendance record, self-declaration, external certificate or AI-generated suggestion alone is insufficient.
+
+### F. Claude assessment and Product Owner review
+
+Claude should review this draft against the approved PacketPulse learning scope, RMP-07 recruitment boundaries, RMP-15 outcomes, RMP-16 P1/P2/P3 technical feasibility and RMP-17 evidence rules. Return: (a) additions/removals/merges with reasons; (b) canonical-skill boundaries and suggested identifiers; (c) per-skill L1–L4 criteria and valid evidence sources for the proposed initial subset; (d) a crosswalk to course/lab/assessment content; and (e) a realistic initial catalogue coverage proposal, clearly separating launch coverage from later extensions. The Developer independently validates implementation after handoff.
+
+**Owner decision required:** the seven proposed domains, candidate skill names, cross-domain capabilities and inclusion gates are recommendations only. The Product Owner has not yet approved the initial catalogue or its launch coverage. Do not create Member-facing verified-skill claims from this draft.

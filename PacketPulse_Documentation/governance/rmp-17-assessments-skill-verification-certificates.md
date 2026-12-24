@@ -1,9 +1,9 @@
 # RMP-17 — Assessments, Skill Verification & Certificates
 
-**Status:** PARTIALLY RESOLVED — assessment and credential policy baseline owner-approved 23 December 2026; detailed standards, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — assessment and credential baseline approved 23 December 2026; skill taxonomy structure and four-level competency framework additionally approved 24 December 2026; initial skill catalogue, per-skill criteria, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 23 December 2026  
+**Reviewed:** 24 December 2026  
 **Scope:** Assessment design, attempts, scoring, evidence, verification, certificates, retakes, appeals and controlled reviewer access.
 
 ## 1. Purpose and product fit

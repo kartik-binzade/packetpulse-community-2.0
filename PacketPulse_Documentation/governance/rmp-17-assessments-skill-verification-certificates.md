@@ -294,7 +294,7 @@ RMP-17 remains PARTIALLY RESOLVED. No implementation or validation is claimed.
 
 ### 2. Recommended candidate canonical-skill register
 
-The entries below are candidate skills grouped under the seven CONFIRMED domains. Scope statements are boundary descriptions, not complete competency rubrics. `Core` means recommended for detailed initial content/evidence mapping; `Extended` means a candidate catalogue item for broader coverage. Neither label is an approved release commitment.
+The register contains **52 candidate canonical skills** grouped under the seven CONFIRMED domains. Scope statements are boundary descriptions, not complete competency rubrics. These 52 entries are proposed taxonomy records only; they are not an approved production inventory or verified-skill catalogue. `Core` means recommended for detailed initial content/evidence mapping; `Extended` means a candidate catalogue item for broader coverage. Neither label is an approved release commitment.
 
 #### Domain 1 — Network Engineering & Connectivity
 

@@ -608,7 +608,7 @@ The lab has a logical session/state lifecycle, not an environment-provisioning l
 
 **CONFIRMED Product Owner policy — 24 December 2026:**
 
-- Each authenticated lab session follows the revised RMP-09 policy: **no inactivity-based expiry**; expire after the **48-hour absolute lifetime**. Enforce the absolute lifetime server-side. User activity does not extend it.
+- Each authenticated lab session follows the revised RMP-09 policy: **no inactivity-based expiry**; expire after the **48-hour absolute lifetime**. Enforce the absolute lifetime server-side. User activity does not extend it. At 10 minutes before expiry, show the RMP-09 session warning with an accurate countdown and a contextual **Save checkpoint** action when available; saving or dismissing does not extend the session.
 - Session expiry ends the authenticated interaction session; it does **not** delete the lab attempt, historical runs, saved checkpoints, submitted evidence or recorded results. After re-authentication and fresh access checks, the Member may resume from the latest server-confirmed checkpoint against the same lab version.
 - A checkpoint becomes durable only after the Member explicitly saves it and the server confirms persistence. Show a truthful saved/not-saved state and last confirmed checkpoint. Any autosaved working state, if implemented, is not a durable checkpoint and does not by itself qualify as an RMP-11 event.
 - Work/configuration changes after the last confirmed checkpoint are not guaranteed to survive interruption, session expiry or reset. The interface must distinguish unsaved changes from saved checkpoints; do not imply recovery that the server cannot provide.
@@ -657,6 +657,8 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 35. The initial Member lab task flow does not accept arbitrary file attachments. Where a task requires an explanation, use structured text input; any future attachment capability requires separate scope and security/retention approval.
 36. Objective tasks use deterministic automated validation as the normal path. Disputed, exceptional and non-deterministic cases may enter explicitly scoped human review; technical/inconclusive validator failures are not represented as Member task failures.
 37. Native Cisco Packet Tracer .pkt/.pka import remains disabled; no parser/converter is implemented and PacketPulse is not committed to pursue Cisco approval under the current baseline.
+38. The RMP-09 ten-minute absolute-session-expiry warning is displayed once per authenticated lab session using server expiry time; it offers the existing explicit checkpoint save action where available, does not create duplicate warnings across tabs, and does not extend the 48-hour lifetime.
+39. If the tab resumes from background/offline, the lab reconciles with the server and shows only the actual remaining time; at expiry, the session is invalidated and the Member must reauthenticate. Saved checkpoints/evidence remain available after fresh access checks; unsaved logical changes are not represented as saved.
 
 ## 15. Decision and status register
 

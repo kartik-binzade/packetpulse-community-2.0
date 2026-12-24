@@ -10,7 +10,7 @@
 
 Define how PacketPulse evaluates knowledge and practical capability, records reliable evidence and issues truthful completion or competency credentials. The system must preserve the distinction between a Member's self-declared skills, course completion, lab activity, assessment evidence, verified skills, certifications and employment evidence.
 
-This specification is a proposed baseline. It does not approve a particular assessment engine, proctoring system, credential standard or certificate design.
+This specification combines existing constraints, Product Owner-confirmed policies and explicitly open recommendations. Confirmed decisions are listed in the dated approval records below; unapproved details remain OPEN. It does not approve a particular assessment engine, proctoring system, external credential standard or certificate template.
 
 ## 2. Existing constraints
 
@@ -73,7 +73,7 @@ Keep at least these concepts separate:
 
 Preserve immutable issuance records, unique identifiers, issue date, issuer, criteria/version and supporting evidence reference. A public verification page must reveal only the minimum information needed to confirm authenticity and status. Revocation, correction, expiry and reissue must be auditable and must not rewrite the historical record.
 
-RMP-15's selected certificate/reassessment policy remains pending confirmation. Do not assume automatic expiry, renewal or reassessment triggers until the owner resolves that package.
+RMP-15 certificate and reassessment boundaries are already owner-confirmed under D3B–D3D: preserve course/path completion certificates as immutable historical evidence under the original criteria; reassessment is triggered by use/claim of an affected competency credential under an updated standard, not mere possession, viewing or downloading; missing required current evidence blocks the credential-dependent claim by default with a controlled, auditable exception path. RMP-17 owns assessment/skill-verification evidence and credential status decisions within those boundaries. See the canonical RMP-15 specification; do not reopen the confirmed rules.
 
 ## 4. Permissions, privacy and recruiter use
 
@@ -99,13 +99,13 @@ RMP-15's selected certificate/reassessment policy remains pending confirmation. 
 
 ## 6. Open decisions and developer assessment
 
-OPEN: assessment authoring roles; item formats; manual-review workflow; retake/attempt limits and cooldowns; result disclosure; assessment time limits; accessibility accommodations; integrity controls; proctoring applicability; skill taxonomy and levels; certificate templates and verification-page fields; credential expiry/revocation/renewal; appeal deadlines and reviewer independence; relationship to external certifications; evidence storage/retention; result export and recruiter-visible fields.
+OPEN: initial domain/discipline/skill catalogue and coverage; per-skill competency statements and measurable evidence criteria for each approved level; detailed item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accessibility accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate templates and verification-page fields; credential revocation/correction workflow; evidence storage/retention implementation; concurrency/idempotency; recruiter-facing field mapping; integration with RMP-15/16/11. The taxonomy hierarchy and four-level framework are CONFIRMED on 24 December 2026; the catalogue and each skill's criteria remain OPEN.
 
 Developers should assess versioning, question security, attempt concurrency, scoring integrity, evidence storage, auditability, certificate verification and integration with RMP-15/16/11. No proctoring vendor, credential standard or scoring policy is selected here.
 
 ## 7. Change control
 
-All requirements are recommendations and remain OPEN pending explicit owner approval and developer review. This document is not an implementation or credential-validation claim.
+This specification contains a mixture of existing product constraints, Product Owner-confirmed decisions and recommendations. The dated Product Owner decision records identify CONFIRMED policy. Any proposal not explicitly approved remains RECOMMENDED or OPEN and must not be treated as a requirement. Technical design, implementation and independent validation are separate states; this document is not proof of implementation or credential validation.
 
 ## Product Owner decisions approved — 23 December 2026
 
@@ -124,7 +124,7 @@ The Product Owner approves this assessment and credential policy baseline for Pa
 11. **HR visibility:** HR access remains limited to the approved evidence fields and purposes for a currently Approved Member who has enabled Open to recruiters, within the recruiter's active permission and organisation/data scope. No broader evidence disclosure is approved.
 12. **Evidence and retention:** Apply RMP-10 to evidence storage, retention, exports and deletion. Members may access only their own permitted attempts/results/certificates.
 
-**Remaining OPEN / technical work:** detailed competency taxonomy and levels; item formats and item-bank security; manual-review rubric and workflow; assessment time limits and accommodations; score calculation for each assessment; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. No external proctoring vendor, credential standard or universal scoring policy is selected. Claude owns technical design and implementation; Developer validation follows completed handoff.
+**Remaining OPEN / technical work:** initial domain/discipline/skill catalogue; per-skill competency statements and evidence criteria; item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. The taxonomy hierarchy and four-level competency framework are confirmed on 24 December 2026; no specific initial skill catalogue, external credential standard, proctoring vendor or universal scoring policy is approved. Claude owns technical design and implementation; Developer validation follows completed handoff.
 
 
 ## Product Owner decision — absolute-session-expiry warning and assessment preservation (24 December 2026)
@@ -138,3 +138,46 @@ The Product Owner approves this assessment and credential policy baseline for Pa
 - The warning, dismissal, save action and reauthentication do not themselves consume an attempt or create an RMP-11 assessment activity event. Only a successfully persisted assessment submission/outcome or required assessment-step completion qualifies under the existing RMP-11 rules.
 
 **Claude-owned technical design:** draft-answer persistence, save confirmation, recovery/rehydration of an in-progress attempt after reauthentication, races between assessment deadlines and session expiry, idempotent submission and safe route restoration. Do not invent a new assessment time-limit or retake policy. The Developer independently validates after implementation. RMP-17 remains PARTIALLY RESOLVED.
+
+
+## Product Owner decision approved — 24 December 2026: skill taxonomy and competency-level framework
+
+**Status: CONFIRMED — framework structure and competency-level model.** The initial detailed skill catalogue, per-skill competency criteria and evidence mappings remain OPEN pending Claude's proposal and Product Owner review.
+
+### 1. Skill taxonomy structure
+
+Use a hierarchical, extensible, technology-aware but vendor-neutral structure:
+
+**Technical Domain → Discipline / Subject Area → Canonical Skill → Observable Competency Statements.**
+
+- Each canonical skill must have a stable identifier, clear display name, concise scope/definition and maintained aliases/synonyms for discovery. Keep skills distinct where their observable capability or assessment criteria materially differ; do not create duplicate skill records merely for naming variants.
+- Vendor, platform, product, protocol-version or tooling variants may be attached as controlled applicability metadata or mapped variants of the canonical skill. Do not make a vendor badge, product name or vendor certification an automatic substitute for PacketPulse skill verification.
+- Competency statements describe observable actions/outcomes that can be assessed. Every level applicable to a skill must have explicit, skill-specific criteria and eligible evidence types before a Member can receive a verified level.
+- Maintain explicit mappings, where relevant, between canonical skills and course/path learning outcomes (RMP-15), lab tasks/evidence (RMP-16), assessment versions/rubrics and skill-verification decisions (RMP-17), and relevant RMP-07 recruitment job families/designations. Mappings may be many-to-many and must not be inferred from a title alone.
+- Taxonomy identifiers and historical assessment/credential references must remain traceable when definitions change, skills merge or a skill is retired. Do not silently remap old evidence or rewrite past verification decisions.
+
+### 2. Common four-level competency framework
+
+| Level | Name | General evidence expectation |
+|---|---|---|
+| L1 | **Foundation** | Explains essential concepts and terminology, recognises common components/states, interprets basic outputs and completes clearly guided foundational tasks. |
+| L2 | **Working** | Performs routine, well-scoped tasks using documented methods, validates expected results and resolves common issues with limited guidance or reference material. |
+| L3 | **Advanced** | Independently plans, configures, tests and troubleshoots multi-step realistic scenarios within the defined skill scope; explains decisions and relevant trade-offs. |
+| L4 | **Expert** | Handles complex or ambiguous scenarios, diagnoses less familiar failure modes, designs or optimises integrated solutions, and justifies decisions against technical constraints, reliability and risk. |
+
+The level names are common labels only. Each canonical skill must define its own observable L1–L4 criteria and evidence rubric; the same generic task or pass score must not be assumed to prove the same level across unrelated skills. Where a level is not meaningful for a specific skill, the catalogue must explain the applicable level coverage rather than fabricate a criterion.
+
+### 3. Verification and interpretation boundaries
+
+- Competency level is assigned per canonical skill. A Member may have different levels across different skills; do not create or display a single overall IT competency level by averaging unrelated skills.
+- These L1–L4 labels describe demonstrated capability for a specific skill. They are not job seniority, years of experience, fresher/experienced Member category, role level, salary band or employment designation. They do not alter RMP-07's free-text designation or recruitment job-family rules.
+- RMP-07's seven approved job families are a recruitment classification. They may be mapped to relevant skills for discovery, but they do not restrict what Members may learn or which skills may exist in the learning taxonomy. Learning may include related programming, scripting and software topics where educationally relevant; this does not expand pure software/application-development recruitment scope.
+- Self-declared profile skills remain self-declared. A course/path completion, lab completion/checkpoint, attendance, assessment opening/attempt, job title, years of experience, external certification entry or AI-generated suggestion alone does not create a verified skill or level.
+- A verified skill/level requires the published skill-specific competency criteria and its required supporting evidence to be satisfied through an authorised assessment/review process. A passing assessment creates a verified skill only where that assessment version explicitly maps to the skill and level and its approved rubric covers the required criteria.
+- No external skill/competency framework is adopted as PacketPulse's authority by this decision. External frameworks may be evaluated as optional cross-reference/mapping sources only; adopting one, claiming equivalence or importing its credential semantics requires a separate Product Owner decision.
+
+### 4. Remaining work and ownership
+
+Claude must propose the initial skill catalogue and domain/discipline coverage based on PacketPulse's approved learning scope, map relevant skills to the seven RMP-07 job families without conflating recruitment and learning scope, draft observable criteria and evidence rubrics for L1–L4, identify cross-RMP mappings to courses/labs/assessments, recommend taxonomy versioning/alias/merge/retirement mechanics, and return gaps/overlaps for Product Owner review. The Product Owner approves the initial catalogue and any external-framework adoption. The Developer independently validates the implemented taxonomy, mapping, evidence and permission behaviour after Claude's handoff.
+
+**RMP-17 remains PARTIALLY RESOLVED.** The taxonomy structure and four-level framework are CONFIRMED; initial catalogue contents, per-skill criteria, evidence standards, assessment details, credential templates and technical implementation remain OPEN. This decision does not claim implementation or validation.

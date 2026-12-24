@@ -124,7 +124,7 @@ The Product Owner approves this assessment and credential policy baseline for Pa
 11. **HR visibility:** HR access remains limited to the approved evidence fields and purposes for a currently Approved Member who has enabled Open to recruiters, within the recruiter's active permission and organisation/data scope. No broader evidence disclosure is approved.
 12. **Evidence and retention:** Apply RMP-10 to evidence storage, retention, exports and deletion. Members may access only their own permitted attempts/results/certificates.
 
-**Remaining OPEN / technical work:** initial domain/discipline/skill catalogue; per-skill competency statements and evidence criteria; item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. The taxonomy hierarchy and four-level competency framework are confirmed on 24 December 2026; no specific initial skill catalogue, external credential standard, proctoring vendor or universal scoring policy is approved. Claude owns technical design and implementation; Developer validation follows completed handoff.
+**Remaining OPEN / technical work:** recommended candidate disciplines and canonical-skill catalogue beneath the seven CONFIRMED top-level learning domains; per-skill competency statements and evidence criteria; initial launch coverage; item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. The taxonomy hierarchy, four-level competency framework and seven initial top-level domains are CONFIRMED; the individual skill catalogue, domain discipline breakdown and launch coverage are not yet approved. No external credential standard, proctoring vendor or universal scoring policy is approved. Claude owns technical design and implementation; Developer validation follows completed handoff.
 
 
 ## Product Owner decision — absolute-session-expiry warning and assessment preservation (24 December 2026)
@@ -183,13 +183,13 @@ Claude must propose the initial skill catalogue and domain/discipline coverage b
 **RMP-17 remains PARTIALLY RESOLVED.** The taxonomy structure and four-level framework are CONFIRMED; initial catalogue contents, per-skill criteria, evidence standards, assessment details, credential templates and technical implementation remain OPEN. This decision does not claim implementation or validation.
 
 
-## RECOMMENDED working draft — initial PacketPulse technical skill catalogue (v0.1, 24 December 2026)
+## Initial PacketPulse technical skill catalogue — domain decision and recommended detail (v0.1, 24 December 2026)
 
-<b>Status: RECOMMENDED — not approved as the initial production catalogue.</b> This draft translates the confirmed taxonomy hierarchy and four-level framework into a proposed learning-scope catalogue for Product Owner review. It is a working starting point for Claude's technical assessment, not an exhaustive inventory, a launch commitment, a verified-skill list or a requirement that every candidate skill has a lab/assessment at launch.
+<b>Status: PARTIALLY CONFIRMED.</b> The seven top-level learning domains listed in Section A are <b>CONFIRMED — Product Owner approved 24 December 2026</b> as PacketPulse's initial learning taxonomy structure. The proposed disciplines, candidate canonical skills, cross-domain capabilities, recruitment crosswalk details and launch coverage remain <b>RECOMMENDED — not approved</b>. This is not an exhaustive inventory, a launch commitment, a verified-skill list or a requirement that every candidate skill has a lab/assessment at launch.
 
-### A. Proposed learning domains and candidate disciplines
+### A. CONFIRMED initial learning domains and recommended candidate disciplines
 
-| Proposed technical domain | Candidate disciplines / subject areas |
+| CONFIRMED top-level learning domain | Recommended candidate disciplines / subject areas |
 |---|---|
 | **1. Network Engineering & Connectivity** | Network foundations and addressing; Ethernet and switching; routing; WAN/SD-WAN; wireless networking; network services; traffic analysis and troubleshooting. |
 | **2. Network Security & Secure Access** | Access-control lists and policy; firewalls; NAT/PAT; segmentation; VPN and secure connectivity; AAA/network access control; secure network-device operations. |
@@ -199,7 +199,7 @@ Claude must propose the initial skill catalogue and domain/discipline coverage b
 | **6. Infrastructure Automation, DevOps & SRE** | Scripting for IT operations; API-based infrastructure automation; infrastructure as code; configuration management; infrastructure delivery pipelines; observability; reliability/capacity engineering; incident diagnosis and response. |
 | **7. IT Support, Endpoint & Service Operations** | Endpoint provisioning and management; desktop operating-system support; endpoint security; service desk and request fulfilment; incident/problem/change practices; remote support; IT asset and configuration management. |
 
-These seven domains are proposed learning taxonomy groupings, not a copy of the RMP-07 recruitment job-family list. They are intentionally more granular in some areas (for example, Virtualisation/Storage/Data Centre) and combine technical disciplines differently from recruitment classification. New related IT technical domains can be added through controlled taxonomy change rather than being placed indefinitely in a vague 'Other' bucket.
+These seven top-level domains are CONFIRMED as the initial PacketPulse learning taxonomy structure. They are not a copy of the RMP-07 recruitment job-family list; they are intentionally more granular in some areas (for example, Virtualisation/Storage/Data Centre) and combine technical disciplines differently from recruitment classification. The disciplines listed beside them are candidate groupings only and remain RECOMMENDED. Additional top-level domains may be proposed later through controlled taxonomy change; do not use a permanent vague 'Other' bucket.
 
 ### B. Candidate canonical skills (examples for review, not approved records)
 
@@ -258,4 +258,23 @@ Do not publish a verified level until the skill's criteria and supporting assess
 
 Claude should review this draft against the approved PacketPulse learning scope, RMP-07 recruitment boundaries, RMP-15 outcomes, RMP-16 P1/P2/P3 technical feasibility and RMP-17 evidence rules. Return: (a) additions/removals/merges with reasons; (b) canonical-skill boundaries and suggested identifiers; (c) per-skill L1–L4 criteria and valid evidence sources for the proposed initial subset; (d) a crosswalk to course/lab/assessment content; and (e) a realistic initial catalogue coverage proposal, clearly separating launch coverage from later extensions. The Developer independently validates implementation after handoff.
 
-**Owner decision required:** the seven proposed domains, candidate skill names, cross-domain capabilities and inclusion gates are recommendations only. The Product Owner has not yet approved the initial catalogue or its launch coverage. Do not create Member-facing verified-skill claims from this draft.
+**Owner decision required:** the seven top-level learning domains are CONFIRMED. Candidate discipline breakdowns, canonical skill names, cross-domain capabilities, inclusion gates and launch coverage remain RECOMMENDED pending Claude's refinement and separate Product Owner approval. Do not create Member-facing verified-skill claims from this draft.
+
+
+## Product Owner decision approved — 24 December 2026: seven initial learning domains
+
+**Status: CONFIRMED.** The Product Owner approved the following seven top-level domains, exactly as drafted, as the initial structure of PacketPulse's learning skill taxonomy:
+
+1. **Network Engineering & Connectivity**
+2. **Network Security & Secure Access**
+3. **Systems & Compute Infrastructure**
+4. **Virtualisation, Storage & Data-Centre Operations**
+5. **Cloud & Platform Infrastructure**
+6. **Infrastructure Automation, DevOps & SRE**
+7. **IT Support, Endpoint & Service Operations**
+
+These are learning taxonomy domains, not RMP-07 recruitment job families. They do not restrict the topics Members may learn; related programming, scripting and software topics may be included where educationally relevant without expanding recruitment to pure software/application-development vacancies.
+
+**Approval boundary:** This decision confirms only the seven top-level domain names and their use as the initial taxonomy structure. It does not approve every discipline listed under a domain, the candidate canonical skill names, a complete skill inventory, per-skill L1–L4 criteria, evidence thresholds, or launch coverage. Those remain RECOMMENDED/OPEN. Claude must refine those details under the seven confirmed domains and return the detailed initial catalogue and proposed release coverage to the Product Owner for approval. The four competency levels and the domain→discipline→canonical skill→observable competency hierarchy remain as previously confirmed.
+
+RMP-17 remains PARTIALLY RESOLVED. No implementation or validation is claimed.

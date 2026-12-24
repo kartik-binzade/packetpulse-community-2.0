@@ -1,6 +1,6 @@
 # RMP-16 — Practical Labs & Lab Management
 
-**Status:** PARTIALLY RESOLVED — logical-lab product boundaries and the 23 December 2026 practice/evidence/import policy are confirmed; exact support matrix, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — logical-lab product boundaries and the 23–24 December 2026 practice/session/evidence/import policies are confirmed; exact support matrix, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 23 December 2026  
@@ -606,15 +606,17 @@ A lab result is not a verified skill, assessment grade or employment credential.
 
 The lab has a logical session/state lifecycle, not an environment-provisioning lifecycle.
 
-Recommended concepts:
+**CONFIRMED Product Owner policy — 24 December 2026:**
 
-- A temporary session records the current interaction and logical state for a defined period.
-- A resumable attempt may restore only a server-confirmed checkpoint and the associated lab version.
-- Inactivity may expire a session; expiry must not silently erase evidence that the retention policy requires.
-- Reset/restart must explain which current logical state and unsaved work will be discarded before confirmation.
-- Checkpoints and validated task evidence are stored separately from transient session state.
+- Each authenticated lab session follows the RMP-09 session limits: expire after **1 hour of inactivity** or **48 hours absolute lifetime**, whichever occurs first. Qualifying user activity resets only the inactivity timer; it never extends the absolute lifetime. Enforce both limits server-side.
+- Session expiry ends the authenticated interaction session; it does **not** delete the lab attempt, historical runs, saved checkpoints, submitted evidence or recorded results. After re-authentication and fresh access checks, the Member may resume from the latest server-confirmed checkpoint against the same lab version.
+- A checkpoint becomes durable only after the Member explicitly saves it and the server confirms persistence. Show a truthful saved/not-saved state and last confirmed checkpoint. Any autosaved working state, if implemented, is not a durable checkpoint and does not by itself qualify as an RMP-11 event.
+- Work/configuration changes after the last confirmed checkpoint are not guaranteed to survive interruption, session expiry or reset. The interface must distinguish unsaved changes from saved checkpoints; do not imply recovery that the server cannot provide.
+- Reset offers two clear choices: **Reset to the lab's initial state** or **Restore from a saved checkpoint**. Before either action, explain the state/unsaved changes that will be replaced and require explicit confirmation. A restore does not rewrite the original checkpoint or prior evidence.
+- Reset/restart changes only the Member's current practice state. It never deletes prior attempts, checkpoints, submitted evidence or recorded results. A subsequent run remains separately traceable.
+- Members may repeat practice without an arbitrary product-level attempt cap. Technical abuse, concurrency and resource controls may be applied only when evidence-based and proportionate; disclose them where they affect a Member. Such controls must not erase attempt history or saved evidence.
 
-Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt limits, retention and deletion behaviour remain OPEN pending product decisions and developer review. Do not apply VM suspend/restore, device boot, image cleanup or per-device compute-reclamation concepts.
+Checkpoint frequency, internal persistence strategy, autosave implementation, storage schema and operational retention mechanics remain Claude-owned technical design, constrained by the confirmed policy above and RMP-10. Do not apply VM suspend/restore, device boot, image cleanup or per-device compute-reclamation concepts.
 
 ## 14. Recommended acceptance criteria
 
@@ -647,13 +649,21 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 27. ZIP/XML safety limits, parser resource bounds, source quarantine expiry, duplicate detection and non-authorised role denial are tested.
 28. An import creates only a private draft after explicit Admin acceptance; it cannot overwrite a published lab or auto-publish.
 29. Representative source packages, supported EVE version markers, positive/negative cases and low-resource measurements pass developer acceptance tests before the importer is described as supported.
+30. Lab authenticated sessions expire server-side after 1 hour inactivity or 48 hours absolute lifetime, whichever occurs first; qualifying activity does not extend the absolute lifetime.
+31. Session expiry does not delete a lab attempt, saved checkpoint, submitted evidence or historical result; after re-authentication and fresh access checks, a Member can resume from the latest server-confirmed checkpoint for the same lab version.
+32. Only an explicitly saved and server-confirmed checkpoint is represented as durable. Any autosaved working state is not presented as a durable checkpoint or an RMP-11 qualifying event.
+33. Reset clearly offers initial state or saved-checkpoint restore, explains what will be replaced, requires confirmation and preserves all prior attempts/checkpoints/evidence/results.
+34. Repeated practice has no arbitrary product-level attempt cap; any technical abuse/resource control is evidence-based, proportionate, disclosed where it affects Members and does not erase history.
+35. The initial Member lab task flow does not accept arbitrary file attachments. Where a task requires an explanation, use structured text input; any future attachment capability requires separate scope and security/retention approval.
+36. Objective tasks use deterministic automated validation as the normal path. Disputed, exceptional and non-deterministic cases may enter explicitly scoped human review; technical/inconclusive validator failures are not represented as Member task failures.
+37. Native Cisco Packet Tracer .pkt/.pka import remains disabled; no parser/converter is implemented and PacketPulse is not committed to pursue Cisco approval under the current baseline.
 
 ## 15. Decision and status register
 
 | Item | Status | Requirement boundary |
 |---|---|---|
 | D1 — Logical-only practice environment | CONFIRMED | No per-device VM/container, hypervisor, real OS image, genuine vendor runtime or real packet exchange |
-| D2 — Session/state lifecycle | RECOMMENDED; detailed policy OPEN | Logical sessions/checkpoints only; exact TTL, resume, reset and retention rules remain open |
+| D2 — Session/state lifecycle | CONFIRMED Product Owner policy (24 Dec 2026); implementation OPEN | 1-hour inactivity / 48-hour absolute authenticated-session limits aligned with RMP-09; explicit server-confirmed checkpoints; resume only from saved checkpoint; reset to initial state or restore checkpoint after confirmation; preserve all history/evidence; no arbitrary attempt cap |
 | D3 — IT lab taxonomy | CONFIRMED | Seven vendor-neutral families aligned with RMP-07; one primary category plus multiple tags |
 | D4 — Lab content model | CONFIRMED direction | Topology assets/graph, device context, CLI tasks and predefined validation; exact schema remains for developer specification |
 | D5 — Logical architecture modules | RECOMMENDED | Topology presentation, CLI/profile handling, logical state, validation, evidence/results |
@@ -666,7 +676,7 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 | D12 — P1 CLI catalogue | CONFIRMED direction; command details RECOMMENDED | Four candidate CLI-style profiles; allowlisted parser and safe state mutation |
 | D13 — Protocol/traffic-behaviour model | CONFIRMED direction; detailed rules RECOMMENDED | Logical, deterministic L2/L3 and service behaviour; no real packet simulation |
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
-| D15 — External lab import/conversion | RECOMMENDED; legal/developer review OPEN | EVE-NG logical conversion candidate; Packet Tracer native import gated by written Cisco approval; prefer neutral interchange schema |
+| D15 — External lab import/conversion | CONFIRMED product boundary (24 Dec 2026); compatibility/design OPEN | EVE-NG remains a candidate conversion-only source subject to representative testing; native Cisco Packet Tracer import stays disabled and PacketPulse has no current commitment to seek Cisco approval; prefer authorised manual recreation or PacketPulse-neutral interchange |
 | D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
 | D17 — EVE-NG conversion-only importer direction | CONFIRMED product direction; PENDING DEVELOPER REVIEW | Convert supported offline source data into PacketPulse logical graph/state only; never execute source emulators or devices. P1 lab ZIP plus optional separately attached `.txt` configurations is the recommended input design; exact versions, schemas, parser and limits require validation |
 
@@ -675,10 +685,9 @@ Exact session TTL, checkpoint frequency, resume rules, reset semantics, attempt 
 **Product decisions still OPEN:**
 
 - Exact initial P1 vendor/device/feature commitment and any feature deferrals.
-- Exact session TTL, checkpoint, resume, reset and attempt-limit policy.
-- Evidence formats, manual-review scenarios and support/incident ownership.
+- Support/incident ownership and technical evidence-schema, persistence and retention details (the Member-facing evidence and attachment boundary is confirmed in the 24 December 2026 decision addendum).
 - Service entitlement and paid-access dependency on RMP-20/RMP-12.
-- Whether PacketPulse will seek written Cisco approval for Packet Tracer native import.
+- Any future proposal to pursue Cisco Packet Tracer native import must be justified by a material product need and returned for a separate Product Owner decision; there is no current commitment to seek approval.
 - Exact topology and interchange schema, asset policy and import-source retention period.
 
 **Developer review required:**
@@ -733,4 +742,35 @@ The Product Owner approved the following product-policy baseline. It complements
 8. **External import:** EVE-NG remains a candidate conversion source, not a compatibility guarantee. Claude must validate representative exports, versions, XML/ZIP handling, mappings, secrets redaction, parser safety and measured limits before any supported-version claim. Native Cisco Packet Tracer import remains disabled unless written Cisco approval and legal clearance are obtained. This decision does not commit PacketPulse to seek that approval.
 9. **Device/feature coverage:** The logical-only product boundary is confirmed, but the exact first-release device, CLI command and protocol-feature matrix is not approved yet. Claude must return a compatibility-tested recommendation before the Product Owner decides the supported matrix.
 
-**Remaining OPEN / technical work:** supported P1 vendor/device/feature matrix; exact CLI/parser and protocol behaviour; logical graph/state schema; asset and neutral interchange schema; exact session TTL/checkpoint frequency/attempt mechanics; evidence formats; EVE-NG compatibility and importer safety; numeric resource/concurrency/performance limits; service entitlements; and any future Cisco approval decision. Claude owns the technical assessment and implementation. The Developer independently validates the completed implementation; no preliminary Developer gate is required.
+**Remaining OPEN / technical work:** supported P1 vendor/device/feature matrix; exact CLI/parser and protocol behaviour; logical graph/state schema; asset and neutral interchange schema; technical checkpoint persistence/frequency/autosave mechanics; detailed evidence schema and retention implementation; support/incident ownership; EVE-NG compatibility and importer safety; numeric resource/concurrency/performance limits; service entitlements; and any future Cisco-import proposal that may arise from a material product need. Claude owns the technical assessment and implementation. The Developer independently validates the completed implementation; no preliminary Developer gate is required.
+
+## Product Owner decisions approved — 24 December 2026
+
+The Product Owner approved the following three recommendation groups. They extend and clarify the 23 December 2026 baseline; they do not change the logical-only environment, Admin-only shared lab-authoring/import authority, RMP-11 event rules, RMP-17 assessment ownership, RMP-10 retention/deletion controls or the no-paid-gate rule pending RMP-20/RMP-12.
+
+### 1. Session, checkpoint, resume and reset policy — CONFIRMED
+
+- Authenticated lab sessions follow RMP-09: 1 hour inactivity timeout and 48-hour absolute lifetime, whichever occurs first. Activity resets only the inactivity timer.
+- Expiry ends the authenticated interaction session, not the lab attempt or its history. Re-authentication and fresh access checks permit resumption from the latest server-confirmed checkpoint against the same lab version.
+- Explicit save followed by server confirmation is required for a durable checkpoint. Autosaved transient state, if implemented, is not a durable checkpoint or RMP-11 event.
+- Unsaved changes after the last confirmed checkpoint are not guaranteed to survive interruption, expiry or reset. The UI must distinguish saved and unsaved state truthfully.
+- Reset choices are (a) return to initial lab state or (b) restore from a saved checkpoint. Explain the replacement/discard effect and require confirmation. Never delete prior attempts, checkpoints, submitted evidence or results.
+- Practice attempts have no arbitrary product-level cap. Evidence-based, proportionate technical abuse/resource controls may apply if disclosed where they affect Members and must preserve history.
+
+### 2. Evidence and review policy — CONFIRMED
+
+- Automatically generated, server-persisted evidence is the default: relevant logical-state snapshots, supported configuration/command outcomes, saved checkpoints, task validation outcomes and practical-completion records, linked to the Member, lab/version, attempt/task and server timestamp as applicable.
+- Where a task genuinely requires a learner explanation, use a structured text response. Do not introduce arbitrary file uploads/attachments in the initial Member lab experience.
+- Any future attachment requirement must return for separate Product Owner scope approval and define permitted formats, size/count limits, malware/content checks, private storage/access, evidence linkage, retention/deletion and operational ownership before implementation.
+- Deterministic automated validation is the normal route for objective tasks. Human review is reserved for disputed, exceptional or non-deterministic submissions that automation cannot reliably decide. Reviewers must be Community Admin or an Admin with the exact active RMP-08 review action and lab/record scope; Mentor/Instructor status alone grants no review or grading authority.
+- A technical error or inconclusive validation is a distinct technical/inconclusive state, never a Member failure. The disputed/exceptional case may enter the scoped review path. Detailed support/incident ownership remains open.
+
+### 3. External import policy — CONFIRMED
+
+- Keep EVE-NG as the candidate first conversion-only importer. This does not guarantee compatibility with every EVE-NG version/export. Claude must test representative ZIP/XML packages and optional separately attached .txt configurations, mappings, credential redaction, parser safety and resource bounds before declaring any source version supported.
+- Native Cisco Packet Tracer .pkt/.pka import remains disabled. PacketPulse has no current commitment to seek Cisco approval; do not build a native parser/converter or a workaround that extracts Packet Tracer activity/scoring content.
+- Prefer authorised manual recreation or a future PacketPulse-neutral interchange format where source material may lawfully be used. Reconsider native Packet Tracer import only if a material product need is demonstrated and the Product Owner separately approves pursuing written permission and legal review.
+
+### Status and ownership
+
+These three policy groups are CONFIRMED. RMP-16 remains PARTIALLY RESOLVED because the P1 vendor/device/feature support matrix, CLI/protocol compatibility, logical schema, importer feasibility/security, numerical resource limits, detailed evidence schema, support/incident ownership, entitlements, technical implementation and independent validation remain open. Claude owns technical assessment/design and implementation. The Developer independently validates after Claude's completed handoff. No implementation or validation is claimed by this decision record.

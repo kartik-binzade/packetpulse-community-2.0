@@ -608,7 +608,7 @@ The lab has a logical session/state lifecycle, not an environment-provisioning l
 
 **CONFIRMED Product Owner policy — 24 December 2026:**
 
-- Each authenticated lab session follows the RMP-09 session limits: expire after **1 hour of inactivity** or **48 hours absolute lifetime**, whichever occurs first. Qualifying user activity resets only the inactivity timer; it never extends the absolute lifetime. Enforce both limits server-side.
+- Each authenticated lab session follows the revised RMP-09 policy: **no inactivity-based expiry**; expire after the **48-hour absolute lifetime**. Enforce the absolute lifetime server-side. User activity does not extend it.
 - Session expiry ends the authenticated interaction session; it does **not** delete the lab attempt, historical runs, saved checkpoints, submitted evidence or recorded results. After re-authentication and fresh access checks, the Member may resume from the latest server-confirmed checkpoint against the same lab version.
 - A checkpoint becomes durable only after the Member explicitly saves it and the server confirms persistence. Show a truthful saved/not-saved state and last confirmed checkpoint. Any autosaved working state, if implemented, is not a durable checkpoint and does not by itself qualify as an RMP-11 event.
 - Work/configuration changes after the last confirmed checkpoint are not guaranteed to survive interruption, session expiry or reset. The interface must distinguish unsaved changes from saved checkpoints; do not imply recovery that the server cannot provide.
@@ -649,7 +649,7 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 27. ZIP/XML safety limits, parser resource bounds, source quarantine expiry, duplicate detection and non-authorised role denial are tested.
 28. An import creates only a private draft after explicit Admin acceptance; it cannot overwrite a published lab or auto-publish.
 29. Representative source packages, supported EVE version markers, positive/negative cases and low-resource measurements pass developer acceptance tests before the importer is described as supported.
-30. Lab authenticated sessions expire server-side after 1 hour inactivity or 48 hours absolute lifetime, whichever occurs first; qualifying activity does not extend the absolute lifetime.
+30. Lab authenticated sessions have no inactivity-based expiry and expire server-side after the 48-hour absolute lifetime; user activity does not extend it.
 31. Session expiry does not delete a lab attempt, saved checkpoint, submitted evidence or historical result; after re-authentication and fresh access checks, a Member can resume from the latest server-confirmed checkpoint for the same lab version.
 32. Only an explicitly saved and server-confirmed checkpoint is represented as durable. Any autosaved working state is not presented as a durable checkpoint or an RMP-11 qualifying event.
 33. Reset clearly offers initial state or saved-checkpoint restore, explains what will be replaced, requires confirmation and preserves all prior attempts/checkpoints/evidence/results.
@@ -663,7 +663,7 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 | Item | Status | Requirement boundary |
 |---|---|---|
 | D1 — Logical-only practice environment | CONFIRMED | No per-device VM/container, hypervisor, real OS image, genuine vendor runtime or real packet exchange |
-| D2 — Session/state lifecycle | CONFIRMED Product Owner policy (24 Dec 2026); implementation OPEN | 1-hour inactivity / 48-hour absolute authenticated-session limits aligned with RMP-09; explicit server-confirmed checkpoints; resume only from saved checkpoint; reset to initial state or restore checkpoint after confirmation; preserve all history/evidence; no arbitrary attempt cap |
+| D2 — Session/state lifecycle | CONFIRMED Product Owner policy (24 Dec 2026); implementation OPEN | no inactivity-based expiry / 48-hour absolute authenticated-session lifetime aligned with revised RMP-09; explicit server-confirmed checkpoints; resume only from saved checkpoint; reset to initial state or restore checkpoint after confirmation; preserve all history/evidence; no arbitrary attempt cap |
 | D3 — IT lab taxonomy | CONFIRMED | Seven vendor-neutral families aligned with RMP-07; one primary category plus multiple tags |
 | D4 — Lab content model | CONFIRMED direction | Topology assets/graph, device context, CLI tasks and predefined validation; exact schema remains for developer specification |
 | D5 — Logical architecture modules | RECOMMENDED | Topology presentation, CLI/profile handling, logical state, validation, evidence/results |
@@ -750,7 +750,7 @@ The Product Owner approved the following three recommendation groups. They exten
 
 ### 1. Session, checkpoint, resume and reset policy — CONFIRMED
 
-- Authenticated lab sessions follow RMP-09: 1 hour inactivity timeout and 48-hour absolute lifetime, whichever occurs first. Activity resets only the inactivity timer.
+- Authenticated lab sessions follow revised RMP-09: no inactivity timeout; 48-hour absolute lifetime for every account category. Activity does not extend the absolute lifetime.
 - Expiry ends the authenticated interaction session, not the lab attempt or its history. Re-authentication and fresh access checks permit resumption from the latest server-confirmed checkpoint against the same lab version.
 - Explicit save followed by server confirmation is required for a durable checkpoint. Autosaved transient state, if implemented, is not a durable checkpoint or RMP-11 event.
 - Unsaved changes after the last confirmed checkpoint are not guaranteed to survive interruption, expiry or reset. The UI must distinguish saved and unsaved state truthfully.
@@ -774,3 +774,8 @@ The Product Owner approved the following three recommendation groups. They exten
 ### Status and ownership
 
 These three policy groups are CONFIRMED. RMP-16 remains PARTIALLY RESOLVED because the P1 vendor/device/feature support matrix, CLI/protocol compatibility, logical schema, importer feasibility/security, numerical resource limits, detailed evidence schema, support/incident ownership, entitlements, technical implementation and independent validation remain open. Claude owns technical assessment/design and implementation. The Developer independently validates after Claude's completed handoff. No implementation or validation is claimed by this decision record.
+
+
+### Superseding Product Owner session decision — 24 December 2026
+
+The Product Owner removed the 1-hour inactivity timeout globally under RMP-09. Lab sessions must not expire solely because a Member is idle. The 48-hour absolute session lifetime remains in force for all account categories; activity does not extend it. At absolute expiry, re-authentication with registered email/password and required role-based MFA is required. Saved checkpoints, attempts, submitted evidence and historical results remain preserved across session expiry. This decision supersedes the 1-hour inactivity wording in the earlier 24 December lab-session approval. Mandatory MFA, server-side absolute expiry and security-driven session revocation remain unchanged.

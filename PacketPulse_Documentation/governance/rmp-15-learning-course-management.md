@@ -319,9 +319,9 @@ This decision establishes the product capability and minimal-input authoring pri
 11. **Capacity, performance and geography:** Monitor S4 stored data, average stored data used for egress calculation, original-to-rendition multiplier, monthly egress, viewer-hours, concurrency, failures, retries and quota headroom. Check the actual available S4 regions and test startup, seeking, sustained playback and concurrent sessions from expected Member geographies, especially India. Add a CDN or separate delivery service only where testing justifies it and private authorization remains enforced.
 12. **Exit and portability:** Keep S4 identifiers behind the adapter and provide a tested migration/export route to another object-storage provider. Course records must not contain provider URLs as their only permanent source of truth.
 
-### 4. Claude-owned assessment and implementation deliverables
+### 4. Final project-completion assessment and handoff deliverables
 
-After the mandatory application-repository context-complete gate, Claude must return:
+At the final project-completion handoff, after the mandatory application-repository context-complete gate and Claude's implementation package, Claude must return the following consolidated assessment and evidence package. The Developer then independently reviews and validates the completed handoff:
 
 - Written MEGA approval under the Service Provider Exception for PacketPulse's proposed Member-facing service; confirmation that Pro Lite is suitable for that use and that S4 is enabled for the exact offer/account/region. Obtain the written scope and conditions, not only a general support response saying S4 is available.
 - Written confirmation of Cloud Drive versus S4 quota boundaries, whether the storage allocation is shared, the Pro Lite S4 storage amount, S4 egress calculation and fair-use measurement period, overage/limit response, API/request constraints, costs, tax, renewal, support and account-recovery implications.
@@ -333,6 +333,8 @@ After the mandatory application-repository context-complete gate, Claude must re
 - A written recommendation on whether MEGA Pro Lite is suitable or whether Business/Pro Flexi/another provider is needed, with cost and operational trade-offs. Provider choice, material cost or changes to privacy, permission or user experience must return to the Product Owner.
 
 ### 5. Decision record and status
+
+**Timing agreed with Product Owner:** The consolidated MEGA/S4 technical assessment and status update will be provided at the end of project completion, after Claude's implementation/handoff package is available. This is not an immediate blocker for unrelated development. During development, keep the media-storage interface provider-neutral and do not create a production dependency on S4 or serve Member-facing recordings through it. Before Member-facing production activation, written MEGA Service Provider Exception approval, account/plan/quota suitability confirmation, security/performance evidence and independent Developer validation remain mandatory.
 
 **Product Owner decision, 23 December 2026:** MEGA S4 is CONFIRMED as the preferred conditional object-storage integration direction for recorded course-session media. Pro Lite (750 GB storage / 12 TB Cloud Drive transfer as quoted by the developer) remains the proposed subscription and has not been purchased. The 12 TB Cloud Drive transfer figure is not S4 egress. Written MEGA Service Provider Exception approval and confirmation of plan/quota suitability are mandatory before Member-facing production use. Claude owns technical assessment/design and implementation after the required context-complete gate; the Developer independently validates completed implementation.
 

@@ -99,7 +99,7 @@ RMP-15 certificate and reassessment boundaries are already owner-confirmed under
 
 ## 6. Open decisions and developer assessment
 
-OPEN: initial domain/discipline/skill catalogue and coverage; per-skill competency statements and measurable evidence criteria for each approved level; detailed item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accessibility accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate templates and verification-page fields; credential revocation/correction workflow; evidence storage/retention implementation; concurrency/idempotency; recruiter-facing field mapping; integration with RMP-15/16/11. The taxonomy hierarchy and four-level framework are CONFIRMED on 24 December 2026; the catalogue and each skill's criteria remain OPEN.
+OPEN: detailed discipline and canonical-skill catalogue beneath the seven CONFIRMED initial learning domains; per-skill competency statements and measurable evidence criteria for each applicable level; proposed initial-release catalogue coverage; detailed item formats and item-bank security; manual-review rubric/workflow; assessment time limits and accessibility accommodations; assessment-specific scoring implementation; appeal deadlines and reviewer independence; exact certificate templates and verification-page fields; credential revocation/correction workflow; evidence storage/retention implementation; concurrency/idempotency; recruiter-facing field mapping; integration with RMP-15/16/11. The taxonomy hierarchy, four-level framework and seven initial learning domains are CONFIRMED on 24 December 2026; candidate disciplines, canonical skills, detailed criteria and release coverage remain RECOMMENDED/OPEN.
 
 Developers should assess versioning, question security, attempt concurrency, scoring integrity, evidence storage, auditability, certificate verification and integration with RMP-15/16/11. No proctoring vendor, credential standard or scoring policy is selected here.
 
@@ -278,3 +278,212 @@ These are learning taxonomy domains, not RMP-07 recruitment job families. They d
 **Approval boundary:** This decision confirms only the seven top-level domain names and their use as the initial taxonomy structure. It does not approve every discipline listed under a domain, the candidate canonical skill names, a complete skill inventory, per-skill L1–L4 criteria, evidence thresholds, or launch coverage. Those remain RECOMMENDED/OPEN. Claude must refine those details under the seven confirmed domains and return the detailed initial catalogue and proposed release coverage to the Product Owner for approval. The four competency levels and the domain→discipline→canonical skill→observable competency hierarchy remain as previously confirmed.
 
 RMP-17 remains PARTIALLY RESOLVED. No implementation or validation is claimed.
+
+
+## RECOMMENDED skill catalogue refinement — v0.2 (24 December 2026)
+
+**Status: RECOMMENDED — not approved as the canonical production skill inventory or launch coverage.** The seven top-level learning domains and the four competency-level names are already CONFIRMED. This v0.2 refines candidate canonical skills, identifies a proposed core assessment-ready subset and gives example skill-specific criteria. It is a Product Owner review draft and a technical refinement input for Claude; it does not create Member-facing verified skills, guarantee that every skill is supported by an RMP-16 lab, or reduce the complete production-release scope.
+
+### 1. Canonical skill identity and lifecycle — recommended
+
+- Use a stable ID pattern `PP.<DOMAIN>.<DISCIPLINE>.<NNN>` (examples: `PP.NET.ADDR.001`, `PP.SEC.ACL.001`, `PP.SYS.LINUX.001`). The exact code registry and final IDs require Claude's duplicate/overlap review and Product Owner approval.
+- A canonical skill record should include: stable ID; display name; concise definition; inclusion/exclusion boundary; domain and discipline; aliases/synonyms; vendor/platform/version applicability tags; supported competency levels; versioned observable criteria; accepted evidence types; prerequisite/related-skill links; linked course outcomes, lab tasks and assessment versions; owner/reviewer; lifecycle state and audit history.
+- IDs must be immutable after approval. A rename changes the display name/alias, not the ID. A materially different competency may require a new skill ID/version; merged or retired IDs remain reserved and traceable and must never be silently reused.
+- Keep vendor, product, platform, CLI dialect and version as applicability metadata where the underlying competency is the same. Create distinct canonical skills only when observable performance/evidence materially differs.
+- Recommended lifecycle: Proposed → Owner Approved → Published → Deprecated/Retired. Do not expose Proposed skills as verified-skill options. Version competency criteria; historical verification must remain linked to the exact skill-criteria and assessment versions used.
+
+### 2. Recommended candidate canonical-skill register
+
+The entries below are candidate skills grouped under the seven CONFIRMED domains. Scope statements are boundary descriptions, not complete competency rubrics. `Core` means recommended for detailed initial content/evidence mapping; `Extended` means a candidate catalogue item for broader coverage. Neither label is an approved release commitment.
+
+#### Domain 1 — Network Engineering & Connectivity
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.NET.ADDR.001` | IPv4 Addressing & Subnetting | Address planning, masks/prefixes, subnetting, host/gateway allocation and validation. | Core |
+| `PP.NET.ADDR.002` | IPv6 Addressing Fundamentals | IPv6 notation, prefixing, address types and foundational subnet planning; no claim of RMP-16 P1 IPv6 lab support. | Extended |
+| `PP.NET.SW.001` | Ethernet Switching & VLANs | Access/trunk concepts, VLAN membership, SVI/inter-VLAN concepts and logical verification within supported profiles. | Core |
+| `PP.NET.ROUTE.001` | Static & Default Routing | Route selection, static/default route configuration and deterministic path troubleshooting. | Core |
+| `PP.NET.ROUTE.002` | OSPF Single-Area Operations | Area 0 fundamentals, neighbour eligibility/state, cost and route selection only within supported logical-model scope. | Core |
+| `PP.NET.ROUTE.003` | BGP Fundamentals | BGP concepts, peer relationships, path attributes and basic policy reasoning; advanced production routing is not implied. | Extended |
+| `PP.NET.SVC.001` | Core Network Services | DHCP, DNS and NTP roles, basic configuration/diagnosis and service dependencies. | Core |
+| `PP.NET.WAN.001` | WAN & SD-WAN Operations | WAN connectivity concepts, edge topology, path policy and operational fault isolation. | Extended |
+| `PP.NET.WLAN.001` | Wireless LAN Operations | WLAN components, SSID/security concepts, channel/interference fundamentals and troubleshooting. | Extended |
+| `PP.NET.OBS.001` | Network Traffic & Packet Analysis | Capture interpretation, protocol flow and traffic diagnosis; RMP-16 P1 does not currently include packet capture. | Extended |
+
+#### Domain 2 — Network Security & Secure Access
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.SEC.ACL.001` | Network ACL Design & Verification | Ordered allow/deny policy, direction, matching, implicit deny and rule verification. | Core |
+| `PP.SEC.FW.001` | Firewall Policy Administration | Zones, rule intent, object/service matching, rule ordering and policy verification. | Core |
+| `PP.SEC.NAT.001` | NAT/PAT Configuration & Troubleshooting | Source NAT/PAT concepts, translation scope and logical verification; advanced DNAT is not implied. | Core |
+| `PP.SEC.SEG.001` | Network Segmentation | Trust zones, VLAN/subnet boundaries, permitted flows and segmentation validation. | Extended |
+| `PP.SEC.VPN.001` | VPN & IPsec Operations | Remote/site-to-site VPN concepts, peer/phase parameters, routing and common fault diagnosis. | Extended |
+| `PP.SEC.AAA.001` | AAA & Network Access Control | Authentication, authorisation, accounting, identity integration and access-policy outcomes. | Extended |
+| `PP.SEC.HARD.001` | Secure Network-Device Administration | Management-plane access, secure protocols, credential hygiene, least privilege and hardening checks. | Extended |
+
+#### Domain 3 — Systems & Compute Infrastructure
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.SYS.LINUX.001` | Linux System Administration | Users/groups, permissions, packages, services, processes, logs, storage and routine operations. | Core |
+| `PP.SYS.WINDOWS.001` | Windows Server Administration | Server roles, services, local administration, storage, updates and operational diagnostics. | Core |
+| `PP.SYS.IDENTITY.001` | Directory & Identity Services | Directory concepts, users/groups, authentication, policy and identity lifecycle; no assumption of a specific product. | Extended |
+| `PP.SYS.SERVICE.001` | Infrastructure Service Operations | Service configuration, dependency awareness, availability checks and routine recovery. | Extended |
+| `PP.SYS.HARD.001` | Operating-System Patching & Hardening | Patch planning, baseline configuration, vulnerability remediation and change/rollback considerations. | Extended |
+| `PP.SYS.DIAG.001` | System Troubleshooting & Performance Diagnosis | CPU, memory, storage, process and service symptoms; evidence-led diagnosis and resolution. | Core |
+
+#### Domain 4 — Virtualisation, Storage & Data-Centre Operations
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.VDC.VM.001` | Hypervisor & Virtual-Machine Lifecycle | VM resource sizing, provisioning, snapshots/checkpoints, lifecycle and operational safety. | Core |
+| `PP.VDC.VNET.001` | Virtual Networking | Virtual switches, port groups, virtual interfaces, segmentation and connectivity troubleshooting. | Core |
+| `PP.VDC.STOR.001` | Block & File Storage Administration | Volume/share concepts, capacity, access, performance and basic storage operations. | Extended |
+| `PP.VDC.SAN.001` | SAN/NAS Operations | Storage fabric/protocol concepts, presentation/mapping, multipathing and operational monitoring. | Extended |
+| `PP.VDC.BACKUP.001` | Backup, Restore & Recovery | Backup scope, schedules, retention concepts, restore validation and recovery objectives. | Core |
+| `PP.VDC.DC.001` | Data-Centre Compute Operations | Rack/asset/power/cooling awareness, compute capacity, hardware lifecycle and operational procedures. | Extended |
+
+#### Domain 5 — Cloud & Platform Infrastructure
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.CLD.FOUND.001` | Cloud Foundations & Shared Responsibility | Service/deployment models, tenancy, shared-responsibility boundaries, regions/zones and core architecture. | Core |
+| `PP.CLD.COMPUTE.001` | Cloud Compute & Storage Administration | Instance/workload lifecycle, storage choices, availability and cost/security considerations. | Extended |
+| `PP.CLD.NET.001` | Cloud Network Configuration | VPC/VNet, subnets, routes, security boundaries and connectivity patterns. | Core |
+| `PP.CLD.IAM.001` | Cloud Identity & Access Management | Principals, roles/policies, least privilege, federation concepts and access troubleshooting. | Core |
+| `PP.CLD.SEC.001` | Cloud Security Configuration | Baseline controls, encryption choices, exposure reduction and security posture checks. | Extended |
+| `PP.CLD.OBS.001` | Cloud Logging & Monitoring | Logs, metrics, alerts, diagnostic correlation and service-health interpretation. | Extended |
+| `PP.CLD.CONT.001` | Container-Platform Infrastructure Operations | Image/workload concepts, orchestration primitives, networking, storage and platform health; not application feature development. | Extended |
+
+#### Domain 6 — Infrastructure Automation, DevOps & SRE
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.AUT.SCRIPT.001` | IT Operations Scripting | Safe Bash/PowerShell/Python scripting for repeatable infrastructure/operations tasks; not a general application-development credential. | Core |
+| `PP.AUT.API.001` | API-Driven Infrastructure Automation | Authentication-safe API use, structured data, pagination, error handling and idempotent operations. | Core |
+| `PP.AUT.IAC.001` | Infrastructure as Code | Declarative infrastructure definitions, state, plan/review, drift and controlled changes. | Core |
+| `PP.AUT.CONFIG.001` | Configuration Management | Desired state, inventories, reusable configuration, idempotency and drift remediation. | Extended |
+| `PP.AUT.CICD.001` | Infrastructure Delivery Pipelines | Pipeline stages, approvals, test gates, secrets handling and deployment/rollback controls for infrastructure. | Extended |
+| `PP.AUT.OBS.001` | Infrastructure Observability | Metrics, logs, traces, alert quality, service indicators and diagnostic correlation. | Extended |
+| `PP.SRE.REL.001` | Reliability & Capacity Engineering | Availability/reliability objectives, capacity, resilience, failure domains and service-level reasoning. | Extended |
+| `PP.SRE.INC.001` | Infrastructure Incident Diagnosis & Response | Triage, severity, evidence collection, escalation, mitigation, recovery and post-incident learning. | Extended |
+
+#### Domain 7 — IT Support, Endpoint & Service Operations
+
+| Proposed ID | Candidate canonical skill | Scope boundary | Coverage recommendation |
+|---|---|---|---|
+| `PP.ITS.ENDPOINT.001` | Endpoint Provisioning & Lifecycle | Device onboarding, configuration, handover, refresh, return and secure decommissioning. | Core |
+| `PP.ITS.MGMT.001` | Endpoint Configuration & Management | Policy/profile deployment, inventory, compliance state and managed configuration. | Extended |
+| `PP.ITS.OS.001` | Desktop Operating-System Troubleshooting | Common desktop OS, connectivity, profile, update, driver and application-support diagnostics. | Core |
+| `PP.ITS.SEC.001` | Endpoint Security Operations | Endpoint protection state, encryption, update hygiene, alert triage and containment coordination. | Extended |
+| `PP.ITS.SD.001` | Service Desk & Request Fulfilment | Ticket intake, categorisation, prioritisation, diagnosis, resolution notes and closure quality. | Core |
+| `PP.ITS.INC.001` | IT Incident, Problem & Change Handling | Incident/problem/change distinction, impact/risk, communication, approval and record quality. | Extended |
+| `PP.ITS.REMOTE.001` | Remote End-User Support | Secure remote assistance, user communication, consent, diagnosis and session closure. | Extended |
+| `PP.ITS.ASSET.001` | IT Asset & Configuration Management | Asset lifecycle, inventory accuracy, configuration items and relationship/ownership records. | Extended |
+
+### 3. Recommended core assessment-ready subset for detailed design
+
+The following 22 candidate skills are recommended as the first subset for Claude's detailed criteria/evidence design because they cover each confirmed domain and map to common infrastructure learning outcomes. `Core` is a prioritisation recommendation for catalogue/content design, not an approved launch commitment and not a statement that a particular lab, simulator, cloud account or live infrastructure environment exists.
+
+| Domain | Proposed core skill IDs |
+|---|---|
+| Network Engineering & Connectivity | `PP.NET.ADDR.001`, `PP.NET.SW.001`, `PP.NET.ROUTE.001`, `PP.NET.ROUTE.002` |
+| Network Security & Secure Access | `PP.SEC.ACL.001`, `PP.SEC.FW.001`, `PP.SEC.NAT.001` |
+| Systems & Compute Infrastructure | `PP.SYS.LINUX.001`, `PP.SYS.WINDOWS.001`, `PP.SYS.DIAG.001` |
+| Virtualisation, Storage & Data-Centre Operations | `PP.VDC.VM.001`, `PP.VDC.VNET.001`, `PP.VDC.BACKUP.001` |
+| Cloud & Platform Infrastructure | `PP.CLD.FOUND.001`, `PP.CLD.NET.001`, `PP.CLD.IAM.001` |
+| Infrastructure Automation, DevOps & SRE | `PP.AUT.SCRIPT.001`, `PP.AUT.API.001`, `PP.AUT.IAC.001` |
+| IT Support, Endpoint & Service Operations | `PP.ITS.ENDPOINT.001`, `PP.ITS.OS.001`, `PP.ITS.SD.001` |
+
+### 4. Competency criteria design — recommended method and anchor examples
+
+Every canonical skill must define observable criteria at the levels it supports. Do not assume that every skill must have all four levels, or that one assessment format/evidence source proves every level. The same pass threshold must not be reused across unrelated skills.
+
+**Common evidence progression (guidance only):**
+
+- **L1 Foundation:** accurate concept/terminology recognition, interpretation of basic states/outputs and completion of clearly guided foundational tasks. Evidence can include knowledge checks and short structured interpretation tasks.
+- **L2 Working:** correct performance of routine tasks in a defined context, selection of appropriate procedure, execution/configuration where supported and validation of expected result. Evidence can include a deterministic lab for supported RMP-16 features, structured scenario tasks or a reviewed artefact.
+- **L3 Advanced:** independent planning, multi-step configuration/troubleshooting, interpretation of non-trivial evidence, handling of common exceptions and explanation of trade-offs. Evidence should combine a realistic scenario/practical task with a rubric for reasoning and results.
+- **L4 Expert:** resolution of complex/ambiguous constraints, architecture or optimisation decisions, risk/reliability trade-offs and justified alternatives. Evidence normally needs an integrated case and a human-reviewed rubric or equivalent robust assessment. A simulated RMP-16 task alone must not be represented as proof of production-vendor expertise.
+
+**Anchor example A — `PP.NET.ADDR.001` IPv4 Addressing & Subnetting:**
+
+| Level | Candidate observable criteria |
+|---|---|
+| L1 Foundation | Identify IPv4 address, prefix/mask, network/host portions, private/public ranges and basic gateway purpose; correctly interpret simple supplied addressing. |
+| L2 Working | Calculate required subnets/host capacity for a stated requirement; allocate non-overlapping prefixes and host/gateway addresses; validate usable ranges and basic reachability in a supported logical topology. |
+| L3 Advanced | Design a multi-subnet plan against host growth, summarisation and segmentation constraints; detect overlap/mask/gateway errors; troubleshoot route/subnet mismatch using outputs and explain the correction. |
+| L4 Expert | Evaluate competing address plans across multiple sites/constraints, growth, summarisation, resilience and operational policy; justify a scalable plan and migration/risk trade-offs. |
+
+**Anchor example B — `PP.SEC.ACL.001` Network ACL Design & Verification:**
+
+| Level | Candidate observable criteria |
+|---|---|
+| L1 Foundation | Interpret source, destination, protocol, port, action, direction and the meaning of ordered rules/implicit deny. |
+| L2 Working | Build and verify a simple least-privilege ACL against a written traffic requirement; demonstrate permitted and denied cases in the supported logical model. |
+| L3 Advanced | Troubleshoot rule ordering, shadowing, overly broad matches and multi-subnet policy interactions; revise the policy while preserving required flows. |
+| L4 Expert | Design a multi-zone policy under least-privilege, operational, audit and change-risk constraints; defend segmentation/rule strategy and provide validation/rollback evidence. |
+
+**Anchor example C — `PP.SYS.LINUX.001` Linux System Administration:**
+
+| Level | Candidate observable criteria |
+|---|---|
+| L1 Foundation | Explain users/groups, permissions, processes, services, packages, filesystems and logs; interpret basic read-only command output. |
+| L2 Working | Perform routine account/permission, package, service and log tasks in an approved environment; verify the resulting state and record the change. |
+| L3 Advanced | Diagnose a multi-symptom service or resource problem using logs/process/storage evidence; apply a controlled correction, validate recovery and explain impact/rollback. |
+| L4 Expert | Design and justify a secure, maintainable Linux service/host operating approach under availability, capacity, access and recovery constraints; review complex failures and systemic improvements. |
+
+**Anchor example D — `PP.VDC.VM.001` Hypervisor & Virtual-Machine Lifecycle:**
+
+| Level | Candidate observable criteria |
+|---|---|
+| L1 Foundation | Explain hypervisor/VM relationships and CPU, memory, storage, virtual NIC and snapshot/checkpoint purposes. |
+| L2 Working | Complete a documented VM provisioning/configuration/lifecycle scenario in an authorised training environment; validate resource and network settings. |
+| L3 Advanced | Diagnose resource contention, snapshot/storage growth or virtual-network faults; recommend safe corrective action and capacity trade-offs. |
+| L4 Expert | Design a resilient virtualisation resource/placement and recovery approach for stated workloads, failure domains, capacity and operational constraints; justify trade-offs and limitations. |
+
+**Evidence boundary:** RMP-16 is a logical-only network simulation with a bounded command/feature catalogue; it is not a VM, hypervisor, cloud, endpoint or real vendor OS runtime. Use RMP-16 lab evidence only for mapped features that the supported logical model can validly demonstrate. For other candidate skills, Claude must propose appropriate course-linked knowledge/scenario assessment, authorised reviewed artefacts or another separately approved evidence environment. Do not execute arbitrary Member scripts or create live cloud/vendor accounts merely to satisfy a skill catalogue entry.
+
+### 5. Cross-domain capabilities — recommend embedding them in skill rubrics
+
+Use troubleshooting/root-cause analysis; change-impact and rollback planning; technical documentation/runbooks; monitoring/alert interpretation; secure handling of credentials/configuration; and evidence-based escalation as reusable rubric dimensions where relevant. Do not create a generic cross-domain badge or verified soft-skill credential by default. A separate canonical skill should be created only when it has an independently clear scope, observable criteria and evidence model.
+
+### 6. RMP-07 recruitment crosswalk — preserve boundary
+
+Use many-to-many mappings for discovery and evidence relevance only:
+
+| RMP-07 recruitment family | Candidate learning-skill mappings |
+|---|---|
+| Network Engineering, Network Operations and Support | Network Engineering & Connectivity; selected IT Support/Service Operations skills. |
+| Network Security and Security Operations | Network Security & Secure Access; relevant Network Engineering and Systems skills. |
+| Systems and Infrastructure | Systems & Compute Infrastructure; Virtualisation, Storage & Data-Centre Operations. |
+| Cloud and Platform Infrastructure | Cloud & Platform Infrastructure; relevant Network, Systems and Automation skills. |
+| DevOps, Site Reliability and IT Automation | Infrastructure Automation, DevOps & SRE; selected Cloud/Platform and Systems skills. |
+| IT Support and Service Management | IT Support, Endpoint & Service Operations; selected Systems and Network troubleshooting skills. |
+| Other Related IT Technical Operations | Map to a specifically defined canonical skill/domain with an explicit rationale; do not infer equivalence from a custom job title. |
+
+These are recruitment discovery mappings, not job eligibility rules or a limit on Member learning. Pure software/application-development vacancy restrictions remain in RMP-07. Infrastructure scripting/automation and educational software topics remain possible within learning scope.
+
+### 7. RMP-15/16/17/11 evidence and credential safeguards
+
+- RMP-15 course/path completion and certificates remain achievement records under the original published version/criteria; they are not skill verification by themselves. D3B–D3D remain authoritative for historical certificates and credential-dependent reassessment.
+- RMP-16 saved checkpoints, validated task results and completed exercises are practical evidence only. Lab completion does not automatically issue a skill/competency credential.
+- RMP-17 verified-skill decisions require a versioned canonical skill, applicable level criteria, mapped assessment version, evidence references, outcome/evaluator and auditable decision record. A generic pass, attendance, self-declaration or external certificate entry is not sufficient by itself.
+- RMP-11's four approved analytics categories/weights remain unchanged: Learning 30%, Practical Labs 40%, Assessments 25%, Helpful Technical Contributions 5%. Do not add a fifth skill-verification category or double-count a skill credential as a separate qualifying event. Only the existing source-record events count under their approved rules.
+- HR may use only eligible recruiter-visible evidence fields for currently Approved, opted-in Members and only for the approved candidate-search purpose/scope. Do not expose raw answers, private reviewer notes, answer keys or unrelated evidence. Public credential verification remains minimum-disclosure only.
+
+### 8. Claude refinement package and Product Owner review
+
+Claude must review v0.2 and return:
+
+1. Add/remove/merge/rename recommendations for candidate skills with explicit rationale and duplicate/overlap analysis.
+2. A canonical data dictionary and final proposed immutable ID registry under the seven confirmed domains.
+3. Skill-specific L1–L4 observable criteria and eligible evidence types for each of the 22 recommended core candidates; identify levels that do not apply and explain why.
+4. Assessment format, rubric dimensions, critical criteria and evidence requirements for the 22 candidates, respecting no universal pass threshold.
+5. Explicit mapping proposals to RMP-15 outcomes, RMP-16 supported features/tasks and RMP-17 assessment versions; flag areas where no valid practical environment/evidence route currently exists.
+6. The RMP-07 many-to-many crosswalk and recruiter-visibility implications; no change to recruitment scope.
+7. A content/coverage gap report and a recommended complete production-release catalogue/content coverage plan, distinct from later-maintenance ideas and not a partial public release proposal.
+
+Claude owns technical feasibility/design and eventual implementation. The Developer independently validates the completed implementation after handoff. The Product Owner approves the detailed canonical skills, criteria and release coverage. No candidate skill IDs, skill names beyond the seven confirmed domains, core subset, level criteria or evidence routes in this v0.2 are approved by this document.

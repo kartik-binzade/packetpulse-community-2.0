@@ -3,7 +3,7 @@
 **Status:** PARTIALLY RESOLVED — logical-lab product boundaries and the 23–24 December 2026 practice/session/evidence/import policies are confirmed; exact support matrix, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 23 December 2026  
+**Reviewed:** 24 December 2026  
 **Scope:** Lab catalogue, logical topology, simulated CLI, logical device state and behaviour, lab authoring/import, tasks, validation, evidence, access, lifecycle and operations.
 
 > This is a product-requirements document. It does not demonstrate that any lab engine, importer, simulator or application workflow has been implemented.
@@ -636,7 +636,7 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 14. An Admin cannot exceed or alter their active RMP-08 grant; delegated actions do not depend on per-action CA approval.
 15. Imported files are staged as drafts, safely parsed, rights/provenance recorded and unsupported content reported; no imported binaries or device images execute.
 16. EVE-NG import is tested against representative .unl, exported ZIP and text configuration samples before being declared supported.
-17. Packet Tracer native import remains disabled unless written Cisco approval and legal review are recorded.
+17. Native Cisco Packet Tracer import remains disabled; no parser/converter is implemented unless written Cisco approval, legal clearance and a separate Product Owner approval are recorded.
 18. Session, upload, topology, command and validation limits are enforced and load-tested against agreed targets.
 19. Lab completion is never presented as verified skill unless a separate approved RMP-17 criterion is met.
 20. Only Community Admin or a normal Admin with the exact active RMP-08 grant can import or mutate shared lab definitions, topology, profiles, CLI catalogues, validation, assets or publication state; direct API attempts by all other roles are denied.

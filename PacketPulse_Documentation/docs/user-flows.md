@@ -2,7 +2,7 @@
 
 **Owner:** Product Owner / Product Design  
 **Status:** Canonical workflow specification; implementation evidence pending  
-**Reviewed:** 2026-12-21
+**Reviewed:** 2026-12-24
 
 ## Authority and scope
 This file owns user contexts, account/product journeys, screens/routes/windows, parent-child navigation, workflow behavior, edge cases and acceptance. Product policy belongs in [product.md](product.md); design-system rules in [design-system.md](design-system.md); delivery gates in [delivery.md](delivery.md); engineering controls in [engineering-quality.md](engineering-quality.md). The [Notion Laws Audit Register](https://app.notion.com/p/427520a4e11381ee9f3bd9489b4817c7) owns current findings/evidence. A documented flow is not proof of implementation.
@@ -31,6 +31,18 @@ Every meaningful workflow specifies: user/task/outcome; entry/prerequisites/perm
 ## 5. Screen-wide edge-state contract
 Assess each screen for: initial/loading/skeleton/progress; slow/timeout; empty/first-use/no-results; validation/server/partial error and retry; offline/poor connection/reconnect; permission denied/session expiry; unavailable/deleted resource; success/pending/processing/disabled/rate-limited; conflict/stale data; unsaved changes/interruption/recovery; destructive confirmation/undo where feasible; unsupported media/browser and fallback.
 Implement applicable states and record why others do not apply. Never claim saved/verified/synced/complete/live before system evidence. Preserve user work safely and explain next steps.
+
+### Absolute-session-expiry warning — RMP-09 / RMP-23 (Product Owner confirmed 24 December 2026)
+
+All authenticated account categories use a 48-hour absolute session lifetime and no inactivity timeout. Ten minutes before the server-recorded expiry timestamp, show one session-scoped in-app warning with an accurate countdown and create the corresponding Notification Centre event. The warning is essential, cannot be disabled through optional notification preferences, and is not sent by email, push, SMS or WhatsApp.
+
+The warning offers full reauthentication with registered email/password and required role-based MFA, plus a contextual route to save/review current work where the active screen supports an existing save/checkpoint action. Do not create a generic Save All action. Persisted work is labelled saved only after server confirmation. Dismissing the warning does not extend the session or remove its Notification Centre record.
+
+If a browser tab was suspended or disconnected, reconcile with server session state on foreground/resume/reconnect and display the true remaining time; if already expired, route to sign-in. Successful early reauthentication renews the session and resolves/supersedes the old session warning. At absolute expiry, invalidate the old session regardless of unsaved work; no grace period or activity-based extension is allowed.
+
+Course progress, lab checkpoints and assessment attempts/submissions follow RMP-15/16/17 preservation rules. Session expiry is not a lesson completion, lab result or assessment submission. Do not auto-submit or score an assessment. Keep a separate assessment deadline/time limit unchanged. Preserve only records confirmed persisted by the server, then revalidate account state, permissions and entitlements after sign-in.
+
+The warning uses accessible, non-blocking in-app feedback, maintains the user's current route/task context where safe, and announces the warning without excessive screen-reader countdown chatter. The session token/secret and sensitive page contents must never appear in the notification payload.
 
 ## 6. Resource, media and community flows
 Resource library/detail/reader, upload/processing, embed preview, recording/media viewer, save/share/collection, attribution, moderation, feedback and maintenance are functional workflows, not static layouts. Define source/access/audience/level/prerequisites/outcome/support/maintenance as applicable. Validate embed provider, responsive playback, captions/transcripts, keyboard, privacy and failure fallback. Community questions/answers/articles/groups/events/mentoring support discovery, contribution, moderation and knowledge reuse; reputation should reward usefulness, not raw activity. Link visual/component rules to [design-system.md](design-system.md).

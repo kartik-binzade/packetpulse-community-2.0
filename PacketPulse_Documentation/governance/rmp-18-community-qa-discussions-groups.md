@@ -40,12 +40,44 @@ Use the confirmed question lifecycle: **Draft → Open → Closed → Archived**
 
 Provide forum-local full-text search and filters for the seven learning domains, topic/approved skill tags, technology/vendor/platform/version, question status and date. Provide useful sort orders such as newest, recently active, unanswered and most helpful. Do not infer technical correctness from votes or accepted status. RMP-22 remains the cross-platform discovery workstream; RMP-18 must not select a global search index or recommendation algorithm.
 
-### 3.4 Safety and moderation
+### 3.4 Reporting, moderation, appeals and safeguarding
 
-Provide report reasons, user-facing confirmation, review queues, moderator reason codes, action history and escalation to Community Admin. Moderation should support hide/restore and lock/unlock only for the Volunteers explicitly granted those actions and spaces. Permanent deletion and Member-account sanctions remain outside Volunteer permission.
+**Reporting access and intake**
 
-Apply anti-spam/rate limits, duplicate reporting safeguards, safe link/media handling and escalation for threats, harassment, exposed secrets or unauthorised personal information. Appeals/review of moderation actions must be available through a clearly defined process. Existing CA authority and cross-Volunteer reversal approval remain unchanged.
+- Reporting is a safety function, not a forum contribution. Any signed-in account (including a Pending Member) may report an item it is already authorised to view. A Pending Member may report only explicitly Public content. An unauthenticated visitor must sign in before submitting an in-product report; this does not grant access to protected content or permission to participate.
+- Reports may be raised against a question, answer, comment or a specific conduct concern linked to a forum interaction. The target record is attached automatically; do not require the reporter to copy or re-publish the content.
+- A report requires one reason category and may include a short explanation. Categories: harassment/threats/discriminatory conduct; personal information/doxxing/confidential information or exposed credentials/secrets; unsafe, malicious or materially misleading technical guidance; spam/scam/impersonation/repeated abuse; copyright/licence/attribution concern; materially outdated or harmful guidance; and Other.
+- Do not provide arbitrary report attachments or unreviewed external previews. The reporter must not paste a password, API key, private key, access token or other secret into the report description. The system records the target reference and only the minimum necessary context for review.
+- A submission creates a private report record and gives the reporter an acknowledgement. Reports, reporter identity, descriptions, evidence, reviewer notes and decisions are not public and are not visible to the reported author. Duplicate reports may be grouped against the same target, but each report remains attributable/auditable; report volume alone must not determine whether content is hidden or a Member is sanctioned.
 
+**Triage and case handling**
+
+- Report lifecycle: **New → In Triage → In Review → Decision Recorded → Closed**. A case may enter **Escalated to CA** from any pre-closure state when a CA decision or urgent governance action is required. Record assignee, status, priority, decision, reason and timestamps.
+- Use two triage priorities: **Urgent** for credible threats/immediate safety risk, exposed credentials/secrets, doxxing or sensitive personal-data exposure, active account compromise, malware/abusive technical activity, repeated serious abuse or a report involving a Volunteer/Admin; **Standard** for other reports. Priority controls queue ordering only; it is not a response-time commitment.
+- Reviewers assess the target content and context. A report does not automatically hide, lock, delete or sanction. Do not use report count or Helpful votes as an enforcement threshold.
+- Record a reasoned disposition: no action; content guidance/correction requested; recoverable hide; discussion lock; restore/unlock; refer/escalate to CA; or another action explicitly permitted by the reviewer's grant. Keep the report decision separate from the target content's lifecycle and moderation overlay.
+
+**Authority and containment**
+
+- Community Admin retains global moderation and escalation authority. A Volunteer may review reports and may hide/restore content or lock/unlock discussions only where the CA has individually granted that exact action for the assigned forum space. Every hide requires a reason; hidden content remains recoverable. Volunteers cannot permanently delete content or suspend, deactivate or otherwise sanction Member accounts.
+- Normal Admins may review or act only under an exact active RMP-08 module/action/record grant. Admin role alone is not permission. HR and Mentor/Instructor roles do not confer general moderation authority.
+- A Volunteer must escalate serious incidents—including threats, harassment, repeated abuse, privacy violations, account compromise and disputes involving a Volunteer—to a CA. A Volunteer cannot reverse or modify another Volunteer's moderation action without CA approval. Record the original action, challenge, CA decision, reason, approver and timestamps.
+- Urgent reports involving exposed credentials/secrets, doxxing, credible threats or active compromise must be escalated to a CA promptly. An authorised reviewer may apply a recoverable hide or discussion lock as immediate containment within their granted scope, then escalate; do not wait for a full investigation before containing an ongoing exposure. Do not permanently delete evidence or impose account sanctions through Volunteer permissions. Where a credential is exposed, show the reporter/affected Member a concise instruction to revoke or rotate it with the issuing service; never repeat the secret in a notification.
+- A report about the reviewer must be reassigned/escalated so the subject does not review or close their own case. A report involving a Volunteer goes to the CA. A report involving a CA must be reviewed by a different, non-conflicted CA where one is available; the independent route when no non-conflicted CA is available remains OPEN and must be resolved before public launch.
+
+**Appeals and reconsideration**
+
+- A Member directly affected by a moderation action may submit an appeal/reconsideration linked to the original report/action. The reporter may also request reconsideration when they have material new information, but cannot demand disclosure of another Member's private information or internal sanctions.
+- Appeal lifecycle: **Submitted → In Review → Decision Recorded → Closed**. The appeal is a separate auditable record linked to the original report and moderation decision.
+- A Volunteer cannot decide an appeal against their own action. CA reviews appeals and resolves Volunteer-to-Volunteer conflicts. Where a normal Admin has a relevant grant, that grant does not remove CA authority over serious incidents or the mandatory cross-Volunteer approval rule.
+- Notify the affected author of an action with the action type, concise reason category and available appeal route, without disclosing reporter identity, private evidence or internal notes. Notify the reporter of receipt and a suitably limited status/closure update; do not reveal personal data, account sanctions or confidential case details.
+
+**Evidence, privacy and operational boundaries**
+
+- Reporter identity, contact details, submitted narrative, evidence and internal moderation notes are restricted data. Volunteers see only the target/context and report information necessary for their assigned review; reporter identity is hidden from the reported user and is not exposed to Volunteers by default. CA and explicitly authorised reviewers receive only the detail required for the case.
+- Keep a tamper-evident audit trail for report creation, access, assignment, status changes, evidence views, moderation actions, CA approvals, appeals and final outcomes. Capture actor, action, target, scope, reason, timestamp and result. Do not put report descriptions, secrets, reporter identity or internal notes into public search, analytics, general notifications or unrelated logs.
+- Use the canonical in-app Notification Centre for report acknowledgements and workflow updates under RMP-23. Notification content must be minimal and privacy-safe. Do not introduce WhatsApp/SMS/push or new external providers for moderation reports without separate approval.
+- Evidence preservation, export, deletion, backup propagation and retention remain governed by RMP-10 and any specific applicable legal requirement. This decision creates no new retention period, legal reporting deadline or response SLA. The separate Grievance, Reporting, Content Removal & Appeals Procedure v0.2 is an internal draft marked NOT EFFECTIVE / NOT FOR PUBLICATION; do not implement or publish its proposed legal deadlines or contact placeholders from this RMP.
 ### 3.5 Knowledge quality
 
 Encourage answers to include assumptions, relevant versions, reproducible steps, verification and source links. Mark answers as community-provided and time-sensitive where appropriate; do not imply that acceptance guarantees technical correctness. Provide a way to flag outdated or unsafe guidance and route it to review.
@@ -80,7 +112,7 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 
 ## 6. Open decisions and developer assessment
 
-OPEN: published-content deletion/tombstone and withdrawal rules; treatment of accepted answers when their content is materially edited or removed; archive permission, restoration workflow and any eligibility/timing rule; detailed audience/publication authority for individual questions; category/subtopic/tag governance and canonical-skill tag availability; search/index implementation and ranking under RMP-22; report-evidence access; moderation queue operations, appeal/reconsideration and emergency escalation under RMP-26; content export; retention implementation/deletion propagation under RMP-10; attachment or link-preview policy (currently disabled); anti-spam/rate limits and anti-vote manipulation controls; notification catalogue/preferences for forum events; and performance/security validation. The lifecycle states, derived resolution indicator, single-level comments, author edit boundary, owner-controlled closure/reopening, accepted-answer behaviour and reversible Helpful vote are CONFIRMED on 24 December 2026.
+OPEN: independent review route for complaints involving a CA when no other non-conflicted CA is available; exact report/appeal deadlines and any operational response SLA (none may be promised until approved and staffed); report-evidence preservation, retention/deletion/export and backup mapping under RMP-10; detailed security/incident runbook and any external reporting obligation under applicable law; detailed COC queue and assignment UX under RMP-24; reviewer conflict-of-interest edge cases beyond the confirmed recusal rule; anti-abuse/rate limits and duplicate report handling implementation; notification event catalogue/preferences under RMP-23; and implementation/security validation. The report reasons, report and appeal state flows, urgency classification, authority boundaries, privacy restrictions, audit events, urgent containment and no-SLA rule are CONFIRMED on 24 December 2026.
 
 Developers should assess permission model, search/index leakage, abuse controls, moderation audit, notifications and high-volume discussion performance. No global recommendation engine or private direct-message system is approved by this RMP.
 
@@ -257,3 +289,49 @@ These are derived resolution indicators, not separate lifecycle states. An Open 
 Published contribution deletion/withdrawal/tombstones; archive authority/restoration/eligibility; material edits to accepted answers; exact public-publication authority for questions; detailed category/tag administration; forum notification catalogue; moderation queue and appeals; retention/export; anti-vote manipulation limits; and technical implementation/validation remain OPEN.
 
 Claude owns technical design and implementation of the confirmed rules. The Developer independently validates the implementation and reports directly to the Product Owner. RMP-18 remains PARTIALLY RESOLVED; this decision does not claim implementation.
+
+
+## Product Owner decisions approved — 24 December 2026: forum reporting, moderation and appeals workflow
+
+**Status: CONFIRMED — RMP-18 reporting and moderation baseline.** This decision is subject to the existing RMP-03 Volunteer authority, exact RMP-08 Admin grants, RMP-10 data governance, RMP-23 notification rules and RMP-26 privacy/safeguarding controls.
+
+### 1. Reporting
+
+- Any signed-in account may report content it is authorised to view. Pending Members may report only explicitly Public items. Unauthenticated visitors must sign in to submit an in-product report. Reporting does not grant access to protected content or normal forum participation rights.
+- Reports target a question, answer, comment or conduct concern linked to a forum interaction. Capture the target record automatically; require a reason category and allow an optional short explanation.
+- Approved report categories: harassment/threats/discriminatory conduct; personal information/doxxing/confidential information/exposed credentials or secrets; unsafe, malicious or materially misleading technical guidance; spam/scam/impersonation/repeated abuse; copyright/licence/attribution concern; materially outdated or harmful guidance; Other.
+- No arbitrary report attachments or unreviewed link previews. Do not ask reporters to paste secrets or re-publish content. Record only the minimum necessary target reference and review context.
+- Reports, reporter identity, narratives, evidence and internal notes are private. Reporter identity is never shown to the reported user and is hidden from Volunteers by default. A report acknowledgement is provided; report count alone cannot cause automatic hiding or sanctions.
+
+### 2. Report lifecycle and triage
+
+- Report states: **New → In Triage → In Review → Decision Recorded → Closed**. **Escalated to CA** may be entered from any pre-closure state. Record assignee, priority, status, decision, reason and timestamps.
+- **Urgent** priority covers credible threats/immediate safety risk, exposed credentials/secrets, doxxing/sensitive personal-data exposure, active account compromise, malware/abusive technical activity, repeated serious abuse and reports involving a Volunteer/Admin. Other reports are **Standard**. Priority is queue ordering only, not an SLA.
+- Report submission alone does not automatically hide/lock/delete content or sanction an account. Review context and apply a reasoned decision. Report count and Helpful votes are not enforcement thresholds.
+- Decision outcomes include no action; correction/guidance requested; recoverable hide; discussion lock; restore/unlock; CA escalation; or another action explicitly granted to the reviewer.
+
+### 3. Moderation authority and urgent containment
+
+- Community Admin retains global moderation and escalation. Volunteers may review reports and perform only the individually granted hide/restore or lock/unlock actions within assigned spaces. Hiding requires a reason; hidden content remains recoverable. Volunteers cannot permanently delete content or sanction Member accounts.
+- Admins require exact active RMP-08 action and record-scope grants. HR and Mentor/Instructor roles do not inherit moderation authority.
+- Serious incidents must be escalated to a CA. A Volunteer may apply a recoverable hide or lock for immediate containment only when that exact action is granted, then escalate promptly. A credential-exposure case should advise the affected person to revoke/rotate the credential with the issuing service; the secret must not be repeated in notifications.
+- No Volunteer may reverse another Volunteer's action without CA approval. A reviewer must not review or close a report about themselves. Reports involving Volunteers go to a CA. Reports involving a CA go to a different non-conflicted CA where available; the no-independent-CA fallback remains OPEN.
+
+### 4. Appeals and privacy-safe notifications
+
+- A person directly affected by a moderation action may appeal/reconsider it. A reporter may request reconsideration with material new information. Appeals are separate records linked to the original report/action.
+- Appeal states: **Submitted → In Review → Decision Recorded → Closed**. Volunteers cannot decide appeals against their own action. CA handles appeals and Volunteer conflicts.
+- Notify an affected author of the action, concise reason category and appeal route without disclosing reporter identity, private evidence or internal notes. Give reporters an acknowledgement and a limited status/closure update without disclosing another person's private details or sanctions.
+- Use in-app notifications under RMP-23. No unapproved messaging channel, public report status or sensitive notification preview.
+
+### 5. Audit, evidence and non-SLA boundary
+
+- Audit report creation/access, assignment, status, evidence access, moderation action, CA approval, appeal and outcome with actor, target, scope, reason, timestamp and result.
+- Reporter identity/evidence/internal notes stay restricted. Volunteers receive only the minimum context necessary for their assigned review. Search, analytics, notifications and ordinary logs must not expose report details or secrets.
+- RMP-10 governs evidence retention, deletion, export and backup treatment. This approval defines no new retention period, legal deadline or moderation response SLA. The Grievance, Reporting, Content Removal & Appeals Procedure v0.2 remains an internal draft marked NOT EFFECTIVE / NOT FOR PUBLICATION; its proposed deadlines and contact placeholders are not product requirements.
+
+### 6. Remaining OPEN
+
+Independent review route for a report involving a CA when no other non-conflicted CA is available; exact report/appeal deadlines and any staffed response SLA; RMP-10 evidence retention/deletion/export mapping; detailed incident runbook and any applicable external reporting duty; COC queue/assignment UX under RMP-24; further conflict-of-interest edge cases; implementation of rate limits/duplicate handling/notifications; and technical/security validation.
+
+Claude owns technical design and implementation within this confirmed scope. The Developer independently validates the completed implementation and reports directly to the Product Owner. RMP-18 remains PARTIALLY RESOLVED; this approval does not claim implementation or validation.

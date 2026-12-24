@@ -337,6 +337,12 @@ The UI labels and `snake_case` identifiers in Sections 2, 4 and 5 are the canoni
 - [ ] CA accounts are excluded from ordinary self-service recovery; the RMP-03 2-of-3 founder recovery and supported authenticator apps are enforced.
 - [ ] Passwords are stored using the application's approved secure password-hashing mechanism; plaintext passwords and OTP values are not logged or stored as profile fields.
 - [ ] Server-side access checks enforce account approval and role/module permissions; hiding controls in the UI is not sufficient.
+- [ ] Create one server-authoritative in-app session-expiry warning at `expires_at - 10 minutes`, scoped and deduplicated to each authenticated session.
+- [ ] Show an accurate countdown with contextual save/review and early full-reauthentication actions; do not create a generic save-all action or imply persistence without server confirmation.
+- [ ] Record the warning in the canonical in-app Notification Centre; do not send this warning through email, push, SMS, WhatsApp or another unapproved external channel.
+- [ ] Dismissal does not extend the session or remove its Notification Centre record; early successful reauthentication resolves/supersedes the old warning and creates a renewed 48-hour session.
+- [ ] Reconcile suspended/offline tabs with server time on foreground/reconnect; show actual remaining time or route directly to sign-in if the session has expired.
+- [ ] At 48-hour absolute expiry, invalidate server-side without grace period; preserve only work confirmed persisted and revalidate permissions after sign-in.
 
 ## 9. Out of scope / separate specifications
 

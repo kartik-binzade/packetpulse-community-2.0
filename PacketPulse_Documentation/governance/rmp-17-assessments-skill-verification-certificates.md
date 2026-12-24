@@ -178,7 +178,7 @@ The level names are common labels only. Each canonical skill must define its own
 
 ### 4. Remaining work and ownership
 
-Claude must propose the initial skill catalogue and domain/discipline coverage based on PacketPulse's approved learning scope, map relevant skills to the seven RMP-07 job families without conflating recruitment and learning scope, draft observable criteria and evidence rubrics for L1–L4, identify cross-RMP mappings to courses/labs/assessments, recommend taxonomy versioning/alias/merge/retirement mechanics, and return gaps/overlaps for Product Owner review. The Product Owner approves the initial catalogue and any external-framework adoption. The Developer independently validates the implemented taxonomy, mapping, evidence and permission behaviour after Claude's handoff.
+The Developer owns the technical review of the RECOMMENDED v0.2 skill catalogue before detailed catalogue approval. Review the 52 candidate canonical skills and proposed 22-skill core subset for scope clarity, duplication/overlap, feasibility, proposed IDs/lifecycle, skill-specific L1–L4 criteria, valid evidence routes, assessment/rubric mappings and RMP-07/RMP-15/RMP-16/RMP-11 boundaries. Return a written findings/recommendations report directly to the Product Owner, clearly separating verified facts, technical risks, suggested changes and unanswered questions. The Developer may recommend additions/removals/merges and a complete production-release coverage proposal, but must not approve the catalogue or change the seven confirmed domains or other Product Owner decisions. The Product Owner decides the detailed canonical skills, criteria and release coverage. After the Product Owner approves the required scope, Claude retains architecture/design and implementation ownership. The Developer then independently validates the completed implementation and evidence after handoff.
 
 **RMP-17 remains PARTIALLY RESOLVED.** The taxonomy structure and four-level framework are CONFIRMED; initial catalogue contents, per-skill criteria, evidence standards, assessment details, credential templates and technical implementation remain OPEN. This decision does not claim implementation or validation.
 
@@ -256,7 +256,7 @@ Do not publish a verified level until the skill's criteria and supporting assess
 
 ### F. Claude assessment and Product Owner review
 
-Claude should review this draft against the approved PacketPulse learning scope, RMP-07 recruitment boundaries, RMP-15 outcomes, RMP-16 P1/P2/P3 technical feasibility and RMP-17 evidence rules. Return: (a) additions/removals/merges with reasons; (b) canonical-skill boundaries and suggested identifiers; (c) per-skill L1–L4 criteria and valid evidence sources for the proposed initial subset; (d) a crosswalk to course/lab/assessment content; and (e) a realistic initial catalogue coverage proposal, clearly separating launch coverage from later extensions. The Developer independently validates implementation after handoff.
+The Developer reviews the v0.1 draft against the approved PacketPulse learning scope, RMP-07 recruitment boundaries, RMP-15 outcomes, RMP-16 P1/P2/P3 technical feasibility and RMP-17 evidence rules. The Developer reports additions/removals/merges with reasons, canonical-skill boundaries, proposed identifiers, valid L1–L4 evidence routes, cross-RMP mappings and production-release coverage recommendations directly to the Product Owner. This is a technical review only: it does not approve changes to confirmed policy or the catalogue. The Product Owner decides what becomes confirmed. The Developer independently validates implementation after Claude's handoff.
 
 **Owner decision required:** the seven top-level learning domains are CONFIRMED. Candidate discipline breakdowns, canonical skill names, cross-domain capabilities, inclusion gates and launch coverage remain RECOMMENDED pending Claude's refinement and separate Product Owner approval. Do not create Member-facing verified-skill claims from this draft.
 
@@ -474,9 +474,9 @@ These are recruitment discovery mappings, not job eligibility rules or a limit o
 - RMP-11's four approved analytics categories/weights remain unchanged: Learning 30%, Practical Labs 40%, Assessments 25%, Helpful Technical Contributions 5%. Do not add a fifth skill-verification category or double-count a skill credential as a separate qualifying event. Only the existing source-record events count under their approved rules.
 - HR may use only eligible recruiter-visible evidence fields for currently Approved, opted-in Members and only for the approved candidate-search purpose/scope. Do not expose raw answers, private reviewer notes, answer keys or unrelated evidence. Public credential verification remains minimum-disclosure only.
 
-### 8. Claude refinement package and Product Owner review
+### 8. Developer technical review package and Product Owner decision
 
-Claude must review v0.2 and return:
+The Developer must review v0.2 and report directly to the Product Owner:
 
 1. Add/remove/merge/rename recommendations for candidate skills with explicit rationale and duplicate/overlap analysis.
 2. A canonical data dictionary and final proposed immutable ID registry under the seven confirmed domains.
@@ -486,4 +486,18 @@ Claude must review v0.2 and return:
 6. The RMP-07 many-to-many crosswalk and recruiter-visibility implications; no change to recruitment scope.
 7. A content/coverage gap report and a recommended complete production-release catalogue/content coverage plan, distinct from later-maintenance ideas and not a partial public release proposal.
 
-Claude owns technical feasibility/design and eventual implementation. The Developer independently validates the completed implementation after handoff. The Product Owner approves the detailed canonical skills, criteria and release coverage. No candidate skill IDs, skill names beyond the seven confirmed domains, core subset, level criteria or evidence routes in this v0.2 are approved by this document.
+The Developer's review is advisory and must not silently change or approve the RECOMMENDED catalogue. The Product Owner approves the detailed canonical skills, criteria and complete production-release coverage. After that approval, Claude owns technical architecture/design and application implementation. The Developer independently validates the completed implementation and evidence after handoff and reports findings directly to the Product Owner. No candidate skill IDs, candidate skill names beyond the seven confirmed domains, 22-skill core prioritisation, level criteria or evidence routes in this v0.2 are approved by this document.
+
+
+## Product Owner decision approved — 24 December 2026: Developer-led RMP-17 review and validation
+
+**Status: CONFIRMED — ownership and reporting workflow.** The Developer is responsible for reviewing the RECOMMENDED RMP-17 v0.2 catalogue and its technical feasibility, then reporting the findings and recommendations directly to the Product Owner.
+
+- Review all 52 candidate skills and the proposed 22-skill core subset for scope clarity, duplication/overlap, taxonomy/ID quality, domain fit, per-skill L1–L4 measurability, assessment/rubric suitability, evidence validity, accessibility and technical feasibility.
+- Verify every proposed evidence route against actual approved product boundaries and capabilities, especially RMP-16's logical-only network simulation. Identify any skill/level for which the current product has no valid practical or assessment evidence route; do not invent capabilities or use unsafe execution to fill gaps.
+- Review mappings across RMP-07 recruitment, RMP-15 course outcomes, RMP-16 lab tasks/evidence, RMP-17 assessments/credentials and RMP-11 qualifying-event rules. Preserve the separation between recruitment job families and learning domains and do not add an analytics category or double-count events.
+- Recommend additions, removals, merges, scope changes, stable-ID/lifecycle changes, level applicability, evidence and assessment criteria, and an initial production-release coverage proposal. Separate findings supported by existing decisions from assumptions and recommendations.
+- Report a written review to the Product Owner with decisions needed, technical risks, gaps, rationale and recommended resolutions. The Developer does not approve the catalogue or change the seven confirmed domains; Product Owner approval remains required for detailed canonical skills, criteria and release coverage.
+- After the Product Owner approves the detailed requirements, Claude retains ownership of technical architecture/design and application implementation. The Developer independently validates the completed implementation, acceptance evidence and fixes after handoff, then reports the validation result directly to the Product Owner.
+
+This changes the RMP-17 review assignment only. It does not transfer Claude's application implementation ownership, change the general delivery boundary or claim that review, implementation or validation has already occurred. RMP-17 remains PARTIALLY RESOLVED.

@@ -341,3 +341,15 @@ At the final project-completion handoff, after the mandatory application-reposit
 **RMP-15 status remains PARTIALLY RESOLVED.** This decision does not claim purchase, MEGA contract approval, API proof of concept, implementation or independent validation.
 
 **Sources reviewed (23 December 2026):** MEGA Pro pricing/plan comparison; MEGA General Terms and MEGA S4 Additional Terms (including the Service Provider Exception); MEGA Help Centre guidance on Cloud Drive transfer quota versus S4 object-storage egress; MEGA's official `meganz/s4-specs` S3/IAM API specification. Recheck the live terms, offer and quota details before purchase.
+
+
+## Product Owner decision — course progress and the ten-minute session-expiry warning (24 December 2026)
+
+**Status: CONFIRMED cross-RMP requirement.** The RMP-09 ten-minute absolute-session-expiry warning applies while a Member or authorised content manager uses RMP-15 course and recorded-session features. The warning is in-app, session-scoped and uses the server-recorded 48-hour expiry timestamp; it does not extend the session.
+
+- Preserve course/module/lesson progress, acknowledgements, completion evidence, uploaded-media records and draft metadata only when the relevant state has been successfully persisted by the server. Show saved/processing/failed states truthfully.
+- The warning may direct the user to an existing lesson-progress or course-draft save action where such an action is available. Do not claim that a video viewing position, an upload, processing job or draft is saved unless the relevant server record confirms it.
+- Do not infer course completion from the warning, viewing time, session duration or session expiry. Existing RMP-15 completion rules remain based on the published version's persisted mandatory requirements.
+- At absolute expiry, invalidate the session under RMP-09. Preserve persisted course records and permit access again only after reauthentication and current account/permission/entitlement checks. No grace period is introduced.
+
+The shared warning/event lifecycle is specified in RMP-09 and RMP-23. Claude owns the course-specific save/resume integration and related acceptance tests; Developer independently validates after handoff. This decision does not change the media-storage provider or MEGA project-completion handoff.

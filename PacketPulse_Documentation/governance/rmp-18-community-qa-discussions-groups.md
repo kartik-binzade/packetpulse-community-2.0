@@ -1,6 +1,6 @@
 # RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — forum-first direction, core Q&A interactions and access/moderation boundaries confirmed 24 December 2026; detailed interaction lifecycle, moderation operations, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation/appeals baseline and access boundaries confirmed 24 December 2026; CA-conflict fallback, operational deadlines, retention implementation, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 24 December 2026  

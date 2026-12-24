@@ -47,6 +47,18 @@ The warning uses accessible, non-blocking in-app feedback, maintains the user's 
 ## 6. Resource, media and community flows
 Resource library/detail/reader, upload/processing, embed preview, recording/media viewer, save/share/collection, attribution, moderation, feedback and maintenance are functional workflows, not static layouts. Define source/access/audience/level/prerequisites/outcome/support/maintenance as applicable. Validate embed provider, responsive playback, captions/transcripts, keyboard, privacy and failure fallback. Community questions/answers/articles/groups/events/mentoring support discovery, contribution, moderation and knowledge reuse; reputation should reward usefulness, not raw activity. Link visual/component rules to [design-system.md](design-system.md).
 
+### Group discovery, joining and access — RMP-18 (Product Owner confirmed 24 December 2026)
+
+- Group directory and membership are available only to signed-in Approved Members. Public visitors and Pending Members do not receive a group directory or group-membership access.
+- A new group begins Draft and non-discoverable. Only Community Admin or an Admin with the exact active RMP-08 group-management grant may configure and publish it.
+- Published groups use one of three approved modes: **Discoverable — open join** (Approved Members join directly); **Discoverable — approval required** (Approved Members request access; CA or exact-grant Admin approval activates membership); **Invite-only — not discoverable** (CA or exact-grant Admin invites a specifically identified Approved Member, who must accept while still Approved).
+- The directory listing, membership state and content access are separate checks. Non-members of approval-required groups cannot read group content or member lists; invite-only group names/details are hidden from general discovery. Invitation notifications reveal only the minimum necessary details to the specifically invited Member.
+- Group-contained content and metadata cannot be exposed more broadly than the parent group. Public-safe content intended for public access must be published separately outside the restricted group under existing explicit-public rules.
+- Leaving or being removed from a group immediately revokes future group access but does not automatically delete historical contributions, authorship or required audit records. Current Approved status is required on every protected access/action; stored membership cannot bypass account-state restrictions.
+- Group membership grants no role or access to another group or PacketPulse module. Volunteer moderation remains limited to individually assigned actions/spaces; it does not grant group administration.
+
+Implementation acceptance must cover directory filtering, direct-ID/URL access, server-side membership checks, invite/request authorization, stale caches and notification leakage, leaving/removal revocation, and preservation of authored history. RMP-18 owns the full policy; this flow summary does not approve additional membership expiry, reminder, rejoin or group-closure rules.
+
 ## 7. Opportunity and recruiter journeys
 Vacancies state source/employer and application route; include role, skills, experience, location, work mode, employment type and deadline when known; flag unknown/stale data. Keep human review and evidence clear; never promise placement or imply candidate certainty.
 Recruiter access to CV, contact, certificates, employer data or personal information requires product-supported authorization and consent. Badges require appropriate evidence and policy.

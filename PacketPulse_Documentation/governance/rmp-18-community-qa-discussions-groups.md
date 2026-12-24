@@ -1,14 +1,14 @@
-# RMP-18 — Community Q&A, Discussions & Groups
+# RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — community participation/moderation baseline approved 23 December 2026; group access and membership model additionally approved 24 December 2026; operational edge cases, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, core Q&A interactions and access/moderation boundaries confirmed 24 December 2026; detailed interaction lifecycle, moderation operations, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 24 December 2026  
-**Scope:** Questions, answers, discussions, groups/spaces, participation, moderation, content lifecycle and knowledge reuse.
+**Scope:** Structured technical questions, answers, comments, helpful voting, accepted answers, topic taxonomy, search/filter/discovery, moderation, content lifecycle and knowledge reuse. Native in-product social groups, group directory and group membership management are outside current product scope.
 
 ## 1. Purpose and product fit
 
-Define the core technical knowledge network where Members ask questions, share troubleshooting experiences, discuss incidents and collaborate around technical topics. Community participation is a core product value and must support useful, searchable knowledge—not raw activity or engagement for its own sake.
+Define PacketPulse's structured technical Q&A forum: Members raise technical questions, provide answers, comment for clarification, vote that a question/answer is helpful, and identify an accepted answer. The forum turns useful contributions into searchable, reusable technical knowledge rather than duplicating real-time WhatsApp group conversations already used by the community. Community participation must reward usefulness—not raw activity or engagement for its own sake. WhatsApp groups remain external community channels; PacketPulse does not create or manage equivalent native groups or automatically sync WhatsApp messages.
 
 This specification does not introduce a new role or approve public access to protected community spaces.
 
@@ -20,27 +20,25 @@ This specification does not introduce a new role or approve public access to pro
 - RMP-11 rewards helpful technical contribution only under its approved event model; raw post volume, clicks and time spent are excluded. Do not invent point values or public activity scores.
 - Private personal data, candidate records, internal notes and restricted HR information must not be copied into public community content.
 
-## 3. Recommended functional baseline
+## 3. Confirmed forum functional baseline
 
 ### 3.1 Questions and answers
 
 A question should capture title, problem/context, technical subject/tags, relevant technology/vendor/version, environment details where safe, steps attempted, expected versus actual result, sanitized logs/output, visibility, author, created/updated times and lifecycle status.
 
-Support answers and threaded clarification under the question. The question owner may mark an answer as the accepted solution; this indicates the author's selected resolution, not a PacketPulse guarantee or verified vendor answer. Allow edits with visible updated time/version history. A resolved/closed question may be reopened where new information materially changes the outcome.
+Support answers and comments on questions and answers. The question owner may mark one answer as the accepted solution; this records the question owner's selected resolution, not a PacketPulse guarantee or verified vendor answer. Provide positive-only **Helpful** voting on questions and answers, with at most one active vote per Approved Member per item; no downvote/dislike score. A helpful vote expresses usefulness, not correctness, endorsement or skill verification. Sort/filter forum content by the supported forum metadata. Detailed reply nesting, edit windows, deletion/tombstone rules, vote withdrawal/change, reopen/close controls and multi-answer acceptance edge cases remain OPEN for detailed design.
 
 Encourage sanitisation warnings for IP addresses, usernames, credentials, customer/employer names, public IPs where sensitive, and proprietary configuration. The product must not rely only on a warning; provide report/hide and moderator review.
 
-### 3.2 Discussions and groups
+### 3.2 Forum topics, categories and content organisation
 
-Support topic-based discussions and groups/spaces for relevant technical communities. Every group declares its purpose, audience, accountable CA/Admin owner, membership mode, moderation scope, content types and applicable retention/archival treatment. Group creation and administration are restricted to Community Admin or a normal Admin with an exact active RMP-08 grant covering the relevant group actions and records; role titles alone do not create authority.
+Organise forum questions through the seven CONFIRMED RMP-17 learning domains as the initial top-level technical categories. Add relevant subtopics and approved canonical-skill tags as the detailed RMP-17 catalogue is finalised. Each question may also carry relevant technology/vendor/platform/version tags and a clear question status. Categories and tags classify forum content; they do not create groups, group membership, user roles or access grants. Forum filtering and discovery must enforce the underlying content visibility permission.
 
-The Product Owner-approved membership modes and safe defaults are recorded in the 24 December 2026 decision below. Group directory visibility, membership state and content access are distinct controls. Private/restricted membership is checked server-side on every read and action; group-contained content can never be exposed more broadly than its parent group's access boundary. Joining a group never grants permissions outside that group or to another PacketPulse module.
+### 3.3 Forum content lifecycle and discovery
 
-### 3.3 Content lifecycle and discovery
+Use explicit question states to distinguish unanswered, answered, accepted/solved, closed and under moderation review; the final state machine and transition authority remain OPEN. Preserve authorship and edit history. Deletion, hiding, locking, closing and account sanctions are separate actions with separate permissions.
 
-Recommended lifecycle: Draft → Published → Locked/Resolved → Archived, with Hidden/Under Review available as moderation states. Preserve authorship and edit history. Deletion, hiding, locking and account sanctions are separate actions with separate permissions.
-
-Provide module-local browse, search and filters for topic, technology, status and date where useful. RMP-22 remains the proposed cross-platform discovery workstream; this RMP must not select a global search index or recommendation algorithm.
+Provide forum-local full-text search and filters for the seven learning domains, topic/approved skill tags, technology/vendor/platform/version, question status and date. Provide useful sort orders such as newest, recently active, unanswered and most helpful. Do not infer technical correctness from votes or accepted status. RMP-22 remains the cross-platform discovery workstream; RMP-18 must not select a global search index or recommendation algorithm.
 
 ### 3.4 Safety and moderation
 
@@ -54,14 +52,14 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 
 ## 4. Access and data boundaries
 
-- Public visitors and Pending Members see only content explicitly marked and rendered Public.
-- Approved Members may participate only in groups where they hold active membership under the group's configured mode. Approval state is checked on every access/action; stored membership cannot bypass account-state restrictions.
-- A group's directory visibility, membership workflow and content access are separately evaluated. Group-contained content is capped by the parent group's access boundary and may be narrower, never broader. A group member sees only that group's permitted content, not other groups or platform modules by implication.
-- Leaving or being removed from a group immediately ends future access to its member-only content, membership list and group-only functions. Historical contributions and moderation/audit records are preserved under the existing content lifecycle and RMP-10 retention rules; leaving does not automatically delete authored content.
-- HR access does not grant general community access or permission to view private Member discussions.
-- Mentor / Instructor may participate and guide assigned learners but gains no content-management or assessment-authority rights by the title alone.
-- Volunteer moderation is server-enforced by action and space; Admin scope is explicit; Community Admin retains global authority.
-- Public APIs, search indexes, notifications and previews must not leak restricted discussion text, private group names, reporter identity or moderation notes.
+- Public visitors and Pending Members may read only forum content explicitly classified and rendered Public. Public visibility is never inferred from a question's domain or tag.
+- Only Approved Members may create questions, submit answers, comment, cast helpful votes or select an accepted answer in protected forum areas. Each request rechecks current account approval and content permissions server-side.
+- A question or answer may be explicitly published as public only under the existing public-content controls. Public APIs, search, result snippets, metadata, notification payloads and caches must contain no protected content or private contributor/report details.
+- HR approval does not grant general access to private Member forum discussions or raw assessment evidence. Mentor/Instructor participation remains within approved learner/session scope; the title alone grants no publication or moderation power.
+- Volunteers moderate only individually assigned actions and spaces under RMP-03/RMP-06. Admins act only under exact RMP-08 module/action/record grants. Community Admin retains global governance authority.
+- No Member-to-Member direct messaging, native group chat, group directory or group membership management is included in this forum scope. WhatsApp group activity remains external and is not automatically imported or synced.
+- No arbitrary file attachments or unreviewed external link previews. Future attachment/preview support requires a separate approved safety, rights, malware, privacy and retention design.
+- Public APIs, search indexes, notifications and previews must not leak restricted question/answer text, reporter identity, internal moderation notes or other protected data.
 
 ## 5. Recommended acceptance criteria
 
@@ -74,24 +72,21 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 7. Private groups and their contents are not exposed by direct URLs, search or notifications.
 8. Sensitive data and secrets can be reported and hidden promptly under the approved process.
 9. Content edits and moderation outcomes preserve traceability.
-10. Contribution and reputation do not use raw post volume or unapproved scoring.
-11. A newly created group remains Draft and non-discoverable until an authorised CA/Admin has configured its purpose, audience, membership mode, owner and moderation scope, then explicitly publishes it.
-12. Discoverable/open-join groups appear only to signed-in Approved Members; only Approved Members may join. A successful join activates membership only after server-side account-state and group-mode checks.
-13. Approval-required groups may be listed to Approved Members, but group content stays hidden until a join request is approved by CA or an Admin with an exact active membership-management grant.
-14. Invite-only groups do not appear in general group discovery. Only active members and specifically authorised CA/Admin managers see group details; a specifically invited Approved Member may see the minimum invitation details needed to accept or decline.
-15. Group-contained content, membership lists and group metadata are never exposed to public visitors or Pending Members. A content item cannot override or widen its parent group's access boundary; public content must be published outside the restricted group under the existing explicit-public rules.
-16. Leaving or removal immediately revokes group access but does not automatically delete historical authored contributions or required audit records.
-17. Group membership grants no role, permission, access to another group, access to a separate module, or group-administration capability.
+10. Helpful votes are positive-only, limited to one active vote per Approved Member per question or answer. There is no downvote/dislike score and no raw vote/post-volume popularity score.
+11. The question owner may identify one answer as accepted. Acceptance is a user-selected resolution, not technical verification, certification or a guarantee of correctness.
+12. Forum domain/category, tag, technology/vendor/version, status and date filters must enforce the content's access boundary. Filtering or search must not reveal restricted titles, counts, snippets or contributor details.
+13. A question or answer can be public only through explicit public classification and the applicable publication controls; protected content remains protected across APIs, search, caches, notifications and direct URLs.
+14. All contributions preserve authorship, version/edit history and moderation traceability under the applicable RMP-10/RMP-26 rules.
 
 ## 6. Open decisions and developer assessment
 
-OPEN: exact threaded-comment/reply behaviours and edit/delete boundaries; membership-request/invitation state transitions and any expiry/reminder rules; rejoin rules after voluntary departure or removal; detailed group-manager action catalogue and any delegated record-scope granularity; group archival/closure and content disposition; appeal/reconsideration workflow details; block/mute policy; content export; report-evidence access; retention implementation and deletion propagation; safe attachment formats only if a future feature is separately approved; external-link preview assessment; abuse escalation and emergency procedures under RMP-26. The group access modes, safe draft default, role authority, visibility separation, membership access rules and leave/removal preservation policy are CONFIRMED on 24 December 2026.
+OPEN: exact comment/reply nesting and notification behaviour; edit windows and deletion/tombstone boundaries; vote withdrawal/change rules; accepted-answer change/reopen/close transitions; question and answer lifecycle state machine; category/tag governance and canonical-skill tag availability; search/index implementation and ranking; report-evidence access; moderation queues, appeal/reconsideration workflow and emergency escalation under RMP-26; content export; retention implementation/deletion propagation; attachment or link-preview policy (currently disabled); anti-spam/rate limits; and performance/abuse testing. The forum-first direction and core interaction types are CONFIRMED on 24 December 2026; details listed here remain OPEN.
 
 Developers should assess permission model, search/index leakage, abuse controls, moderation audit, notifications and high-volume discussion performance. No global recommendation engine or private direct-message system is approved by this RMP.
 
 ## 7. Change control
 
-This specification contains confirmed Product Owner policy and remaining OPEN technical/operational details. The dated decision records identify binding product policy; unapproved details remain OPEN. Claude owns technical design and implementation within confirmed scope. Developer validation follows completed handoff. This document does not establish that community features exist in production.
+This specification contains confirmed Product Owner policy and remaining OPEN technical/operational details. The latest dated Product Owner decision in this file supersedes the earlier native-group membership model for current product scope; the older group-mode approval is retained only as historical audit context and is not an implementation requirement. Claude owns technical design and implementation within confirmed forum scope. Developer validation follows completed handoff. This document does not establish that forum features exist in production.
 
 ## Product Owner decisions approved — 23 December 2026
 
@@ -110,9 +105,9 @@ The Product Owner approves the following community participation baseline, subje
 **Remaining OPEN / technical work:** precise group membership/defaults and discovery behaviour; allowed threaded-comment details; block/mute policy; appeal review steps and escalation; emergency procedures; content export/retention implementation; safe attachment formats if later enabled; search/index authorization; report evidence access; and moderation audit/performance testing. Claude owns technical design and implementation; Developer validation follows handoff.
 
 
-## Product Owner decisions approved — 24 December 2026: group visibility and membership model
+## Historical Product Owner decision — 24 December 2026: group visibility and membership model (SUPERSEDED)
 
-**Status: CONFIRMED — initial group access model.** This decision extends, and does not replace, the previously approved 23 December 2026 community participation and moderation baseline.
+**Historical status: SUPERSEDED for current product scope by the later Product Owner forum-first decision dated 24 December 2026.** Preserve this record for audit only. The three native in-product group modes below must not be implemented unless the Product Owner separately reopens that scope. This decision extends, and does not replace, the previously approved 23 December 2026 community participation and moderation baseline.
 
 ### 1. Three group membership modes
 
@@ -154,3 +149,46 @@ Claude must implement the approved modes and server-side checks without changing
 **Still OPEN:** detailed membership/invitation state machine, invitation expiry/reminders, rejoin behavior, complete group-manager action list and record-scope model, group archival/closure/content disposition, threaded-comment details, block/mute, appeal workflow, retention implementation and test evidence. These details must not be inferred from the three approved modes.
 
 RMP-18 remains PARTIALLY RESOLVED. This approval does not claim implementation or validation.
+
+
+## Product Owner decision approved — 24 December 2026: forum-first community model (supersedes native groups)
+
+**Status: CONFIRMED — current product direction.** The Product Owner approved PacketPulse as a structured technical Q&A forum rather than a native WhatsApp-style group platform. The 24 December 2026 three-group-mode decision above is explicitly SUPERSEDED for current scope and retained as historical audit context only.
+
+### 1. Product scope
+
+- PacketPulse provides a technical forum where Approved Members can raise questions, provide answers, comment for clarification, cast helpful votes and identify an accepted answer.
+- The forum is organised by technical domain/category, topic/skill tags when approved, technology/vendor/platform/version metadata and question status. Users can search, filter and sort to find relevant existing knowledge before posting.
+- The seven CONFIRMED RMP-17 learning domains are the initial top-level technical forum categories. RMP-17 individual candidate skills and detailed catalogue remain unapproved; skill filters/tags must use only approved canonical skills once available. Do not silently substitute the RMP-07 recruitment taxonomy or the separate Resource Library taxonomy.
+- WhatsApp groups already used by the community remain external communication channels. PacketPulse does not create/manage equivalent native groups, group directories, membership modes, group chats or automatic WhatsApp message synchronization under current scope. This decision does not select a WhatsApp integration.
+
+### 2. Confirmed core interactions
+
+- **Questions and answers:** Approved Members can create technical questions and submit answers. Questions should capture a clear title, problem/context, relevant technical domain/tags, technology/vendor/version where applicable, expected versus actual result, troubleshooting already attempted and safely sanitised supporting text/output.
+- **Comments:** Approved Members can comment on questions and answers to clarify, discuss or improve the technical explanation. Exact threading depth, edit windows, deletion/tombstone and notification rules remain OPEN.
+- **Helpful voting:** Use a positive-only **Helpful** vote on questions and answers, with at most one active vote per Approved Member per item. No downvote/dislike score. A vote indicates perceived usefulness, not correctness, endorsement, verified expertise or skill attainment. Vote changes/withdrawal and anti-manipulation details remain OPEN.
+- **Accepted answer:** The question owner may mark one answer as the accepted solution. This is the owner's selected resolution, not a PacketPulse guarantee, independent verification or formal skill credential. Reopening or changing the accepted answer remains OPEN.
+- **Search, filters and sort:** Provide forum-local search and filters for the seven learning domains, relevant topic/approved skill tags, technology/vendor/platform/version, question status and date. Provide useful sort orders such as newest, recently active, unanswered and most helpful. Search results and counts must obey the same access controls as the underlying records.
+
+### 3. Access, privacy and safety boundaries retained
+
+- Public visitors and Pending Members may read only content explicitly classified and rendered Public. Only Approved Members may ask, answer, comment or vote in protected forum areas.
+- Existing explicit-public publication, server-side authorization, privacy, moderation, anti-abuse and RMP-10/RMP-26 retention/safeguarding rules remain unchanged.
+- No Member-to-Member direct messages, native group chat, arbitrary file attachments or unreviewed external link previews are added.
+- Volunteer moderation remains individually scoped under RMP-03/RMP-06. Admin moderation/publication actions require exact RMP-08 grants. HR access does not grant general access to private Member discussions.
+- Helpful votes, answer acceptance and raw post counts do not create new RMP-11 scoring categories or verified-skill claims. Existing RMP-11 qualifying-event catalogue and weights remain unchanged; no double counting.
+- Contributions retain authorship and edit/moderation traceability subject to approved retention/deletion rules. Public/private boundaries apply to APIs, search, filters, snippets, caches, notifications and direct URLs.
+
+### 4. Historical group approval and implementation boundary
+
+- The previously approved Discoverable/open-join, Discoverable/approval-required and Invite-only/not-discoverable native group modes are SUPERSEDED for current product scope. Do not build group directory, group creation, join requests, group invitations, membership administration or group-contained content access based on that historical decision.
+- The previously approved safeguards remain relevant where they are general access/safety controls: Approved-Member participation, explicit public classification, exact RMP-08 grants, scoped Volunteer moderation, server-side authorization, non-leakage and preservation of authored history.
+- No WhatsApp import/sync, native group migration or automated cross-posting is implied. Any future integration or revival of native groups requires a separate Product Owner scope decision.
+
+### 5. Remaining OPEN details
+
+Comment/reply threading and notifications; question/answer edit and deletion boundaries; accepted-answer changes and question reopen/close workflow; vote withdrawal/change and abuse controls; detailed category/tag administration; canonical-skill integration after RMP-17 approval; moderation/report queues, appeals and emergency escalation; search implementation/ranking under RMP-22; content export; retention implementation; and detailed technical design/validation remain OPEN.
+
+Claude owns technical design and implementation within this confirmed forum scope. The Developer independently reviews/validates the completed implementation and reports directly to the Product Owner. This is a product-scope decision and does not claim implementation.
+
+RMP-18 remains PARTIALLY RESOLVED.

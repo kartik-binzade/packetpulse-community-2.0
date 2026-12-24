@@ -562,9 +562,9 @@ RMP-15 now confirms Admin-managed recorded sessions as lesson media. Authorised 
 - MEGA's S4 Additional Terms include a Service Provider Exception for customers using S4 to provide services to their own end users. PacketPulse must obtain written MEGA approval explicitly covering its Member-facing recorded-course-media use and the associated takedown/abuse/compliance responsibilities **before production use**. Confirm whether Pro Lite is suitable or Business/Pro Flexi/another plan is required. S4 access being enabled is not proof that the service-provider use is authorised.
 - S4 is not MEGA consumer Drive's zero-knowledge/UCE model. Include provider-managed encryption, key/credential custody, data location, access logging, takedown operations, end-user terms and indemnity in the security/contract assessment.
 
-### Claude-owned technical assessment and implementation
+### Final project-completion assessment and handoff — MEGA S4
 
-Claude must:
+At the final project-completion handoff, Claude must provide the technical assessment and implementation evidence below. The Developer then independently reviews and validates the completed handoff:
 
 1. Obtain the written Service Provider Exception approval and account/plan suitability confirmation from MEGA. Record exact scope, conditions, user-facing service allowance, takedown/abuse process, notice handling and liabilities.
 2. Confirm plan quotas in writing: Cloud Drive versus S4, shared versus separate storage allocation, S4 egress formula/measurement period, fair use/overage/limits, API/request constraints, regional availability, price/tax/renewal/support/account recovery.
@@ -579,7 +579,7 @@ Claude must:
 
 The Developer independently validates the completed implementation after Claude's handoff. Product Owner approval is required for any alternative provider/plan commitment, material cost, change to privacy/consent/permission, or consequential user-facing change.
 
-**Status:** Product capability and conditional provider direction are confirmed. MEGA purchase, written Service Provider Exception approval, S4 proof of concept, implementation and independent validation remain outstanding. See the canonical [RMP-15 specification](rmp-15-learning-course-management.md) for the full decision and source references.
+**Timing agreed with Product Owner:** The consolidated MEGA/S4 assessment and status update is scheduled for the end of project completion, after Claude's implementation/handoff package is available. It is not an immediate blocker for unrelated development. Keep storage integration provider-neutral during implementation; do not make S4 a production dependency or serve Member-facing media through it before all production gates are satisfied. MEGA purchase, written Service Provider Exception approval, plan/quota confirmation, proof of concept and independent validation remain outstanding. See the canonical [RMP-15 specification](rmp-15-learning-course-management.md) for the full decision and source references.
 
 ---
 ## 7. Cross-RMP implementation principles

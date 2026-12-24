@@ -125,3 +125,16 @@ The Product Owner approves this assessment and credential policy baseline for Pa
 12. **Evidence and retention:** Apply RMP-10 to evidence storage, retention, exports and deletion. Members may access only their own permitted attempts/results/certificates.
 
 **Remaining OPEN / technical work:** detailed competency taxonomy and levels; item formats and item-bank security; manual-review rubric and workflow; assessment time limits and accommodations; score calculation for each assessment; appeal deadlines and reviewer independence; exact certificate/verification fields and templates; credential revocation/correction details; evidence storage and retention implementation; concurrency/idempotency; recruiter-facing field mapping; and integration with RMP-15/16/11. No external proctoring vendor, credential standard or universal scoring policy is selected. Claude owns technical design and implementation; Developer validation follows completed handoff.
+
+
+## Product Owner decision — absolute-session-expiry warning and assessment preservation (24 December 2026)
+
+**Status: CONFIRMED cross-RMP requirement.** RMP-17 assessments use the global RMP-09 session policy: no inactivity-based expiry and a 48-hour absolute lifetime. At 10 minutes before absolute expiry, the active session receives the single in-app warning and Notification Centre event defined by RMP-09/RMP-23.
+
+- Where the assessment workflow supports a persisted draft/answer-save action, the warning must direct the Member to that existing action and show a saved state only after server confirmation. Do not imply that every answer is saved unless the assessment implementation confirms persistence.
+- Session expiry is not an assessment submission, evaluation, pass/fail outcome or skill-verification decision. Do not auto-submit, auto-score, or create an outcome solely because the authenticated session expires.
+- Preserve attempts, submitted answers/evidence and recorded outcomes that were successfully persisted before expiry. After reauthentication and fresh access/assessment eligibility checks, return the Member to the valid attempt state only where the assessment's own published rules allow it.
+- Do not extend the assessment's separately published availability window, time limit, cooldown or attempt policy because of the session warning. Assessment time-limit policy remains an open RMP-17 decision and must be handled separately from the 48-hour authentication lifetime.
+- The warning, dismissal, save action and reauthentication do not themselves consume an attempt or create an RMP-11 assessment activity event. Only a successfully persisted assessment submission/outcome or required assessment-step completion qualifies under the existing RMP-11 rules.
+
+**Claude-owned technical design:** draft-answer persistence, save confirmation, recovery/rehydration of an in-progress attempt after reauthentication, races between assessment deadlines and session expiry, idempotent submission and safe route restoration. Do not invent a new assessment time-limit or retake policy. The Developer independently validates after implementation. RMP-17 remains PARTIALLY RESOLVED.

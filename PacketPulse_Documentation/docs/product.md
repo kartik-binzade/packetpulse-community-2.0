@@ -6,7 +6,7 @@
 
 ## Product identity
 
-PacketPulse 2.0 is an IT skills-development, technical knowledge-sharing and career platform focused on network engineering and related IT disciplines: network security; systems and infrastructure; cloud and platform infrastructure; DevOps, SRE and IT automation; IT support and service management; and related IT technical operations. Members use it for structured courses, learning paths and technical resources; hands-on labs; assessments and skill evidence; technical Q&A, troubleshooting discussions, articles, groups and events; mentoring, professional profiles and connections; and governed IT career opportunities. RMP-07 recruitment scope is separate: recruitment is limited to the seven approved IT job families, excludes pure software/application-development roles and includes infrastructure-focused DevOps/SRE. This recruitment restriction does not create a blanket exclusion of software topics from learning or knowledge-sharing.
+PacketPulse 2.0 is an IT skills-development, technical knowledge-sharing and career platform focused on network engineering and related IT disciplines: network security; systems and infrastructure; cloud and platform infrastructure; DevOps, SRE and IT automation; IT support and service management; and related IT technical operations. Members use it for structured courses, learning paths and technical resources; hands-on labs; assessments and skill evidence; a searchable technical Q&A forum with questions, answers, comments, helpful votes, accepted answers and topic-based discovery; articles and events; mentoring, professional profiles and connections; and governed IT career opportunities. WhatsApp groups remain external community communication channels; PacketPulse does not provide equivalent native group management or automatic message synchronization under current scope. RMP-07 recruitment scope is separate: recruitment is limited to the seven approved IT job families, excludes pure software/application-development roles and includes infrastructure-focused DevOps/SRE. This recruitment restriction does not create a blanket exclusion of software topics from learning or knowledge-sharing.
 
 **Tagline:** Connect, Learn & Grow Together.
 
@@ -56,7 +56,7 @@ Do not promise placement, recruiter readiness, match certainty, security guarant
 
 ## Community knowledge network
 
-Community value includes technical Q&A, incident/problem discussions, expert conversations, case studies, articles, groups, events and mentoring. A useful taxonomy connects contributions to learning resources, practice scenarios, assessments and skills.
+Community knowledge is organised primarily through a structured technical Q&A forum: Members raise questions, submit answers, comment, cast positive Helpful votes and identify accepted answers. Forum discovery uses the seven confirmed RMP-17 learning domains, approved skill tags when available, technology/vendor/platform/version metadata, status filters and search. Case studies, articles, events and mentoring remain separate community capabilities. WhatsApp groups remain external; native in-product social-group creation, discovery, membership and group chat are outside current scope. A useful taxonomy connects forum contributions to learning resources, practice scenarios, assessments and skills.
 
 Technical content should identify its audience and outcome, use reliable documentation or reproducible labs, review commands/terminology/security, carry appropriate level and topic tags, and be maintained or archived as technology changes.
 
@@ -384,7 +384,7 @@ RMP-27 Section 6 now records the recommended automation patterns, module opportu
 The recommended critical sequence is:
 - [RMP-16 — Practical Labs & Lab Management](../governance/rmp-16-practical-labs-lab-management.md)
 - [RMP-17 — Assessments, Skill Verification & Certificates](../governance/rmp-17-assessments-skill-verification-certificates.md)
-- [RMP-18 — Community Q&A, Discussions & Groups](../governance/rmp-18-community-qa-discussions-groups.md)
+- [RMP-18 — Technical Q&A Forum](../governance/rmp-18-community-qa-discussions-groups.md)
 - [RMP-19 — Mentoring, Sessions & Events](../governance/rmp-19-mentoring-sessions-events.md)
 - [RMP-23 — Messaging & Notification Centre](../governance/rmp-23-messaging-notification-centre.md)
 - [RMP-24 — Community Operations Centre Workflows](../governance/rmp-24-community-operations-centre-workflows.md)
@@ -393,3 +393,12 @@ The recommended critical sequence is:
 RMP-20, RMP-21, RMP-22 and RMP-25 remain on the roadmap but are deferred as standalone specifications: RMP-20 depends on RMP-12 finance/developer decisions; RMP-21 should follow the core progress/evidence records in RMP-15/16/17 and preserve RMP-11; RMP-22 defers cross-platform recommendations while retaining module-level search/filtering; and RMP-25 should extend existing public/protected routes and boundaries in this guide and Users, Screens & Page Flows rather than duplicate them.
 
 The detailed prioritisation rationale and cross-RMP constraints are in [Critical RMP Prioritisation](../governance/critical-rmp-prioritisation.md). All seven new specifications are recommended drafts. Their proposed requirements remain OPEN until explicitly approved; developer feasibility and implementation validation remain separate.
+
+
+## Owner-confirmed community scope change — 24 December 2026: forum-first model
+
+**CONFIRMED:** PacketPulse's in-product community discussion capability is a structured technical Q&A forum, not a native WhatsApp-style group platform. The earlier same-day approval of three native group membership modes (discoverable/open join, discoverable/approval required, invite-only) is SUPERSEDED for current product scope and retained only in RMP-18 as historical decision context.
+
+The forum supports questions, answers, comments, positive-only Helpful votes, question-owner accepted answers, and forum-local search/filter/sort. The seven confirmed RMP-17 learning domains form the initial top-level technical categories. Detailed skill tags become available only after their RMP-17 catalogue is approved. Public/private access, Approved-Member participation, moderation, privacy, no Member-to-Member DMs, no arbitrary attachments and no unreviewed external previews remain governed by RMP-18 and the existing governance specifications.
+
+WhatsApp groups remain external community channels. No WhatsApp integration, import, message synchronization, native group directory, group membership workflow or group chat is approved. Vote, comment, question lifecycle, moderation and search implementation details remain subject to the RMP-18 specification and technical validation.

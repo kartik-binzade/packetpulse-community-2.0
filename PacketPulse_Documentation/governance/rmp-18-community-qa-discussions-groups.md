@@ -26,7 +26,7 @@ This specification does not introduce a new role or approve public access to pro
 
 A question should capture title, problem/context, technical subject/tags, relevant technology/vendor/version, environment details where safe, steps attempted, expected versus actual result, sanitized logs/output, visibility, author, created/updated times and lifecycle status.
 
-Support answers and comments on questions and answers. The question owner may mark one answer as the accepted solution; this records the question owner's selected resolution, not a PacketPulse guarantee or verified vendor answer. Provide positive-only **Helpful** voting on questions and answers, with at most one active vote per Approved Member per item; no downvote/dislike score. A helpful vote expresses usefulness, not correctness, endorsement or skill verification. Sort/filter forum content by the supported forum metadata. Detailed reply nesting, edit windows, deletion/tombstone rules, vote withdrawal/change, reopen/close controls and multi-answer acceptance edge cases remain OPEN for detailed design.
+Support multiple answers and comments on both questions and answers. A comment is a short clarification/discussion contribution, not a substitute for a full answer. Use one comment level only: comments attach to a question or answer; comments do not nest/reply to other comments. The question owner may mark one answer as accepted. Acceptance is a resolution indicator independent of the question's Open/Closed lifecycle; an Open question can continue receiving answers and comments after an answer is accepted. Only one answer may be accepted at a time. While the question is Open, its owner may change or withdraw the accepted selection. Positive-only **Helpful** voting is available on questions and answers (not comments), with at most one active vote per Approved Member per item. Members may withdraw their own Helpful vote; there is no downvote/dislike score. A vote expresses usefulness, not correctness, endorsement, verified expertise or skill attainment. Authors may edit their own question, answer or comment while the parent question is Open; preserve edit history and an updated timestamp. Hard-delete/tombstone behaviour for published contributions remains OPEN under RMP-10/RMP-26. The detailed lifecycle and interaction rules are confirmed in the 24 December 2026 decision below.
 
 Encourage sanitisation warnings for IP addresses, usernames, credentials, customer/employer names, public IPs where sensitive, and proprietary configuration. The product must not rely only on a warning; provide report/hide and moderator review.
 
@@ -36,7 +36,7 @@ Organise forum questions through the seven CONFIRMED RMP-17 learning domains as 
 
 ### 3.3 Forum content lifecycle and discovery
 
-Use explicit question states to distinguish unanswered, answered, accepted/solved, closed and under moderation review; the final state machine and transition authority remain OPEN. Preserve authorship and edit history. Deletion, hiding, locking, closing and account sanctions are separate actions with separate permissions.
+Use the confirmed question lifecycle: **Draft → Open → Closed → Archived**, with reopening from Closed to Open by the question owner unless a moderation lock or archive restriction applies. Draft is author-only and not indexed or notified. Open is published under its explicit audience and permits answers, comments and Helpful votes. Closed remains readable to its authorised audience but is read-only: no new answers, comments, votes or author edits. Archived is also read-only and preserves its original audience boundary; no automatic inactivity-based archival is approved. Archive authority, restoration and timing remain OPEN for permission/retention design. Resolution is a separate derived indicator: **Unanswered** (no published answers), **Answered** (one or more published answers, none accepted) or **Solved** (one accepted answer). Therefore a question may be both Open and Solved. Moderation states/actions (Under Review, Hidden, Locked, Restored/Unlocked) are independent overlays, not question lifecycle states. Preserve authorship and edit history. Deletion, hiding, locking, closing, archiving and account sanctions are separate actions with separate permissions.
 
 Provide forum-local full-text search and filters for the seven learning domains, topic/approved skill tags, technology/vendor/platform/version, question status and date. Provide useful sort orders such as newest, recently active, unanswered and most helpful. Do not infer technical correctness from votes or accepted status. RMP-22 remains the cross-platform discovery workstream; RMP-18 must not select a global search index or recommendation algorithm.
 
@@ -80,7 +80,7 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 
 ## 6. Open decisions and developer assessment
 
-OPEN: exact comment/reply nesting and notification behaviour; edit windows and deletion/tombstone boundaries; vote withdrawal/change rules; accepted-answer change/reopen/close transitions; question and answer lifecycle state machine; category/tag governance and canonical-skill tag availability; search/index implementation and ranking; report-evidence access; moderation queues, appeal/reconsideration workflow and emergency escalation under RMP-26; content export; retention implementation/deletion propagation; attachment or link-preview policy (currently disabled); anti-spam/rate limits; and performance/abuse testing. The forum-first direction and core interaction types are CONFIRMED on 24 December 2026; details listed here remain OPEN.
+OPEN: published-content deletion/tombstone and withdrawal rules; treatment of accepted answers when their content is materially edited or removed; archive permission, restoration workflow and any eligibility/timing rule; detailed audience/publication authority for individual questions; category/subtopic/tag governance and canonical-skill tag availability; search/index implementation and ranking under RMP-22; report-evidence access; moderation queue operations, appeal/reconsideration and emergency escalation under RMP-26; content export; retention implementation/deletion propagation under RMP-10; attachment or link-preview policy (currently disabled); anti-spam/rate limits and anti-vote manipulation controls; notification catalogue/preferences for forum events; and performance/security validation. The lifecycle states, derived resolution indicator, single-level comments, author edit boundary, owner-controlled closure/reopening, accepted-answer behaviour and reversible Helpful vote are CONFIRMED on 24 December 2026.
 
 Developers should assess permission model, search/index leakage, abuse controls, moderation audit, notifications and high-volume discussion performance. No global recommendation engine or private direct-message system is approved by this RMP.
 
@@ -192,3 +192,68 @@ Comment/reply threading and notifications; question/answer edit and deletion bou
 Claude owns technical design and implementation within this confirmed forum scope. The Developer independently reviews/validates the completed implementation and reports directly to the Product Owner. This is a product-scope decision and does not claim implementation.
 
 RMP-18 remains PARTIALLY RESOLVED.
+
+
+## Product Owner decisions approved — 24 December 2026: question lifecycle and interaction rules
+
+**Status: CONFIRMED — core forum lifecycle.** These rules extend the forum-first decision above. They do not re-open or revive the superseded native-group model.
+
+### 1. Question lifecycle
+
+| State | Meaning and permitted behaviour |
+|---|---|
+| **Draft** | Not published. Visible only to its author and authorised moderation/operations personnel. It is not searchable, indexed for other Members, or included in notifications. No answers, comments or Helpful votes. |
+| **Open** | Published under its explicit audience. Approved Members with access may answer, comment and cast Helpful votes. The question owner may edit the question, manage its accepted answer and close it. |
+| **Closed** | Remains readable to its authorised audience and retains its answers, comments, votes and history. It is read-only: no new answers, comments, Helpful votes or author edits. The question owner may reopen it unless an independent moderation lock or archive restriction prevents that action. |
+| **Archived** | Read-only historical record; preserves its original audience/access boundary and contribution history. It is not automatically archived merely because of inactivity. Archive authority, restoration and eligibility/timing rules remain OPEN. |
+
+Normal owner-controlled transitions are Draft → Open (publish), Open → Closed (owner closes), and Closed → Open (owner reopens). Archive is a separate authorised operation; who may archive/restore and when remains OPEN pending permission and retention design. Closing a question is not the same as hiding, deleting or archiving it.
+
+### 2. Resolution indicator is separate from lifecycle
+
+- **Unanswered:** no published answers.
+- **Answered:** one or more published answers exist, but none is accepted.
+- **Solved:** one answer is marked accepted by the question owner.
+
+These are derived resolution indicators, not separate lifecycle states. An Open question can be Answered or Solved and may continue receiving contributions. Acceptance does not automatically close or lock a question.
+
+### 3. Answers and accepted solution
+
+- Approved Members may submit multiple answers while the question is Open and their account/content permissions remain valid.
+- Only the question owner may mark an answer as accepted. There is at most one accepted answer at a time.
+- While the question is Open, its owner may change or withdraw the accepted selection. If the question is Closed, the owner must reopen it before changing the selection.
+- Acceptance records the owner's selected resolution; it is not a technical correctness guarantee, independent review, verified skill, assessment result or credential.
+
+### 4. Comments
+
+- Approved Members may comment on a question or an answer while the parent question is Open.
+- Comments are for clarification, follow-up context and discussion. A complete technical solution belongs in a separate answer.
+- Use a single comment level. Comments attach directly to a question or answer; comment-on-comment replies/nested comment threads are not supported in the approved model.
+- Comments are not independently Helpful-voted. Helpful voting applies only to questions and answers.
+
+### 5. Editing and history
+
+- An author may edit their own question, answer or comment while the parent question is Open. Users cannot edit another Member's contribution through ordinary participation permissions.
+- Preserve authorship, edit history/version traceability and an updated timestamp. Public/private access rules apply to every revision and revision-history view.
+- Closed or Archived questions do not permit ordinary author edits. A correction requires the question to be reopened by its owner or an authorised moderation/operations action within scope.
+- Published-content hard deletion, author withdrawal, tombstone wording and accepted-answer treatment after a material edit/removal remain OPEN under RMP-10/RMP-26. Closing a question must never be used as a substitute for a deletion/privacy request.
+
+### 6. Helpful votes
+
+- An Approved Member may have at most one active positive **Helpful** vote on each question and each answer.
+- The Member may withdraw their own Helpful vote. No downvote/dislike option or negative score is provided.
+- Helpful votes cannot be cast on comments. A closed or archived question and its answers are read-only, so no new votes are accepted there.
+- Voting is idempotent per Member/item and must not produce duplicate active votes. Further anti-manipulation/rate-limit controls remain for technical design.
+- Helpful vote counts do not establish correctness or skill and do not create new RMP-11 scoring categories or duplicate qualifying activity.
+
+### 7. Moderation is a separate overlay
+
+- Under Review, Hidden, Locked, Restored and Unlocked are moderation states/actions, not question lifecycle states.
+- Existing RMP-03/RMP-06 rules remain: Volunteers may hide/restore or lock/unlock only for individually granted actions in assigned spaces. Admins need exact active grants; Community Admin retains global governance.
+- A moderation lock cannot be overridden by the question owner reopening the question. Only an authorised moderator/CA with the appropriate grant can remove that lock. Hiding does not erase authorship or retention obligations.
+
+### 8. Still OPEN
+
+Published contribution deletion/withdrawal/tombstones; archive authority/restoration/eligibility; material edits to accepted answers; exact public-publication authority for questions; detailed category/tag administration; forum notification catalogue; moderation queue and appeals; retention/export; anti-vote manipulation limits; and technical implementation/validation remain OPEN.
+
+Claude owns technical design and implementation of the confirmed rules. The Developer independently validates the implementation and reports directly to the Product Owner. RMP-18 remains PARTIALLY RESOLVED; this decision does not claim implementation.

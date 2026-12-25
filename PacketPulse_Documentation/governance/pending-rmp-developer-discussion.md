@@ -8,6 +8,17 @@
 
 > **Important:** RMP-03 has been explicitly approved by the Product Owner on 4 December 2026 and is recorded in the canonical specification. This brief now gives developers its approved requirements and implementation-validation checks. RMP-09, RMP-11 and RMP-12 remain open/partially resolved. Recommendations for RMP-15/16/17/18/19/23/24/26 listed in their canonical specifications were explicitly accepted on 23 December 2026 and must be treated as approved product-policy baselines; remaining open items are identified in those specifications.
 
+## Application repository and delivery ownership — confirmed 25 December 2026
+
+- Designated application/implementation repository: [`packetpulse-community/packetpulse-site`](https://github.com/packetpulse-community/packetpulse-site). The planning/documentation repo remains `kartik-binzade/packetpulse-community-2.0` only.
+- Legacy `kartik-binzade/packetpulse` remains explicitly excluded; do not inspect or use it.
+- The Product Owner/documentation operator and ChatGPT in this workspace have no application-repository access. The Developer currently controls direct access/write permissions. Do not claim this documentation workflow inspected or changed application source.
+- Claude remains the application implementation owner. Claude and the Developer jointly assess technical feasibility, architecture, constraints, risks and the authorized execution/commit mechanism. Developer-controlled access is an operational boundary, not transfer of feature implementation ownership.
+- Claude implements confirmed scope through an authorized Developer-controlled execution path. The target branch and exact mechanism/identity attribution remain PENDING CLAUDE + DEVELOPER ASSESSMENT; do not assume direct Claude write access before it is confirmed.
+- After Claude completes implementation and provides evidence, the Developer independently validates; findings return to Claude for correction and Developer revalidation. The Developer does not implement feature changes or modify Claude's work before the independent validation step.
+
+This repository identity resolves the prior application-repository identification blocker. It does not mean the application repository was inspected, that Claude's context intake is complete, or that any implementation/validation has occurred.
+
 ## 1. Executive summary
 
 The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved. RMP-27 is partially resolved: its cross-module governance baseline was approved on 21 December 2026 and delivery/UX ownership was confirmed on 22 December 2026. Claude owns technical design and implementation; the Developer validates the completed work at the end. Only the reserved Product Owner decisions remain open:

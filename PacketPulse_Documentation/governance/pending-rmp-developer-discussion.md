@@ -19,6 +19,16 @@
 
 This repository identity resolves the prior application-repository identification blocker. It does not mean the application repository was inspected, that Claude's context intake is complete, or that any implementation/validation has occurred.
 
+## Recommended Claude Git branch / PR and Developer validation workflow — RECOMMENDED / NOT YET APPROVED
+
+- Recommend protect the application integration/release branch (expected `main`, subject to repository inspection); no routine direct feature push, force-push or bypass of PR controls.
+- Claude creates short-lived feature/fix branches for cohesive RMP work packages, authors all implementation and correction commits, and opens a PR with RMP/source traceability, affected journeys/modules, acceptance criteria, migrations, security/privacy/accessibility impact, automated/manual test evidence, known gaps and rollback/recovery notes.
+- Claude assesses the repository's actual CI and proposes suitable reproducible checks; do not pre-name or assume existing workflows/checks.
+- Developer independently validates the exact PR head SHA against approved requirements and relevant positive/negative, permission, privacy/security, accessibility/responsive, regression and recovery scenarios. Developer records findings/evidence and does not edit implementation.
+- Claude makes corrections on the same branch. A new head SHA requires revalidation. Recommend merge only after applicable checks pass and Developer approval is recorded for the exact SHA. Claude merges if allowed; otherwise an authorised maintainer performs merge-only after sign-off.
+- If PR enforcement is unavailable, retain branches and written Developer sign-off linked to exact commit before integration. No Claude self-approval and no Developer-authored implementation fixes.
+- Claude and Developer jointly assess default/base branch, branch rules/permissions, CI checks, reviewer/merge permissions, commit identity/signing, merge strategy and evidence location. This workflow is a recommendation pending Product Owner approval; no application-repo settings have been inspected or changed by this documentation work.
+
 ## 1. Executive summary
 
 The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved. RMP-27 is partially resolved: its cross-module governance baseline was approved on 21 December 2026 and delivery/UX ownership was confirmed on 22 December 2026. Claude owns technical design and implementation; the Developer validates the completed work at the end. Only the reserved Product Owner decisions remain open:

@@ -26,7 +26,7 @@ The existing [Documentation Readiness & Decision Tracker](https://app.notion.com
 
 ### 2.1 Designated application repository and access boundary
 
-**CONFIRMED 25 December 2026:** The designated application/implementation repository is [`packetpulse-community/packetpulse-site`](https://github.com/packetpulse-community/packetpulse-site). The repository name/identity is confirmed; the target branch and Claude's exact execution/access mechanism remain for Claude and the Developer to assess and record before implementation.
+**CONFIRMED 25 December 2026:** The designated application/implementation repository is [`packetpulse-community/packetpulse-site`](https://github.com/packetpulse-community/packetpulse-site), and Claude's direct Git access for intake, implementation and commits is confirmed. The target/base branch, branch-protection/PR workflow, commit identity/attribution and validation handoff conventions remain for Claude and the Developer to assess and record before implementation.
 
 - `kartik-binzade/packetpulse-community-2.0` remains the planning/documentation repository only. Do not place application code or runtime configuration here.
 - `kartik-binzade/packetpulse` is the legacy platform/repository and is excluded completely. Do not inspect it, copy from it, or use it as a product, architecture or implementation source.

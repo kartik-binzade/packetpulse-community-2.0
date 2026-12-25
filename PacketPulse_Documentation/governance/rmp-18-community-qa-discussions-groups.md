@@ -1,6 +1,6 @@
 # RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions and reporting/moderation baseline confirmed 24 December 2026; content withdrawal/archival recommendations proposed but not approved; CA-conflict fallback, retention mapping, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation and content withdrawal/removal/archival policy confirmed 24–25 December 2026; individual-content retention mapping, CA-conflict fallback, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 24 December 2026  
@@ -337,62 +337,67 @@ Independent review route for a report involving a CA when no other non-conflicte
 Claude owns technical design and implementation within this confirmed scope. The Developer independently validates the completed implementation and reports directly to the Product Owner. RMP-18 remains PARTIALLY RESOLVED; this approval does not claim implementation or validation.
 
 
-## Product Owner recommendation — forum content withdrawal, removal, archival and retention (RECOMMENDED / NOT APPROVED)
+## Product Owner decision approved — 25 December 2026: forum content withdrawal, removal, archival and retention
 
-**Status: RECOMMENDED — not a Product Owner decision.** This proposal is designed to fit the confirmed RMP-18 lifecycle and the existing RMP-03/RMP-08 moderation/content authority. It does not change RMP-10, which remains RESOLVED at requirements level and whose account-deletion, backup, restoration and export requirements remain authoritative.
+**Status: CONFIRMED — Product Owner approval.** The Product Owner approved the eight recommendations and the dependency/retention clarifications below. This decision extends RMP-18 only. It does not amend, replace or reinterpret the existing RMP-10 account-deletion, export, backup, restoration or retained-record requirements.
 
-### 1. Keep different operations separate
+### 1. Separate content operations
 
-- **Discard Draft:** the author may discard their own unpublished Draft. This does not create a public-content removal case; remove any associated uploaded temporary media from active storage under the applicable storage lifecycle.
-- **Hide / unhide:** a reversible moderation action for containment. It removes the item from normal Member/public views, search results, snippets, notifications and direct content access, while keeping it available only to authorised reviewers for the case. Hiding is not deletion and does not determine final ownership/rights.
-- **Close:** the existing question-owner lifecycle action. It makes a question read-only but does not hide, archive or delete it.
-- **Archive / restore:** a read-only knowledge-management state, distinct from moderation and deletion. Do not automatically archive based on inactivity.
-- **Withdraw / remove:** a request to remove published content from active use. It requires review and a recorded decision; it is not the same as closing, archiving or reporting.
-- **Permanent deletion:** an irreversible operation, distinct from temporary hiding and archiving. It must not be available to Volunteers.
+- **Discard Draft:** an author may discard their own unpublished Draft. It is not a published-content removal case. Any associated temporary media is removed from active storage under the applicable storage lifecycle.
+- **Hide / unhide:** a reversible moderation action for containment. Hidden content is unavailable in ordinary Member/public views, direct content access, feeds, search results, snippets and future notifications; it remains available only to authorised reviewers as required for the case. Hiding is not deletion.
+- **Close:** the existing question-owner lifecycle action; makes the question read-only but does not hide, archive or delete it.
+- **Archive / restore:** a read-only knowledge-management state, distinct from moderation and deletion.
+- **Withdraw / remove:** a request to remove published content from active use, reviewed and decided under this section. It is not the same as closing, archiving or reporting.
+- **Permanent deletion:** irreversible removal, distinct from reversible hiding and archival. Volunteers never receive this permission.
 
-### 2. Recommended archive rules
+### 2. Archive and restore authority
 
-- Permit archiving only after a question is Closed. The question owner may request archival; Community Admin or an Admin with an exact active RMP-08 grant expressly covering forum archival makes/executes the decision.
-- Archived questions and their answers remain read-only, preserve the original audience boundary, and are labelled Archived. They are omitted from active feeds by default but remain discoverable to the same authorised audience through search or an explicit include-archived filter.
-- Restore an archived question to Closed, not automatically to Open. The question owner may then reopen it under the existing lifecycle, unless a moderation lock or other restriction applies.
-- Preserve the original content version/history and accepted-answer relationship when archiving. No automatic archival or expiry is introduced.
+- A question must be **Closed** before it can be archived. The question owner may request archival.
+- Community Admin may approve and perform archive/restore actions. A normal Admin may perform them only under an explicit active RMP-08 grant from Community Admin that covers the exact action and record scope. Role title alone is not authority; grants are auditable, revocable and cannot be sub-delegated.
+- Archived questions and their answers remain read-only, retain the original audience/access boundary and are labelled Archived. They are omitted from active feeds by default but remain discoverable only to the same authorised audience through search or an explicit include-archived filter.
+- Restore an archived question to **Closed**, never automatically to Open. The question owner may then reopen it under the existing lifecycle unless a moderation lock or other restriction applies.
+- Preserve the original content version/history and accepted-answer relationship while archiving. No automatic inactivity-based archival or expiry is permitted.
 
-### 3. Recommended author withdrawal and removal request
+### 3. Author withdrawal and published-content removal
 
-- Authors may submit a removal request for their own published question, answer or comment at any time, including when the parent question is Closed or Archived. Require a concise reason category and optional explanation; automatically attach the target; no arbitrary file attachments.
-- A normal withdrawal request does not automatically delete or hide the item. It creates a private review case and an acknowledgement. An authorised moderator may hide it first only where immediate safety/privacy containment is warranted and the reviewer holds the exact action grant.
-- Requests involving exposed credentials, personal data, threats, unsafe content or rights complaints follow the urgent/reporting routes already confirmed in RMP-18. Preserve reporter identity and case evidence restrictions.
-- A Member may request removal of another user's content only through the report/rights/privacy route; ordinary users cannot withdraw or edit another author's contribution.
+- An author may submit a removal request for their own published question, answer or comment at any time, including when the parent question is Closed or Archived. The request has a reason category and optional short explanation; the target is attached automatically; no arbitrary attachments are accepted.
+- A normal request creates a private review case and acknowledgement; it does not automatically hide or delete the content. An authorised moderator may apply an immediate recoverable hide only where safety/privacy containment is warranted and the exact hide action is granted.
+- Requests involving exposed credentials, personal data, threats, unsafe guidance or rights concerns use the existing RMP-18 report/urgent-escalation path. Reporter/requester identity, evidence and internal notes remain restricted.
+- A Member may request removal of another user's contribution only through the report/rights/privacy route. Members cannot withdraw or edit another author's content.
+- Community Admin retains final authority for permanent removal. A normal Admin may execute it only under an explicit active RMP-08 grant from Community Admin that expressly includes permanent content removal and the relevant record scope. Every approval/execution is audited. Volunteers cannot permanently delete content or sanction accounts.
 
-### 4. Recommended removal decision and visible result
+### 4. Visible result, tombstones and dependent contributions
 
-- Community Admin retains global authority. A normal Admin may perform permanent removal only if an exact active RMP-08 grant expressly includes the permanent-delete action and the relevant record scope. Volunteer permissions never include permanent deletion or account sanctions. Serious privacy, safety, rights or disputed cases are escalated to CA.
-- On approved removal, remove the body and all prior revisions from Member-facing views, direct URLs, search indexes, previews, caches, feeds and future notifications. Do not copy the removed body, credentials, personal information or reporter evidence into ordinary audit logs.
-- Prefer a neutral tombstone such as **[Content removed]** where a placeholder is needed to preserve thread structure. It must not reveal the author, reporter, reason, original text or case details. If even a placeholder would expose sensitive information, remove the visible stub as well.
-- Removing a question must trigger a dependency review for its answers/comments; do not automatically cascade-delete all replies. The final rule for dependent answers, accepted-answer metadata and thread structure remains for Product Owner decision.
-- Keep a restricted audit event with target reference, action, reason category, actor, authority/grant, approver where applicable, timestamp and outcome. Keep any necessary case evidence separately under restricted access and RMP-10 retention rules; do not retain the full deleted body indefinitely merely for audit convenience.
+- On approved permanent removal, remove the content body and prior revisions from active Member-facing views, direct URLs, search indexes, previews, caches, feeds and future notifications. Do not copy removed body text, credentials, personal information or report evidence into ordinary audit logs.
+- Use a neutral **[Content removed]** tombstone only when needed to preserve thread structure and when the placeholder itself is safe. It must not reveal author, requester/reporter, reason, original text or case details. If a visible stub could expose sensitive information or reveal the removed content indirectly, remove the stub too.
+- Removing a question does **not** automatically cascade-delete every answer or comment. Review each dependent contribution individually. Preserve an answer only if it remains independently intelligible, lawful, privacy-safe, rights-compliant and useful without reproducing or revealing the removed question. Sanitise or remove dependent comments/answers that quote, reconstruct or disclose the removed material, expose personal data/secrets, violate rights, or cannot safely stand without the removed question. Preserve only a neutral thread placeholder where it is safe and useful.
+- Keep minimal restricted audit metadata: target reference, action, reason category, actor, authority/grant, approver where applicable, timestamp and outcome. Keep any necessary case evidence separately under restricted access and the applicable RMP-10/legal retention rules. Do not retain the full deleted body indefinitely merely for audit convenience.
 
 ### 5. Accepted-answer and resolution handling
 
-- If an accepted answer is hidden, withdrawn or permanently removed, clear its accepted state immediately and recalculate the question's Unanswered/Answered/Solved indicator based only on currently published answers. Notify the question owner with a privacy-safe explanation.
-- If a removed answer is later restored, do not silently restore its accepted status; the question owner must explicitly accept it again.
-- Recommended material-edit rule: a material change to an accepted answer's technical solution clears acceptance pending explicit re-acceptance by the question owner; cosmetic spelling/formatting corrections do not. Materiality criteria need owner confirmation and technical design.
+- If an accepted answer is hidden, withdrawn or permanently removed, clear its accepted state and immediately recalculate the question's Unanswered/Answered/Solved indicator using only currently published answers. Notify the question owner with a privacy-safe explanation.
+- If a hidden/removed answer is later restored, do not silently restore its accepted status. The question owner must explicitly accept it again while the question is Open.
+- A material edit that changes the technical solution, recommended configuration, safety implications or correctness of an accepted answer clears acceptance pending explicit re-acceptance by the question owner. Cosmetic spelling, formatting or clarity edits that do not change technical meaning preserve acceptance. The author must not classify a substantive technical change as cosmetic.
 
-### 6. Account deletion and retained contributions
+### 6. Member account deletion and retained contributions
 
-- Keep a Member account-deletion request separate from a forum contribution-removal request. RMP-10's Community Admin approval, live account/profile removal, deletion audit/security retention and backup/restore rules continue unchanged.
-- Recommended default for owner decision: account deletion alone does not automatically erase all forum contributions where retention/use remains authorised and the Member has not requested contribution removal. Sever the account/profile link and replace the visible author attribution with a generic **Former Member** label; do not retain a public profile link, contact data or identifying profile fields with the contribution.
-- If the Member also requests removal of specific/all authored forum contributions, assess those items under the content-removal workflow above. The public-facing policy and account-deletion request UI must explain this distinction before the Member confirms the request.
-- This anonymised-attribution proposal must be reconciled with RMP-18's confirmed authorship/history principle and RMP-10 deletion scope before approval; it is not currently approved.
+- A Member account-deletion request remains separate from a forum contribution-removal request. RMP-10's Community Admin approval, live account/profile removal, deletion-related audit/security retention and backup/restore rules continue unchanged.
+- Account deletion alone does not automatically remove every authored forum contribution, where continued retention/use remains authorised and the Member has not requested removal of those contributions.
+- For contributions lawfully retained after account deletion, remove the public profile link and identifying profile/contact fields. Replace visible author attribution with generic **Former Member** attribution. Do not retain a publicly accessible link to the deleted account or expose the Member's former display name, email, phone, LinkedIn URL or profile details through the contribution.
+- Any internal linkage to the deleted account may remain only where strictly necessary and permitted under RMP-10/legal retention requirements, with restricted CA-only human access where it forms part of retained post-deletion records. Otherwise dissociate it. This policy does not authorise retaining a deleted profile.
+- If the Member requests removal of specific or all authored forum contributions, assess those items under the published-content removal workflow above. The account-deletion UI/policy must explain the distinction before confirmation.
 
 ### 7. RMP-10 backup, audit and retention alignment
 
-- Continue to apply RMP-10 exactly to Member account deletion: live account/profile data removal after CA approval; 90-calendar-day retention then purge of deletion-related audit/security records; backup copies containing deleted data only until scheduled expiry and never beyond the existing 90-day post-deletion window; reapply deletion records before a restored backup returns to service; CA-only human access to retained post-deletion records/restoration.
-- Recommended extension for individual forum-content removal: maintain a durable restricted removal ledger so approved removals are re-applied before any backup restore is returned to service, preventing removed content from reappearing. Remove from live indexes/caches immediately after approval.
-- Do not silently assume the account-deletion 90-day audit/backup rule automatically applies to every single-content removal or report-evidence record. Product Owner and developer must explicitly map content versions, media, indexes, caches, notifications, tombstones, report evidence and backups to RMP-10 before setting exact retention periods. No indefinite retention or new fixed period is approved by this recommendation.
+- RMP-10 remains unchanged for Member account deletion: CA approval; live account/profile removal; the existing 90-calendar-day retention/purge boundary for deletion-related audit/security records; backup copies containing deleted account data only until scheduled expiry and never beyond the RMP-10 post-deletion limit; reapplication of approved account-deletion records before restored backups return to service; and CA-only human access to retained post-deletion records/restoration.
+- Approved individual forum-content removals must not reappear after backup restoration. Maintain a durable, restricted content-removal ledger containing only the minimum identifiers/metadata necessary to reapply approved removals. Before a backup, replica or restored environment is returned to service, replay applicable removal records and verify that removed content/revisions are not re-exposed through primary storage, search/indexes, caches, previews or feeds.
+- The removal ledger is not a second content archive and must not store removed bodies or secrets. Human access to backup/removal-ledger recovery operations is restricted to Community Admin; narrowly scoped non-interactive service identities may perform the replay and verification functions.
+- No new fixed retention duration is created for individual-content removal or report evidence by this decision. Do not automatically apply RMP-10's 90-day account-deletion period to every post or case. Claude must map content versions, media, indexes, caches, notifications, tombstones, report evidence and backup replicas to the existing retention schedule and return any policy conflict to the Product Owner before implementation.
 
-### 8. Decisions still required before implementation
+### 8. Implementation and remaining OPEN
 
-Product Owner approval is still needed for: (1) archive authority and closed-only archival; (2) author withdrawal request and review; (3) tombstone vs full visible-stub removal; (4) question/answer dependency handling; (5) accepted-answer reset after hide/remove/material edit; (6) whether account deletion retains anonymised contributions by default; (7) the exact RMP-08 permanent-delete authority; and (8) the proposed extension of restore-time removal replay and backup retention controls to individual forum content.
+The following policy points are now CONFIRMED: closed-only archival; CA or exact-grant Admin archive/restore authority; author removal requests with review; neutral tombstones only where needed and safe; no automatic cascade deletion with per-dependent-item review; accepted-answer clearing after hide/removal/material technical edit; generic Former Member attribution for lawfully retained content after account deletion; CA final authority with exact RMP-08 delegation possible for Admin permanent removal; and removal-ledger replay before restored backup/replica use.
 
-Claude should assess feasibility and translate only subsequently confirmed policy into implementation. The Developer independently validates the completed implementation. RMP-18 remains PARTIALLY RESOLVED; this section is a recommendation package, not implementation evidence or approval.
+OPEN: exact content/media/index/cache/report-evidence retention mapping and any required RMP-10 schedule adjustment; legal/controller review of contribution retention and Former Member attribution; detailed UI/queue/workflow design; exact RMP-08 grant configuration and approval UX; and implementation/security validation. No new fixed retention period, response SLA or legal deadline is set here.
+
+Claude owns technical design and implementation within this confirmed scope, including the restore-time removal replay design. The Developer independently validates the completed implementation and reports directly to the Product Owner. RMP-18 remains PARTIALLY RESOLVED; this decision does not prove implementation or validation.

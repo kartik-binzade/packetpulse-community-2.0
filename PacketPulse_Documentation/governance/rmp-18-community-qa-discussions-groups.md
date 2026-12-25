@@ -3,7 +3,7 @@
 **Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation and content withdrawal/removal/archival policy confirmed 24–25 December 2026; individual-content retention mapping, CA-conflict fallback, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 24 December 2026  
+**Reviewed:** 25 December 2026  
 **Scope:** Structured technical questions, answers, comments, helpful voting, accepted answers, topic taxonomy, search/filter/discovery, moderation, content lifecycle and knowledge reuse. Native in-product social groups, group directory and group membership management are outside current product scope.
 
 ## 1. Purpose and product fit

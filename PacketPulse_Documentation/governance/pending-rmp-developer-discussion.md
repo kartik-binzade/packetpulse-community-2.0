@@ -29,6 +29,44 @@ This repository identity resolves the prior application-repository identificatio
 - If PR enforcement is unavailable, retain branches and written Developer sign-off linked to exact commit before integration. No Claude self-approval and no Developer-authored implementation fixes.
 - Claude and Developer jointly assess default/base branch, branch rules/permissions, CI checks, reviewer/merge permissions, commit identity/signing, merge strategy and evidence location. This workflow is a recommendation pending Product Owner approval; no application-repo settings have been inspected or changed by this documentation work.
 
+## Immediate Developer assessment — RMP-17 skill catalogue v0.2 (Critical / pre-approval)
+
+**Assignment:** Developer performs the pre-approval technical review and submits a written findings/recommendations report directly to the Product Owner. This is an assessment task, not implementation, policy approval or independent post-implementation validation. The existing ownership decision in the canonical RMP-17 specification (24 December 2026) remains authoritative.
+
+### Locked baseline — do not reopen
+
+- Preserve the seven Product Owner-approved learning domains and the approved hierarchy `Technical Domain → Discipline / Subject Area → Canonical Skill → Observable Competency Statements`.
+- Preserve the four approved competency-level names: L1 Foundation, L2 Working, L3 Advanced, L4 Expert. Level criteria are per canonical skill; do not infer that every skill must support every level, or create an overall averaged IT score.
+- Keep the 52 candidate catalogue and 22-skill core subset RECOMMENDED / OPEN. The core subset is a detailed-review priority, not an approved launch list or permission to reduce complete production-release scope.
+- Keep RMP-07 recruitment job families distinct from learning domains. Their mapping is many-to-many discovery/evidence relevance only; it does not alter recruitment eligibility or scope.
+- RMP-16 remains a logical-only network simulation with a bounded supported feature/CLI matrix. It does not provide live vendor OS execution, real VM/hypervisor/cloud/endpoint environments, arbitrary Member script execution or P1 packet capture unless separately approved and implemented.
+
+### Required review
+
+1. **Full 52-candidate register:** inspect each candidate ID, name, domain/discipline, scope boundary and Core/Extended label. Identify duplicates, overlaps, gaps, ambiguous scope, wrong domain placement, overly vendor/version-specific records and concepts that should be one generic skill with applicability tags. Recommend keep, merge, split, rename, retire/remove or add, with evidence and rationale.
+2. **Canonical identity and lifecycle:** assess ID grammar, uniqueness, immutability, aliasing, versioning, merge/retirement traceability, ownership and Proposed → Owner Approved → Published → Deprecated/Retired lifecycle. Identify collisions and future extensibility risks; do not reserve final IDs as approved records.
+3. **22-core competency criteria:** for each of the 22 proposed core candidates, propose observable, measurable criteria for applicable L1–L4 levels; explicitly mark unsupported/non-applicable levels with rationale. Avoid vague verbs such as 'understands' without an observable demonstration. Criteria must be skill-specific and versionable.
+4. **Evidence validity:** for every proposed level, specify the evidence artifact/source, whether it is persisted and attributable, who evaluates it, what rubric/critical criteria apply, and what it can validly prove. Distinguish knowledge checks, scenario tasks, deterministic logical-lab evidence, reviewed artefacts and human-reviewed integrated cases. Identify criteria that cannot be validly demonstrated by current product capabilities; do not invent an environment or infer verified skill from attendance/course completion/lab completion/a generic pass.
+5. **Assessment/rubric fit:** recommend valid assessment forms, rubric dimensions, critical failures, assessment-specific pass logic, attempt/retake implications and human-review needs. Preserve the approved rule that there is no universal score threshold or attempt limit across unrelated assessments, and no blanket invasive proctoring. Do not turn a recommendation into a global scoring policy.
+6. **Cross-RMP integrity:** map candidates to RMP-15 course outcomes/completion evidence, RMP-16 supported tasks/features/evidence, RMP-17 assessment/credential records, RMP-11 qualifying events and RMP-07 recruitment families. Identify unmapped/unsupported items and double-counting risk. RMP-15 completion and RMP-16 lab practice remain separate from skill verification. RMP-11 keeps its four approved categories and weights; no extra skill-verification category or second credit for an issued credential.
+7. **Complete production-release coverage proposal:** recommend the complete canonical skill inventory and content/evidence coverage required for one production-ready release. Distinguish essential initial release coverage from later post-release expansion if useful, but do not recast the 22-core subset as an MVP/pilot or treat all remaining skills as automatically deferred. Explain gaps, dependencies, authoring effort and delivery risks.
+
+### Required written report format
+
+- Executive recommendation: whether v0.2 is fit for Product Owner decision, and what must change first.
+- 52-row audit: proposed ID/name, disposition, scope issue, duplicate/overlap, recommended correction and rationale.
+- 22-core criteria/evidence matrix: skill ID, applicable levels, observable criteria, evidence artifact/source, environment capability, assessment format, rubric/critical criteria, evaluator and evidence limitations.
+- Cross-module matrix: RMP-07 / RMP-15 / RMP-16 / RMP-17 / RMP-11 links and any missing or invalid evidence path.
+- Production-release coverage proposal: complete inventory, required content/evidence, gaps, dependencies and later-expansion distinction.
+- Risk and decision register: verified facts from current specs; assumptions; technical risks; proposed changes; unresolved questions; and Product Owner decisions needed.
+
+### Decision and ownership boundaries
+
+- The Developer's report is advisory. The Developer must not approve the candidate catalogue, the 22-core subset, any skill ID/name, detailed criteria/evidence or release coverage; the Product Owner decides those items.
+- Do not change the seven confirmed domains or competency-level framework during this review. Raise any genuinely necessary conflict as a separate, explicit recommendation.
+- The Developer must not implement catalogue/assessment features as part of this review. After Product Owner approval of detailed requirements, Claude owns architecture/design and all application implementation. The Developer later independently validates Claude's completed implementation.
+- Do not claim the review has begun or finished until the Developer supplies the report. Track as a separate Critical Developer Assessment while the parent RMP-17 Product Owner decision remains In Progress.
+
 ## 1. Executive summary
 
 The current permission matrix records RMP-03 as resolved at the requirements level; RMP-09, RMP-11 and RMP-12 remain open or partially resolved. RMP-27 is partially resolved: its cross-module governance baseline was approved on 21 December 2026 and delivery/UX ownership was confirmed on 22 December 2026. Claude owns technical design and implementation; the Developer validates the completed work at the end. Only the reserved Product Owner decisions remain open:

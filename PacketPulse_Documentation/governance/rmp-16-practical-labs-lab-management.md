@@ -849,7 +849,7 @@ These three policy groups are CONFIRMED. RMP-16 remains PARTIALLY RESOLVED becau
 
 The Product Owner removed the 1-hour inactivity timeout globally under RMP-09. Lab sessions must not expire solely because a Member is idle. The 48-hour absolute session lifetime remains in force for all account categories; activity does not extend it. At absolute expiry, re-authentication with registered email/password and required role-based MFA is required. Saved checkpoints, attempts, submitted evidence and historical results remain preserved across session expiry. This decision supersedes the 1-hour inactivity wording in the earlier 24 December lab-session approval. Mandatory MFA, server-side absolute expiry and security-driven session revocation remain unchanged.
 
-## Product Owner recommendation — full production-release lab coverage and supported capability matrix (RECOMMENDED / NOT APPROVED, 27 December 2026)
+## Historical Product Owner recommendation — full production-release lab coverage and supported capability matrix (superseded by CONFIRMED decision, 27 December 2026)
 
 **Purpose and decision boundary.** This recommendation defines a coherent, production-ready first-release scope for RMP-16 without changing the confirmed logical-only environment, existing attempt/session/checkpoint/evidence rules, Admin-only authoring/import permissions, no-paid-gate rule, RMP-10 retention controls or RMP-11 event definitions. It is a recommendation for Product Owner disposition, not an approved feature matrix, engineering estimate or implementation claim.
 
@@ -987,7 +987,7 @@ A release candidate must demonstrate, through evidence and not documentation alo
 
 **Claude technical work (not another scope gate):** return the bounded profile/feature compatibility matrix, supported command grammar, deterministic protocol/state model, validation/test catalogue, resource estimates, safe import design and evidence implications. Claude owns the technical assessment/design and implementation; the Developer independently validates after handoff. The existing RMP-16 decision that no preliminary Developer design gate is required remains unchanged.
 
-**Status:** RECOMMENDED / NOT APPROVED. Claude owns technical feasibility, detailed architecture and implementation once Product Owner decisions are made; the Developer independently validates completed implementation. Existing RMP-16 rule that no preliminary Developer design gate is required remains unchanged. The RMP-17 Developer catalogue review continues separately.
+**Historical status at time of drafting:** RECOMMENDED / NOT APPROVED. This package was superseded by the Product Owner's CONFIRMED decision dated 27 December 2026 below. Current scope is set by that dated decision and the updated Sections 5.2–5.3/D11–D13. Remaining open decisions are limited to NTP, basic wireless, whether EVE-NG import is a first-release requirement, and Claude-owned technical design/feasibility/resource/retention/support details. Claude owns implementation; the Developer independently validates after handoff. No implementation is claimed.
 
 ## Product Owner decisions approved — 27 December 2026: initial production-release device and feature scope
 

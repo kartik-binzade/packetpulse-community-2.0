@@ -1,6 +1,6 @@
 # RMP-16 — Practical Labs & Lab Management
 
-**Status:** PARTIALLY RESOLVED — logical-lab product boundaries and the 23–24 December 2026 practice/session/evidence/import policies are confirmed; exact support matrix, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — logical-lab boundaries and 23–24 December 2026 practice/session/evidence/import policies are confirmed; a full-production-release coverage and device/feature matrix is recorded as RECOMMENDED / NOT APPROVED; exact support commitments, technical design, retention/resource mapping and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 24 December 2026  
@@ -781,3 +781,138 @@ These three policy groups are CONFIRMED. RMP-16 remains PARTIALLY RESOLVED becau
 ### Superseding Product Owner session decision — 24 December 2026
 
 The Product Owner removed the 1-hour inactivity timeout globally under RMP-09. Lab sessions must not expire solely because a Member is idle. The 48-hour absolute session lifetime remains in force for all account categories; activity does not extend it. At absolute expiry, re-authentication with registered email/password and required role-based MFA is required. Saved checkpoints, attempts, submitted evidence and historical results remain preserved across session expiry. This decision supersedes the 1-hour inactivity wording in the earlier 24 December lab-session approval. Mandatory MFA, server-side absolute expiry and security-driven session revocation remain unchanged.
+
+## Product Owner recommendation — full production-release lab coverage and supported capability matrix (RECOMMENDED / NOT APPROVED, 27 December 2026)
+
+**Purpose and decision boundary.** This recommendation defines a coherent, production-ready first-release scope for RMP-16 without changing the confirmed logical-only environment, existing attempt/session/checkpoint/evidence rules, Admin-only authoring/import permissions, no-paid-gate rule, RMP-10 retention controls or RMP-11 event definitions. It is a recommendation for Product Owner disposition, not an approved feature matrix, engineering estimate or implementation claim.
+
+### 1. Release principle
+
+- Deliver one complete production-ready practical-labs capability for the explicitly supported logical networking and infrastructure scenarios. Do not call it an MVP or pilot, and do not imply that it emulates every vendor, OS, appliance or protocol.
+- Define completeness by end-to-end learner use cases supported by the approved matrix, not by a large count of device icons or partially implemented command names. A supported scenario must work consistently through topology state, GUI, simulated CLI, logical behaviour, validation, persisted evidence, authoring/versioning and access controls.
+- P1 remains the required foundation. Promote a limited set of high-value P2 capabilities into the proposed first-release baseline where they are needed for credible enterprise/network/security/cloud scenarios. P2/P3 labels remain prioritisation recommendations until the Product Owner approves exact coverage.
+- Do not claim hands-on practical coverage for a technology when the environment cannot demonstrate it. Where a real VM, hypervisor, cloud account, endpoint operating system, packet capture or arbitrary script execution would be required, RMP-17 must use a separately justified scenario/knowledge/artefact/human-reviewed evidence route or mark the practical lab route unsupported. Course completion or a generic lab pass is not a substitute.
+
+### 2. Proposed initial device and service profiles
+
+| Proposed first-release profile | Supported logical purpose | Boundary and non-claim |
+|---|---|---|
+| Cisco IOS/IOS-XE-style router | IPv4 interfaces, connected/static/default routes, supported OSPF subset, logical routing/diagnostics | A PacketPulse syntax profile, not Cisco IOS/IOS-XE runtime or full release compatibility |
+| Cisco IOS/IOS-XE-style Layer 2/Layer 3 switch | VLAN, access/trunk, SVI, MAC learning, inter-VLAN routing and approved P1/P2 switching subset | No real switch OS, physical port, frame or hardware behaviour |
+| FortiOS-style logical firewall | Interfaces/zones, address objects, ordered policy, basic stateful flow and source NAT/PAT | Simulated firewall policy only; no FortiGate appliance, firmware, real crypto or vendor API |
+| Linux networking endpoint | Allowlisted interface, IPv4, route, neighbour, DNS lookup and simulated connectivity commands | Network-focused command subset only; no host shell, process execution, package/service administration or arbitrary scripts |
+| Windows PowerShell networking endpoint | Allowlisted network configuration/inspection and simulated connectivity cmdlets | Network-focused cmdlet subset only; no real PowerShell process, host OS or arbitrary script execution |
+| Logical DHCP/DNS service objects | Controlled DHCP scopes/leases/options and DNS zones/records used by lab scenarios | Internal logical services only; no public network lookups or real server runtime |
+| Optional logical NTP service object | Simple time-source/configuration dependency for labs, only if Claude can define deterministic behaviour and measurable tasks | Not part of the current P1 commitment; keep OPEN pending explicit scope and feasibility |
+
+- Do not add Junos, EOS, PAN-OS, AOS-CX, VRP, Gaia or NX-OS to first-release support merely because they appear as possible future profiles. Add a profile only after its exact command/feature subset, rights/provenance, compatibility tests and supported-version statement are defined.
+- Every profile must publish a machine-readable capability declaration: profile ID/version, syntax label, supported device roles, command allowlist, feature IDs, state fields, validation applicability and known limitations. The label 'IOS/IOS-XE-style' or 'FortiOS-style' must be displayed as simulated style, never as authentic vendor OS execution.
+
+### 3. Proposed feature coverage for the first production release
+
+**3.1 Required P1 foundation — recommend inclusion in the first release**
+
+| Capability family | Proposed first-release coverage |
+|---|---|
+| Topology and interfaces | Logical routers, L2/L3 switches, firewall, endpoints and service objects; nodes/interfaces/links; admin/link state; topology validation |
+| IPv4 and addressing | IPv4 interface addressing, subnet validation, connected routes, gateway and address conflict checks |
+| Ethernet and VLAN | Access/trunk mode, allowed VLAN set, VLAN membership, SVI and inter-VLAN routing |
+| Switching state | MAC learning, known-unicast forwarding and scoped broadcast/unknown-unicast behaviour within a logical VLAN |
+| Routing | Static/default routes, longest-prefix match, deterministic route selection and single-area OSPF Area 0 subset |
+| Neighbour resolution | Logical ARP resolution and clear failure states |
+| Security policy | Standard/extended ACL subset, ordered rules, basic firewall zones/policies and logical stateful session handling |
+| Address translation | Basic source NAT/PAT mappings and validation; no complex DNAT or policy-routing claims |
+| Network services | Basic same-broadcast-domain DHCP pool/exclusion/lease flow; controlled DNS records/resolution; no DHCP relay or external DNS |
+| Diagnostics | Logical ping and traceroute derived from the same topology, policy, routing and return-path model; never hard-coded results |
+| CLI and GUI parity | All supported read/write operations update one normalized logical state; a failed/unsupported command never partially mutates it |
+
+**3.2 Promote selected P2 capabilities into the proposed full-release baseline**
+
+The following P2 candidates are recommended as high-value extensions for a complete first production release, subject to Claude's technical feasibility assessment and Product Owner approval. Their promotion does not mean they are currently supported or implemented.
+
+| P2 candidate | Recommendation | Minimum bounded first-release behaviour |
+|---|---|---|
+| STP/RSTP | Promote basic deterministic loop prevention | Basic bridge/root and port forwarding/blocking state sufficient to prevent unsupported L2 loops; no claim of complete vendor convergence fidelity |
+| EtherChannel/LACP | Promote a basic supported subset | Logical member links, aggregation state and deterministic failure when member/configuration requirements are not met |
+| Multi-area OSPF | Promote a bounded multi-area subset | Area membership, ABR/area-boundary route behaviour and deterministic route selection; no full vendor protocol-stack claim |
+| Basic eBGP | Promote only a basic single-AS/peer route-exchange subset | Explicit peer configuration/state and controlled prefix advertisement/selection; defer advanced policy, scale and convergence claims |
+| Basic IPsec site-to-site | Promote a logical tunnel concept | Peer/selector/configuration compatibility and tunnel up/down effects on logical routes; no cryptographic execution, packet encryption or real tunnel |
+| Basic VPC/VNet constructs | Promote a provider-neutral logical cloud-network subset | Virtual network, subnet, route-table and security-group/NSG-style controls, with explicit peering/gateway links where validated; no cloud account/API/provider deployment |
+
+These promoted items are a recommendation, not confirmed requirements. If any cannot be implemented deterministically and safely within the logical-only model, Claude must propose a narrower supported subset and identify the resulting learning/evidence gap for Product Owner decision. Do not quietly downgrade them to P3 or omit them from the coverage plan.
+
+**3.3 Keep as later specialist extensions unless a material first-release need is approved**
+
+- SD-WAN path selection and complex multi-site policy.
+- Advanced BGP, route reflectors, advanced policy/scale and convergence behaviour.
+- MPLS, EVPN, VXLAN and complex overlay fabrics.
+- Advanced wireless/radio/RF behaviour and enterprise controller simulation.
+- IDS/IPS, deep packet inspection and specialist security-appliance behaviour.
+- Load balancers and specialist appliance profiles.
+- IPv6, complex DNAT, DHCP relay, advanced DNS, complex policy routing and packet capture remain outside the current P1 candidate. If the approved launch curriculum requires any of them, return an explicit product decision and evidence plan; do not infer inclusion from a tag or course title.
+
+### 4. CLI catalogue and command contract
+
+- Keep the four proposed profile families: Cisco IOS/IOS-XE-style router/switch, FortiOS-style firewall, Linux networking endpoint and Windows PowerShell networking endpoint. Service objects use controlled structured authoring rather than an assumed shell profile.
+- Each command is explicitly allowlisted and versioned by profile. Its record must specify exact syntax/variants, accepted modes, prerequisites, read-only/state-changing classification, normalized state operation, expected response, failure semantics, validation cases and compatibility tests.
+- Implement command coverage only for features included in the approved capability matrix. A command name appearing in vendor documentation does not make it supported by PacketPulse.
+- Keep prohibited execution boundaries: no shell/PowerShell process execution, script execution, arbitrary exec/eval, host filesystem/network access, SSH/Telnet, vendor API, live device or unreviewed destructive command. Unsupported syntax returns an actionable error and leaves state unchanged.
+- Display the simulated-profile label and limitations at the terminal entry point and in relevant help/feedback. Never imply a complete authentic vendor command environment.
+
+### 5. Logical protocol, consistency and validation contract
+
+- One normalized logical state is authoritative for topology GUI, CLI commands, logical flow evaluation and task validation. Avoid separate state engines that can disagree.
+- For every included feature, define starting conditions, state transitions, dependencies, deterministic expected results, supported failure codes and positive/negative/boundary test cases.
+- P1 logical ping/traceroute must evaluate the configured path, ARP, VLAN, routes, ACL/firewall/NAT, destination and return path. Same unchanged state must yield the same results across CLI, GUI, logical diagnostics and validation.
+- Add test suites for the approved P2 additions only after their bounded models are specified. No unsupported loop, routing, tunnel, cloud or wireless behaviour should be displayed as successful.
+- A failed command, invalid config, parser error or inconclusive technical evaluation must not partially mutate state or be recorded as Member failure. An inconclusive/system error is distinct from a failed task.
+
+### 6. Lab catalogue, authoring, versioning and imported content
+
+- Treat Lab Authoring Studio, topology builder, device configuration, CLI profile editor, task editor, validation editor, test sandbox, review/publication and archive controls as first-release functional requirements, governed by the existing CA/explicit RMP-08 Admin grant boundary.
+- Recommend immutable published lab versions. Each attempt is pinned to the exact lab, topology, profile/command catalogue and validation versions. Material changes create a new version; existing attempts/results/evidence remain interpretable against the old version.
+- Before publication, validate node/interface IDs, topology/link compatibility, profile feature support, addressing, task outcomes, mandatory checks, unsupported commands, asset provenance/rights and version consistency. Publishing is denied when required checks fail.
+- Keep EVE-NG as the candidate first conversion-only importer. For first release, support only the exact package format/version combinations proven by representative tests. Proposed input remains a lab ZIP/XML plus optional separately attached `.txt` startup configurations; EVE configuration-set ZIP is not automatically included.
+- Import is conversion, never emulation. Quarantine uploads; validate archive paths, file counts and expansion; reject executables, binaries, virtual appliances and vendor OS images; parse bounded XML; redact secrets from preview/errors; map nodes, interfaces, links and configs to supported PacketPulse profiles; show a conversion report and require explicit Admin acceptance. Unsupported constructs must be listed as omitted/unmapped, never silently approximated.
+- If the EVE-NG importer fails security, rights or fidelity gates, do not claim a supported importer in the release; use authorised manual recreation or the PacketPulse-neutral format where available. Native Cisco Packet Tracer import remains disabled under the confirmed 24 December decision.
+
+### 7. Resource, capacity and reliability recommendation
+
+- Keep application-level quotas only: nodes/links per topology, state size, command count/time, validation cases/steps/time, concurrent sessions, per-account request rate, upload size/file count/archive expansion, import job concurrency and checkpoint/persistence limits. No per-device CPU/RAM, VM or container allocation.
+- Claude should define a reproducible load/abuse test plan covering single-run complexity, topology size, validation complexity, import expansion, concurrent Members, concurrent imports, save/resume/reset and failure/retry. Record CPU, memory, DB/storage, queue depth, latency, error rate and resource headroom.
+- Set numeric limits only from measured infrastructure capacity and tested safety margins. Do not copy arbitrary quotas from other simulators or promise throughput/concurrency before measurement. Limits must preserve saved checkpoints, attempts and submitted evidence, and Member-facing restrictions must be explained.
+- Define operational alerts and recovery for stuck imports, failed validation, checkpoint persistence failure, inconsistent state, queue saturation and storage exhaustion. Support/incident ownership is still OPEN for Product Owner disposition.
+
+### 8. Evidence and RMP-15/RMP-17/RMP-11 integration
+
+- Persist evidence against Member, lab/version, attempt, task/validation version and server timestamp as applicable: saved checkpoint, validated task result, completed practical exercise, relevant logical-state snapshot and permitted structured explanation.
+- Only the already-approved RMP-11 lab events qualify: persisted saved checkpoint, validated task result and completed practical exercise. Lab launch, reconnect, ordinary autosave, opening a task, attempt reset or reading a result is not a qualifying event.
+- Lab completion, a passed task or a lab certificate must not automatically issue a verified skill. RMP-17 decides assessment outcomes and skill/competency verification against its approved skill/version/level/rubric/evidence rules.
+- RMP-15 may link a lab as a mandatory or optional activity with an explicit completion contract. Course/path completion remains separate from lab result and verified skill. Do not duplicate lab evidence records inside RMP-15.
+- Skills for VM lifecycle, real cloud provisioning, server administration, endpoint management, scripting execution, packet analysis or other unsupported practical environments must not be marked practically verified by this logical simulator. RMP-17 must identify alternative valid evidence routes or retain an explicit limitation.
+
+### 9. First-release acceptance gates
+
+A release candidate must demonstrate, through evidence and not documentation alone:
+
+1. Every approved device/profile/feature combination has a capability declaration and positive, negative, boundary and regression tests.
+2. CLI, GUI, logical behaviour and task validation remain consistent against the same normalized state.
+3. Unsupported/prohibited commands and imported constructs cannot execute and cannot mutate logical state.
+4. Topology/task authoring, versioning, test sandbox, review/publication and RMP-08 permissions work end-to-end.
+5. Member access, prerequisites, entitlements, account state, attempt/session rules, saved checkpoints, resets, resume and history preservation work end-to-end.
+6. EVE-NG importer passes format/version corpus, secure ZIP/XML, secret-redaction, authorization, audit, idempotency and resource-bound tests for every claimed supported version; otherwise it is not advertised as supported.
+7. Resource quotas and concurrency limits are backed by measured load/abuse tests with recovery evidence.
+8. Evidence is persisted, correctly linked and consumed only by approved RMP-11/RMP-17/RMP-15 rules; no hidden lab score or automatic skill award.
+9. UI and authoring workflows satisfy the project Design System Laws, accessibility, responsive and privacy/security requirements.
+10. Developer independently validates the final implementation against the approved matrix and exact release commit; this recommendation itself is not implementation evidence.
+
+### 10. Product Owner decisions still required
+
+1. Approve or amend the four first-release CLI profiles and the device/service profiles listed above.
+2. Approve the existing P1 feature set as required baseline, and decide whether the six selected P2 extensions (STP/RSTP, EtherChannel/LACP, multi-area OSPF, basic eBGP, basic IPsec and VPC/VNet) are part of the same first production release.
+3. Decide whether basic NTP service logic and basic wireless SSID/VLAN mapping are needed for first-release course coverage.
+4. Confirm which P3 features and other vendor profiles are outside the initial supported matrix, without implying that the whole product is an MVP/pilot.
+5. Confirm whether the EVE-NG converter is a first-release requirement conditional on full security/compatibility gates, or whether manual/neutral-format authoring is sufficient for the first production release.
+6. Confirm that P1/P2 feature availability is versioned and visible in lab catalogue/authoring, and that course/skill mapping cannot imply unsupported capability.
+
+**Status:** RECOMMENDED / NOT APPROVED. Claude owns technical feasibility, detailed architecture and implementation once Product Owner decisions are made; the Developer independently validates completed implementation. Existing RMP-16 rule that no preliminary Developer design gate is required remains unchanged. The RMP-17 Developer catalogue review continues separately.

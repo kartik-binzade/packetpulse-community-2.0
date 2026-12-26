@@ -1,6 +1,6 @@
 # RMP-16 — Practical Labs & Lab Management
 
-**Status:** PARTIALLY RESOLVED — logical-lab boundaries and 23–24 December 2026 practice/session/evidence/import policies are confirmed; a full-production-release coverage and device/feature matrix is recorded as RECOMMENDED / NOT APPROVED; exact support commitments, technical design, retention/resource mapping and validation remain open  
+**Status:** PARTIALLY RESOLVED — logical-lab boundaries, 23–24 December 2026 practice/session/evidence/import policies, and the initial production-release device/profile/P1/P2 scope were confirmed by the Product Owner on 27 December 2026; exact CLI/parser/protocol compatibility, technical schemas, importer first-release decision, NTP/wireless decisions, retention/resource/support mapping, implementation and independent validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 27 December 2026  
@@ -674,9 +674,9 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 | D8 — Vendor/profile registry | RECOMMENDED | CLI dialect, supported command/feature subset and compatibility metadata; no OS image registry |
 | D9 — Results and evidence separation | CONFIRMED direction | Separate attempts, checks, checkpoints, practical completion and verified-skill status; no hidden lab score |
 | D10 — Resource management | CONFIRMED scope boundary; limits OPEN | Application-level quotas and limits only; no per-device CPU/RAM allocation |
-| D11 — Device/feature support matrix | CONFIRMED direction; exact matrix RECOMMENDED | Phased logical device-family and feature rollout, with exact compatibility subject to review |
-| D12 — P1 CLI catalogue | CONFIRMED direction; command details RECOMMENDED | Four candidate CLI-style profiles; allowlisted parser and safe state mutation |
-| D13 — Protocol/traffic-behaviour model | CONFIRMED direction; detailed rules RECOMMENDED | Logical, deterministic L2/L3 and service behaviour; no real packet simulation |
+| D11 — Device/feature support matrix | CONFIRMED Product Owner scope (27 Dec 2026); technical compatibility OPEN | Four initial simulated profile families; logical DHCP/DNS service objects; P1 foundation and six bounded P2 capabilities are in the same full production release. Additional vendors and specialist P3 capabilities are outside the initial supported matrix; future additions require separate scope approval. |
+| D12 — CLI profile families | CONFIRMED Product Owner scope (27 Dec 2026); command grammar/parser OPEN for Claude design | IOS/IOS-XE-style router and L2/L3 switch; FortiOS-style logical firewall; Linux networking endpoint; Windows PowerShell networking endpoint. All are bounded simulated profiles, not real runtimes. |
+| D13 — Protocol/traffic-behaviour model | CONFIRMED logical-only P1/P2 scope; detailed deterministic rules OPEN for Claude design | Approved bounded P1 and selected P2 logical behaviours share one normalized state; no real packet simulation, OS runtime or live network. |
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
 | D15 — External lab import/conversion | CONFIRMED product boundary (24 Dec 2026); compatibility/design OPEN | EVE-NG remains a candidate conversion-only source subject to representative testing; native Cisco Packet Tracer import stays disabled and PacketPulse has no current commitment to seek Cisco approval; prefer authorised manual recreation or PacketPulse-neutral interchange |
 | D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
@@ -686,8 +686,10 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 
 **Product decisions still OPEN:**
 
-- Exact initial P1 vendor/device/feature commitment and any feature deferrals.
+- Detailed CLI syntax/variants, command allowlists, profile-to-feature compatibility, normalized state/protocol rules, validation catalogue and test evidence for the now-confirmed P1/P2 scope (Claude technical design; no new Product Owner scope decision implied).
 - Support/incident ownership and technical evidence-schema, persistence and retention details (the Member-facing evidence and attachment boundary is confirmed in the 24 December 2026 decision addendum).
+- Whether basic NTP service logic and basic wireless SSID/VLAN mapping are needed for the first production release (Product Owner decision OPEN).
+- Whether EVE-NG conversion is a first-release requirement conditional on passing all format/security/fidelity/resource gates, or whether manual/PacketPulse-neutral authoring is sufficient (Product Owner decision OPEN).
 - Service entitlement and paid-access dependency on RMP-20/RMP-12.
 - Any future proposal to pursue Cisco Packet Tracer native import must be justified by a material product need and returned for a separate Product Owner decision; there is no current commitment to seek approval.
 - Exact topology and interchange schema, asset policy and import-source retention period.
@@ -906,13 +908,112 @@ A release candidate must demonstrate, through evidence and not documentation alo
 9. UI and authoring workflows satisfy the project Design System Laws, accessibility, responsive and privacy/security requirements.
 10. Developer independently validates the final implementation against the approved matrix and exact release commit; this recommendation itself is not implementation evidence.
 
-### 10. Product Owner decisions still required
+### 10. Product Owner decisions initially required — disposition on 27 December 2026
 
-1. Approve or amend the four first-release CLI profiles and the device/service profiles listed above.
-2. Approve the existing P1 feature set as required baseline, and decide whether the six selected P2 extensions (STP/RSTP, EtherChannel/LACP, multi-area OSPF, basic eBGP, basic IPsec and VPC/VNet) are part of the same first production release.
-3. Decide whether basic NTP service logic and basic wireless SSID/VLAN mapping are needed for first-release course coverage.
-4. Confirm which P3 features and other vendor profiles are outside the initial supported matrix, without implying that the whole product is an MVP/pilot.
-5. Confirm whether the EVE-NG converter is a first-release requirement conditional on full security/compatibility gates, or whether manual/neutral-format authoring is sufficient for the first production release.
-6. Confirm that P1/P2 feature availability is versioned and visible in lab catalogue/authoring, and that course/skill mapping cannot imply unsupported capability.
+**CONFIRMED by Product Owner on 27 December 2026:**
+
+1. The four first-release simulated profile families and logical DHCP/DNS service objects as listed in Section 2 above.
+2. The existing P1 feature foundation as required first-release scope.
+3. All six bounded P2 capabilities listed in Section 3.2 (basic STP/RSTP, EtherChannel/LACP, multi-area OSPF, basic eBGP, basic IPsec site-to-site and provider-neutral logical VPC/VNet) are included in the same full production release, subject to Claude's detailed feasibility/design work. They are not optional post-release deferrals.
+4. The specialist P3 candidates and additional vendor profiles listed in Section 3.3 remain outside the initial supported matrix. Future inclusion requires a separate scope proposal and Product Owner approval; this is not a cancellation of future product evolution and does not make the release an MVP/pilot.
+5. P1/P2 feature availability must be versioned and visible in the lab catalogue/authoring experience; course and skill mappings must not imply support beyond the declared, implemented and validated capability matrix.
+
+**Still OPEN for separate Product Owner decision:** whether basic NTP service logic or basic wireless SSID/VLAN mapping is needed in the first production release; and whether the EVE-NG conversion-only importer is itself a first-release requirement or whether manual/PacketPulse-neutral authoring is sufficient. Native Cisco Packet Tracer import remains disabled under the earlier confirmed decision.
+
+**Claude technical work (not another scope gate):** return the bounded profile/feature compatibility matrix, supported command grammar, deterministic protocol/state model, validation/test catalogue, resource estimates, safe import design and evidence implications. Claude owns the technical assessment/design and implementation; the Developer independently validates after handoff. The existing RMP-16 decision that no preliminary Developer design gate is required remains unchanged.
 
 **Status:** RECOMMENDED / NOT APPROVED. Claude owns technical feasibility, detailed architecture and implementation once Product Owner decisions are made; the Developer independently validates completed implementation. Existing RMP-16 rule that no preliminary Developer design gate is required remains unchanged. The RMP-17 Developer catalogue review continues separately.
+
+## Product Owner decisions approved — 27 December 2026: initial production-release device and feature scope
+
+
+
+**Status: CONFIRMED — Product Owner approval.** The Product Owner approved the RMP-16 full-production-release coverage recommendation as follows. This decision confirms product scope; it does not claim that any profile, command, protocol, importer or lab capability is implemented or technically validated.
+
+
+
+### 1. Initial profile families and service objects — CONFIRMED
+
+
+
+- **Cisco IOS/IOS-XE-style logical router and L2/L3 switch profiles.** These are bounded syntax/behaviour profiles for PacketPulse logical nodes, not Cisco OS runtimes.
+
+- **FortiOS-style logical firewall profile.** This models only the approved bounded logical firewall behaviours; no FortiGate OS, firmware, appliance, live crypto or vendor API.
+
+- **Linux networking endpoint profile.** Limited to the approved allowlisted network configuration/inspection and simulated diagnostic command subset; no real shell/process or arbitrary script execution.
+
+- **Windows PowerShell networking endpoint profile.** Limited to the approved allowlisted network configuration/inspection and simulated diagnostic cmdlet subset; no real PowerShell process or arbitrary script execution.
+
+- **Logical DHCP and DNS service objects** are included for controlled lab scenarios. They do not create live server processes or public DNS lookups.
+
+
+
+### 2. Required P1 foundation — CONFIRMED
+
+
+
+The P1 candidate set in Section 3.1 is approved as required first-production-release scope: logical topology/interfaces; IPv4 addressing/subnets; VLAN access/trunk; SVIs/inter-VLAN routing; MAC learning and logical ARP; static/default routing; single-area OSPF Area 0; bounded ACL and basic firewall policy; source NAT/PAT; basic same-broadcast-domain DHCP; controlled DNS; and logical ping/traceroute derived from the actual configured path and return path. GUI, simulated CLI, logical behaviour and task validation must share the same normalized state.
+
+
+
+### 3. Six selected P2 capabilities — CONFIRMED for the same first production release
+
+
+
+All six bounded capabilities from Section 3.2 are included in the same full production release, not deferred automatically to a later phase:
+
+
+
+1. Basic deterministic STP/RSTP loop-prevention behaviour.
+
+2. Bounded EtherChannel/LACP logical aggregation and member-state behaviour.
+
+3. Bounded multi-area OSPF with area membership, ABR boundary and deterministic route behaviour.
+
+4. Basic eBGP peer state and controlled prefix exchange.
+
+5. Basic logical IPsec site-to-site peer/selector/tunnel state and route impact; no cryptographic execution or real tunnel.
+
+6. Provider-neutral logical VPC/VNet, subnet, route-table, security-group/NSG-style constructs, and explicitly validated logical peering/gateway links; no cloud account/API/deployment.
+
+
+
+Claude must define the bounded behaviours, compatibility declaration, dependencies, tests and limitations for each. If a technical obstacle makes an approved scope item infeasible or unsafe, Claude must return a documented alternative and impact for Product Owner disposition; it must not silently remove, downgrade or claim support.
+
+
+
+### 4. Specialist capabilities outside the initial supported matrix — CONFIRMED boundary
+
+
+
+SD-WAN path selection, advanced BGP, MPLS, EVPN/VXLAN, advanced IDS/IPS/deep inspection, advanced wireless and specialist appliances/load balancers remain outside the initial supported matrix. Additional vendor profiles (including Junos, EOS, PAN-OS, AOS-CX, VRP, Gaia and NX-OS) are not part of this initial approval. Future inclusion requires a separate product-scope proposal and explicit Product Owner approval. This does not prohibit future product evolution or reduce the requirement for one complete production-ready release.
+
+
+
+### 5. Capability declaration and evidence honesty — CONFIRMED
+
+
+
+- Every supported device/profile/feature combination must have a versioned capability declaration visible in the lab catalogue and authoring experience, including supported features/commands, profile version and known limitations.
+
+- RMP-15 course and RMP-17 skill mappings must reference only declared capabilities and must not imply real VM, hypervisor, cloud-provider deployment, live endpoint OS, arbitrary script, packet-capture or real-network execution where those environments are not present.
+
+- A proposed capability is not available to Members until Claude implements it and the Developer independently validates it. Unsupported or unvalidated functionality must not be advertised as supported or used as practical skill-verification evidence.
+
+
+
+### 6. Explicitly still OPEN — not decided by this approval
+
+
+
+- Whether basic NTP service logic is needed in the first release.
+
+- Whether basic wireless SSID/VLAN mapping is needed in the first release.
+
+- Whether EVE-NG conversion-only import is itself a first-release requirement, conditional on full security/compatibility/fidelity/resource gates, or whether authorised manual recreation/PacketPulse-neutral interchange is sufficient. Existing conversion-only boundary and native Packet Tracer import prohibition remain unchanged.
+
+- Exact command syntax/variants, parser/normalized-state schemas, protocol behaviour details, feature compatibility, resource quotas, retention, support/incident ownership and technical feasibility are Claude's implementation-level assessment/design work. This does not create a preliminary Developer design gate.
+
+
+
+**Ownership and status:** Claude owns technical assessment, architecture/design, implementation and implementation-side tests. Developer independently validates after handoff and revalidates fixes. RMP-16 remains PARTIALLY RESOLVED / In Progress until technical design, remaining owner decisions, implementation and independent validation are completed. No implementation or validation is claimed by this approval.

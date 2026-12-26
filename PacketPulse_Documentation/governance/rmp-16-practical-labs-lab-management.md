@@ -3,7 +3,7 @@
 **Status:** PARTIALLY RESOLVED — logical-lab boundaries and 23–24 December 2026 practice/session/evidence/import policies are confirmed; a full-production-release coverage and device/feature matrix is recorded as RECOMMENDED / NOT APPROVED; exact support commitments, technical design, retention/resource mapping and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 24 December 2026  
+**Reviewed:** 27 December 2026  
 **Scope:** Lab catalogue, logical topology, simulated CLI, logical device state and behaviour, lab authoring/import, tasks, validation, evidence, access, lifecycle and operations.
 
 > This is a product-requirements document. It does not demonstrate that any lab engine, importer, simulator or application workflow has been implemented.

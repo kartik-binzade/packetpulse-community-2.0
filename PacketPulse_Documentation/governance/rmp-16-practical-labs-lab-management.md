@@ -152,34 +152,99 @@ Validation rules should be declarative and controlled. Do not execute arbitrary 
 
 The initial priority should favour logical routers, Layer 2/Layer 3 switches, firewalls, endpoints and simple DHCP/DNS/NTP service logic. Wireless, WAN/SD-WAN and cloud networking are later feature groups. Specialist appliances, IDS/IPS and load balancers are lower-priority extensions.
 
-### 5.2 Proposed rollout
+### 5.2 Initial device/profile scope — CONFIRMED 27 December 2026
 
-The following is a recommended scope sequence, not a promise that every feature or vendor will be available at first release.
 
-| Priority | Device/profile direction | Candidate capability |
+
+The following bounded simulated profile families and logical service objects are approved for the same full production release. They are product profiles, not real OS runtimes or vendor appliances.
+
+
+
+| Profile | Confirmed logical purpose | Explicit boundary |
+
 |---|---|---|
-| P1 | Routers, L2/L3 switches, firewalls, endpoints and basic service objects | Core IPv4, VLAN, static routing, basic security policy, DHCP/DNS and logical connectivity |
-| P2 | Wireless, WAN/SD-WAN and cloud-network objects | Basic wireless mapping, path selection, site-to-site VPN concepts and VPC/VNet constructs |
-| P3 | Specialist appliances, IDS/IPS and load balancers | Advanced inspection and specialist networking concepts |
 
-P1 CLI-style profiles proposed for developer assessment:
+| Cisco IOS/IOS-XE-style logical router | IPv4 interfaces, connected/static/default routes, approved OSPF subset and logical diagnostics | Not an authentic IOS/IOS-XE runtime or full release compatibility |
 
-- Cisco IOS/IOS-XE-style router and L2/L3 switch subset.
-- FortiOS-style logical firewall subset.
-- Linux networking endpoint subset.
-- Windows PowerShell networking endpoint subset.
+| Cisco IOS/IOS-XE-style logical Layer 2/Layer 3 switch | VLAN/access/trunk, SVI, MAC learning, inter-VLAN routing and approved switching subset | No physical switch or hardware behaviour |
 
-Additional vendor profiles may include Junos, EOS, PAN-OS, AOS-CX, VRP, Gaia and NX-OS. Their placement and exact support scope require product prioritisation and developer feasibility review.
+| FortiOS-style logical firewall | Interfaces/zones, address objects, ordered policy, basic stateful flow and source NAT/PAT | No FortiGate OS, firmware, appliance, real crypto or vendor API |
 
-### 5.3 Proposed feature catalogue
+| Linux networking endpoint | Allowlisted interface, IPv4, route, neighbour, DNS and simulated diagnostics | No real host shell/process, package/service administration or arbitrary scripts |
 
-**P1 candidate features:** hostname/basic device settings; interfaces; IPv4 addressing; VLAN/access/trunk; SVIs and inter-VLAN routing; static/default routes; ARP/MAC inspection; logical ping/traceroute; basic DHCP/DNS; standard/extended ACL; basic firewall zones/rules; source NAT/PAT; single-area OSPF.
+| Windows PowerShell networking endpoint | Allowlisted network configuration/inspection and simulated diagnostics | No real PowerShell process, host OS or arbitrary script execution |
 
-**P2 candidates:** RSTP/STP; EtherChannel/LACP; multi-area OSPF; basic eBGP; basic IPsec site-to-site; wireless SSID/VLAN mapping; SD-WAN path selection; cloud VPC/VNet constructs.
+| Logical DHCP/DNS service objects | Controlled DHCP scopes/leases/options and DNS records/resolution | Internal logical services only; no live server or public DNS lookup |
 
-**P3 candidates:** advanced BGP; MPLS/EVPN/VXLAN; advanced inspection/IDS/IPS; advanced wireless.
 
-Exact vendor/feature compatibility, command support and rollout order remain subject to developer review and explicit product prioritisation.
+
+Additional vendor profiles (Junos, EOS, PAN-OS, AOS-CX, VRP, Gaia, NX-OS and others) are outside the initial supported matrix. Future inclusion requires a separate Product Owner scope decision and a defined compatibility/evidence contract.
+
+
+
+### 5.3 Initial feature coverage — CONFIRMED 27 December 2026
+
+
+
+**Required P1 foundation in the first production release:**
+
+
+
+- Logical topology, nodes, interfaces and links.
+
+- IPv4 addressing/subnets, interface state, connected routes and gateway checks.
+
+- VLAN access/trunk, VLAN membership, SVI and inter-VLAN routing.
+
+- MAC learning, logical ARP and deterministic failure states.
+
+- Static/default routing and longest-prefix matching.
+
+- Single-area OSPF Area 0 bounded logical behaviour.
+
+- Standard/extended ACL subset and basic firewall zone/policy rules.
+
+- Basic stateful logical flow handling and source NAT/PAT.
+
+- Basic same-broadcast-domain DHCP pools, exclusions, leases and options; controlled DNS records/resolution.
+
+- Logical ping and traceroute derived from configured path, security policy and return path.
+
+- Consistent normalized state across topology GUI, simulated CLI, logical evaluation and validation.
+
+
+
+**Six bounded P2 capabilities also included in the same first production release:**
+
+
+
+| Capability | Confirmed minimum logical behaviour |
+
+|---|---|
+
+| Basic STP/RSTP | Deterministic root/port forwarding-blocking state sufficient for supported loop-prevention scenarios; no full vendor convergence claim |
+
+| EtherChannel/LACP | Logical member links and aggregation state with deterministic validation/failure |
+
+| Multi-area OSPF | Bounded area membership, ABR boundaries and deterministic route behaviour |
+
+| Basic eBGP | Controlled peer state and prefix exchange; no advanced policy/scale/convergence claim |
+
+| Basic IPsec site-to-site | Logical peer/selector/tunnel state and route impact; no cryptographic execution or real tunnel |
+
+| Provider-neutral VPC/VNet | Logical network/subnet/route-table/security-group or NSG-style constructs and validated logical peering/gateway links; no cloud account/API/deployment |
+
+
+
+These P2 capabilities are not optional post-release deferrals. Claude must define bounded behaviours, profile/feature compatibility, dependencies, deterministic outcomes and test cases. If an approved item is infeasible or unsafe, Claude returns a documented alternative and impact for Product Owner disposition; do not silently remove, downgrade or claim support.
+
+
+
+**Outside the initial supported matrix:** SD-WAN path selection, advanced BGP, MPLS, EVPN/VXLAN, advanced IDS/IPS/deep inspection, advanced wireless, specialist appliances/load balancers and additional vendor profiles. These may be proposed later through separate Product Owner scope approval; this boundary does not cancel future product evolution.
+
+
+
+**Still OPEN for separate Product Owner decision:** basic NTP service logic; basic wireless SSID/VLAN mapping; and whether EVE-NG conversion-only import is itself a first-release requirement or whether manual/PacketPulse-neutral authoring is sufficient. Native Cisco Packet Tracer import remains disabled.
 
 ## 6. P1 simulated CLI catalogue and command safety
 

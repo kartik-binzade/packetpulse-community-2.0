@@ -76,15 +76,13 @@ Define who can cancel or reschedule, when participants are notified, how no-show
 9. Session completion does not automatically create assessment results or verified skills.
 10. Event capacity and registration rules are enforced server-side.
 
-## 6. Open decisions and developer assessment
+## 6. Remaining work and technical assessment
 
-OPEN: who can request/book a session; whether Members may select a Mentor; whether mentor matching stays CA-only; availability/calendar model; cancellation window and no-show handling; group-size limits; external meeting links versus integrated video; attendance verification; notes visibility and retention; feedback visibility; event audience and public listings; fees/paid sessions and RMP-20/RMP-12 dependencies; accessibility accommodations; escalation and safeguarding procedures.
+The Product Owner-approved baseline dated 23 December 2026 closes the initial policy choices for: CA appointment and assigned learner/group scope; no automatic matching; Member requests/selects only an already-assigned Mentor; one-to-one and capacity-set group sessions/events; in-product availability/booking with explicit timezone and persisted conflict checks; secure participant-only external meeting links (no integrated video/calendar provider requirement); disclosed configurable cancellation/rescheduling rules without automatic penalties; attendance separate from booking; private Mentor notes and participant summaries; explicit event audience/visibility; no paid sessions until RMP-20/RMP-12 approval; and no automatic course completion, assessment grade, verified skill or credential from attendance/session completion.
 
-Developers should assess calendar/timezone handling, concurrent bookings, invitations, reminder delivery, access revocation and privacy. No conferencing or calendar provider is selected here.
+**Claude technical design and implementation work remains OPEN:** booking eligibility and state transitions within the approved scope; timezone/DST and concurrency; availability recurrence and invitation/reminder state; attendance verification and exception records; per-session cancellation configuration and no-show handling; private-note/feedback data model and RMP-10 retention mapping; accessibility accommodations; safeguarding/escalation workflow coordinated with RMP-26; notification contracts with RMP-23; permission/API enforcement, audit and acceptance tests. Do not introduce a calendar/conferencing provider, automatic mentor matching, automatic penalties or paid sessions without separate approval.
 
-## 7. Change control
-
-All requirements are recommendations and remain OPEN. Existing CA appointment and scope rules remain binding; new booking and session defaults need explicit owner approval and developer assessment.
+**Product Owner return gate:** Claude should return only material changes to approved audience, authority, privacy, safeguarding, payment, cancellation behaviour or costs for Product Owner decision. The rest is Claude-owned technical design. Developer independently validates completed implementation/handoff; this document does not claim implementation.
 
 ## Product Owner decisions approved — 23 December 2026
 

@@ -1,6 +1,6 @@
 # RMP-16 — Practical Labs & Lab Management
 
-**Status:** PARTIALLY RESOLVED — logical-lab boundaries, 23–24 December 2026 practice/session/evidence/import policies, and the initial production-release device/profile/P1/P2 scope were confirmed by the Product Owner on 27 December 2026; exact CLI/parser/protocol compatibility, technical schemas, importer first-release decision, NTP/wireless decisions, retention/resource/support mapping, implementation and independent validation remain open  
+**Status:** PARTIALLY RESOLVED — logical-lab boundaries, 23–24 December 2026 practice/session/evidence/import policies, initial production-release device/profile/P1/P2 scope (27 December 2026), and NTP/wireless/EVE-NG first-release exclusions (30 December 2026) are CONFIRMED; exact CLI/parser/protocol compatibility, technical schemas, evidence/retention/resource/support mapping, implementation and independent validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 27 December 2026  

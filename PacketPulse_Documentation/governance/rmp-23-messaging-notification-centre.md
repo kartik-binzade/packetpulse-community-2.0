@@ -77,15 +77,13 @@ Member-to-Member DMs, group chat, read receipts, attachments and message editing
 9. Member-to-Member messaging remains unavailable unless separately approved.
 10. All admin broadcasts and sensitive message access are auditable.
 
-## 6. Open decisions and developer assessment
+## 6. Remaining work and technical assessment
 
-OPEN: exact event catalogue and priority matrix; which events require email; delivery SLAs; retry/expiry policy; user preference defaults; notification retention; daily digest/frequency controls; email provider; push/SMS/WhatsApp eligibility; templates and languages; CA inbox assignment/closure; operational broadcast authority; message attachment policy; Member-to-Member DM requirement; anti-abuse escalation.
+The Product Owner-approved notification baseline dated 23 December 2026 and the 24 December session-expiry decision close the initial policy choices: in-app Notification Centre is canonical; verified email may carry essential account/security/approval/workflow notices; SMS/WhatsApp/push/other external channels remain disabled until separately approved; notifications originate only from persisted server-side events; delivery states must be truthful and idempotent; optional preferences/digests follow the approved defaults; sensitive data is excluded from previews; existing verified-account-to-CA contact is preserved; Member-to-Member DMs, group chat, read receipts and general message attachments are not included; CA global and explicitly granted Admin broadcasts follow exact audience/action scope; and `session.expiry_warning` is an essential, session-scoped in-app event once at ten minutes before the 48-hour absolute session expiry.
 
-Developers should compare provider options only after defining volume, reliability, compliance, delivery evidence, data location, cost and operational ownership. No provider/channel is approved here.
+**Claude technical design and implementation work remains OPEN:** complete event catalogue and per-event priority/channel mapping within the approved channel boundary; reliable email/in-app provider options and operational ownership; idempotency, retries/backoff/expiry, bounce/failure/suppression handling; truthful delivery evidence; preferences, template/localisation and optional digest UX; canonical notification storage and RMP-10 retention; CA inbox assignment/closure; anti-abuse escalation; session-scoped warning scheduler, countdown, background-tab reconciliation and tests; API-level privacy/access checks and audit. No provider, delivery SLA or non-approved channel is selected by this document.
 
-## 7. Change control
-
-All requirements are recommendations and remain OPEN. RMP-04's verified-account-to-CA messaging rule is existing policy and must be preserved. This draft does not authorise a general chat product or external notification integration.
+**Product Owner return gate:** bring back provider selection, any external channel enablement, material consent/cost/data-location change, delivery SLA or expansion of messaging scope for explicit approval after Claude's comparison. Developer independently validates implementation after handoff; no implementation is claimed.
 
 ## Product Owner decisions approved — 23 December 2026
 

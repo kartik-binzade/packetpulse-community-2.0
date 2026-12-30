@@ -745,19 +745,17 @@ Checkpoint frequency, internal persistence strategy, autosave implementation, st
 | D14 — Lab Authoring Studio workflow | CONFIRMED direction; detailed screens/schema RECOMMENDED | Author, build topology, configure, define tasks/checks, sandbox test, review and publish under RMP-08 |
 | D15 — External lab import/conversion | CONFIRMED product boundary (24 Dec 2026); compatibility/design OPEN | EVE-NG remains a candidate conversion-only source subject to representative testing; native Cisco Packet Tracer import stays disabled and PacketPulse has no current commitment to seek Cisco approval; prefer authorised manual recreation or PacketPulse-neutral interchange |
 | D16 — Lab authoring/import permission boundary | CONFIRMED | Shared lab import, creation, editing, configuration, testing, approval and publication are Admin-only: Community Admin globally, normal Admins only within explicit active RMP-08 grants; Member activity is limited to own attempt/session state |
-| D17 — EVE-NG conversion-only importer direction | CONFIRMED product direction; PENDING DEVELOPER REVIEW | Convert supported offline source data into PacketPulse logical graph/state only; never execute source emulators or devices. P1 lab ZIP plus optional separately attached `.txt` configurations is the recommended input design; exact versions, schemas, parser and limits require validation |
+| D17 — EVE-NG conversion-only importer direction | DEFERRED — NOT REQUIRED FOR FIRST PRODUCTION RELEASE | EVE-NG import is not a launch requirement. Use native PacketPulse Lab Authoring Studio and manual authoring for the initial release. A future conversion-only importer requires a separate Product Owner proposal/approval, supported-version corpus, rights/security/fidelity gates and resource tests; it must never execute source emulators/devices. Native Cisco Packet Tracer import remains disabled. |
 
 ## 16. Open decisions and developer assessment
 
-**Product decisions still OPEN:**
+**Product Owner decisions remaining OPEN:** none for the currently approved first-release lab feature scope. The following first-release exclusions are CONFIRMED by the Product Owner on 30 December 2026: no basic NTP service object; no basic wireless SSID/VLAN mapping; and no EVE-NG conversion importer requirement. Native Packet Tracer import remains disabled. Any future addition requires a separate scope proposal and approval.
 
-- Detailed CLI syntax/variants, command allowlists, profile-to-feature compatibility, normalized state/protocol rules, validation catalogue and test evidence for the now-confirmed P1/P2 scope (Claude technical design; no new Product Owner scope decision implied).
-- Support/incident ownership and technical evidence-schema, persistence and retention details (the Member-facing evidence and attachment boundary is confirmed in the 24 December 2026 decision addendum).
-- Whether basic NTP service logic and basic wireless SSID/VLAN mapping are needed for the first production release (Product Owner decision OPEN).
-- Whether EVE-NG conversion is a first-release requirement conditional on passing all format/security/fidelity/resource gates, or whether manual/PacketPulse-neutral authoring is sufficient (Product Owner decision OPEN).
-- Service entitlement and paid-access dependency on RMP-20/RMP-12.
-- Any future proposal to pursue Cisco Packet Tracer native import must be justified by a material product need and returned for a separate Product Owner decision; there is no current commitment to seek approval.
-- Exact topology and interchange schema, asset policy and import-source retention period.
+**Claude technical design / implementation work remains OPEN:** detailed CLI syntax/variants, command allowlists, profile-to-feature compatibility, normalized state/protocol rules, validation catalogue, deterministic outcomes, evidence schema/persistence/retention, topology/interchange schema, asset policy, measured resource limits, operational/support ownership and RMP-20/RMP-12 entitlement integration. These are not new Product Owner decisions unless Claude identifies a material scope, cost, privacy, permission or safety change.
+
+**Future import:** native PacketPulse authoring is the first-release path. EVE-NG conversion-only import may be proposed after launch as a separate decision; if ever approved, it must pass supported-version, rights, security, fidelity and resource gates and never execute source emulators/devices. Native Cisco Packet Tracer import stays disabled; any reconsideration needs a separate Product Owner decision.
+
+**Developer validation:** independent validation follows Claude's completed implementation/handoff. No preliminary Developer design gate is required.
 
 **Developer review required:**
 
@@ -1082,3 +1080,15 @@ SD-WAN path selection, advanced BGP, MPLS, EVPN/VXLAN, advanced IDS/IPS/deep ins
 
 
 **Ownership and status:** Claude owns technical assessment, architecture/design, implementation and implementation-side tests. Developer independently validates after handoff and revalidates fixes. RMP-16 remains PARTIALLY RESOLVED / In Progress until technical design, remaining owner decisions, implementation and independent validation are completed. No implementation or validation is claimed by this approval.
+
+## Product Owner decision approved — 30 December 2026: close remaining first-release lab scope choices
+
+**Status: CONFIRMED.** These decisions close the three remaining Product Owner scope questions left open after the 27 December approval of the four profiles, P1 foundation and six P2 capabilities.
+
+1. **NTP:** Do not include a logical NTP service object in the first production release. Reconsider only through a later, justified scope proposal.
+2. **Wireless:** Do not include basic wireless SSID/VLAN mapping or wireless-controller simulation in the first production release. Existing VLAN switching capabilities remain; they do not imply wireless support.
+3. **EVE-NG importer:** EVE-NG conversion-only import is not a first-production-release requirement. The initial release uses native PacketPulse Lab Authoring Studio and manual authoring. A future EVE-NG converter may be proposed separately and, if approved, must pass supported-version, rights, security, fidelity and resource gates. It must convert to PacketPulse logical data only and never execute source emulators/devices. Native Cisco Packet Tracer import remains disabled.
+
+The 27 December 2026 approval of four simulated profile families, the P1 foundation, six bounded P2 capabilities and versioned capability declarations is unchanged. This decision does not remove future product extensibility and does not reduce the requirement for one complete production-ready release.
+
+**Remaining work:** Claude owns CLI/parser/protocol/state design, evidence/data schemas, authoring/versioning, safe-native-format design, resource limits and technical implementation. The Developer independently validates after handoff. RMP-16 remains PARTIALLY RESOLVED / In Progress until those steps are complete; no implementation or validation is claimed.

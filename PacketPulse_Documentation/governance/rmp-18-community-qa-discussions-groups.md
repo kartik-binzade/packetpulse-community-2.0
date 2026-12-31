@@ -117,7 +117,7 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 
 ## 6. Open decisions and developer assessment
 
-OPEN: exceptional fallback if every other active CA is conflicted or unavailable for a CA-subject complaint; whether filing an appeal automatically suspends or otherwise varies the underlying moderation action pending review; report-evidence preservation, retention/deletion/export and backup mapping under RMP-10; detailed security/incident runbook and any external reporting obligation under applicable law; detailed COC queue and assignment UX under RMP-24; additional reviewer conflict-of-interest edge cases beyond the confirmed recusal rule; anti-abuse/rate limits and duplicate report handling implementation; notification event catalogue/preferences under RMP-23; operational readiness/CA coverage validation before publicly advertising the targets; and implementation/security validation. The report reasons, report and appeal state flows, urgency classification, authority boundaries, privacy restrictions, audit events, urgent containment, CA-subject complaint routing, 8-day report decision target, 12-day appeal decision target and 7-day appeal filing window are CONFIRMED by the dated Product Owner decisions in this specification. The earlier 24 December no-SLA position is historical and superseded.
+OPEN: exceptional fallback if every other active CA is conflicted or unavailable for a CA-subject complaint; technical implementation/validation of the confirmed no-automatic-stay and CA-granted interim-relief policy; report-evidence preservation, retention/deletion/export and backup mapping under RMP-10; detailed security/incident runbook and any external reporting obligation under applicable law; detailed COC queue and assignment UX under RMP-24; additional reviewer conflict-of-interest edge cases beyond the confirmed recusal rule; anti-abuse/rate limits and duplicate report handling implementation; notification event catalogue/preferences under RMP-23; operational readiness/CA coverage validation before publicly advertising the targets; and implementation/security validation. The report reasons, report and appeal state flows, urgency classification, authority boundaries, privacy restrictions, audit events, urgent containment, CA-subject complaint routing, 8-day report decision target, 12-day appeal decision target and 7-day appeal filing window are CONFIRMED by the dated Product Owner decisions in this specification. The earlier 24 December no-SLA position is historical and superseded.
 
 Developers should assess permission model, search/index leakage, abuse controls, moderation audit, notifications and high-volume discussion performance. No global recommendation engine or private direct-message system is approved by this RMP.
 
@@ -460,7 +460,11 @@ These targets supersede the earlier 24 December 2026 no-SLA position. They do no
 - A CA may accept a late appeal where a reasonable, documented exceptional circumstance materially prevented timely filing. Examples include platform/access failure or failure to make the notice/appeal route available. Record the reason, decision-maker, timestamp and outcome; request only the minimum information needed.
 - Permit one formal appeal per moderation decision. A further reconsideration of the same decision requires materially new evidence or exceptional circumstances and CA approval with a recorded reason.
 - A formal appeal may state factual error, omitted/relevant evidence, misapplication of policy, disproportionate action, procedural error or material new evidence. Collect a concise explanation and references to existing records; do not enable arbitrary file attachments.
-- Whether filing an appeal automatically suspends or otherwise varies the underlying moderation action pending review remains OPEN for a separate Product Owner decision. Do not invent an automatic stay or reinstatement. Existing authorised moderation and urgent-safety controls remain in force unless an authorised decision changes them.
+- Filing an appeal does **not** automatically suspend, reverse or vary the underlying moderation action. The original action remains in effect while the appeal is reviewed; filing alone does not reinstate content/access or stop an active restriction/suspension.
+- A non-conflicted CA with the required authority may grant **temporary interim relief** while an appeal is pending only after an independent, documented risk assessment. The CA must have a reasonable basis to believe the original action may be incorrect or disproportionate, assess the impact of continuing the action, and determine that the proposed temporary change does not create a material safety, security or community risk. Record the evidence considered, rationale, scope, duration/review point, decision-maker and timestamp. Interim relief is temporary and is not the appeal determination or a permanent reversal.
+- The original decision-maker must not independently decide the appeal or approve their own interim-relief request. Apply the existing CA conflict/recusal and assignment rules; an implicated or conflicted CA must not grant relief.
+- Urgent safety/security containment remains in force unless an authorised, non-conflicted CA explicitly changes it after assessing the current risk. Appeals do not automatically restore hidden content, unlock discussions or reinstate a suspended/restricted account. Any interim change must be narrowly scoped, reversible where practicable, time-bounded or subject to a recorded review point, and auditable.
+- The final appeal outcome remains a separate decision: reject and maintain the original action; partially allow and modify it proportionately; or allow and correct the original decision/restore eligible content or access where appropriate.
 
 ### 3. Reporter reconsideration is separate
 
@@ -477,3 +481,35 @@ These targets supersede the earlier 24 December 2026 no-SLA position. They do no
 **No change:** report/appeal lifecycle, restricted evidence/privacy, RMP-10 retention/deletion, disabled arbitrary attachments, Member-to-Member messaging prohibition, and the Grievance/Reporting Procedure v0.2 NOT EFFECTIVE / NOT FOR PUBLICATION status remain unchanged.
 
 **Implementation ownership:** Claude implements the notice-availability timestamp, appeal-only access under restrictions, filing deadline and outage extension, late-appeal exception record, single-appeal/reconsideration controls, due/overdue state, 12-day decision clock and audit/notification behaviour. The Developer independently validates after handoff. This decision is policy approval, not implementation evidence.
+
+## Product Owner decision approved — 31 December 2026: effect of filing an appeal and interim relief
+
+**Status: CONFIRMED — Product Owner approval.** Filing a formal appeal does not automatically suspend, reverse or otherwise vary the moderation action. The action remains in force while the appeal is independently reviewed.
+
+### 1. No automatic stay or reinstatement
+
+- Filing an appeal alone does not restore hidden content, unlock a discussion, restore wider community access or end a restriction/suspension.
+- The original moderation decision remains effective pending the recorded appeal determination unless an authorised, non-conflicted CA explicitly grants temporary interim relief or later changes the decision through the appeal outcome.
+
+### 2. CA-granted temporary interim relief
+
+- A non-conflicted CA with the required authority may temporarily modify or suspend a moderation action while the appeal is pending only after an independent, documented risk assessment.
+- The CA must have a reasonable basis to believe the original action may be incorrect or disproportionate, assess the impact of continuing the action and determine that the proposed temporary change does not create a material safety, security or community risk.
+- The original decision-maker must not independently decide the appeal or approve their own interim-relief request. Apply existing conflict/recusal/assignment rules; a conflicted or implicated CA cannot grant relief.
+- Record the evidence considered, reasons, decision-maker, scope of relief, start timestamp, duration or review point, affected content/access, notification and subsequent review/outcome. Use the narrowest practical, reversible and time-bounded adjustment.
+- Interim relief is not the appeal determination and must not be represented as a permanent reversal or exoneration. At the review point, the authorised CA must record whether it ends, changes or continues pending the final appeal outcome.
+
+### 3. Urgent safety and security
+
+- Existing urgent safety/security containment remains active unless an authorised, non-conflicted CA explicitly changes it after assessing the current risk. A pending appeal does not itself weaken urgent containment.
+- Do not restore dangerous content, remove a protective lock or reinstate a restricted account solely because an appeal was submitted. Any exception must satisfy the interim-relief test above and be auditable.
+
+### 4. Final appeal outcomes
+
+- **Rejected:** original moderation action remains in effect.
+- **Partially allowed:** authorised CA modifies the action proportionately and records what changes.
+- **Allowed:** correct the original decision and restore eligible content/access where appropriate, subject to other valid safety/security restrictions and the recorded decision.
+
+This decision does not alter the approved 7-day appeal filing window, 8-day report-decision target or 12-day appeal-decision target; the late-appeal/outage safeguards; the right to secure appeal-only access during restrictions; reporter reconsideration privacy; existing CA authority/roster limits; RMP-10 evidence/retention rules; or the Grievance/Reporting Procedure v0.2 NOT EFFECTIVE / NOT FOR PUBLICATION status.
+
+**Implementation ownership:** Claude implements interim-relief permissions, conflict checks, risk-assessment/reason records, scope/time limit/review reminders, action state changes, notification and audit trails. The Developer independently validates permissions, reversibility, urgent-safety handling, due states and evidence after handoff. This is policy approval, not implementation evidence.

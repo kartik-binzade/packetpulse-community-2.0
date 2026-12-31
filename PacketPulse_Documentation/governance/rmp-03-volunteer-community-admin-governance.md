@@ -193,6 +193,17 @@ A CA cannot authorize their own removal. At least one other active CA must appro
 
 A CA wishing to resign must inform the other active CAs through WhatsApp or email. A handover should be arranged. At least one active CA must remain at all times. If there is only one active CA, that CA must appoint an eligible replacement before resignation takes effect.
 
+## 8.7 Independent reviewer pool for exceptional CA-subject complaints — direction confirmed; governance authority details open
+
+RMP-18 confirms a pre-approved pool of at least two independent reviewers for a CA-subject complaint when no other active CA is available, non-conflicted and able to take the case. A pool member is not a new permanent PacketPulse role and receives no standing access. Only a temporary, narrowly scoped, audited case grant may be issued after case acceptance and conflict/confidentiality checks.
+
+The independent reviewer may investigate the assigned complaint, examine only necessary evidence, hear the complainant/respondent, record findings and provide a reasoned case report under the assigned mandate. The reviewer does not receive general CA, Admin, Volunteer, Operations Centre, Finance, HR, account-sanction or permission-management authority.
+
+**No change to existing RMP-03 rules:** the maximum of five active CAs, requirement to keep at least one active CA, CA eligibility/appointment requirements, CA removal approval and the three-founder emergency recovery process remain unchanged. In particular, the existing two-of-three founder approval is limited to emergency CA access/administrative-continuity recovery; it is not presently authority to adjudicate a complaint or suspend/remove a CA.
+
+**RECOMMENDED — not yet approved:** use two distinct, independently authenticated, non-conflicted founder approvals to appoint/review the standing independent reviewer pool. This is a proposed, separate governance power and must not be implemented until expressly approved. Reviewer finding/enforcement authority, who may suspend/remove a CA or alter CA grants when no eligible CA is available, reviewer appointment/removal/term and fallback if all pool members are conflicted/unavailable remain OPEN. The reviewer cannot independently suspend/remove a CA or change CA grants under the currently approved policy.
+
+See RMP-18 for the complaint/appeal process and RMP-24 for COC assignment, case records and temporary access controls.
 ## 9. Emergency Community Admin recovery
 
 Emergency recovery authority belongs to the three configured founder identities listed in Section 8.3.

@@ -1,6 +1,6 @@
 # RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival and CA-subject complaint assignment confirmed 24–30 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; exceptional all-other-CAs-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival, CA-subject complaint assignment and no-automatic-stay/interim-relief rule confirmed 24–31 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; exceptional all-other-CAs-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 31 December 2026  

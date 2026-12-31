@@ -1,6 +1,6 @@
 # RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival, CA-subject complaint assignment and no-automatic-stay/interim-relief rule confirmed 24–31 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; reviewer-pool appointment/assignment and CA-action authority details, all-reviewers-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival, CA-subject complaint assignment and no-automatic-stay/interim-relief rule confirmed 24–31 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; reviewer-pool member removal authority, appointment term/revalidation cadence, case assignment/selection and CA-action authority details, all-reviewers-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 31 December 2026  
@@ -536,7 +536,7 @@ This decision does not alter the approved 7-day appeal filing window, 8-day repo
 - The affected CA must receive a fair opportunity to respond to material allegations before an adverse finding, without exposing confidential reporter identity or unrelated evidence.
 - The reviewer pool does not acquire general enforcement, account, role, permission or platform-administration authority merely by being assigned.
 
-### 3. Recommended operating design — RECOMMENDED, not yet approved
+### 3. Confirmed appointment method and remaining recommended operating design
 
 - **CONFIRMED appointment and revalidation authority:** each reviewer-pool appointment and each periodic revalidation of a pool member requires approval by at least **two of the three configured founder identities**, representing two distinct people and authenticated independently under the approved RMP-03 founder-authentication controls. A founder who is implicated, conflicted, or is the reviewer candidate must recuse and cannot count toward the two approvals. The pool must retain at least two eligible reviewers; if two eligible, non-conflicted founder approvals are not available, the appointment/revalidation is not completed and the case remains on the approved escalation path. This is a specific authority for the independent reviewer pool only. It does not extend the existing two-of-three emergency CA-recovery power and does not authorise complaint adjudication by founders or CA suspension/removal.
 - Recommended case routing: after the COC records that every other active CA is conflicted/unavailable, route the case to an available pool member by recorded rotation/availability. The reviewer must accept the case and re-confirm no conflict before access is activated. If the first reviewer declines or is unavailable, route to the next eligible pool member.

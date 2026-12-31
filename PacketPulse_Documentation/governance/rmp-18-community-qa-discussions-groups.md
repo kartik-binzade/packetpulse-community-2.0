@@ -1,6 +1,6 @@
 # RMP-18 — Technical Q&A Forum
 
-**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival, CA-subject complaint assignment and no-automatic-stay/interim-relief rule confirmed 24–31 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; exceptional all-other-CAs-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — forum-first direction, Q&A lifecycle/interactions, reporting/moderation, content withdrawal/removal/archival, CA-subject complaint assignment and no-automatic-stay/interim-relief rule confirmed 24–31 December 2026; 8-day report decision, 12-day appeal decision and 7-day appeal filing rules confirmed 31 December 2026; reviewer-pool appointment/assignment and CA-action authority details, all-reviewers-unavailable fallback, individual-content/report-evidence retention mapping, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
 **Reviewed:** 31 December 2026  
@@ -120,7 +120,7 @@ Encourage answers to include assumptions, relevant versions, reproducible steps,
 
 ## 6. Open decisions and developer assessment
 
-OPEN: exceptional fallback if every other active CA is conflicted or unavailable for a CA-subject complaint; technical implementation/validation of the confirmed no-automatic-stay and CA-granted interim-relief policy; report-evidence preservation, retention/deletion/export and backup mapping under RMP-10; detailed security/incident runbook and any external reporting obligation under applicable law; detailed COC queue and assignment UX under RMP-24; additional reviewer conflict-of-interest edge cases beyond the confirmed recusal rule; anti-abuse/rate limits and duplicate report handling implementation; notification event catalogue/preferences under RMP-23; operational readiness/CA coverage validation before publicly advertising the targets; and implementation/security validation. The report reasons, report and appeal state flows, urgency classification, authority boundaries, privacy restrictions, audit events, urgent containment, CA-subject complaint routing, 8-day report decision target, 12-day appeal decision target and 7-day appeal filing window are CONFIRMED by the dated Product Owner decisions in this specification. The earlier 24 December no-SLA position is historical and superseded.
+The Product Owner-approved independent-reviewer fallback direction is CONFIRMED on 31 December 2026: a pre-approved pool of at least two independent reviewers, with temporary case-specific authority/access and no permanent PacketPulse role, is used when no other active CA is eligible. The following details remain OPEN for explicit governance approval: who appoints/removes pool members; how a reviewer is selected/assigned; whether a reviewer issues a binding case finding or a recommendation only; who authorises CA suspension/removal or CA-permission changes when no non-conflicted CA is available; and the fallback if the entire reviewer pool is conflicted/unavailable. Technical implementation/validation of the confirmed no-automatic-stay and CA-granted interim-relief policy; report-evidence preservation, retention/deletion/export and backup mapping under RMP-10; detailed security/incident runbook and any external reporting obligation under applicable law; detailed COC queue and assignment UX under RMP-24; additional reviewer conflict-of-interest edge cases beyond the confirmed recusal rule; anti-abuse/rate limits and duplicate report handling implementation; notification event catalogue/preferences under RMP-23; operational readiness/CA coverage validation before publicly advertising the targets; and implementation/security validation. The report reasons, report and appeal state flows, urgency classification, authority boundaries, privacy restrictions, audit events, urgent containment, CA-subject complaint routing, 8-day report decision target, 12-day appeal decision target and 7-day appeal filing window are CONFIRMED by the dated Product Owner decisions in this specification. The earlier 24 December no-SLA position is historical and superseded.
 
 Developers should assess permission model, search/index leakage, abuse controls, moderation audit, notifications and high-volume discussion performance. No global recommendation engine or private direct-message system is approved by this RMP.
 
@@ -516,3 +516,38 @@ These targets supersede the earlier 24 December 2026 no-SLA position. They do no
 This decision does not alter the approved 7-day appeal filing window, 8-day report-decision target or 12-day appeal-decision target; the late-appeal/outage safeguards; the right to secure appeal-only access during restrictions; reporter reconsideration privacy; existing CA authority/roster limits; RMP-10 evidence/retention rules; or the Grievance/Reporting Procedure v0.2 NOT EFFECTIVE / NOT FOR PUBLICATION status.
 
 **Implementation ownership:** Claude implements interim-relief permissions, conflict checks, risk-assessment/reason records, scope/time limit/review reminders, action state changes, notification and audit trails. The Developer independently validates permissions, reversibility, urgent-safety handling, due states and evidence after handoff. This is policy approval, not implementation evidence.
+
+## Product Owner decision approved — 31 December 2026: independent reviewer pool for CA-subject complaints
+
+**Status: CONFIRMED — fallback mechanism and scope.** If a complaint/report concerns a Community Admin and no other active CA is available, non-conflicted and able to take the case, route it to a pre-approved pool of independent reviewers. The pool must contain at least **two eligible reviewers** so that the process is not dependent on one person.
+
+### 1. Nature of the reviewer capacity
+
+- This is a standing, pre-approved pool of independent people, not a new permanent PacketPulse role (not a new CA, Admin, Volunteer or Moderator role).
+- A pool member receives no standing platform access. Access is granted only after accepting a specific case, completing a case-specific conflict declaration and receiving a narrow, temporary case grant.
+- The subject CA must not select, appoint for that case, assign, supervise, remove or veto the reviewer; must not access the restricted case/evidence/internal notes; and must not direct or influence the investigation or finding.
+- The reviewer must be independent of the complaint and its parties, with no material personal, professional, financial or governance conflict. Confidentiality and conflict declarations are required before any access.
+
+### 2. Temporary, case-specific authority and access
+
+- The confirmed direction is to give the reviewer authority only to investigate the assigned CA-subject complaint under a documented mandate: review relevant evidence, request necessary information, hear the complainant and respondent, record findings and produce a reasoned case report.
+- Access is limited to the assigned case, minimum necessary evidence and authorised party submissions. No general Operations Centre, Member, HR, Finance, unrelated moderation or bulk-export access is granted.
+- Access is time-limited to the assignment and revoked when the case/appeal work ends, subject to RMP-10 evidence-retention rules. All access, evidence views, submissions, actions, reassignment, decisions and revocation are audited.
+- The affected CA must receive a fair opportunity to respond to material allegations before an adverse finding, without exposing confidential reporter identity or unrelated evidence.
+- The reviewer pool does not acquire general enforcement, account, role, permission or platform-administration authority merely by being assigned.
+
+### 3. Recommended operating design — RECOMMENDED, not yet approved
+
+- Maintain at least two pre-vetted panel members. Recommended appointment route: the configured founder identities jointly approve the standing pool by two distinct, independently authenticated founder approvals, excluding any founder who is implicated or conflicted. This is a proposed governance power for reviewer-pool appointment only; it is not currently authorised by RMP-03 and is not an extension of emergency CA recovery.
+- Recommended case routing: after the COC records that every other active CA is conflicted/unavailable, route the case to an available pool member by recorded rotation/availability. The reviewer must accept the case and re-confirm no conflict before access is activated. If the first reviewer declines or is unavailable, route to the next eligible pool member.
+- Recommended review outcome: the reviewer issues a substantiated, partially substantiated, unsubstantiated or inconclusive finding with reasons and recommended corrective measures. A separate, explicitly approved authority determines and executes any CA suspension/removal or CA-grant change.
+- Recommended appeal independence: any appeal of the independent review finding is assigned to a different pool member who had no involvement in the original investigation.
+
+### 4. Authority boundary — OPEN for explicit Product Owner approval
+
+- Existing RMP-03 says CA removal requires at least one other active CA's approval and the subject CA cannot authorise their own removal. The new pool does not silently override this rule.
+- The existing two-of-three founder approval in RMP-03 is limited to emergency CA access/administrative-continuity recovery. It does not currently authorise complaint adjudication, CA discipline, suspension, removal or CA permission changes.
+- Before the fallback can impose a binding CA consequence, the Product Owner must approve a separate authority route. Until then, the independent reviewer may investigate and report findings under the case mandate, but must not independently suspend/remove a CA or alter CA grants. The existing authorised governance route remains applicable; if it cannot act, record the unresolved consequence and any SLA breach. Never let the accused CA decide their own case.
+- Also OPEN: authority and temporary safeguards when all pool members are conflicted/unavailable; appointment/removal and term/review of pool members; payment/expenses if any; legal/contractual confidentiality terms; and the exact appeal route for the reviewer finding.
+
+The existing RMP-18 8-day report-decision target, 12-day appeal-decision target and 7-day appeal-filing window remain unchanged. Urgent containment rules remain unchanged. This decision approves the fallback mechanism and case-specific scope only; the recommended appointment/assignment/decision-authority details above remain RECOMMENDED pending further Owner approval. No implementation is claimed.

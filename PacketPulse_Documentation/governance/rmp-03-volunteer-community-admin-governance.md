@@ -193,7 +193,7 @@ A CA cannot authorize their own removal. At least one other active CA must appro
 
 A CA wishing to resign must inform the other active CAs through WhatsApp or email. A handover should be arranged. At least one active CA must remain at all times. If there is only one active CA, that CA must appoint an eligible replacement before resignation takes effect.
 
-## 8.7 Independent reviewer pool for exceptional CA-subject complaints — direction confirmed; governance authority details open
+## 8.7 Independent reviewer pool for exceptional CA-subject complaints — pool appointment/revalidation method confirmed; enforcement authority open
 
 RMP-18 confirms a pre-approved pool of at least two independent reviewers for a CA-subject complaint when no other active CA is available, non-conflicted and able to take the case. A pool member is not a new permanent PacketPulse role and receives no standing access. Only a temporary, narrowly scoped, audited case grant may be issued after case acceptance and conflict/confidentiality checks.
 

@@ -187,7 +187,11 @@ Active CAs have equal authority for normal community administration. This does n
 
 ### 8.5 CA removal
 
-A CA cannot authorize their own removal. At least one other active CA must approve removal. The affected CA's administrative access must be revoked when removal takes effect, and the reason, approving CA and timestamp must be recorded.
+A CA cannot authorize their own removal.
+
+- **Ordinary CA removal, outside the independent-review enforcement route:** at least one other active CA must approve the removal. The affected CA's administrative access must be revoked when removal takes effect, and the reason, approving CA and timestamp must be recorded.
+- **CA consequence arising from an independent-review finding under RMP-18:** only the initial CA account expressly identified in Section 8.2 has authority to decide and execute a CA suspension, removal or CA-permission change arising from a Substantiated or Partially substantiated finding. This is a reserved, non-delegable authority. No other active CA, founder identity, independent reviewer, Admin, Volunteer or developer may exercise or inherit it. The reviewer establishes the first-instance facts/policy finding; the initial CA independently decides the proportionate consequence and records reasons, finding reference, evidence considered, exact affected permissions/status, effective time, duration/review condition, notification and audit trail.
+- **Recusal/unavailability:** the initial CA cannot decide a complaint or enforcement action concerning themself and must recuse if personally or materially conflicted. If the initial CA is the subject, conflicted or unavailable, no substitute authority is created by this section. Another CA, founder or reviewer must not assume this reserved power. The consequence remains unresolved pending a separately approved governance fallback; applicable urgent-safety controls and evidence preservation continue.
 
 ### 8.6 CA resignation and continuity
 
@@ -205,7 +209,7 @@ The independent reviewer may investigate the assigned complaint, examine only ne
 
 **CONFIRMED — independent reviewer-pool appointment/revalidation:** each reviewer appointment and periodic revalidation requires at least two approvals from the three configured founder identities, representing two distinct people and independently authenticated under the approved RMP-03 founder-authentication controls. Any founder who is implicated, conflicted or is the reviewer candidate must recuse and cannot count toward the two approvals. Maintain at least two eligible reviewers; if two eligible, non-conflicted founder approvals are unavailable, do not complete the appointment/revalidation. This is a separate, expressly approved reviewer-pool authority only. It does not expand emergency CA recovery and does not authorize founders to adjudicate a complaint or suspend/remove a CA.
 
-**Still OPEN:** reviewer-pool member removal authority; appointment term/revalidation cadence; who may suspend/remove a CA or alter CA grants when no eligible CA is available; fallback if all pool members are conflicted/unavailable; and the exact independent appeal route/reviewer assignment for an independent-review finding. The reviewer cannot independently suspend/remove a CA or change CA grants under the currently approved policy.
+**Still OPEN:** reviewer-pool member removal authority; appointment term/revalidation cadence; case assignment/selection and the exact independent appeal route/reviewer assignment; safeguards and fallback if the initial CA is the subject, conflicted or unavailable; and fallback if all pool members are conflicted/unavailable. The initial CA's sole enforcement authority is limited to consequences arising from an independent-review finding under RMP-18. The reviewer cannot independently suspend/remove a CA or change CA grants.
 
 See RMP-18 for the complaint/appeal process and RMP-24 for COC assignment, case records and temporary access controls.
 ## 9. Emergency Community Admin recovery

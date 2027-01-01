@@ -1,9 +1,9 @@
 # RMP-24 — Community Operations Centre Workflows
 
-**Status:** PARTIALLY RESOLVED — COC functional scope and permission/Finance boundaries owner-approved 23 December 2026; exceptional CA-subject complaint case-scoped independent-reviewer routing direction confirmed 31 December 2026; reviewer member removal/term, case assignment, initial-CA-conflict/unavailability fallback, detailed workflows, technical design and validation remain open  
+**Status:** PARTIALLY RESOLVED — COC functional scope and permission/Finance boundaries owner-approved 23 December 2026; exceptional CA-subject complaint case-scoped independent-reviewer routing, two-of-three founder pool appointment/revalidation and exceptional two-founder CA-consequence fallback confirmed 31 December 2026–2 January 2027; objective initial-CA unavailability test/response period, insufficient-founder-quorum safeguards, reviewer member removal/term, case assignment, all-reviewers-unavailable fallback, detailed workflows, technical design and validation remain open  
 **Priority:** Critical (recommended)  
 **Owner:** Product Owner  
-**Reviewed:** 31 December 2026  
+**Reviewed:** 2 January 2027  
 **Scope:** Community Admin operational workspace, scoped Admin work queues, team coordination, content operations, moderation, scheduling, resources, tasks, internal notes and audit.
 
 ## 1. Purpose and product fit

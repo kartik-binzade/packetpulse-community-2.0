@@ -567,8 +567,8 @@ Do not start or wait out the 48-hour initial-CA timer if any of the following ap
 
 - Where no immediate trigger applies, start the 48-hour clock only when both the complete consequence decision package is accessible in the initial CA's restricted COC queue and the corresponding in-app notice is available in the canonical Notification Centre.
 - The package must contain the authoritative independent-review finding and reasons, relevant evidence, the affected CA's response and the information required to decide a proportionate consequence.
-- The initial CA does not need to open or acknowledge the notice. Opening, viewing or acknowledging does not pause, reset or extend the clock. Only a reasoned consequence decision recorded in the case record counts as a decision.
-- If the case remains pending at 24 elapsed hours, issue one in-app reminder to the initial CA through the canonical Notification Centre. Deduplicate it per case and decision window. This is an internal operational reminder, not a public or Member-facing notice.
+- The initial CA does not need to open or acknowledge the notice. Opening, viewing or acknowledging does not pause, reset or extend the clock. Only a reasoned consequence decision recorded in the case record counts as a decision; a reasoned decision to take no further action also counts. An acknowledgement, opened task or incomplete draft does not.
+- If the case remains pending at 24 elapsed hours, issue one in-app reminder to the initial CA through the canonical Notification Centre. Deduplicate it per case and decision window. This is an internal operational reminder, not a public or Member-facing notice, and does not select or require an external email provider.
 
 ### 3. Expiry, routing and no automatic consequence
 
@@ -577,9 +577,8 @@ Do not start or wait out the 48-hour initial-CA timer if any of the following ap
 
 ### 4. Protect the original 8-calendar-day report target
 
-- The report-disposition due instant remains exactly the server-recorded report-submission timestamp plus 8 calendar days. The 48-hour consequence window does not reset, pause or extend that target.
-- If fewer than 48 hours remain before the original 8-day due instant when the complete consequence package becomes available, route directly to the founder queue immediately; do not wait a full 48 hours.
-- If the 8-day report target is nevertheless missed, record and escalate the breach, preserve the case and provide a privacy-safe status update where appropriate. Never auto-close, dismiss or treat the report as resolved because time expired.
+- The authoritative independent-review finding is the report disposition measured against the server-recorded report-submission timestamp plus 8 calendar days. The CA consequence is a linked, separately tracked governance action; its 48-hour response window may run after the report disposition and never resets, pauses or extends the 8-day report target.
+- If the 8-day report target is missed, record and escalate the breach, preserve the case and provide a privacy-safe status update where appropriate. Never auto-close, dismiss or treat the report as resolved because time expired.
 
 ### 5. Verified platform outage
 

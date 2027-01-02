@@ -116,3 +116,15 @@ The Product Owner approves the following notification and messaging baseline:
 - Opening/acting on the warning rechecks current session validity and permission. Saving work or dismissing the warning never extends the current session. Apply RMP-09's 48-hour absolute expiry and save-confirmation rules.
 
 **Claude-owned technical design:** persisted event schema and delivery state; scheduler/realtime trigger; per-session idempotency; multi-tab/device behaviour; expiry/renewal race handling; Notification Centre visibility/resolution; accessible banner/countdown; offline/foreground recovery; and acceptance tests. Developer independently validates after handoff. RMP-23 remains PARTIALLY RESOLVED; the broader event catalogue, external email/provider decisions, delivery SLAs and other open notification requirements are unchanged.
+
+## Product Owner decision approved — 2 January 2027: initial-CA consequence reminder and fallback notifications
+
+**Status: CONFIRMED — supporting RMP-03/RMP-18/RMP-24 workflow.** The 48-hour initial-CA consequence response window requires one internal in-app reminder at 24 elapsed hours and a private in-app operational notification when the two-founder fallback queue is activated.
+
+- Generate the 24-hour reminder from persisted server-side case/timer state, not client clicks or a client-side timer. Send it once per case/decision window only if no reasoned consequence decision has been recorded and the fallback has not already been activated.
+- Keep the canonical in-app Notification Centre as the reminder history. Use an idempotency/deduplication key bound to the case and response-window instance; do not create duplicates across tabs/devices or retries.
+- On an immediate conflict/recusal/subject/known-absence trigger or 48-hour expiry, create the corresponding restricted COC task and private in-app operational notice for the eligible founder decision workflow. Do not place complaint details, reporter identity, sensitive evidence or internal notes in notification previews or URLs; link only to an authenticated, server-authorised case queue.
+- Notifications must respect case eligibility, conflict declarations, role/account state and case-scoped access. A notification does not itself grant access or authorise a decision.
+- This decision requires the in-app channel only. It does not select an external email/SMS/WhatsApp/push provider or require external email delivery. Existing RMP-23 channel approvals and constraints remain unchanged.
+
+Claude owns server-side event generation, idempotency, delivery state, notification visibility/resolution and secure routing design. Developer independently validates privacy, access checks, duplicate suppression, outage/retry and audit behaviour after handoff. This is requirements documentation, not implementation evidence.
